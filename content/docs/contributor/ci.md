@@ -7,12 +7,13 @@ date = 2026-08-13
 
 +++
 
-Work lands on **`development`**. **`master`** is the green/release branch.
+Work lands on **`development`**. **`master`** is the green/release branch. Those are the only long-lived branches; delete feature tips after merge.
 
 ## Gates (required on development before promote)
 
+- **Verification report** (`verify-all.yml`)
 - **Gate: packages** (`nix.yml`)
-- **Gate: products** (`device-gate.yml`)
+- **Gate: products** (`device-gate.yml`): Apple/Android via `cargo xtask` over Exact bun hosts (no `Wawona.xcodeproj` / root Gradle)
 - **Gate: WLCS conformance** (`wlcs.yml`): headless Wayland protocol conformance tests via `wawona-wlcs` and WLCS test runner.
 
 ## Ship (master only)
