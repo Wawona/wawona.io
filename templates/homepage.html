@@ -186,21 +186,16 @@
             <h3 id="lp-pkg-title">Search packages</h3>
         </div>
         <p class="lp-pkg-copy">
-            Search for packages you can install in Wawona. If you installed Wawona from the
-            <strong>App Store or Play</strong>, use store-safe wasm (<code>wpm</code>) only.
-            Jailbroken iOS uses <strong>Sileo</strong> debs (rootless and rootful).
-            Sideloaded Android uses <strong>Termux</strong> debs. Termux is not jailbreak
-            and not Play. Two catalogs. Never one list.
+            <strong>repo.wawona.io</strong> is the Sileo / jailbreak APT: Mode B Wawona,
+            tweaks, and native Wayland clients for jailbroken iOS. Not App Store. Not Termux.
+            Not wasm.
         </p>
         <div class="lp-pkg-actions">
-            <a class="lp-btn lp-btn-primary" href="https://repo.wawona.io/search/?channel=wasm" target="_blank" rel="noopener">Search App Store / Play wasm</a>
-            <a class="lp-btn lp-btn-ghost" href="https://repo.wawona.io/search/?channel=deb" target="_blank" rel="noopener">Search Sileo iOS debs</a>
-            <a class="lp-btn lp-btn-ghost" href="https://repo.wawona.io/termux/" target="_blank" rel="noopener">Search Termux Android debs</a>
+            <a class="lp-btn lp-btn-primary" href="https://repo.wawona.io/search/" target="_blank" rel="noopener">Search Sileo packages</a>
+            <a class="lp-btn lp-btn-ghost" href="https://repo.wawona.io/" target="_blank" rel="noopener">Add the APT source</a>
         </div>
         <p class="lp-pkg-note">
-            App Store / Play: wasm + <code>wpm</code> only.
-            Jailbroken iPhone and iPad: Sileo.
-            Sideloaded Android: Termux (not jailbreak).
+            Jailbroken iPhone and iPad: Sileo (rootless / rootful). TrollStore tipa also ships from this ecosystem.
             <a href="{{ get_url(path='@/docs/user/packages.md') }}">How to install</a>
         </p>
     </article>
