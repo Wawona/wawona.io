@@ -69,10 +69,10 @@
     <meta name="description" content="{{ meta_description }}" />
     {% endif %}
 
-    {# Favicon #}
-    {% if config.extra.favicon %}
+    {# Favicon (root paths so browsers stop caching the old logo JPG) #}
+    <link rel="icon" href="{{ get_url(path='favicon.ico') }}" sizes="any" />
     <link rel="icon" type="image/png" href="{{ get_url(path=config.extra.favicon) }}" />
-    {% endif %}
+    <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}" />
 
     {# Preload Logos and Icons for Performance #}
     {% if config.extra.logo %}
