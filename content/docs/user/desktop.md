@@ -135,6 +135,6 @@ Default Home App + LockScreen APIs. **No root required.** No MediaProjection "fa
 - **TrollStore**: `Wawona-{calver}-iOS-arm64.tipa` with `ldid`. Desktop/LockScreen via **IOMobileFramebuffer** inside the Mode B app. No ElleKit. No Swinging Bridge.
 - **Sileo**: Mode B IPA / rootless and rootful `.deb` from **repo.wawona.io**, plus ElleKit SpringBoard tweaks. Full Mode B including Swinging Bridge and host APT.
 
-Neither path is part of the App Store Wawona app. Download picker: [Download](@/download/_index.md).
+Neither path is part of the App Store Wawona app. Flavors: [Which build do I need?](@/docs/user/which-build.md).
 
 Canonical engineering notes: [iland-mode-a-b-desktop.md](https://github.com/Wawona/Wawona/blob/development/docs/iland-mode-a-b-desktop.md). Present sinks (including IOMFB): [linux-dmabuf](@/docs/contributor/linux-dmabuf.md).
