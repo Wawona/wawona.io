@@ -30,8 +30,11 @@ Never say "unsupported". Each cell is one of four states.
 | Desktop + LockScreen | planned | planned | forbidden (App Store) | forbidden | forbidden (App Store) | forbidden | forbidden |
 | Wawona Swinging Bridge | planned | planned | Mode B only (not App Store) | forbidden | Mode B only (not App Store) | forbidden | forbidden |
 | iCloud Drive (shell HOME) | available | omitted | available | available | available | blocked | blocked |
+| Relay Wasm (`wpm`) | available | available | available | available | available | available | available |
 
-Linux: native + remote available; VM/containers planned (KVM); Desktop/LockScreen and Wawona Swinging Bridge forbidden.
+Linux: native + remote available; Relay Wasm available; VM/containers planned (KVM); Desktop/LockScreen and Wawona Swinging Bridge forbidden.
+
+Product Apple/Android hosts are Exact bun apps (`cargo xtask`). Store iOS floor is Exact **17.0**. See [Compilation](@/docs/contributor/compilation.md).
 
 ## Notes
 

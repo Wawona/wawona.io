@@ -20,14 +20,14 @@ Wawona is an L4 app: a Rust Wayland compositor plus native frontends. It does no
 | `src/domain` | Product policy (profiles, prefs, Darwin CLI, catalog, caps, launch) |
 | `src/platform/android` | JNI glue |
 | `src/linux` | GTK UI |
+| Exact `apps/wawona` | Product Machines / Settings Contract chrome + Present NativeView |
 | `Sources/WawonaModel` | Thin Swift wrap (`WawonaDomainBridge`). Schema is Rust |
-| `Sources/WawonaUI` | SwiftUI Machines / Welcome / Settings |
-| `Sources/WawonaWatch` | watchOS companion |
+| `Sources/WawonaUI` | Dual-run / quarantine SwiftUI (Exact is the ship chrome) |
+| `Sources/WawonaWatch` | watchOS companion (Exact `--watchos` follow-on) |
 | `Sources/WawonaApple` | Apple framework glue (Metal, seat, lifecycle, runners). No ObjC classes |
-| `Darwin/` | Apple `@main` entry |
 
-Apple product languages are Rust + Swift/SwiftUI only. Done means
-`scripts/verify-no-objc-glue.py` green with zero product `.m` files.
+Product ship is Exact + `libwawona` via `cargo xtask`. Apple languages stay
+Rust + Swift. No Objective-C product classes.
 
 Layout rules: [2026-SOURCE-LAYOUT-RULES.md](https://github.com/Wawona/Wawona/blob/development/docs/2026-SOURCE-LAYOUT-RULES.md).
 

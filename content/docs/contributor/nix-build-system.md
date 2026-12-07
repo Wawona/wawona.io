@@ -1,21 +1,26 @@
 +++
 aliases = ["docs/nix-build-system"]
 title = "Nix Build System"
-description = "L0 substrate, L1 graphics, crate2nix, FlakeHub. Libs are not in this repo."
+description = "L0 substrate, L1 graphics, Exact product hosts, FlakeHub. Libs are not in this repo."
 weight = 26
-date = 2026-08-13
+date = 2026-11-14
 
 +++
 
-Library recipes do **not** live in `Wawona/dependencies/libs/`. Substrate is `wwn-toolchain`. GLES/Vulkan ICDs are `iLand`. Wawona merges registries upward.
+Library recipes do **not** live in `Wawona/dependencies/libs/`. Substrate is
+`wwn-toolchain`. GLES/Vulkan ICDs are `iLand`. Wawona merges registries upward.
 
 ```
-Layer 3  App packaging (xcodegen, Gradle, AppImage)
-Layer 2  Rust backend (crate2nix)
-Layer 1  Native libs from wwn-* flake inputs
+Layer 3  Exact bun hosts (cargo xtask) + Linux AppImage
+Layer 2  Rust backend (libwawona) into .build/backend
+Layer 1  Native libs from wwn-* / iLand flake inputs (slices in .deps)
 ```
 
-Inputs: see [Repo DAG](@/docs/contributor/dag.md). `follows` keep the graph acyclic.
+Product Apple/Android apps are Exact (`apps/wawona`), not a committed
+`Wawona.xcodeproj` or root Gradle project. See
+[Compilation](@/docs/contributor/compilation.md).
+
+Inputs: [Repo DAG](@/docs/contributor/dag.md). `follows` keep the graph acyclic.
 
 macOS waypipe is a real backend (IOSurface/Mach). Do not document it as missing.
 

@@ -1,71 +1,95 @@
 +++
 aliases = ["docs/compilation"]
 title = "Compilation"
-description = "Flake product attributes, TEAM_ID, local proof before CI. Xcode script-phase notes."
+description = "Exact bun hosts plus cargo xtask. Dependency slices. No Wawona.xcodeproj."
 weight = 25
-date = 2026-08-23
+date = 2026-11-14
 
 +++
 
-Nix flakes. Apple Silicon host. See [Nix build system](@/docs/contributor/nix-build-system.md) for layers.
+Product Apple and Android apps build through **Exact** bun hosts plus
+`cargo xtask`. There is no committed `Wawona.xcodeproj` and no root Gradle
+product project. Darwin still needs Xcode 27 (SDK, `swiftc`, `codesign`).
+Android still needs the NDK/SDK Exact's host uses.
 
-`--rebuild` is not a Wawona flag. Nix's own `nix build --rebuild` forces a derivation rebuild.
+Cross-compiled C libraries and vendored crates arrive as prebuilt slices in
+`.deps/`. `cargo xtask` stages `libwawona` and sets `WAWONA_LINK_ARGS` for
+Exact's module link. Nix builds those slices in CI and builds Linux.
 
-## Products
+Layers: [Nix build system](@/docs/contributor/nix-build-system.md).
+Repo guide: [compilation.md](https://github.com/Wawona/Wawona/blob/development/docs/compilation.md).
+
+## Daily loop
 
 ```bash
-nix run .#wawona-macos
-nix build .#wawona-macos-desktop-host
-nix run .#wawona-ios
-nix build .#wawona-watchos-app-sim
-nix build .#wawona-tvos-sim
-nix build .#wawona-visionos-sim
-nix run .#wawona-android
-nix run .#wawona-linux
+# Sibling Exact checkout (or EXACT_ROOT=…).
+cargo xtask deps get macosx iphonesimulator android
+
+cargo xtask build macos
+cargo xtask build ios
+# Device IPA for Fastlane:
+cargo xtask archive ios   # EXACT_IDENTITY + EXACT_PROFILE, or unsigned
+
+eval "$(WAWONA_TEST_REBUILD=1 cargo xtask tip macos)"
 ```
 
-iOS family signing: `TEAM_ID` in `.envrc`.
+Exact dogfood without xtask:
 
-## Xcode script phases always run
-
-`nix run .#wawona-macos` (and other Apple product builds) drive `xcodebuild`.
-Xcode may print notes like:
-
-```text
-note: Run script build phase 'Build Rust Backend via Nix' will be run during
-every build because the option to run the script phase "Based on dependency
-analysis" is unchecked.
+```bash
+cd ../exact
+EXACT_APP_DIR=apps/wawona bun host/apple/build.mjs --ios wawona-apple --no-install
+EXACT_IDENTITY=… EXACT_PROFILE=… bun host/apple/build.mjs --device wawona-apple --archive /tmp/Wawona.ipa
 ```
 
-Those are notes, not errors. The project generator
-(`dependencies/generators/xcodegen.nix`) sets `basedOnDependencyAnalysis = false`
-on purpose. Xcode then cannot skip the phase from declared inputs and outputs.
+## Ship
 
-On `Wawona-macOS` that includes:
+Fastlane `ios beta` / `release` call `gym_ipa` → `cargo xtask archive`
+(Exact IPA), then ASC asserts and Pilot / deliver. Watch companion is
+skipped (`WAWONA_SKIP_WATCH=1`) until Exact embeds `--watchos`.
 
-| Phase | Why it always runs |
-|---|---|
-| Stamp Build Number | Fresh `CURRENT_PROJECT_VERSION` every build |
-| Build Rust Backend via Nix | Real graph is the Nix closure. Xcode only sees a few files |
-| Bundle Executables | Copy and sign helpers from the Nix store into the app |
-| Strip iOS-only keys from Info.plist (#138) | Drop iOS keys after plist processing so a macOS archive is not treated as iOS |
+Android Play: `cargo xtask archive android` → Exact AAB → Fastlane upload.
 
-Swift compile can still be incremental. These shell phases still fire.
-Nix cache (and `WAWONA_BACKEND_OUT*` copy, or `WAWONA_SKIP_NIX_PREBUILD=1` for
-UI-only iteration) is what keeps the Rust step cheap when the store is warm.
+## Linux
 
-Repo: [compilation.md](https://github.com/Wawona/Wawona/blob/development/docs/compilation.md).
+```bash
+nix build .#wawona-linux .#wawona-appimage   # on Linux
+nix run .#terminal
+```
+
+## Requirements
+
+- Apple Silicon Mac on macOS 27, Xcode 27 (SDK 27)
+- Sibling Exact checkout with Bun
+- Rust from `rust-toolchain.toml`
+- Product Exact iOS floor **17.0** (Exact `host.ios.minimumOS`)
+- Store bundle id `com.aspauldingcode.Wawona`
+- `TEAM_ID` / match profiles for device archive
+- Nix for `--nix` slices and Linux
+
+## Exact Present
+
+Exact `apps/wawona/modules/apple/Present.swift` registers `wayland-present`.
+Contract Focus/Start mounts it (`testId="wwn.compositor.surface"`).
+`libwawona` links when `WAWONA_LINK_ARGS` is set.
+
+## Retired
+
+- `Wawona.xcodeproj` / XcodeGen
+- Root Gradle / `android/app` Compose product host
+- Opening Xcode or Android Studio as the product authoring surface
 
 ## Local before CI
 
-Gate queues are long. For link flags, second Rust staticlibs, flake bumps, or `Cargo.lock` skew: `nix build` the failing cell **before** pushing `development`. Parse-only eval is not a link test.
+Gate queues are long. For link flags, second Rust staticlibs, flake bumps, or
+`Cargo.lock` skew: prove with `cargo xtask build` / Exact `build.mjs` **before**
+pushing `development`. Parse-only eval is not a link test.
 
-FlakeHub cache: `determinate-nixd login`. Details in the repo `docs/flakehub-cache.md`.
+FlakeHub cache: `determinate-nixd login`.
 
 ## Install and updates (desktop-host)
 
-`nix run .#install` from the Wawona repo installs the macOS app, LaunchAgents, **and** the Mode B helper + dylib + sudoers for this build. Administrator authorization once. No environment variables or extra CLI flags. Does **not** Take Over. Does **not** run `iowatchdog-tools disable`/`enable`. Does **not** attach lldb to `watchdogd`.
-
-Opening a desktop-host `Wawona.app` also syncs the helper when it is stale. Classic Desktop Replacement (not [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md)) executes that helper. A new `nix build` of `iLand` or `iGetty` does nothing for Take Over until you install or open the new app.
+`cargo xtask install` (or the desktop-host install path) syncs the macOS app,
+LaunchAgents, and Mode B helper + dylib + sudoers. Administrator once. Does
+**not** Take Over. Does **not** touch `watchdogd` / IOWatchdog.
 
 User-facing notes: [Desktop and LockScreen](@/docs/user/desktop.md#install-and-updates-helper-dylib).

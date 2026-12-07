@@ -43,16 +43,18 @@ See [Packages](@/docs/user/packages.md).
 
 ## Build from source
 
-Contributors: [Compilation](@/docs/contributor/compilation.md), [Nix](@/docs/contributor/nix-build-system.md), [reproducible direnv + Nix](@/docs/contributor/direnv-nix.md), and [AI + MCP](@/docs/contributor/wwn-mcp.md). You need Nix, Xcode on Apple, and local signing inputs in ignored `.envrc.local` for signed iOS family builds.
+Contributors: [Compilation](@/docs/contributor/compilation.md), [Nix](@/docs/contributor/nix-build-system.md), [reproducible direnv + Nix](@/docs/contributor/direnv-nix.md), and [AI + MCP](@/docs/contributor/wwn-mcp.md). You need a sibling Exact checkout + Bun, Xcode 27 on Apple (SDK only), NDK for Android Exact host, and local signing inputs in ignored `.envrc.local` for device IPA.
 
 ```bash
-nix run .#wawona-macos
-nix run .#wawona-ios
-nix run .#wawona-android
-nix run .#wawona-linux
+cargo xtask deps get macosx iphonesimulator android
+cargo xtask build macos
+cargo xtask build ios
+cargo xtask build android
+nix build .#wawona-linux   # on Linux
 ```
 
-Other attributes: `wawona-macos-desktop-host`, `wawona-watchos-app-sim`, `wawona-tvos-sim`, `wawona-visionos-sim`.
+Product iOS floor is Exact **17.0**. Tip for Appium / agent-device:
+`eval "$(WAWONA_TEST_REBUILD=1 cargo xtask tip macos)"`.
 
 ## Report a bug
 

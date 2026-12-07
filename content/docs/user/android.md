@@ -1,13 +1,13 @@
 +++
 aliases = ["docs/android"]
 title = "Android"
-description = "Compose Machines, OpenSSH portable, planned Desktop Home + Wawona Swinging Bridge."
+description = "Exact Android host, OpenSSH portable, planned Desktop Home + Wawona Swinging Bridge."
 weight = 7
-date = 2026-08-14
+date = 2026-11-14
 
 +++
 
-Android is a first-class host: Jetpack Compose Machines UI, JNI to the Rust compositor, AHardwareBuffer present.
+Android is a first-class host: Exact Machines chrome, JNI to the Rust compositor, AHardwareBuffer present. Product builds use `cargo xtask build|archive android` (Exact host). Root Gradle Compose is retired.
 
 ## SSH and waypipe
 

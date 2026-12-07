@@ -23,10 +23,11 @@ Wayland client content needs Multi-Touch. Use `press` / `gesture`, not `click --
 
 ## LLDB
 
-Flake apps launch without a debugger. Pass `--debug` (or `--debug-attach` on macOS).
+Build a tip first, then attach to that process (never `/Applications/Wawona.app`).
 
 ```bash
-nix run .#wawona-macos -- --debug
+eval "$(WAWONA_TEST_REBUILD=1 cargo xtask tip macos)"
+# attach LLDB / agent-device debug to $WAWONA_APP_PATH
 ```
 
 Repo: [debugging.md](https://github.com/Wawona/Wawona/blob/development/docs/debugging.md).
