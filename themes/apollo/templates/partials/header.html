@@ -69,10 +69,10 @@
     <meta name="description" content="{{ meta_description }}" />
     {% endif %}
 
-    {# Favicon (root paths so browsers stop caching the old logo JPG) #}
-    <link rel="icon" href="{{ get_url(path='favicon.ico') }}" sizes="any" />
-    <link rel="icon" type="image/png" href="{{ get_url(path=config.extra.favicon) }}" />
-    <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}" />
+    {# Favicon. Query bust forces Safari/Chrome off the old yellow-W tab cache. #}
+    <link rel="icon" href="{{ get_url(path='favicon.ico') }}?v=20261207-bridge" sizes="any" />
+    <link rel="icon" type="image/png" href="{{ get_url(path=config.extra.favicon) }}?v=20261207-bridge" />
+    <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}?v=20261207-bridge" />
 
     {# Preload Logos and Icons for Performance #}
     {% if config.extra.logo %}
