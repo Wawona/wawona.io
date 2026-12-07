@@ -29,8 +29,8 @@ index_format = "elasticlunr_javascript"
 
 author = "Wawona Team"
 theme = "toggle" # dark, light, auto, toggle
-favicon = "images/logo/Wawona-iOS-Default-1024x1024@1x.jpg"
-logo = "images/logo/Wawona-iOS-Default-1024x1024@1x.jpg"
+favicon = "images/logo/Wawona-iOS-Default-1024x1024@1x.png"
+logo = "images/logo/Wawona-iOS-Default-1024x1024@1x.png"
 fancy_code = true
 stylesheets = ["css/custom.css"]
 
