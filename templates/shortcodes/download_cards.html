@@ -1491,6 +1491,27 @@
         color: var(--primary-color);
         font-weight: 600;
     }
+
+    /* Post-survey only (lives inside .dl-access). Force link color: theme a { color: inherit }. */
+    .dl-which-build {
+        margin: 0 0 1.15rem;
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+
+    .dl-which-build a {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .dl-which-build a:hover,
+    .dl-which-build a:focus-visible {
+        color: var(--primary-color) !important;
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+        background: none !important;
+    }
 </style>
 
 <div class="download-page">
@@ -1631,6 +1652,7 @@
     </div>
 
     <div id="download-access" class="dl-access is-locked">
+    <p class="dl-which-build"><a href="/docs/user/which-build/">Not sure which build you need?</a></p>
     <div id="download-recommended" class="dl-hero-container" style="display: none;">
         <div class="dl-section-title">Recommended for you</div>
         <!-- Recommended context inserted here -->
