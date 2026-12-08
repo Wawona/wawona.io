@@ -212,6 +212,7 @@ html[data-shader="off"] .stage canvas[data-stage-canvas] {
   cursor: grabbing;
 }
 .win-title {
+  flex: 1 1 auto;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -222,9 +223,14 @@ html[data-shader="off"] .stage canvas[data-stage-canvas] {
   color: var(--ink-faint);
 }
 .win-id {
-  margin-left: auto;
+  flex: none;
   white-space: nowrap;
   color: var(--ink-faint);
+}
+/* Protocol log / cube: controls stay flush right even when .win-id is hidden. */
+.win:not(.win-mac) .win-ctl {
+  flex: none;
+  margin-left: 0;
 }
 .win.is-focus .win-id {
   color: var(--cyan);

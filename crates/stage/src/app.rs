@@ -12,6 +12,7 @@ use crate::compositor::stage::Stage;
 use crate::damage::Damage;
 use crate::dom;
 use crate::frame::FrameClock;
+use crate::grove::grove_ground;
 use crate::input::{self, Input};
 use crate::render::{Surface, Uniforms};
 use crate::settings::{ShaderMode, Theme};
@@ -460,8 +461,9 @@ impl App {
         } else {
             (0.55 + 0.45 * self.quality) * hover_boost
         };
+        let view = viewport();
         Uniforms {
-            view: viewport(),
+            view,
             time: self.shader_time,
             scroll,
             pointer: [pointer.0, pointer.1],
@@ -478,7 +480,7 @@ impl App {
             count: 0,
             dmg,
             dmg_age,
-            ground: self.doc_height - scroll,
+            ground: grove_ground(self.doc_height, scroll, view[1]),
         }
     }
 

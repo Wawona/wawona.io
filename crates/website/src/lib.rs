@@ -608,7 +608,7 @@ fn page_shell(title: &str, description: &str, url: &str, main: &str, home: bool)
 <link rel="preload" href="/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin/>
 <title>{title_tag}</title>
-<link rel="stylesheet" href="/css/site.css?v=bridge3"/>
+<link rel="stylesheet" href="/css/site.css?v=bridge4"/>
 <script type="application/ld+json">{json_ld}</script>
 </head>
 <body{body_attr}>

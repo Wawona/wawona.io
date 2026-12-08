@@ -21,6 +21,7 @@
 pub mod compositor;
 pub mod damage;
 pub mod frame;
+pub mod grove;
 pub mod settings;
 pub mod shaders;
 pub mod spring;

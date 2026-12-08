@@ -465,7 +465,8 @@ main {
   height: 0;
 }
 .stage-gl .foot-grove {
-  height: clamp(9rem, 22vw, 17rem);
+  /* Room for the sequoia silhouettes so max scroll shows their trunks. */
+  height: clamp(11rem, 28vw, 20rem);
 }
 html[data-shader="off"] .foot-grove {
   height: 0;

@@ -104,8 +104,17 @@ pub fn scroll_y() -> f32 {
 }
 
 /// Full document height in CSS px.
+///
+/// Uses the larger of `<html>` and `<body>` scroll heights. Mobile browsers
+/// disagree on which one is authoritative, and under-reporting leaves the
+/// sequoia grove pinned below the fold at max scroll.
 pub fn doc_height() -> f32 {
-    root().map_or(0.0, |r| r.scroll_height() as f32)
+    let html = root().map(|r| r.scroll_height() as f32).unwrap_or(0.0);
+    let body = document()
+        .and_then(|d| d.body())
+        .map(|b| b.scroll_height() as f32)
+        .unwrap_or(0.0);
+    html.max(body)
 }
 
 pub fn device_pixel_ratio() -> f32 {
