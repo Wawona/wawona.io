@@ -465,8 +465,8 @@ main {
   height: 0;
 }
 .stage-gl .foot-grove {
-  /* Room for the sequoia silhouettes so max scroll shows their trunks. */
-  height: clamp(11rem, 28vw, 20rem);
+  /* Room for near sequoias (~400 CSS px crowns) at max scroll. */
+  height: clamp(16rem, 42vw, 28rem);
 }
 html[data-shader="off"] .foot-grove {
   height: 0;

@@ -12,7 +12,7 @@ use crate::compositor::stage::Stage;
 use crate::damage::Damage;
 use crate::dom;
 use crate::frame::FrameClock;
-use crate::grove::grove_ground;
+use crate::grove::{grove_ground, grove_ground_from_scroll};
 use crate::input::{self, Input};
 use crate::render::{Surface, Uniforms};
 use crate::settings::{ShaderMode, Theme};
@@ -480,7 +480,7 @@ impl App {
             count: 0,
             dmg,
             dmg_age,
-            ground: grove_ground(self.doc_height, scroll, view[1]),
+            ground: grove_marker_ground(self.doc_height, scroll, view[1]),
         }
     }
 
@@ -515,4 +515,13 @@ impl App {
 /// Viewport size in CSS px, without scrollbars.
 fn viewport() -> [f32; 2] {
     dom::root().map_or([0.0, 0.0], |r| [r.client_width() as f32, r.client_height() as f32])
+}
+
+/// Grove Y from `.foot-grove` when present; scroll metrics otherwise.
+fn grove_marker_ground(doc_height: f32, scroll: f32, view_h: f32) -> f32 {
+    if let Some(marker) = dom::query(".foot-grove") {
+        let r = dom::rect(&marker);
+        return grove_ground(r[1], r[1] + r[3], view_h);
+    }
+    grove_ground_from_scroll(doc_height, scroll, view_h)
 }
