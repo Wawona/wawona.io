@@ -371,5 +371,22 @@ void main() {
             col = mix(col, u_cyan, max(edge * min(1.0, age * 2.0), fill));
         }
     }
+    // Grove failsafe on the framebuffer bottom (gl_FragCoord Y-up).
+    bool past_fold = u_scroll > u_view.y * 0.85;
+    bool pinned = u_ground <= u_view.y + 1.0;
+    if (past_fold || pinned) {
+        float gy_fb = gl_FragCoord.y / max(u_px, 1.0);
+        if (gy_fb > -20.0 && gy_fb < 480.0) {
+            float far = trees(p + vec2(u_scroll * 0.04, 0.0), gy_fb - 26.0, 86.0, 0.72, 3.0);
+            float near = trees(p, gy_fb, 148.0, 1.0, 19.0);
+            float ridge = step(gy_fb, 36.0 + 24.0 * vnoise(vec2(p.x * 0.008, 4.0)));
+            float wash = smoothstep(480.0, 60.0, max(gy_fb, 0.0)) * (u_light > 0.5 ? 0.48 : 0.32);
+            vec3 nearCol = mix(u_canvas, mix(u_sage, u_ink, 0.55), u_light > 0.5 ? 0.95 : 0.8);
+            vec3 farCol = mix(u_canvas, mix(u_sage, u_ink, 0.45), u_light > 0.5 ? 0.72 : 0.55);
+            col = mix(col, mix(u_sage, u_ink, 0.4), wash);
+            col = mix(col, farCol, far * 0.85);
+            col = mix(col, nearCol, max(near, ridge));
+        }
+    }
     o_color = vec4(col, 1.0);
 }

@@ -408,5 +408,24 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
             col = mix(col, u.cyan, max(edge * min(1.0, age * 2.0), fill));
         }
     }
+    // Grove failsafe on the framebuffer's last rows. Does not trust
+    // u.ground (WebGPU tail/packing has been wrong before). Once the page
+    // has scrolled past ~one viewport, paint the stand on the canvas bottom.
+    let past_fold = u.scroll > u.view.y * 0.85;
+    let pinned = u.ground <= u.view.y + 1.0;
+    if past_fold || pinned {
+        let gy_fb = (u.res.y - in.pos.y) / max(u.px, 1.0);
+        if gy_fb > -20.0 && gy_fb < 480.0 {
+            let far = trees(p + vec2(u.scroll * 0.04, 0.0), gy_fb - 26.0, 86.0, 0.72, 3.0);
+            let near = trees(p, gy_fb, 148.0, 1.0, 19.0);
+            let ridge = step(gy_fb, 36.0 + 24.0 * vnoise(vec2(p.x * 0.008, 4.0)));
+            let wash = smoothstep(480.0, 60.0, max(gy_fb, 0.0)) * select(0.32, 0.48, u.light > 0.5);
+            let near_col = mix(u.canvas, mix(u.sage, u.ink, 0.55), select(0.8, 0.95, u.light > 0.5));
+            let far_col = mix(u.canvas, mix(u.sage, u.ink, 0.45), select(0.55, 0.72, u.light > 0.5));
+            col = mix(col, mix(u.sage, u.ink, 0.4), wash);
+            col = mix(col, far_col, far * 0.85);
+            col = mix(col, near_col, max(near, ridge));
+        }
+    }
     return vec4(col, 1.0);
 }
