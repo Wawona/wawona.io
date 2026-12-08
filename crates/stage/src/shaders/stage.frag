@@ -362,15 +362,15 @@ void main() {
     // Y-up, so gy_fb is already height above the canvas bottom.
     if (u_layer == 0) {
         // ground large (still below fold) → 0; ground near/at view → 1.
-        float approach = 1.0 - smoothstep(u_view.y + 140.0, u_view.y + 980.0, u_ground);
+        float approach = 1.0 - smoothstep(u_view.y + 24.0, u_view.y + 560.0, u_ground);
         if (approach > 0.004) {
             float gy_fb = gl_FragCoord.y / max(u_px, 1.0);
-            float lift = (1.0 - approach) * 460.0;
+            float lift = (1.0 - approach) * (1.0 - approach) * 520.0;
             float gy = gy_fb - lift;
             float depth = max(u_ground - u_view.y, 0.0);
-            if (gy > -40.0 && gy < 520.0) {
+            if (gy > -48.0 && gy < 540.0) {
                 vec2 q = floor(p / CELL) * CELL;
-                float far = trees(q, gy - 40.0 - depth * 0.05, 86.0, 0.72, 3.0);
+                float far = trees(q, gy - 48.0 - depth * 0.14, 86.0, 0.72, 3.0);
                 float near = trees(q, gy, 148.0, 1.0, 19.0);
                 float ridge = step(gy, 36.0 + 24.0 * vnoise(vec2(q.x * 0.008, 4.0)));
                 float wash = smoothstep(520.0, 80.0, max(gy, 0.0))

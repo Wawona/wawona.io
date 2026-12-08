@@ -533,8 +533,12 @@ fn grove_marker_ground(doc_height: f32, scroll: f32, view_h: f32) -> f32 {
     if let Some(marker) = dom::query(".foot-grove") {
         let r = dom::rect(&marker);
         let from_marker = grove_ground(r[1], r[1] + r[3], view_h);
-        // Take the lower (more visible) of the two so either signal can pin.
-        return from_marker.min(from_scroll);
+        // Prefer the marker. Fall back only if it is wildly below the scroll
+        // baseline (missing layout). Never take min(): that pulled the stand
+        // on-screen early and fought the vertical rise.
+        if from_marker <= from_scroll + view_h {
+            return from_marker;
+        }
     }
     from_scroll
 }
