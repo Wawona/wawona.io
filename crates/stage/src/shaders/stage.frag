@@ -171,21 +171,7 @@ vec3 scene(vec2 p) {
     float ink = (mix(0.13, 0.5, index) + glow * 0.4) * amp;
     col = mix(col, mix(u_ink, u_terra, index), line * clamp(ink, 0.0, 0.9));
 
-    // Sequoias stand on the last pixels of the page.
-    float gy = u_ground - q.y;
-    if (gy > -40.0 && gy < 520.0) {
-        float far = trees(q + vec2(u_scroll * 0.04, 0.0), gy - 26.0, 86.0, 0.72, 3.0);
-        float near = trees(q, gy, 148.0, 1.0, 19.0);
-        float ridge = step(gy, 36.0 + 24.0 * vnoise(vec2(q.x * 0.008, 4.0)));
-        float wash = smoothstep(520.0, 80.0, max(gy, 0.0)) * (u_light > 0.5 ? 0.4 : 0.28);
-        float aFar = u_light > 0.5 ? 0.7 : 0.55;
-        float aNear = u_light > 0.5 ? 0.95 : 0.78;
-        vec3 farCol = mix(u_canvas, mix(u_sage, u_ink, 0.45), aFar);
-        vec3 nearCol = mix(u_canvas, mix(u_sage, u_ink, 0.55), aNear);
-        col = mix(col, mix(u_sage, u_ink, 0.35), wash);
-        col = mix(col, farCol, far * step(th4, 0.45));
-        col = mix(col, nearCol, max(near, ridge));
-    }
+    // Sequoias are composited in main() so the rise can use gl_FragCoord.
 
     // Film grain: animated at 24 fps in full mode, still in soft mode.
     float tick = u_mode == 2 ? floor(u_time * 24.0) : 0.0;
@@ -371,21 +357,32 @@ void main() {
             col = mix(col, u_cyan, max(edge * min(1.0, age * 2.0), fill));
         }
     }
-    // Grove failsafe on the framebuffer bottom (gl_FragCoord Y-up).
-    bool past_fold = u_scroll > u_view.y * 0.85;
-    bool pinned = u_ground <= u_view.y + 1.0;
-    if (past_fold || pinned) {
-        float gy_fb = gl_FragCoord.y / max(u_px, 1.0);
-        if (gy_fb > -20.0 && gy_fb < 480.0) {
-            float far = trees(p + vec2(u_scroll * 0.04, 0.0), gy_fb - 26.0, 86.0, 0.72, 3.0);
-            float near = trees(p, gy_fb, 148.0, 1.0, 19.0);
-            float ridge = step(gy_fb, 36.0 + 24.0 * vnoise(vec2(p.x * 0.008, 4.0)));
-            float wash = smoothstep(480.0, 60.0, max(gy_fb, 0.0)) * (u_light > 0.5 ? 0.48 : 0.32);
-            vec3 nearCol = mix(u_canvas, mix(u_sage, u_ink, 0.55), u_light > 0.5 ? 0.95 : 0.8);
-            vec3 farCol = mix(u_canvas, mix(u_sage, u_ink, 0.45), u_light > 0.5 ? 0.72 : 0.55);
-            col = mix(col, mix(u_sage, u_ink, 0.4), wash);
-            col = mix(col, farCol, far * 0.85);
-            col = mix(col, nearCol, max(near, ridge));
+
+    // Sequoia stand: vertical rise only (see WGSL fs_main). gl_FragCoord is
+    // Y-up, so gy_fb is already height above the canvas bottom.
+    if (u_layer == 0) {
+        float approach = smoothstep(u_view.y + 980.0, u_view.y + 140.0, u_ground);
+        if (approach > 0.004) {
+            float gy_fb = gl_FragCoord.y / max(u_px, 1.0);
+            float lift = (1.0 - approach) * 460.0;
+            float gy = gy_fb - lift;
+            float depth = max(u_ground - u_view.y, 0.0);
+            if (gy > -40.0 && gy < 520.0) {
+                vec2 q = floor(p / CELL) * CELL;
+                float far = trees(q, gy - 40.0 - depth * 0.05, 86.0, 0.72, 3.0);
+                float near = trees(q, gy, 148.0, 1.0, 19.0);
+                float ridge = step(gy, 36.0 + 24.0 * vnoise(vec2(q.x * 0.008, 4.0)));
+                float wash = smoothstep(520.0, 80.0, max(gy, 0.0))
+                    * (u_light > 0.5 ? 0.4 : 0.28)
+                    * approach;
+                float aFar = (u_light > 0.5 ? 0.7 : 0.55) * approach;
+                float aNear = (u_light > 0.5 ? 0.95 : 0.78) * approach;
+                vec3 farCol = mix(u_canvas, mix(u_sage, u_ink, 0.45), aFar);
+                vec3 nearCol = mix(u_canvas, mix(u_sage, u_ink, 0.55), aNear);
+                col = mix(col, mix(u_sage, u_ink, 0.35), wash);
+                col = mix(col, farCol, far * 0.9 * approach);
+                col = mix(col, nearCol, max(near, ridge) * approach);
+            }
         }
     }
     o_color = vec4(col, 1.0);

@@ -188,22 +188,7 @@ fn scene(p: vec2<f32>) -> vec3<f32> {
     let ink = (mix(0.13, 0.5, index) + glow * 0.4) * amp;
     col = mix(col, mix(u.ink, u.terra, index), line * clamp(ink, 0.0, 0.9));
 
-    // Sequoias at the page end. gy is height above the stand baseline.
-    let gy = u.ground - q.y;
-    if gy > -40.0 && gy < 520.0 {
-        let far = trees(q + vec2(u.scroll * 0.04, 0.0), gy - 26.0, 86.0, 0.72, 3.0);
-        let near = trees(q, gy, 148.0, 1.0, 19.0);
-        let ridge = step(gy, 36.0 + 24.0 * vnoise(vec2(q.x * 0.008, 4.0)));
-        // Soft wash under the crowns so a thin dither still reads as a grove.
-        let wash = smoothstep(520.0, 80.0, max(gy, 0.0)) * select(0.28, 0.4, u.light > 0.5);
-        let a_far = select(0.55, 0.7, u.light > 0.5);
-        let a_near = select(0.78, 0.95, u.light > 0.5);
-        let far_col = mix(u.canvas, mix(u.sage, u.ink, 0.45), a_far);
-        let near_col = mix(u.canvas, mix(u.sage, u.ink, 0.55), a_near);
-        col = mix(col, mix(u.sage, u.ink, 0.35), wash);
-        col = mix(col, far_col, far * step(th4, 0.45));
-        col = mix(col, near_col, max(near, ridge));
-    }
+    // Sequoias are composited in fs_main so the rise can use framebuffer Y.
 
     let tick = select(0.0, floor(u.time * 24.0), u.mode == 2);
     col += (hash(cell + tick * 17.13) - 0.5) * 0.034 * soft;
@@ -408,23 +393,33 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
             col = mix(col, u.cyan, max(edge * min(1.0, age * 2.0), fill));
         }
     }
-    // Grove failsafe on the framebuffer's last rows. Does not trust
-    // u.ground (WebGPU tail/packing has been wrong before). Once the page
-    // has scrolled past ~one viewport, paint the stand on the canvas bottom.
-    let past_fold = u.scroll > u.view.y * 0.85;
-    let pinned = u.ground <= u.view.y + 1.0;
-    if past_fold || pinned {
-        let gy_fb = (u.res.y - in.pos.y) / max(u.px, 1.0);
-        if gy_fb > -20.0 && gy_fb < 480.0 {
-            let far = trees(p + vec2(u.scroll * 0.04, 0.0), gy_fb - 26.0, 86.0, 0.72, 3.0);
-            let near = trees(p, gy_fb, 148.0, 1.0, 19.0);
-            let ridge = step(gy_fb, 36.0 + 24.0 * vnoise(vec2(p.x * 0.008, 4.0)));
-            let wash = smoothstep(480.0, 60.0, max(gy_fb, 0.0)) * select(0.32, 0.48, u.light > 0.5);
-            let near_col = mix(u.canvas, mix(u.sage, u.ink, 0.55), select(0.8, 0.95, u.light > 0.5));
-            let far_col = mix(u.canvas, mix(u.sage, u.ink, 0.45), select(0.55, 0.72, u.light > 0.5));
-            col = mix(col, mix(u.sage, u.ink, 0.4), wash);
-            col = mix(col, far_col, far * 0.85);
-            col = mix(col, near_col, max(near, ridge));
+
+    // Sequoia stand: vertical only. `u.ground` is the page baseline in CSS Y.
+    // As it nears the viewport, approach fades 0→1 and lift drops so trunks
+    // rise from below the fold instead of slamming mid-page.
+    if u.layer == 0 {
+        let approach = smoothstep(u.view.y + 980.0, u.view.y + 140.0, u.ground);
+        if approach > 0.004 {
+            let gy_fb = (u.res.y - in.pos.y) / max(u.px, 1.0);
+            let lift = (1.0 - approach) * 460.0;
+            let gy = gy_fb - lift;
+            let depth = max(u.ground - u.view.y, 0.0);
+            if gy > -40.0 && gy < 520.0 {
+                let q = floor(p / CELL) * CELL;
+                let far = trees(q, gy - 40.0 - depth * 0.05, 86.0, 0.72, 3.0);
+                let near = trees(q, gy, 148.0, 1.0, 19.0);
+                let ridge = step(gy, 36.0 + 24.0 * vnoise(vec2(q.x * 0.008, 4.0)));
+                let wash = smoothstep(520.0, 80.0, max(gy, 0.0))
+                    * select(0.28, 0.4, u.light > 0.5)
+                    * approach;
+                let a_far = select(0.55, 0.7, u.light > 0.5) * approach;
+                let a_near = select(0.78, 0.95, u.light > 0.5) * approach;
+                let far_col = mix(u.canvas, mix(u.sage, u.ink, 0.45), a_far);
+                let near_col = mix(u.canvas, mix(u.sage, u.ink, 0.55), a_near);
+                col = mix(col, mix(u.sage, u.ink, 0.35), wash);
+                col = mix(col, far_col, far * 0.9 * approach);
+                col = mix(col, near_col, max(near, ridge) * approach);
+            }
         }
     }
     return vec4(col, 1.0);

@@ -608,7 +608,7 @@ fn page_shell(title: &str, description: &str, url: &str, main: &str, home: bool)
 <link rel="preload" href="/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin/>
 <title>{title_tag}</title>
-<link rel="stylesheet" href="/css/site.css?v=bridge9"/>
+<link rel="stylesheet" href="/css/site.css?v=bridge10"/>
 <script type="application/ld+json">{json_ld}</script>
 </head>
 <body{body_attr}>
@@ -693,7 +693,7 @@ fn page_shell(title: &str, description: &str, url: &str, main: &str, home: bool)
 </footer>
 {search}
 {mermaid}
-<script type="module">import init from "/wasm/wawona_stage.js?v=bridge9"; init("/wasm/wawona_stage_bg.wasm?v=bridge9").catch(function (e) {{ console.warn("Wawona stage did not start. The page still works without it.", e); }});</script>
+<script type="module">import init from "/wasm/wawona_stage.js?v=bridge10"; init("/wasm/wawona_stage_bg.wasm?v=bridge10").catch(function (e) {{ console.warn("Wawona stage did not start. The page still works without it.", e); }});</script>
 </body>
 </html>
 "##,
