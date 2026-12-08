@@ -308,7 +308,9 @@ fn pack_ubo(u: &Uniforms, layer: Layer, origin: [f32; 2], px: f32, w: f32, h: f3
     push_f(&mut b, w);
     push_f(&mut b, h);
     push_f(&mut b, px);
-    push_f(&mut b, 0.0);
+    // Byte 12: matches WGSL `ground` (see stage.wgsl). Keep this early so a
+    // tail-alignment quirk cannot drop the sequoia baseline.
+    push_f(&mut b, u.ground);
 
     push_f(&mut b, origin[0]);
     push_f(&mut b, origin[1]);
@@ -335,11 +337,49 @@ fn pack_ubo(u: &Uniforms, layer: Layer, origin: [f32; 2], px: f32, w: f32, h: f3
     push_f(&mut b, u.cyan[2]);
     push_i(&mut b, u.count);
 
-    push_f(&mut b, u.ground);
+    push_f(&mut b, 0.0);
     push_f(&mut b, 0.0);
     push_f(&mut b, 0.0);
     push_f(&mut b, 0.0);
 
     debug_assert_eq!(b.len(), UBO_BYTES as usize);
     b
+}
+
+#[cfg(test)]
+mod tests {
+    use super::pack_ubo;
+    use crate::render::Uniforms;
+    use crate::shaders::Layer;
+
+    fn sample_uniforms(ground: f32) -> Uniforms {
+        Uniforms {
+            view: [1280.0, 800.0],
+            time: 0.0,
+            scroll: 0.0,
+            pointer: [0.0, 0.0],
+            mode: 2,
+            amp: 1.0,
+            light: 1.0,
+            canvas: [1.0, 1.0, 1.0],
+            ink: [0.0, 0.0, 0.0],
+            terra: [0.5, 0.3, 0.2],
+            sage: [0.3, 0.4, 0.3],
+            cyan: [0.2, 0.5, 0.6],
+            win: [0.0; crate::shaders::MAX_WINDOWS * 4],
+            meta: [0.0; crate::shaders::MAX_WINDOWS * 4],
+            count: 0,
+            dmg: [0.0; crate::shaders::MAX_DAMAGE * 4],
+            dmg_age: [0.0; crate::shaders::MAX_DAMAGE],
+            ground,
+        }
+    }
+
+    #[test]
+    fn ground_is_packed_at_byte_12() {
+        let bytes = pack_ubo(&sample_uniforms(994.0), Layer::Backdrop, [0.0, 0.0], 0.5, 884.0, 497.0);
+        assert_eq!(bytes.len(), 160);
+        let ground = f32::from_le_bytes(bytes[12..16].try_into().unwrap());
+        assert_eq!(ground, 994.0);
+    }
 }

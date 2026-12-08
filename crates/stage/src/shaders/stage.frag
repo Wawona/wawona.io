@@ -173,15 +173,17 @@ vec3 scene(vec2 p) {
 
     // Sequoias stand on the last pixels of the page.
     float gy = u_ground - q.y;
-    if (gy < 520.0) {
+    if (gy > -40.0 && gy < 520.0) {
         float far = trees(q + vec2(u_scroll * 0.04, 0.0), gy - 26.0, 86.0, 0.72, 3.0);
         float near = trees(q, gy, 148.0, 1.0, 19.0);
-        float ridge = step(gy, 30.0 + 22.0 * vnoise(vec2(q.x * 0.008, 4.0)));
-        float aFar = u_light > 0.5 ? 0.55 : 0.42;
-        float aNear = u_light > 0.5 ? 0.88 : 0.62;
-        vec3 farCol = mix(u_canvas, mix(u_sage, u_ink, 0.35), aFar);
-        vec3 nearCol = mix(u_canvas, mix(u_sage, u_ink, 0.45), aNear);
-        col = mix(col, farCol, far * step(th4, 0.55));
+        float ridge = step(gy, 36.0 + 24.0 * vnoise(vec2(q.x * 0.008, 4.0)));
+        float wash = smoothstep(520.0, 80.0, max(gy, 0.0)) * (u_light > 0.5 ? 0.4 : 0.28);
+        float aFar = u_light > 0.5 ? 0.7 : 0.55;
+        float aNear = u_light > 0.5 ? 0.95 : 0.78;
+        vec3 farCol = mix(u_canvas, mix(u_sage, u_ink, 0.45), aFar);
+        vec3 nearCol = mix(u_canvas, mix(u_sage, u_ink, 0.55), aNear);
+        col = mix(col, mix(u_sage, u_ink, 0.35), wash);
+        col = mix(col, farCol, far * step(th4, 0.45));
         col = mix(col, nearCol, max(near, ridge));
     }
 

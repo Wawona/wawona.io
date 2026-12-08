@@ -2,9 +2,12 @@
 // Port of stage.frag: backdrop dither, glass panes, demo cube.
 
 struct Uniforms {
+    // `ground` sits next to `px` (byte 12). Safari WebGPU was a suspect for
+    // mis-reading a scalar after `cyan`/`count` at the tail of this UBO, which
+    // left sequoias with a huge gy and an empty stand.
     res: vec2<f32>,
     px: f32,
-    _pad0: f32,
+    ground: f32,
     origin: vec2<f32>,
     view: vec2<f32>,
     time: f32,
@@ -24,10 +27,10 @@ struct Uniforms {
     _pad4: f32,
     cyan: vec3<f32>,
     count: i32,
-    ground: f32,
     _pad5: f32,
     _pad6: f32,
     _pad7: f32,
+    _pad8: f32,
 }
 
 @group(0) @binding(0) var<uniform> u: Uniforms;
@@ -185,18 +188,20 @@ fn scene(p: vec2<f32>) -> vec3<f32> {
     let ink = (mix(0.13, 0.5, index) + glow * 0.4) * amp;
     col = mix(col, mix(u.ink, u.terra, index), line * clamp(ink, 0.0, 0.9));
 
+    // Sequoias at the page end. gy is height above the stand baseline.
     let gy = u.ground - q.y;
-    if gy < 520.0 {
+    if gy > -40.0 && gy < 520.0 {
         let far = trees(q + vec2(u.scroll * 0.04, 0.0), gy - 26.0, 86.0, 0.72, 3.0);
         let near = trees(q, gy, 148.0, 1.0, 19.0);
-        let ridge = step(gy, 30.0 + 22.0 * vnoise(vec2(q.x * 0.008, 4.0)));
-        // Stronger than the old 0.17/0.36 mix so the stand stays visible
-        // after hero amp fades and on light canvas.
-        let a_far = select(0.42, 0.55, u.light > 0.5);
-        let a_near = select(0.62, 0.88, u.light > 0.5);
-        let far_col = mix(u.canvas, mix(u.sage, u.ink, 0.35), a_far);
-        let near_col = mix(u.canvas, mix(u.sage, u.ink, 0.45), a_near);
-        col = mix(col, far_col, far * step(th4, 0.55));
+        let ridge = step(gy, 36.0 + 24.0 * vnoise(vec2(q.x * 0.008, 4.0)));
+        // Soft wash under the crowns so a thin dither still reads as a grove.
+        let wash = smoothstep(520.0, 80.0, max(gy, 0.0)) * select(0.28, 0.4, u.light > 0.5);
+        let a_far = select(0.55, 0.7, u.light > 0.5);
+        let a_near = select(0.78, 0.95, u.light > 0.5);
+        let far_col = mix(u.canvas, mix(u.sage, u.ink, 0.45), a_far);
+        let near_col = mix(u.canvas, mix(u.sage, u.ink, 0.55), a_near);
+        col = mix(col, mix(u.sage, u.ink, 0.35), wash);
+        col = mix(col, far_col, far * step(th4, 0.45));
         col = mix(col, near_col, max(near, ridge));
     }
 
