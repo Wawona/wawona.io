@@ -259,8 +259,8 @@ pub fn screenshot_html(gallery: &GalleryFile, id: &str, media: Option<&ShotMedia
             format!(
                 r##"<div class="next-image-wrapper" style="aspect-ratio: {aspect}; background-image: url('{lqip}');">
     <picture>
-      <source type="image/jpeg" srcset="{srcset}" sizes="(max-width: 768px) 100vw, 50vw"/>
-      <img class="next-image-target" src="{fallback}" alt="{alt}"{dims} loading="lazy" decoding="async"/>
+      <source type="image/jpeg" srcset="{srcset}" sizes="(max-width: 768px) 92vw, (max-width: 1100px) 45vw, 28rem"/>
+      <img class="next-image-target" src="{fallback}" alt="{alt}"{dims} loading="lazy" decoding="async" onload="this.closest('.next-image-wrapper')?.classList.add('is-loaded')"/>
     </picture>
   </div>"##
             )

@@ -275,6 +275,11 @@
   height: auto;
   border-radius: 0;
 }
+/* Drop the LQIP once the real JPEG has painted. Stops portrait shots from
+   showing a blurred strip under a forced landscape crop. */
+.next-image-wrapper.is-loaded {
+  background-image: none !important;
+}
 .shot {
   margin: 1.75rem 0;
   border: 1px solid var(--line);
@@ -325,13 +330,18 @@
   border-color: var(--cyan);
   transform: translateY(-2px);
 }
+.gallery-card .next-image-wrapper {
+  /* Keep the source aspect from the inline style. Portrait watchOS / iPadOS
+     shots must not be forced into 16:10 or the LQIP fills the gap. */
+  width: 100%;
+}
 .gallery-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: var(--canvas-deep);
   height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: var(--canvas-deep);
 }
 .gallery-card span {
   padding: 0.6rem 0.8rem 0.7rem;

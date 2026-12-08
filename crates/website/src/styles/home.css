@@ -914,11 +914,18 @@ html[data-shader="damage"] .deck-card {
   background: var(--canvas-deep);
   overflow: hidden;
 }
+.deck-shot .next-image-wrapper {
+  /* Parent owns the crop box. Ignore the source portrait aspect here. */
+  aspect-ratio: auto !important;
+  width: 100%;
+  height: 100%;
+}
 .deck-shot picture,
 .deck-shot img {
   display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: auto;
   object-fit: cover;
   object-position: top center;
 }
