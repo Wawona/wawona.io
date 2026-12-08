@@ -366,7 +366,9 @@ fn age_at(i: i32) -> f32 {
 fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     // WebGPU frag coords: top-left origin, Y down. Matches CSS origin after
     // the GLSL flip of gl_FragCoord (bottom-left).
-    let p = u.origin + vec2(in.pos.x, in.pos.y) / max(u.px, 1.0);
+    // Do not clamp px to 1.0: backdrop draws at 0.5 scale, and max(., 1.0)
+    // doubled CSS X so the pointer glow sat to the right of the cursor.
+    let p = u.origin + vec2(in.pos.x, in.pos.y) / max(u.px, 1e-4);
 
     if u.layer == 2 {
         // Match WebGL gl_FragCoord (Y up from bottom) for the cube UV.
@@ -401,7 +403,7 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
         // ground large (still below fold) → 0; ground near/at view → 1.
         let approach = 1.0 - smoothstep(u.view.y + 24.0, u.view.y + 560.0, u.ground);
         if approach > 0.004 {
-            let gy_fb = (u.res.y - in.pos.y) / max(u.px, 1.0);
+            let gy_fb = (u.res.y - in.pos.y) / max(u.px, 1e-4);
             // Lift starts ~one stand tall; ease out as approach hits 1.
             let lift = (1.0 - approach) * (1.0 - approach) * 520.0;
             let gy = gy_fb - lift;
