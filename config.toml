@@ -1,6 +1,6 @@
 base_url = "https://wawona.io"
 title = "Wawona"
-description = "A native Wayland compositor for macOS, Linux, Android, and the iOS family"
+description = "Wawona lets you run familiar desktop software on Mac, Linux, Android, iPhone, and iPad as native windows on your device."
 theme = "apollo"
 default_language = "en"
 compile_sass = true

@@ -1,55 +1,38 @@
 +++
 aliases = ["docs/platforms"]
 title = "Platforms"
-description = "Four gate states: available, planned, blocked, forbidden."
-weight = 5
-date = 2026-09-11
+description = "Where Wawona runs, and what each host can do."
+weight = 3
+date = 2026-12-07
 
 +++
 
-Never say "unsupported". Each cell is one of four states.
+Wawona is a Wayland compositor that runs on many devices. The Machines and Settings screens use Exact on every host below.
 
-| Mark | State | Meaning |
-|------|--------|---------|
-| available | Shipping | Keep it green |
-| planned | Platform allows it; our work is unfinished | Finish it |
-| blocked | We want it; no public API | Re-check SDKs; no private API |
-| forbidden | Product or store policy | Never enable |
+## Matrix
 
-## Capability matrix
+| Host | Status | Notes |
+|---|---|---|
+| macOS | available | Each Linux app can get its own Mac window. |
+| iOS / iPadOS | available | Store build. Multi-window on iPad. |
+| visionOS | available | Spatial windows. |
+| tvOS | available | Remote and focus-friendly UI. |
+| watchOS | available | Shows the session on the watch face. |
+| Android | available | Play store path. |
+| Wear OS | planned | Watch host still in progress. |
+| AsteroidOS | planned | Watch host still in progress. |
+| Linux | available | Desktop build (AppImage). |
+| Windows | planned | Host still in progress. |
+| Web | planned | Browser host still in progress. |
 
-| Capability | macOS | Android | iPadOS | visionOS | iOS | tvOS | watchOS |
-|---|---|---|---|---|---|---|---|
-| Native machines | available | available | available | available | available | available | available |
-| Remote (SSH/waypipe) | available | available | available | available | available | available | available |
-| VM / containers | planned | planned | planned | **forbidden** | planned | forbidden | forbidden |
-| Hypervisor.framework (VM only) | lab-only (product VM is VZ) | forbidden | planned Mode B window | forbidden | planned Mode B window | forbidden | forbidden |
-| Multi-window | available | if OS allows | required | required | single primary | forbidden | forbidden |
-| Nested Weston + Niri | available | available | available | available | available | available | available (non-GL fallback) |
-| Vulkan / GLES | available | available | available | available | available | available | blocked |
-| Desktop + LockScreen | planned | planned | forbidden (App Store) | forbidden | forbidden (App Store) | forbidden | forbidden |
-| Wawona Swinging Bridge | planned | planned | Mode B only (not App Store) | forbidden | Mode B only (not App Store) | forbidden | forbidden |
-| iCloud Drive (shell HOME) | available | omitted | available | available | available | blocked | blocked |
-| Relay Wasm (`wpm`) | available | available | available | available | available | available | available |
+## What Machines are for
 
-Linux: native + remote available; Relay Wasm available; VM/containers planned (KVM); Desktop/LockScreen and Wawona Swinging Bridge forbidden.
+A Machine is a saved link to a Linux guest or remote. Guests stay outside Wawona and attach over the bridge. Wawona does not ship its own VM, container, or package runtime inside the app.
 
-Product Apple/Android hosts are Exact bun apps (`cargo xtask`). Store iOS floor is Exact **17.0**. See [Compilation](@/docs/contributor/compilation.md).
+## Graphics
 
-## Notes
+On current Apple systems Wawona uses KosmicKrisp. Older Apple systems use MoltenVK. OpenGL goes through Vulkan. There is no graphics-driver picker in Settings.
 
-- **iOS and iPadOS** share Desktop/LockScreen policy (store Mode A, TrollStore IOMFB, Sileo). Swinging Bridge on iOS is Sileo only. See [Mode A and Mode B](@/docs/user/mode-a-b.md).
-- **VM / containers**. Engine is **Wawona Relay**. Mode A store iOS uses StaticCpu. Mode B may use Hypervisor.framework on M1 / M2 / A16 with iOS/iPadOS ≤16.3.1. macOS product path is Virtualization.framework. **visionOS, tvOS, and watchOS forbid VM/container kinds.** See [VMs and containers](@/docs/user/vms-containers.md) and [relay-ios-hypervisor.md](https://github.com/Wawona/Wawona/blob/development/docs/relay-ios-hypervisor.md).
-- **Not the product engine:** QEMU, TCTI, UTM. Third-party UTM guests may still be used over SSH + waypipe.
-- **On-device shell**. Bundled zsh (Mode A); Mode B may use unsandboxed jailbreak shell. See [On-device shell](@/docs/user/shell.md).
-- **Desktop / LockScreen**. macOS Classic Take Over is implemented on desktop-host; LockScreen greeter and Android Home still planned. iOS/iPadOS via TrollStore / [repo.wawona.io](https://repo.wawona.io). See [Desktop and LockScreen](@/docs/user/desktop.md).
-- **Wawona Swinging Bridge**. Separate host-app → Wayland bridge. See [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md).
-- **Jailbreak packages**. Mode B Wawona, tweaks, and native Wayland clients from [repo.wawona.io/search](https://repo.wawona.io/search/) via Sileo. See [Packages](@/docs/user/packages.md) and [Mode A and Mode B](@/docs/user/mode-a-b.md).
-- **tvOS GPU** is available: OpenGL ES (ANGLE to Metal) and Vulkan (MoltenVK to Metal). **watchOS present** is SpriteKit. **watchOS GL/VK** is blocked: no `Metal.framework` in the SDK.
-- **iCloud Drive** (Settings → iCloud Sync for shell HOME) is blocked on tvOS and watchOS.
-- **macOS** is never limited by App Store feature rules.
+## Jailbreak channel
 
-Typing uses the host keyboard on every row. No in-app layout list. See
-[Keyboard and IME](@/docs/user/keyboard.md).
-
-More: [macOS](@/docs/user/macos.md), [Android](@/docs/user/android.md).
+Jailbroken iOS packages ship from [repo.wawona.io](https://repo.wawona.io/). TrollStore `.tipa` sideload builds are on [Download](/download/), next to the App Store path and the Mode A `.ipa`.

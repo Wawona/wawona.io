@@ -1,0 +1,19 @@
+<dialog id="lightbox" aria-label="Screenshot">
+  <form method="dialog"><button type="submit" class="button">Close</button></form>
+  <img id="lightbox-img" alt=""/>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById("lightbox");
+  var img = document.getElementById("lightbox-img");
+  if (!dlg || !img) return;
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a[data-lightbox]");
+    if (!a) return;
+    ev.preventDefault();
+    img.src = a.getAttribute("href");
+    img.alt = a.getAttribute("data-alt") || "";
+    if (typeof dlg.showModal === "function") dlg.showModal();
+  });
+})();
+</script>

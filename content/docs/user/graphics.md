@@ -1,7 +1,7 @@
 +++
 aliases = ["docs/graphics"]
 title = "Graphics"
-description = "Driver picker, SHM vs GPU, userspace DRM/KMS/GBM, tvOS ANGLE/MoltenVK on Metal, watchOS SpriteKit present and blocked GL/VK."
+description = "How screens and graphics backends are chosen."
 weight = 9
 date = 2026-08-25
 

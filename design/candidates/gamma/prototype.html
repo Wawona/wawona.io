@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gamma — Wawona (technical HUD prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    @import url("../../../generated/tokens.css");
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Archivo, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      background-image:
+        linear-gradient(color-mix(in srgb, var(--base02) 35%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--base02) 35%, transparent) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      padding: 0.5rem 1rem;
+      background: var(--button-bg);
+      color: var(--button-fg);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      border-radius: 4px;
+    }
+    .skip:focus { left: 1rem; top: 1rem; outline: 2px solid var(--focus); }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+    }
+    .topbar nav a {
+      color: var(--fg-muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+    }
+    .topbar nav a:hover { color: var(--link); }
+    .crumb { color: var(--fg-muted); }
+    .crumb strong { color: var(--fg); }
+    .wrap {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 340px);
+      gap: 2rem;
+      align-items: start;
+    }
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--base0C);
+      margin: 0 0 0.5rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .mono-lede {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8125rem;
+      color: var(--fg-muted);
+      margin: 0 0 1.25rem;
+    }
+    .spec-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      font-size: 0.9375rem;
+    }
+    .spec-list li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-list li::before {
+      content: ">";
+      font-family: "JetBrains Mono", monospace;
+      color: var(--base0D);
+      margin-right: 0.5rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .cta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      background: var(--button-bg);
+      color: var(--button-fg);
+      text-decoration: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      border: 1px solid color-mix(in srgb, var(--base07) 15%, var(--base0D));
+    }
+    .cta:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .cta-ghost {
+      color: var(--link);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8125rem;
+    }
+    .hud {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      position: relative;
+    }
+    .hud::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid color-mix(in srgb, var(--base0F) 80%, var(--border));
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .led-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.625rem;
+      color: var(--fg-muted);
+    }
+    .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .led.warm { background: var(--base08); box-shadow: 0 0 8px var(--base08); }
+    .led.cool { background: var(--base0C); box-shadow: 0 0 8px var(--base0C); }
+    .hud img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+      background: var(--base0F);
+    }
+    .readout {
+      margin-top: 0.75rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.625rem;
+      line-height: 1.7;
+      color: var(--fg-muted);
+    }
+    .readout span { color: var(--base0D); }
+    .readout .warm { color: var(--base08); }
+    .deck-bar {
+      height: 3px;
+      background: var(--base10);
+      border-radius: 2px;
+      margin-top: 0.75rem;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.6875rem;
+    }
+    .metrics span {
+      background: var(--bg-recessed);
+      padding: 0.4rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 768px) {
+      .split { grid-template-columns: 1fr; }
+      .hud { order: -1; max-width: 280px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="crumb"><strong>wawona.io</strong> / status</div>
+    <nav aria-label="Primary">
+      <a href="/docs/">docs</a>
+      <a href="/download/">download</a>
+      <a href="https://github.com/Wawona/Wawona">github</a>
+    </nav>
+  </header>
+  <div class="wrap">
+    <div id="main" class="split">
+      <section>
+        <p class="tag">smithay · wayland_frontend</p>
+        <h1>Wawona</h1>
+        <p class="mono-lede">host_wayland=true · exact_ui=launcher · bridge=wawona-bridge</p>
+        <ul class="spec-list">
+          <li>Foreign-host Wayland compositor (Smithay)</li>
+          <li>Forced Vulkan ICD from logo-derived palette</li>
+          <li>macOS · iOS · Android · Linux product surfaces</li>
+        </ul>
+        <div class="cta-row">
+          <a class="cta" href="/download/">DOWNLOAD BUILD</a>
+          <a class="cta-ghost" href="/docs/">read docs →</a>
+        </div>
+        <div class="metrics" aria-label="Targets">
+          <span>macOS</span><span>iOS</span><span>Android</span><span>Linux</span>
+        </div>
+      </section>
+      <aside class="hud" aria-label="Brand telemetry">
+        <label class="led-row">
+          <span class="led warm" title="accent warm"></span> base08
+          <span class="led cool" title="accent cool"></span> base0C
+        </label>
+        <img src="../../../static/images/logo/Wawona-iOS-Default-1024x1024@1x.png" width="320" height="320" alt="Wawona canonical logo" />
+        <div class="readout">
+          sky <span>#3c7bbe</span> · warm <span class="warm">#bd7d57</span><br />
+          structure <span>#e0e8ed</span> · deck <span class="warm">#876b5b</span>
+        </div>
+        <div class="deck-bar" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+[package]
+name = "wawona-stage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Browser stage for wawona.io: dither backdrop, glass shader, toy compositor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# Browser bindings only exist on wasm32. Native builds compile the pure
+# modules (springs, frame clock, protocol log, window state) for `cargo test`.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"
+js-sys = "0.3.107"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies.web-sys]
+version = "0.3.107"
+features = [
+    "CssStyleDeclaration",
+    "Document",
+    "DomRect",
+    "DomTokenList",
+    "Element",
+    "Event",
+    "EventTarget",
+    "Gpu",
+    "GpuAdapter",
+    "GpuAutoLayoutMode",
+    "GpuBindGroup",
+    "GpuBindGroupDescriptor",
+    "GpuBindGroupEntry",
+    "GpuBindGroupLayout",
+    "GpuBuffer",
+    "GpuBufferBinding",
+    "GpuBufferDescriptor",
+    "GpuCanvasAlphaMode",
+    "GpuCanvasConfiguration",
+    "GpuCanvasContext",
+    "GpuColorTargetState",
+    "GpuCommandBuffer",
+    "GpuCommandEncoder",
+    "GpuCompilationInfo",
+    "GpuCompilationMessage",
+    "GpuCompilationMessageType",
+    "GpuDevice",
+    "GpuFragmentState",
+    "GpuLoadOp",
+    "GpuPrimitiveState",
+    "GpuPrimitiveTopology",
+    "GpuQueue",
+    "GpuRenderPassColorAttachment",
+    "GpuRenderPassDescriptor",
+    "GpuRenderPassEncoder",
+    "GpuRenderPipeline",
+    "GpuRenderPipelineDescriptor",
+    "GpuShaderModule",
+    "GpuShaderModuleDescriptor",
+    "GpuStoreOp",
+    "GpuTexture",
+    "GpuTextureFormat",
+    "GpuTextureView",
+    "GpuVertexState",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "IntersectionObserver",
+    "IntersectionObserverEntry",
+    "IntersectionObserverInit",
+    "KeyboardEvent",
+    "MediaQueryList",
+    "MouseEvent",
+    "Navigator",
+    "Node",
+    "NodeList",
+    "Performance",
+    "PointerEvent",
+    "Storage",
+    "WebGl2RenderingContext",
+    "WebGlProgram",
+    "WebGlShader",
+    "WebGlUniformLocation",
+    "Window",
+    "console",
+    "gpu_buffer_usage",
+    "gpu_shader_stage",
+    "gpu_texture_usage",
+]

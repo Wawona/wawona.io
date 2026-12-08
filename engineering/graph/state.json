@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "nodes": {
+    "task-migrate-scan": {
+      "id": "task-migrate-scan",
+      "node_type": "task",
+      "description": "Content graph scan",
+      "state": "accepted",
+      "owner": "A08",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": null
+    },
+    "task-design-alpha": {
+      "id": "task-design-alpha",
+      "node_type": "task",
+      "description": "Design candidate Alpha",
+      "state": "accepted",
+      "owner": "A04",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": null
+    },
+    "law-L11": {
+      "id": "law-L11",
+      "node_type": "law",
+      "description": "Content preservation",
+      "state": "accepted",
+      "owner": "A00",
+      "input_hashes": [],
+      "output_refs": [
+        "engineering/laws/laws.json"
+      ],
+      "deps": [],
+      "criteria": [],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "n/a",
+      "failure_reason": null
+    },
+    "decision-adr-007": {
+      "id": "decision-adr-007",
+      "node_type": "decision",
+      "description": "Custom Rust SSG + optional WASM",
+      "state": "accepted",
+      "owner": "A07",
+      "input_hashes": [],
+      "output_refs": [
+        "engineering/decisions/ADR-007-static-rust-ssg.md"
+      ],
+      "deps": [],
+      "criteria": [],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "n/a",
+      "failure_reason": null
+    },
+    "task-baseline": {
+      "id": "task-baseline",
+      "node_type": "task",
+      "description": "Repo discovery + baseline",
+      "state": "running",
+      "owner": "A00",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": null
+    },
+    "law-L14": {
+      "id": "law-L14",
+      "node_type": "law",
+      "description": "Static without WASM",
+      "state": "accepted",
+      "owner": "A00",
+      "input_hashes": [],
+      "output_refs": [
+        "engineering/laws/laws.json"
+      ],
+      "deps": [],
+      "criteria": [],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "n/a",
+      "failure_reason": null
+    },
+    "law-L06": {
+      "id": "law-L06",
+      "node_type": "law",
+      "description": "WCAG AA hard gate",
+      "state": "accepted",
+      "owner": "A00",
+      "input_hashes": [],
+      "output_refs": [
+        "engineering/laws/laws.json"
+      ],
+      "deps": [],
+      "criteria": [],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "n/a",
+      "failure_reason": null
+    },
+    "task-design-beta": {
+      "id": "task-design-beta",
+      "node_type": "task",
+      "description": "Design candidate Beta",
+      "state": "pending",
+      "owner": "A05",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": null
+    },
+    "task-site-stub": {
+      "id": "task-site-stub",
+      "node_type": "task",
+      "description": "Static site stub renderer",
+      "state": "accepted",
+      "owner": "A10",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": null
+    },
+    "law-L19": {
+      "id": "law-L19",
+      "node_type": "law",
+      "description": "No unauthorized deploy",
+      "state": "accepted",
+      "owner": "A00",
+      "input_hashes": [],
+      "output_refs": [
+        "engineering/laws/laws.json"
+      ],
+      "deps": [],
+      "criteria": [],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "n/a",
+      "failure_reason": null
+    },
+    "task-arch": {
+      "id": "task-arch",
+      "node_type": "task",
+      "description": "WASM/SSG architecture ADR",
+      "state": "accepted",
+      "owner": "A07",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": null
+    },
+    "law-L01": {
+      "id": "law-L01",
+      "node_type": "law",
+      "description": "Canonical brand assets",
+      "state": "accepted",
+      "owner": "A00",
+      "input_hashes": [],
+      "output_refs": [
+        "engineering/laws/laws.json"
+      ],
+      "deps": [],
+      "criteria": [],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "n/a",
+      "failure_reason": null
+    },
+    "task-design-gamma": {
+      "id": "task-design-gamma",
+      "node_type": "task",
+      "description": "Design candidate Gamma",
+      "state": "pending",
+      "owner": "A06",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": null
+    },
+    "task-base32": {
+      "id": "task-base32",
+      "node_type": "task",
+      "description": "Implement Base32 compiler",
+      "state": "accepted",
+      "owner": "A01",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": null
+    },
+    "task-accept": {
+      "id": "task-accept",
+      "node_type": "task",
+      "description": "Independent acceptance",
+      "state": "blocked",
+      "owner": "A18",
+      "input_hashes": [],
+      "output_refs": [],
+      "deps": [],
+      "criteria": [
+        "laws.json"
+      ],
+      "evidence": [],
+      "retry_count": 0,
+      "resource_budget": "default",
+      "failure_reason": "law L19: deploy_authorized=false; Zola stays until human auth"
+    }
+  },
+  "edges": [
+    {
+      "from": "task-base32",
+      "to": "law-L01",
+      "edge_type": "SATISFIES"
+    },
+    {
+      "from": "task-design-alpha",
+      "to": "task-base32",
+      "edge_type": "DEPENDS_ON"
+    },
+    {
+      "from": "task-design-beta",
+      "to": "task-base32",
+      "edge_type": "DEPENDS_ON"
+    },
+    {
+      "from": "task-design-gamma",
+      "to": "task-base32",
+      "edge_type": "DEPENDS_ON"
+    },
+    {
+      "from": "task-design-alpha",
+      "to": "task-design-beta",
+      "edge_type": "COMPETES_WITH"
+    },
+    {
+      "from": "task-design-beta",
+      "to": "task-design-gamma",
+      "edge_type": "COMPETES_WITH"
+    },
+    {
+      "from": "task-site-stub",
+      "to": "task-arch",
+      "edge_type": "DEPENDS_ON"
+    },
+    {
+      "from": "task-site-stub",
+      "to": "task-migrate-scan",
+      "edge_type": "DEPENDS_ON"
+    },
+    {
+      "from": "task-accept",
+      "to": "task-site-stub",
+      "edge_type": "DEPENDS_ON"
+    },
+    {
+      "from": "task-accept",
+      "to": "law-L19",
+      "edge_type": "SATISFIES"
+    },
+    {
+      "from": "task-arch",
+      "to": "decision-adr-007",
+      "edge_type": "PRODUCES"
+    }
+  ]
+}

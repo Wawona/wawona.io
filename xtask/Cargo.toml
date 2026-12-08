@@ -1,0 +1,21 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "xtask"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+wawona-base32 = { path = "../crates/base32" }
+wawona-brand-compiler = { path = "../crates/brand-compiler" }
+wawona-content-engine = { path = "../crates/content-engine" }
+wawona-website = { path = "../crates/website" }
+wawona-graph-engine = { path = "../crates/graph-engine" }
+wasm-bindgen-cli-support = "=0.2.130"

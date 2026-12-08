@@ -1,21 +1,24 @@
-# Zola output
-public/
-
-# Secrets (never commit)
-.env
-.env.*
 
 # IDE / Editor junk
-.vscode/
-.idea/
-*.swp
-*.swo
-
 # OS junk
+# Secrets (never commit)
+# Zola output
+*.swo
+*.swp
 .DS_Store
 .DS_Store?
-._*
 .Spotlight-V100
 .Trashes
-ehthumbs.db
+._*
+.env
+.env.*
+.idea/
+.vscode/
+/dist/
+/target/
 Thumbs.db
+ehthumbs.db
+public/
+engineering/evidence/playwright/node_modules/
+engineering/evidence/playwright/package-lock.json
+engineering/evidence/playwright/shots/

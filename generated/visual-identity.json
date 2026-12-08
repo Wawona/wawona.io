@@ -1,0 +1,142 @@
+{
+  "brand_analysis": {
+    "compiler_version": "1.0.0",
+    "source_path": "assets/canonical/bridge.png",
+    "source_sha256": "f60f3407877d828f4b32a8f92769c6d6cbf8f3900624996f9676b26ef852a683",
+    "width": 1254,
+    "height": 1254,
+    "sampled_pixels": 48000,
+    "clusters": [
+      {
+        "population": 13698,
+        "hex": "#2b88d3",
+        "oklch": [
+          0.61014146,
+          0.14188714,
+          247.49002
+        ],
+        "score": 0.6450948
+      },
+      {
+        "population": 13161,
+        "hex": "#1d7cca",
+        "oklch": [
+          0.57504934,
+          0.14605081,
+          248.99162
+        ],
+        "score": 0.6331786
+      },
+      {
+        "population": 7250,
+        "hex": "#0854a4",
+        "oklch": [
+          0.4531162,
+          0.14518036,
+          255.29546
+        ],
+        "score": 0.43779644
+      },
+      {
+        "population": 6052,
+        "hex": "#1067b7",
+        "oklch": [
+          0.51088923,
+          0.14712799,
+          252.40366
+        ],
+        "score": 0.40111834
+      },
+      {
+        "population": 95,
+        "hex": "#de7b49",
+        "oklch": [
+          0.6830759,
+          0.13874686,
+          46.031883
+        ],
+        "score": 0.19389784
+      },
+      {
+        "population": 1757,
+        "hex": "#6b97c7",
+        "oklch": [
+          0.6646216,
+          0.085567296,
+          250.6916
+        ],
+        "score": 0.17537513
+      },
+      {
+        "population": 50,
+        "hex": "#b55f3e",
+        "oklch": [
+          0.5808546,
+          0.12078941,
+          41.227966
+        ],
+        "score": 0.167728
+      },
+      {
+        "population": 2002,
+        "hex": "#9cafc9",
+        "oklch": [
+          0.7481763,
+          0.04374832,
+          257.21606
+        ],
+        "score": 0.12592265
+      },
+      {
+        "population": 2304,
+        "hex": "#bec8d7",
+        "oklch": [
+          0.8291165,
+          0.023946542,
+          257.93683
+        ],
+        "score": 0.10861637
+      },
+      {
+        "population": 16,
+        "hex": "#804b3f",
+        "oklch": [
+          0.47240642,
+          0.07498038,
+          34.037674
+        ],
+        "score": 0.10362364
+      },
+      {
+        "population": 50,
+        "hex": "#e0ab8f",
+        "oklch": [
+          0.78349334,
+          0.07273808,
+          49.271484
+        ],
+        "score": 0.101657435
+      },
+      {
+        "population": 1565,
+        "hex": "#dee1e7",
+        "oklch": [
+          0.9086245,
+          0.008676103,
+          264.40958
+        ],
+        "score": 0.061292302
+      }
+    ],
+    "primary_sky": "#2b88d3",
+    "accent_warm": "#de7b49",
+    "accent_cool": "#50b4ff",
+    "structure": "#dee1e7"
+  },
+  "geometry_notes": [
+    "Primary mass: bilateral suspension bridge silhouette",
+    "Dual tower orbs establish warm/cool polarity",
+    "Sky field is the brand ground, not a decorative gradient",
+    "Reflection axis suggests calm horizontal reading rhythm"
+  ]
+}

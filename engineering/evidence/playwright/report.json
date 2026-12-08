@@ -1,0 +1,104 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "at": "2026-12-07T23:54:25.599Z",
+  "pages": [
+    {
+      "route": "/",
+      "screenshots": [
+        "__m320.png",
+        "__m390.png",
+        "__t768.png",
+        "__d1024.png",
+        "__d1440.png"
+      ],
+      "axe": {
+        "violations": []
+      },
+      "error": null
+    },
+    {
+      "route": "/download/",
+      "screenshots": [
+        "_download__m320.png",
+        "_download__m390.png",
+        "_download__t768.png",
+        "_download__d1024.png",
+        "_download__d1440.png"
+      ],
+      "axe": {
+        "violations": []
+      },
+      "error": null
+    },
+    {
+      "route": "/gallery/",
+      "screenshots": [
+        "_gallery__m320.png",
+        "_gallery__m390.png",
+        "_gallery__t768.png",
+        "_gallery__d1024.png",
+        "_gallery__d1440.png"
+      ],
+      "axe": {
+        "violations": []
+      },
+      "error": null
+    },
+    {
+      "route": "/docs/",
+      "screenshots": [
+        "_docs__m320.png",
+        "_docs__m390.png",
+        "_docs__t768.png",
+        "_docs__d1024.png",
+        "_docs__d1440.png"
+      ],
+      "axe": {
+        "violations": []
+      },
+      "error": null
+    },
+    {
+      "route": "/faq/",
+      "screenshots": [
+        "_faq__m320.png",
+        "_faq__m390.png",
+        "_faq__t768.png",
+        "_faq__d1024.png",
+        "_faq__d1440.png"
+      ],
+      "axe": {
+        "violations": []
+      },
+      "error": null
+    },
+    {
+      "route": "/donate/",
+      "screenshots": [
+        "_donate__m320.png",
+        "_donate__m390.png",
+        "_donate__t768.png",
+        "_donate__d1024.png",
+        "_donate__d1440.png"
+      ],
+      "axe": {
+        "violations": []
+      },
+      "error": null
+    },
+    {
+      "route": "/posts/",
+      "screenshots": [
+        "_posts__m320.png",
+        "_posts__m390.png",
+        "_posts__t768.png",
+        "_posts__d1024.png",
+        "_posts__d1440.png"
+      ],
+      "axe": {
+        "violations": []
+      },
+      "error": null
+    }
+  ]
+}

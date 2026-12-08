@@ -1,0 +1,102 @@
+<section class="download" data-survey-endpoint="https://wawona-beta-survey.vercel.app/api/survey">
+  <h1>Download</h1>
+  <p class="lede">Builds ship on GitHub Releases (CalVer). Complete or skip the short beta survey to unlock platform cards. Same unlock keys as the Zola site.</p>
+
+  <div id="survey-panel" class="panel">
+    <h2>Beta survey</h2>
+    <p>Helps prioritize platforms. Data posts to the Wawona survey endpoint (GitHub Issues inbox).</p>
+    <form id="survey-form">
+      <label>Primary platform
+        <select name="platform" required>
+          <option value="">Select…</option>
+          <option>macOS</option>
+          <option>iOS</option>
+          <option>iPadOS</option>
+          <option>Android</option>
+          <option>Linux</option>
+          <option>tvOS</option>
+          <option>watchOS</option>
+          <option>visionOS</option>
+        </select>
+      </label>
+      <label>Notes (optional)
+        <textarea name="notes" rows="3" maxlength="2000"></textarea>
+      </label>
+      <div class="cta-row">
+        <button type="submit" class="button">Submit and unlock</button>
+        <button type="button" class="text-link" id="survey-skip">Skip for now</button>
+      </div>
+      <p id="survey-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div id="download-cards" class="panel" hidden>
+    <h2>Get Wawona</h2>
+    <p><a class="button" href="https://github.com/Wawona/Wawona/releases/latest" rel="noopener">Open latest GitHub Release</a></p>
+    <ul class="spec">
+      <li>macOS · DMG</li>
+      <li>iOS · App Store / IPA / tipa sideload · jailbreak via repo.wawona.io</li>
+      <li>Android · APK / AAB</li>
+      <li>Linux · AppImage</li>
+    </ul>
+    <p class="muted">Asset name matching and full survey field parity continue in the shortcode port. This panel preserves unlock UX and the survey POST contract.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.querySelector(".download");
+  if (!root) return;
+  var endpoint = root.getAttribute("data-survey-endpoint");
+  var cards = document.getElementById("download-cards");
+  var status = document.getElementById("survey-status");
+  var form = document.getElementById("survey-form");
+  var KEY_DONE = "wawonaDownloadSurveyComplete";
+  var KEY_LAST = "wawonaDownloadSurveyLast";
+
+  function unlock() {
+    if (cards) cards.hidden = false;
+    var panel = document.getElementById("survey-panel");
+    if (panel) panel.hidden = true;
+  }
+
+  try {
+    if (localStorage.getItem(KEY_DONE) === "true") unlock();
+  } catch (e) {}
+
+  document.getElementById("survey-skip").addEventListener("click", function () {
+    try {
+      localStorage.setItem(KEY_DONE, "true");
+      localStorage.setItem(KEY_LAST, JSON.stringify({ skipped: true, t: Date.now() }));
+    } catch (e) {}
+    unlock();
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var fd = new FormData(form);
+    var payload = {
+      platform: fd.get("platform"),
+      notes: fd.get("notes") || "",
+      skipped: false,
+      source: "wawona.io-rust-ssg",
+      t: Date.now()
+    };
+    status.textContent = "Sending…";
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      try {
+        localStorage.setItem(KEY_DONE, "true");
+        localStorage.setItem(KEY_LAST, JSON.stringify(payload));
+      } catch (e) {}
+      status.textContent = "Thanks. Downloads unlocked.";
+      unlock();
+    }).catch(function (err) {
+      status.textContent = "Submit failed (" + err.message + "). You can still skip.";
+    });
+  });
+})();
+</script>

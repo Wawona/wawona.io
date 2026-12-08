@@ -1,0 +1,534 @@
+/* Inner pages: prose, docs hub, posts, gallery, FAQ, dialogs. */
+
+/* Names the older shortcodes (download, donate, FAQ) still read. */
+:root {
+  --bg-0: var(--canvas);
+  --bg-1: var(--surface);
+  --bg-2: var(--surface-2);
+  --text-0: var(--ink);
+  --text-1: var(--ink);
+  --text-2: var(--ink-muted);
+  --primary-color: var(--link);
+  --border-color: var(--line);
+  --header-font: var(--font-display);
+  --mono-text-font: var(--font-mono);
+}
+
+/* A page is a sheet of paper lying on the backdrop. */
+.layout-page main > article,
+.layout-page main > .wide-page {
+  background: var(--sheet);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+.layout-page main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.layout-page main > article.prose {
+  width: min(100%, 52rem);
+  max-width: 52rem;
+  box-sizing: border-box;
+}
+.wide-page {
+  max-width: 100%;
+}
+
+/* The title every inner page opens with. */
+.page-title {
+  font-size: var(--step-3);
+  margin: 0 0 1rem;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.prose.faq-content > .page-title {
+  margin-bottom: 0.6rem;
+}
+/* Rasterises the slider glyphs early. It is never meant to be seen. */
+.nf-slider-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  font-family: "Symbols Nerd Font", sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  color: transparent;
+  pointer-events: none;
+}
+.page-meta {
+  margin: -0.5rem 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Prose ---------- */
+
+.prose {
+  line-height: 1.7;
+}
+.prose > * {
+  max-width: var(--measure);
+}
+.prose > pre,
+.prose > table,
+.prose > figure,
+.prose > .shot,
+.prose > .mermaid,
+.prose > .gallery-grid,
+.prose > .post-list,
+.prose > .faq-block,
+.prose > details {
+  max-width: none;
+}
+.prose h1 {
+  font-size: var(--step-3);
+  margin: 0 0 1.25rem;
+  max-width: 22ch;
+}
+.prose h2 {
+  font-size: var(--step-2);
+  margin: 2.5rem 0 0.75rem;
+}
+.prose h3 {
+  font-size: var(--step-1);
+  margin: 2rem 0 0.5rem;
+}
+.prose h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 1.5rem 0 0.4rem;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.1rem;
+}
+.prose li + li {
+  margin-top: 0.3rem;
+}
+.prose li::marker {
+  color: var(--terracotta);
+}
+.prose a {
+  color: var(--link);
+}
+.prose img {
+  border-radius: var(--r-2);
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  font-size: 0.92rem;
+}
+.prose th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  text-align: left;
+}
+
+/* ---------- Docs hub ---------- */
+
+.docs-hub h1 {
+  font-size: var(--step-3);
+  margin: 0 0 1rem;
+}
+.docs-hub > p {
+  max-width: var(--measure);
+  color: var(--ink-muted);
+}
+.docs-hub .docs-section-title {
+  margin: 2.5rem 0 0.9rem;
+  font-size: var(--step-1);
+}
+.docs-note {
+  margin: -0.4rem 0 1rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  max-width: var(--measure);
+}
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+.docs-card {
+  display: block;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--t-fast), transform 200ms var(--ease-out);
+}
+.docs-card strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 60, "WONK" 0;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.docs-card span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.docs-card:hover,
+.docs-card:focus-visible {
+  border-color: var(--terracotta);
+  transform: translateY(-2px);
+}
+.docs-card:hover strong {
+  color: var(--link);
+}
+
+/* ---------- Posts ---------- */
+
+.post-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.post-list li {
+  margin: 0;
+}
+.post-list li a {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.2rem 1.25rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+.post-list strong {
+  grid-column: 2;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 60, "WONK" 0;
+  font-weight: 400;
+  font-size: var(--step-1);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.post-list time {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding-top: 0.35rem;
+}
+.post-list-desc {
+  grid-column: 2;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+.post-list li a:hover strong {
+  color: var(--link);
+}
+@media (max-width: 560px) {
+  .post-list li a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .post-list strong,
+  .post-list time,
+  .post-list-desc {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* ---------- Images and gallery ---------- */
+
+.next-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--canvas-deep);
+  width: 100%;
+}
+.next-image-wrapper .next-image-target,
+.next-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.shot {
+  margin: 1.75rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  overflow: hidden;
+  background: var(--surface);
+}
+.shot .shot-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.shot figcaption {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem auto 0;
+  max-width: var(--page);
+  align-items: start;
+}
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color var(--t-fast), transform 200ms var(--ease-out);
+}
+.gallery-card:hover,
+.gallery-card:focus-visible {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+.gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--canvas-deep);
+  height: auto;
+}
+.gallery-card span {
+  padding: 0.6rem 0.8rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- FAQ ---------- */
+
+/* Keep accordion width fixed. Open answers must not grow the sheet. */
+.prose.faq-content {
+  width: min(100%, 52rem);
+  max-width: 52rem;
+  box-sizing: border-box;
+}
+.faq-block {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+.faq-block > details {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+.faq-block > .faq-share {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.35rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: var(--r-1);
+  padding: 0.2rem 0.4rem;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.faq-block > .faq-share svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+.faq-block > details > summary {
+  list-style: none;
+  padding-right: 2.75rem;
+  cursor: pointer;
+}
+.faq-block > details > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-block .faq-answer {
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+.prose.faq-content > * {
+  max-width: none;
+}
+.prose.faq-content > .faq-intro {
+  margin: 0 0 0.4rem;
+  max-width: var(--measure);
+}
+.prose.faq-content > .faq-category {
+  margin: 0.55rem 0 0.12rem;
+}
+.prose.faq-content > .faq-category:first-of-type {
+  margin-top: 0.15rem;
+}
+.prose.faq-content > .faq-block + .faq-block {
+  margin-top: 0;
+}
+
+/* ---------- Dialogs: search and lightbox ---------- */
+
+dialog {
+  color: var(--ink);
+}
+.site-search {
+  width: min(40rem, calc(100vw - 1.5rem));
+  max-height: min(34rem, calc(100vh - 4rem));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.site-search[open] {
+  display: flex;
+  flex-direction: column;
+}
+.site-search::backdrop,
+#lightbox::backdrop {
+  background: color-mix(in srgb, var(--canvas-deep) 78%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.site-search-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.site-search-label {
+  flex: 1 1 auto;
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+.site-search-label input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+.site-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+}
+.site-search-results li a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--r-1);
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-search-results li a span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+.site-search-results li a:hover,
+.site-search-results li a:focus-visible {
+  background: var(--surface-2);
+}
+
+#lightbox {
+  max-width: min(96vw, 110rem);
+  max-height: 94vh;
+  padding: 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-3);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+#lightbox form {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 0.5rem;
+}
+#lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(94vh - 5rem);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--r-1);
+}
+
+/* Mermaid diagrams sit on their own plate. */
+.mermaid,
+pre:has(> code.language-mermaid) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+@media (max-width: 420px) {
+  .layout-page main > article,
+  .layout-page main > .wide-page {
+    border-radius: var(--r-2);
+    padding: 1rem;
+  }
+}

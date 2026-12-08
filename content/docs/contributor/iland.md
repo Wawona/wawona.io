@@ -86,7 +86,7 @@ KEEP_WS (`Wawona --mode-b-probe`) leaves WindowServer up on purpose. That is a p
 | Session weston DRM | [`repo.wawona.io` deb catalog](https://repo.wawona.io/deb) | `--backend=drm` over iland. Weston ships as a deb; no separate fork repo. |
 | Session niri DRM | [`repo.wawona.io` deb catalog](https://repo.wawona.io/deb) | `NIRI_BACKEND=tty` after Classic. Niri ships as a deb; no separate fork repo. |
 
-Friends how-to, install sync, and safety forbids: [Desktop and LockScreen](@/docs/user/desktop.md). After you change this dylib or `iGetty`, run `nix run .#install` or open the new desktop-host app once. See [Compilation: install and updates](@/docs/contributor/compilation.md#install-and-updates-desktop-host).
+Friends how-to, install sync, and safety forbids: [Desktop and LockScreen](@/docs/user/desktop.md). After you change this dylib or `iGetty`, run `cargo xtask install` or open the new desktop-host app once. See [Compilation](@/docs/contributor/compilation.md).
 
 Inner weston/niri started **inside** a Classic session are ordinary Wayland clients of that session's socket. Do not nest the **session** compositor on Wawona (there is no host Wayland after Classic). Do not `sudo niri` / `sudo weston`.
 

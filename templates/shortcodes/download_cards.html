@@ -1519,13 +1519,11 @@
     <div class="dl-survey-card" id="download-survey-card">
         <div class="dl-survey-header">
             <div>
-                <div class="dl-survey-eyebrow">Beta access survey</div>
-                <h2 class="dl-survey-title">Tell us how you plan to use Wawona.</h2>
-                <p class="dl-survey-copy">Helps us choose platforms and TestFlight seats.
-                    Device and use case matter most. Submit to see downloads, or skip.
-                    Support is optional. We keep individual answers private.
-                    Twice a year we post aggregate graphs on wawona.io: use cases,
-                    common devices, and how people value Wawona.</p>
+                <div class="dl-survey-eyebrow">Optional survey</div>
+                <h2 class="dl-survey-title">A few questions before downloads</h2>
+                <p class="dl-survey-copy">A short optional form. Tell us which devices you use and what you want
+                    Wawona for. Submit to unlock downloads, or skip anytime.
+                    Support is optional. Your answers stay private.</p>
             </div>
             <button type="button" class="dl-survey-skip" id="download-survey-skip">Skip Survey?</button>
         </div>
@@ -1606,7 +1604,7 @@
                 </div>
 
                 <div class="dl-field dl-field-wide">
-                    <label for="dl-notes">Anything Wawona must support for your beta test?</label>
+                    <label for="dl-notes">Anything Wawona must support for you?</label>
                     <textarea id="dl-notes" name="notes"
                         placeholder="Apps, workflows, devices, or blockers"></textarea>
                 </div>
@@ -1705,7 +1703,7 @@
                 </div>
                 <div class="dl-content">
                     <h3 class="dl-title">Linux <span class="dl-version" data-release-version>latest</span></h3>
-                    <p class="dl-description">Portable AppImage. No install.</p>
+                    <p class="dl-description">Portable AppImage that runs without a system install.</p>
                     <div class="dl-btn-stack">
                     <div class="dl-download">
                     <div class="dl-split">
@@ -1726,7 +1724,7 @@
                     </div>
                     <p class="dl-detected" data-detected-for="linux" hidden></p>
                     </div>
-                    <button type="button" class="dl-sideload-link" id="linux-pkg-open">Package Manager</button>
+                    <button type="button" class="dl-sideload-link" id="linux-pkg-open">Other Linux installs</button>
                     </div>
                 </div>
             </div>
@@ -1742,8 +1740,8 @@
                     </svg>
                 </div>
                 <div class="dl-content">
-                    <h3 class="dl-title">iOS and iOS family <span class="dl-version" data-release-version>latest</span></h3>
-                    <p class="dl-description">iOS, iPadOS, watchOS, tvOS, and visionOS. Pick Mode A <code>.ipa</code>, TrollStore <code>.tipa</code>, or Sileo <code>.deb</code>.</p>
+                    <h3 class="dl-title">iPhone, iPad, and Apple TV family <span class="dl-version" data-release-version>latest</span></h3>
+                    <p class="dl-description">iPhone, iPad, Apple Watch, Apple TV, and Vision Pro. App Store when listed, or sideload `.ipa` / TrollStore `.tipa`. Jailbreak packages are on repo.wawona.io.</p>
                     <div class="dl-btn-stack">
                         <div class="dl-btn dl-btn-ghost" aria-disabled="true">App Store soon</div>
                         <div class="dl-download">
@@ -1753,25 +1751,20 @@
                                 class="dl-btn dl-split-main" data-asset="ios-ipa" aria-label="Download Wawona.ipa">Wawona.ipa</a>
                             <button type="button" class="dl-btn dl-split-toggle" id="ios-pkg-toggle"
                                 aria-haspopup="true" aria-expanded="false" aria-controls="ios-pkg-menu"
-                                aria-label="Choose iOS package"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                                aria-label="Choose sideload package"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
                             <div class="dl-split-menu" id="ios-pkg-menu" role="menu">
                                 <a href="https://github.com/Wawona/Wawona/releases/latest"
                                     data-pkg="ipa" data-asset="ios-ipa" role="menuitem">.ipa <span
                                         class="dl-arch-sub">(Mode A sideload)</span><span class="dl-arch-hint">Default</span></a>
                                 <a href="https://github.com/Wawona/Wawona/releases/latest"
                                     data-pkg="tipa" data-asset="ios-tipa" role="menuitem">.tipa <span
-                                        class="dl-arch-sub">(TrollStore: JIT + Desktop)</span></a>
-                                <a href="https://github.com/Wawona/Wawona/releases/latest"
-                                    data-pkg="rootless" data-asset="ios-rootless" role="menuitem">rootless.deb <span
-                                        class="dl-arch-sub">(Sileo /var/jb)</span></a>
-                                <a href="https://github.com/Wawona/Wawona/releases/latest"
-                                    data-pkg="rootful" data-asset="ios-rootful" role="menuitem">rootful.deb <span
-                                        class="dl-arch-sub">(Sileo /)</span></a>
+                                        class="dl-arch-sub">(TrollStore)</span></a>
                             </div>
                         </div>
                         <p class="dl-detected" data-detected-for="ios" hidden></p>
                         </div>
-                        <a class="dl-sideload-link" href="/docs/mode-a-b/">Mode A vs Mode B</a>
+                        <a class="dl-sideload-link" href="https://repo.wawona.io/" target="_blank" rel="noopener">Jailbreak packages on repo.wawona.io</a>
+                        <a class="dl-sideload-link" href="/docs/user/which-build/">Which Apple build?</a>
                     </div>
                 </div>
             </div>
@@ -1788,7 +1781,7 @@
                 </div>
                 <div class="dl-content">
                     <h3 class="dl-title">Android <span class="dl-version" data-release-version>latest</span></h3>
-                    <p class="dl-description">Same compositor on Android.</p>
+                    <p class="dl-description">Same Wawona experience on Android phones and tablets.</p>
                     <div class="dl-btn-stack">
                         <div class="dl-btn dl-btn-ghost" aria-disabled="true">Google Play soon</div>
                         <a class="dl-sideload-link" data-asset="android-apk"
@@ -1807,26 +1800,27 @@
     <p class="dl-survey-note" id="dl-donated-banner" hidden>Thanks. That keeps Wawona in development. <a href="/donate/#manage">Manage or cancel</a></p>
     </div>
 
-    <div id="linuxPkgModal" class="search-modal js" role="dialog" aria-labelledby="linuxPkgModalTitle" aria-modal="true">
+    <div id="linuxPkgModal" class="search-modal js" hidden role="dialog" aria-labelledby="linuxPkgModalTitle" aria-modal="true" aria-hidden="true">
         <div class="feed-modal-content">
-            <h1 id="linuxPkgModalTitle" class="page-header">Package Manager</h1>
+            <h2 id="linuxPkgModalTitle" class="page-header">Linux installers</h2>
             <p>
-                Distro packages are coming soon: apt, dnf, pacman, and the rest.
-                Until then, use the AppImage. Same compositor, no install.
+                System packages for Ubuntu, Fedora, Arch, and friends are not ready yet.
+                For now, grab the AppImage: one file, no install step.
             </p>
             <p>
-                Reminder: after you download the AppImage, mark it executable before you run it.
+                After you download it, right-click → Properties → allow running as a program
+                (or run <code>chmod +x</code> on the file), then open it.
             </p>
             <button type="button" id="close-linux-pkg-modal" class="feed-close-button">Close</button>
         </div>
     </div>
 
-    <div id="surveySkipModal" class="search-modal js" role="dialog" aria-labelledby="surveySkipModalTitle" aria-modal="true">
+    <div id="surveySkipModal" class="search-modal js" hidden role="dialog" aria-labelledby="surveySkipModalTitle" aria-modal="true" aria-hidden="true">
         <div class="feed-modal-content">
-            <h1 id="surveySkipModalTitle" class="page-header">Unsaved survey</h1>
+            <h2 id="surveySkipModalTitle" class="page-header">Leave survey?</h2>
             <p>
-                You started the survey. Finish it so we get your device, OS version, and use case,
-                or skip anyway to open downloads without sending.
+                You started answering. Finish so we know your device and how you plan to use Wawona,
+                or skip and go straight to downloads.
             </p>
             <div class="dl-skip-actions">
                 <button type="button" class="dl-btn" id="survey-skip-finish">Finish survey</button>
@@ -2693,11 +2687,15 @@
         function openSkipModal() {
             if (!skipModal) return;
             clearError(skipErr);
+            skipModal.hidden = false;
+            skipModal.setAttribute("aria-hidden", "false");
             skipModal.style.display = "block";
         }
 
         function closeSkipModal() {
             if (!skipModal) return;
+            skipModal.hidden = true;
+            skipModal.setAttribute("aria-hidden", "true");
             skipModal.style.display = "none";
             clearError(skipErr);
         }
@@ -3183,9 +3181,7 @@
         function applyIosPkg(pkg) {
             var labels = {
                 ipa: { key: "ios-ipa", text: "Wawona.ipa", aria: "Download Wawona.ipa" },
-                tipa: { key: "ios-tipa", text: "Wawona.tipa", aria: "Download Wawona.tipa (TrollStore)" },
-                rootless: { key: "ios-rootless", text: "Wawona-rootless.deb", aria: "Download Wawona rootless.deb (Sileo)" },
-                rootful: { key: "ios-rootful", text: "Wawona-rootful.deb", aria: "Download Wawona rootful.deb (Sileo)" }
+                tipa: { key: "ios-tipa", text: "Wawona.tipa", aria: "Download Wawona.tipa (TrollStore)" }
             };
             var info = labels[pkg];
             if (!info) return;
@@ -3199,10 +3195,8 @@
             var note = document.querySelector('.dl-detected[data-detected-for="ios"]');
             if (note) {
                 var hints = {
-                    ipa: "Mode A sideload: no JIT, no Desktop, no Swinging Bridge",
-                    tipa: "TrollStore: JIT + IOMFB Desktop. No Swinging Bridge",
-                    rootless: "Sileo rootless: full Mode B + Swinging Bridge",
-                    rootful: "Sileo rootful: full Mode B + Swinging Bridge"
+                    ipa: "Mode A sideload. No Desktop or Swinging Bridge.",
+                    tipa: "TrollStore sideload with Desktop support. Swinging Bridge is not included."
                 };
                 note.textContent = hints[pkg] || "";
                 note.hidden = !hints[pkg];
@@ -3451,10 +3445,14 @@
             if (!modal || !openBtn) return;
 
             function open() {
+                modal.hidden = false;
+                modal.setAttribute("aria-hidden", "false");
                 modal.style.display = "block";
             }
 
             function close() {
+                modal.hidden = true;
+                modal.setAttribute("aria-hidden", "true");
                 modal.style.display = "none";
             }
 
@@ -3464,7 +3462,7 @@
                 if (event.target === modal) close();
             });
             document.addEventListener("keydown", function (event) {
-                if (event.key === "Escape" && modal.style.display === "block") close();
+                if (event.key === "Escape" && !modal.hidden) close();
             });
         })();
 

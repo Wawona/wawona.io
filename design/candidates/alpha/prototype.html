@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alpha — Wawona (Swiss editorial prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @import url("../../../generated/tokens.css");
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1rem;
+      background: var(--button-bg);
+      color: var(--button-fg);
+      border-radius: 6px;
+      z-index: 100;
+    }
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+      outline: 3px solid var(--focus);
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+    .rail {
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .wordmark {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+  .rail nav { display: flex; flex-direction: column; gap: 0.5rem; }
+    .rail a {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      padding: 0.35rem 0;
+      border-radius: 4px;
+    }
+    .rail a:hover { color: var(--link); }
+    .rail a.secondary { color: var(--fg-muted); font-size: 0.875rem; }
+    .main {
+      padding: 3rem 3rem 4rem 2rem;
+      max-width: 56rem;
+    }
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin: 0 0 1rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .logo-monument {
+      background: var(--base0F);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      position: relative;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 24px 48px color-mix(in srgb, var(--base0D) 12%, transparent);
+    }
+    .logo-monument::before,
+    .logo-monument::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      top: 1rem;
+    }
+    .logo-monument::before { left: 1rem; background: var(--base08); }
+    .logo-monument::after { right: 1rem; background: var(--base0C); }
+    .logo-monument img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.12;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      max-width: 14ch;
+    }
+    .lede { color: var(--fg-muted); margin: 0 0 1.75rem; max-width: 36ch; }
+    .deck-rule {
+      height: 3px;
+      width: 4rem;
+      background: var(--base10);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .cta {
+      display: inline-block;
+      background: var(--button-bg);
+      color: var(--button-fg);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--base07) 8%, transparent);
+    }
+    .cta:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    @media (max-width: 768px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+      }
+      .rail nav { flex-direction: row; gap: 1rem; flex-wrap: wrap; }
+      .main { padding: 2rem 1.25rem; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .logo-monument { max-width: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="rail" aria-label="Site">
+      <div class="wordmark">Wawona</div>
+      <nav>
+        <a href="/docs/">Docs</a>
+        <a href="/download/">Download</a>
+        <a href="https://github.com/Wawona/Wawona">GitHub</a>
+        <a class="secondary" href="/blog/">Blog</a>
+      </nav>
+    </aside>
+    <main id="main" class="main">
+      <p class="eyebrow">Wayland compositor</p>
+      <div class="hero-grid">
+        <div class="logo-monument">
+          <img src="../../../static/images/logo/Wawona-iOS-Default-1024x1024@1x.png" width="160" height="160" alt="Wawona: suspension bridge on sky blue with warm and cool orbs" />
+        </div>
+        <div>
+          <h1>Run desktop software on your hardware.</h1>
+          <div class="deck-rule" aria-hidden="true"></div>
+          <p class="lede">Host-agnostic Wayland compositor. ExactUI launches apps. One bridge from foreign hosts to native surfaces.</p>
+          <a class="cta" href="/download/">Download Wawona</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

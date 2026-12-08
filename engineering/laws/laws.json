@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "hard": [
+    {"id": "L01", "name": "brand-canonical-assets", "check": "canonical_logo_hash"},
+    {"id": "L02", "name": "base32-deterministic", "check": "base32_repro"},
+    {"id": "L03", "name": "brand-aot", "check": "no_browser_quantizer"},
+    {"id": "L04", "name": "semantic-tokens", "check": "no_raw_hex_in_components"},
+    {"id": "L05", "name": "usability-over-decoration", "check": "a11y_and_functional"},
+    {"id": "L06", "name": "wcag-aa", "check": "axe_critical_zero"},
+    {"id": "L07", "name": "decorative-rationale", "check": "candidate_brief_complete"},
+    {"id": "L08", "name": "typography-hierarchy", "check": "heading_outline"},
+    {"id": "L09", "name": "spacing-tokens", "check": "spacing_token_usage"},
+    {"id": "L10", "name": "responsive", "check": "viewport_matrix"},
+    {"id": "L11", "name": "content-preservation", "check": "migration_parity"},
+    {"id": "L12", "name": "browser-native-first", "check": "no_canvas_document"},
+    {"id": "L13", "name": "runtime-deps-justified", "check": "deps_adr"},
+    {"id": "L14", "name": "static-without-wasm", "check": "noscript_content"},
+    {"id": "L15", "name": "evidence-required", "check": "evidence_refs"},
+    {"id": "L16", "name": "failures-documented", "check": "reject_log"},
+    {"id": "L17", "name": "no-self-approval", "check": "judge_neq_implementer"},
+    {"id": "L18", "name": "hard-beats-score", "check": "hard_gate_first"},
+    {"id": "L19", "name": "no-unauthorized-deploy", "check": "deploy_flag_off"},
+    {"id": "L20", "name": "resource-budgets", "check": "budget_ok"}
+  ],
+  "rubric": {
+    "originality": 20,
+    "brand": 15,
+    "typography": 10,
+    "composition": 10,
+    "accessibility": 15,
+    "clarity": 10,
+    "responsive": 5,
+    "performance": 5,
+    "seo_migration": 5,
+    "engineering": 5,
+    "target": 95
+  }
+}

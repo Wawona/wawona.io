@@ -1,0 +1,23 @@
+{
+  "name": "Wawona",
+  "short_name": "Wawona",
+  "description": "Pure Rust Wayland compositor for foreign hosts. ExactUI launches apps over wawona-bridge.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#010610",
+  "theme_color": "#010610",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

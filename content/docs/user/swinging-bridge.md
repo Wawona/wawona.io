@@ -1,7 +1,7 @@
 +++
 aliases = ["docs/anowaw", "docs/swinging-bridge", "docs/wawona-swinging-bridge"]
 title = "Wawona Swinging Bridge"
-description = "Cocoa / Android / UIKit apps as Wayland clients over waypipe. Coming soon. Not Desktop or LockScreen."
+description = "Turn host apps into Wayland windows (coming soon)."
 weight = 11
 date = 2026-08-16
 
@@ -21,7 +21,7 @@ The same bridge can attach **locally** to a nested compositor inside Wawona so h
 
 - Not [Desktop / LockScreen replacement](@/docs/user/desktop.md)
 - Not MediaProjection “mirror the device as the desktop”
-- Not a [VM or container](@/docs/user/vms-containers.md)
+- Not a guest VM or container engine inside Wawona
 
 It *helps* Desktop replacement later (e.g. Wawona as Android home app while Android apps still appear as Wayland surfaces inside niri). That home/DE path remains Desktop/LockScreen. Separate product.
 

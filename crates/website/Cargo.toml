@@ -1,0 +1,14 @@
+[package]
+name = "wawona-website"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Static site renderer (Zola replacement)"
+
+[dependencies]
+anyhow.workspace = true
+image.workspace = true
+wawona-content-engine = { path = "../content-engine" }
+serde.workspace = true
+serde_json.workspace = true

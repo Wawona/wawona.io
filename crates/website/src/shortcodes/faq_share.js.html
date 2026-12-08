@@ -1,0 +1,27 @@
+<script>
+(function () {
+  document.querySelectorAll("button.faq-share[data-faq-id]").forEach(function (btn) {
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var id = btn.getAttribute("data-faq-id");
+      if (!id) return;
+      var url = location.origin + location.pathname.replace(/\/?$/, "/") + "#" + id;
+      var label = btn.querySelector(".faq-share-label");
+      function flash(ok) {
+        if (!label) return;
+        var prev = label.textContent;
+        label.textContent = ok ? "Copied" : "Failed";
+        setTimeout(function () { label.textContent = prev; }, 1200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { flash(true); }).catch(function () { flash(false); });
+      } else {
+        flash(false);
+      }
+      var details = document.getElementById(id);
+      if (details && details.tagName === "DETAILS") details.open = true;
+    });
+  });
+})();
+</script>

@@ -1,0 +1,69 @@
+<dialog id="site-search" class="site-search" aria-label="Search">
+  <form method="dialog" class="site-search-form">
+    <label class="site-search-label">Search
+      <input id="site-search-input" type="search" autocomplete="off" placeholder="Pages, docs, posts…" />
+    </label>
+    <button type="submit" class="button" value="close">Close</button>
+  </form>
+  <ul id="site-search-results" class="site-search-results" role="listbox"></ul>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById("site-search");
+  var input = document.getElementById("site-search-input");
+  var results = document.getElementById("site-search-results");
+  var index = null;
+  function openSearch() {
+    if (!dialog) return;
+    dialog.showModal();
+    if (input) { input.value = ""; input.focus(); }
+    if (!index) {
+      fetch("/search_index.json").then(function (r) { return r.json(); }).then(function (data) {
+        index = data;
+        render("");
+      }).catch(function () {
+        results.innerHTML = "<li>Search index unavailable.</li>";
+      });
+    } else {
+      render(input.value || "");
+    }
+  }
+  /* Mirrors crates/site-interact score_doc (WASM optional later). */
+  function scoreDoc(q, row) {
+    if (!q) return 1;
+    var title = (row.title || "").toLowerCase();
+    var desc = (row.description || "").toLowerCase();
+    var url = (row.url || "").toLowerCase();
+    var score = 0;
+    if (title === q) score += 100;
+    if (title.indexOf(q) === 0) score += 40;
+    if (title.indexOf(q) >= 0) score += 25;
+    if (desc.indexOf(q) >= 0) score += 10;
+    if (url.indexOf(q) >= 0) score += 5;
+    return score;
+  }
+  function render(q) {
+    if (!results) return;
+    q = (q || "").trim().toLowerCase();
+    var ranked = (index || []).map(function (row) {
+      return { row: row, score: scoreDoc(q, row) };
+    }).filter(function (x) { return !q || x.score > 0; });
+    ranked.sort(function (a, b) { return b.score - a.score; });
+    var hits = ranked.slice(0, 24);
+    results.innerHTML = hits.map(function (x) {
+      var row = x.row;
+      return '<li><a href="' + row.url + '"><strong>' + row.title + '</strong><span>' + (row.description || row.url) + '</span></a></li>';
+    }).join("") || "<li>No matches.</li>";
+  }
+  document.querySelectorAll("[data-open-search]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) { e.preventDefault(); openSearch(); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+  if (input) input.addEventListener("input", function () { render(input.value); });
+})();
+</script>

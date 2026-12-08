@@ -1,7 +1,7 @@
 +++
 aliases = ["docs/macos"]
 title = "macOS"
-description = "Never App Store feature-gated. Mode A in-window compositor. Classic Desktop Replacement on desktop-host. Planned Wawona Swinging Bridge."
+description = "Using Wawona on Mac."
 weight = 6
 date = 2026-08-25
 
@@ -38,8 +38,8 @@ Install, helper sync, Path B checks, and safety forbids: [Desktop and LockScreen
 
 Separate app bridge for macOS apps on Wayland. Mode A in notarized builds as available. Swinging Bridge Mode B is a privileged path of its own. **Desktop Mode B** (WindowServer replacement) needs SIP **fully disabled**. `csrutil enable --without debug` is refused. See [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md).
 
-## VMs and containers (planned)
+## Guests
 
-Machines will add guest profiles using Apple `Virtualization.framework` and Containerization. See [VMs and containers](@/docs/user/vms-containers.md).
+Use Apple Container, UTM, Colima, or SSH. Wawona shows their windows. It does not ship its own VM or container engine. See [Machines](@/docs/user/machines.md).
 
 See [iland](@/docs/contributor/iland.md).

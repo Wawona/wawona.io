@@ -1,38 +1,26 @@
 +++
-aliases = ["docs/dag"]
-title = "Repo DAG"
-description = "Acyclic L0-L4 flake inputs. Never invert."
-weight = 21
-date = 2026-08-13
+aliases = ["docs/dag", "docs/repo-layout"]
+title = "Repo layout"
+description = "How Wawona and sibling projects fit together."
+weight = 2
+date = 2026-12-07
 
 +++
 
-Canonical: [wwn-repo-dag.md](https://github.com/Wawona/Wawona/blob/development/docs/wwn-repo-dag.md).
+Wawona builds with `cargo xtask` and Exact. Sibling projects provide graphics and optional packages.
 
-{% mermaid() %}
-flowchart BT
-  toolchain["L0 wwn-toolchain"]
-  iland["L1 iLand"]
-  catalog["catalog repo.wawona.io"]
-  peers["L3' waypipe ssh zsh relay"]
-  app["L4 Wawona"]
-  toolchain --> iland --> app
-  toolchain --> catalog --> app
-  toolchain --> peers --> app
-  iland --> app
-{% end %}
+```text
+wwn-toolchain     shared low-level libraries
+iLand             graphics helpers for Apple and Android
+repo.wawona.io    jailbreak packages
+Wawona            compositor + Exact Machines UI
+```
 
-## Wawona flake inputs today
+## Rules of thumb
 
-`wwn-toolchain`, `iLand`, `wwn-zsh`, `wwn-ssh`, `wwn-waypipe`, `Wawona-Swinging-Bridge`, `wwn-uutils-rs`, `wwn-relay`, `Doorman`, `iGetty`, `iomfb-rs`, `iowatchdog-tools`, plus nixpkgs, rust-overlay, crate2nix, microvm, nix-appimage. Weston and niri are not fork repos. They ship as debs from the [repo.wawona.io catalog](https://repo.wawona.io/deb).
+- **Wawona** owns the compositor and Machines product.
+- **iLand** owns present helpers. Do not move that work into the toolchain.
+- **repo.wawona.io** publishes jailbreak packages only.
+- Guests stay external. Do not add an in-app VM, container, or bytecode runtime as Machines product.
 
-L0 never imports L1+. Graphics keys (ANGLE, SwiftShader, MoltenVK, KosmicKrisp) live in L1. cairo/pango/pixman stay L0.
-
-## Not flake-wired
-
-Retired `wwn-apt`, `wwn-runtime` (consolidated into Wawona Relay), DE skeletons, [wwn-mcp](@/docs/contributor/wwn-mcp.md)
-(contributor Cursor RAG. Stdio install), this site. Do not document them as
-product inputs. Optional software = Wawona Relay Wasm packages, not StoreKit
-`apt`.
-
-Never treat [repo.wawona.io](https://github.com/Wawona/repo.wawona.io) (jailbreak Procursus APT) as Wawona docs.
+See [Architecture](@/docs/contributor/architecture.md).

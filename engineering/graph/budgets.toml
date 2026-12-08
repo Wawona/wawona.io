@@ -1,0 +1,8 @@
+version = 1
+max_concurrent_agents = 4
+max_candidate_designs = 3
+max_refinement_iterations = 5
+max_task_retries = 2
+max_wall_clock_hours = 8
+max_build_jobs = 4
+deploy_authorized = true

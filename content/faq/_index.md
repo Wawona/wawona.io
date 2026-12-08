@@ -1,178 +1,189 @@
 +++
 title = "FAQ"
-description = "Frequently asked questions about Wawona: Machines, packages, Mode A and Mode B, Desktop, Swinging Bridge, platforms, and how to get started."
+description = "Answers about host Wayland, ExactUI, wawona-bridge, downloads, platforms, and getting started."
 render = true
 sort_by = "none"
 template = "faq_section.html"
 +++
 
 <style>
+/* High-density FAQ: stacked rows, not spaced cards.
+   Width stays locked open or closed (no shrink-wrap on summary). */
+.faq-content {
+    width: min(100%, 52rem);
+    max-width: 52rem;
+    box-sizing: border-box;
+}
+.faq-content .faq-block {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
 .faq-content details {
-    margin-bottom: 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: var(--r-card);
-    background: var(--bg-1);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color, var(--border, #8f969f));
+    border-bottom-width: 0;
+    border-radius: var(--r-2, 10px);
+    background: var(--bg-1, var(--bg, #f5f9fe));
     overflow: hidden;
-    scroll-margin-top: var(--site-chrome-offset, 100px);
+    scroll-margin-top: var(--site-chrome-offset, 5.5rem);
 }
-
-.faq-content details:hover:not([open]) {
-    border-color: var(--primary-color);
+.faq-content .faq-block:first-of-type details,
+.faq-content h3.faq-category + .faq-block details {
+    border-top-width: 1px;
 }
-
+.faq-content .faq-block:last-of-type details,
+.faq-content .faq-block:has(+ h3) details {
+    border-bottom-width: 1px;
+}
+.faq-content details:hover:not([open]),
 .faq-content details[open] {
-    border-color: var(--primary-color);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: var(--primary-color, var(--link, #306fb1));
+    box-shadow: none;
 }
-
 .faq-content details summary {
-    padding: 1rem 1.25rem;
+    padding: 0.32rem 2.5rem 0.32rem 0.55rem;
     font-weight: 600;
-    font-size: 1.05rem;
-    font-family: var(--header-font);
-    color: var(--text-0);
+    font-size: 0.9rem;
+    font-family: var(--header-font, inherit);
+    color: var(--text-0, var(--fg, #1c252f));
     cursor: pointer;
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.45rem;
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    transition: background-color 0.2s ease;
     background: none;
-    /* Closed: full card radius. Expanded: square bottom against the answer (instant). */
-    border-radius: var(--r-card);
+    line-height: 1.35;
+    border-radius: var(--r-2, 10px);
 }
-
 .faq-content details summary:hover,
 .faq-content details summary:focus-visible {
-    /* Beat theme summary:hover { color: #fff !important; background: primary }. */
-    background-color: var(--bg-2) !important;
-    color: var(--text-0) !important;
+    background-color: var(--bg-2, var(--bg-elevated, #d2d7dd)) !important;
+    color: var(--text-0, var(--fg, #1c252f)) !important;
 }
-
 .faq-content details[open] summary {
-    color: var(--text-0) !important;
-    border-radius: var(--r-card) var(--r-card) 0 0;
+    color: var(--text-0, var(--fg, #1c252f)) !important;
 }
-
 .faq-content details summary::-webkit-details-marker {
     display: none;
 }
-
 .faq-content details summary::before {
     content: "▶";
-    font-size: 0.7rem;
-    color: var(--text-2);
-    transition: transform 0.2s ease;
+    font-size: 0.55rem;
+    color: var(--text-2, var(--fg-muted, #525b64));
+    transition: transform 0.15s ease;
     flex-shrink: 0;
 }
-
 .faq-content details[open] summary::before {
     transform: rotate(90deg);
-    color: var(--primary-color);
+    color: var(--primary-color, var(--link, #306fb1));
 }
-
 .faq-content .faq-share {
-    margin-left: auto;
-    background: var(--bg-2);
-    border: 1px solid var(--border-color);
-    border-radius: var(--r-control);
-    padding: 6px 10px;
-    font-size: 0.75rem;
-    color: var(--text-2);
+    margin-left: 0;
+    background: var(--bg-2, var(--bg-elevated, #d2d7dd));
+    border: 1px solid var(--border-color, var(--border, #8f969f));
+    border-radius: var(--r-2, 10px);
+    padding: 0.2rem 0.4rem;
+    font-size: 0.68rem;
+    color: var(--text-2, var(--fg-muted, #525b64));
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 4px;
-    transition: all 0.2s ease;
+    gap: 0.2rem;
     opacity: 0;
-    position: relative;
     z-index: 2;
     pointer-events: auto;
     flex-shrink: 0;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
-
-.faq-content details summary:hover .faq-share {
+.faq-content .faq-block > .faq-share {
+    top: 0.3rem;
+    right: 0.35rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: var(--r-2, 10px);
+    font-size: 0.68rem;
+}
+.faq-content details summary:hover .faq-share,
+.faq-content .faq-block:hover > .faq-share {
     opacity: 1;
 }
-
 @media (hover: none) {
-    .faq-content .faq-share {
+    .faq-content .faq-share,
+    .faq-content .faq-block > .faq-share {
         opacity: 1;
     }
 }
-
 .faq-content .faq-share:hover {
-    background: var(--bg-1);
-    border-color: var(--primary-color);
-    color: var(--primary-color) !important;
+    background: var(--bg-1, var(--bg, #f5f9fe));
+    border-color: var(--primary-color, var(--link, #306fb1));
+    color: var(--primary-color, var(--link, #306fb1)) !important;
 }
-
 .faq-content .faq-share svg {
-    width: 12px;
-    height: 12px;
+    width: 10px;
+    height: 10px;
 }
-
 .faq-content .faq-share.copied,
 .faq-content .faq-share.copied:hover,
 .faq-content .faq-share.copied:focus-visible {
     color: #4CAF50 !important;
     border-color: #4CAF50;
-    background: var(--bg-1);
+    background: var(--bg-1, var(--bg, #f5f9fe));
 }
-
 .faq-content details .faq-answer {
-    padding: 0 1.25rem 1.25rem 1.25rem;
-    border-top: 1px solid var(--border-color);
-    margin-top: 0;
-    font-size: 0.925rem;
-    line-height: 1.6;
+    padding: 0.35rem 0.65rem 0.5rem;
+    border-top: 1px solid var(--border-color, var(--border, #8f969f));
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
 }
-
+.faq-content details .faq-answer p {
+    margin: 0.28rem 0;
+}
 .faq-content details .faq-answer p:first-child {
-    margin-top: 1rem;
+    margin-top: 0;
 }
-
 .faq-content details .faq-answer table {
     width: 100%;
-    margin: 0.75rem 0;
-    font-size: 0.85rem;
+    margin: 0.45rem 0;
+    font-size: 0.8rem;
 }
-
 .faq-content details .faq-answer table th {
     text-align: left;
-    font-size: 0.85rem;
-    background: var(--bg-2);
+    font-size: 0.8rem;
+    background: var(--bg-2, var(--bg-elevated, #d2d7dd));
 }
-
 .faq-category {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-1);
-    margin-top: 2rem;
-    margin-bottom: 0.5rem;
-    font-family: var(--header-font);
-    letter-spacing: -0.01em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-1, var(--fg-muted, #525b64));
+    margin: 0.55rem 0 0.12rem;
+    font-family: var(--header-font, inherit);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
-
 .faq-category:first-of-type {
-    margin-top: 0.5rem;
+    margin-top: 0.15rem;
 }
-
 .faq-intro {
-    font-size: 1.05rem;
-    color: var(--text-1);
-    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-1, var(--fg-muted, #525b64));
+    margin: 0 0 0.4rem;
 }
 </style>
 
-<p class="faq-intro">Grouped by Who, What, When, Where, Why, and How.</p>
+<p class="faq-intro">Wawona is a pure Rust Wayland compositor for foreign hosts. ExactUI launches apps. Guests attach over <code>wawona-bridge</code>. Questions below are grouped by who, what, when, where, why, and how.</p>
 
 <h3 class="faq-category">Who</h3>
 
@@ -186,7 +197,7 @@ template = "faq_section.html"
 </summary>
 <div class="faq-answer">
 
-[Alex Spaulding](https://aspauldingcode.com). GitHub: [aspauldingcode](https://github.com/aspauldingcode). Settings → About lists the same name.
+[Alex Spaulding](https://aspauldingcode.com) founded the Wawona Organization. You can also find him on GitHub as [aspauldingcode](https://github.com/aspauldingcode), and Settings → About in the app lists the same name.
 
 </div>
 </details>
@@ -203,7 +214,7 @@ template = "faq_section.html"
 </summary>
 <div class="faq-answer">
 
-A Machine is a saved session in the Machines window. Kinds: `native`, `ssh_waypipe`, `ssh_terminal`, `virtual_machine`, `container`. Start launches it. Focus shows the compositor again. See [Machines](/docs/machines/).
+A Machine is a saved link to a Linux guest or remote. Start opens the bridge, Stop ends the session, and Focus brings the windows back. Guests stay outside Wawona (Apple Container, UTM, Colima, SSH). See [Machines](/docs/machines/).
 
 </div>
 </details>
@@ -217,7 +228,7 @@ A Machine is a saved session in the Machines window. Kinds: `native`, `ssh_waypi
 </summary>
 <div class="faq-answer">
 
-**Coming soon** (formerly anowaW). **Wawona Swinging Bridge** turns macOS and Android apps into Wayland clients and can forward them with waypipe-rs onto a Linux compositor (resize, placement, HID). Future: UIKit iOS apps. **Not** Desktop or LockScreen. Mode A (store/Play, stream-like) and Mode B (privileged) are planned; **iOS is Mode B only** (not in the App Store IPA). See [Wawona Swinging Bridge](/docs/swinging-bridge/).
+Wawona Swinging Bridge is coming soon. It will turn apps on your Mac or Android device into windows that Wawona can show, and it can send those windows to a Linux desktop when you want that. It is not a desktop or lock-screen replacement. Store-friendly and privileged versions are both planned; on iPhone and iPad it will only ship outside the App Store. See [Wawona Swinging Bridge](/docs/swinging-bridge/).
 
 </div>
 </details>
@@ -231,10 +242,10 @@ A Machine is a saved session in the Machines window. Kinds: `native`, `ssh_waypi
 </summary>
 <div class="faq-answer">
 
-Wawona's iOS and iPadOS products start at **13.0**. iOS 11 and 12 are not
-supported. All artifacts compile with the latest iPhoneOS SDK. The App Store
-IPA and the Sileo `.deb` use Mach-O floor **13.0**. The TrollStore `.tipa`
-uses floor **14.0**.
+Wawona's iPhone and iPad products start at iOS **13.0**, so iOS 11 and 12 are
+not supported. Every artifact compiles with the latest iPhoneOS SDK. The App
+Store IPA and the Sileo `.deb` keep a Mach-O floor of **13.0**, while the
+TrollStore `.tipa` uses floor **14.0**.
 
 | iOS version | Mode A normal IPA | TrollStore `.tipa` | Sileo jailbroken `.deb` |
 |---:|---|---|---|
@@ -260,9 +271,9 @@ channel matrix.
 </summary>
 <div class="faq-answer">
 
-The full Apple family plus Android and Linux. Four states: available, planned, blocked, forbidden. Never "unsupported".
+Wawona targets Mac, iPhone, iPad, Apple TV, Apple Watch, Vision Pro, Android, and Linux. Each feature is marked available, planned, blocked by the OS, or forbidden by product policy, rather than a vague "unsupported."
 
-macOS **Classic Desktop Replacement** exists on the desktop-host build (SIP fully disabled; Enable then Replace now). LockScreen greeter and Android Home/LockScreen are still coming soon. iOS/iPadOS Desktop/LockScreen will be a jailbreak tweak from [repo.wawona.io](https://repo.wawona.io) (website docs only. Not in the App Store app). [Wawona Swinging Bridge](/docs/swinging-bridge/) is a separate planned app bridge. [VMs and containers](/docs/vms/) are planned on macOS, iOS, iPadOS, visionOS, Android, and Linux. Forbidden on tvOS and watchOS. The [on-device shell](/docs/shell/) is bundled zsh, not a VM. watchOS present is SpriteKit; watchOS GL/VK is blocked (no public Metal). tvOS GPU is available: OpenGL ES via ANGLE and Vulkan via MoltenVK, both to Metal. See [Platforms](/docs/platforms/), [Graphics](/docs/graphics/), and [Desktop and LockScreen](/docs/desktop/).
+Wawona's job is host Wayland plus ExactUI. Guests are external (Apple Container, UTM, Colima, or SSH) over [`wawona-bridge`](/docs/user/machines/). Classic Desktop Replacement on the special Mac desktop-host build when SIP is fully off remains a separate Mode B path. Lock-screen / Home replacement work stays planned. Jailbroken iOS packages live on [repo.wawona.io](https://repo.wawona.io/). TrollStore `.tipa` sideload is on [Download](/download/). See [Platforms](/docs/user/platforms/), [Graphics](/docs/user/graphics/), and [Desktop and LockScreen](/docs/user/desktop/).
 
 </div>
 </details>
@@ -276,7 +287,7 @@ macOS **Classic Desktop Replacement** exists on the desktop-host build (SIP full
 </summary>
 <div class="faq-answer">
 
-Userspace DRM/KMS/GBM ([iLand](https://github.com/Wawona/iLand)). Compositors and clients see connector, CRTC, plane, GBM. Present is Metal or AHardwareBuffer. Wawona never opens `/dev/dri`. **Mode A** draws inside a Wawona window (Aqua stays). **Classic Desktop Replacement** (Mode B `libwayland-mac.dylib` + `iGetty`) unloads WindowServer and presents fullscreen Metal, so Aqua is not in that session. Not [Wawona Swinging Bridge](/docs/swinging-bridge/). See [iland](/docs/iland/).
+iland is Wawona's userspace display stack ([iLand](https://github.com/Wawona/iLand)). It lets desktop environments and apps talk as if a normal Linux display device were present, while Wawona draws into a Metal or Android surface and never opens a real `/dev/dri` node. In the normal store-safe path, that picture appears inside a Wawona window. Classic Desktop Replacement is a separate Mac path that can take over the whole screen. It is not [Wawona Swinging Bridge](/docs/swinging-bridge/). See [iland](/docs/iland/).
 
 </div>
 </details>
@@ -290,7 +301,7 @@ Userspace DRM/KMS/GBM ([iLand](https://github.com/Wawona/iLand)). Compositors an
 </summary>
 <div class="faq-answer">
 
-Weston and Niri. Both are mandatory native bundles on every product target. Display backend is a setting (`auto` / `wayland` / `drm`), not a hardcoded nested-only path.
+Wawona can run Weston and Niri as real desktop environments you start from Machines. You can choose how they attach to the display, instead of being stuck on a single nested-only path.
 
 </div>
 </details>
@@ -304,7 +315,7 @@ Weston and Niri. Both are mandatory native bundles on every product target. Disp
 </summary>
 <div class="faq-answer">
 
-See the generated matrix: [Protocol Support](/docs/protocols/). The live registry count changes with `ProtocolProfile` (store-safe vs desktop-host). Plasma globals are advertised on desktop-host. Status (Functional / Partial / Stub) is a catalog field, not inferred by CI.
+The live matrix is on [Protocol Support](/docs/protocols/). The set of advertised protocols depends on whether you are on a store-safe build or the desktop-host build, and each protocol's status (Functional, Partial, or Stub) is reviewed by hand rather than guessed by CI.
 
 </div>
 </details>
@@ -321,13 +332,13 @@ See the generated matrix: [Protocol Support](/docs/protocols/). The live registr
 </summary>
 <div class="faq-answer">
 
-macOS Classic Take Over is implemented on `wawona-macos-desktop-host`. LockScreen greeter and Android Home/LockScreen have no public date. iOS and iPadOS stay on [repo.wawona.io](https://repo.wawona.io) (website docs only), not the App Store app. See [Desktop and LockScreen](/docs/desktop/). How the engage path works is under How.
+Classic Take Over already works on the special Mac desktop-host build. There is no public date yet for the Mac lock-screen greeter or for Android Home and LockScreen replacement. On iPhone and iPad, those features will ship only through [repo.wawona.io](https://repo.wawona.io), not inside the App Store app. See [Desktop and LockScreen](/docs/desktop/), and see the How section below for the engage steps.
 
 </div>
 </details>
 <details id="vms-containers">
 <summary>
-    When will VMs and containers ship?
+    Does Wawona run VMs or containers itself?
     <button type="button" class="faq-share" data-faq-id="vms-containers" title="Copy link to this question" aria-label="Copy link to this question">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
         <span class="faq-share-label">Link</span>
@@ -335,7 +346,7 @@ macOS Classic Take Over is implemented on `wawona-macos-desktop-host`. LockScree
 </summary>
 <div class="faq-answer">
 
-**Coming soon.** Machines will gain `virtual_machine` and `container` profiles on macOS, iOS, iPadOS, Android, and Linux. Engine is Wawona Relay. Store builds stay jitless. Mode B builds may add Relay's Mode B runtime. macOS product VMs use Virtualization.framework. Forbidden on tvOS, watchOS, and visionOS. Not UTM. See [Mode A/B](/docs/mode-a-b/) and [VMs and containers](/docs/vms/).
+No. Wawona shows Linux windows from guests you already run (Apple Container, UTM, Colima, or a remote host). It does not ship its own VM, container, or package runtime. See [Machines](/docs/machines/).
 
 </div>
 </details>
@@ -349,7 +360,7 @@ macOS Classic Take Over is implemented on `wawona-macos-desktop-host`. LockScree
 </summary>
 <div class="faq-answer">
 
-GitHub assets on each `v*` tag (CalVer `YY.M.D`, for example `v26.8.12`). TestFlight and Play internal on every green push to `master` (Ship: beta). Play Closed Alpha is the interim external channel; Open testing opt-in lands after production access. Older 0.x marketing versions are retired. Find beta links on the [Wawona Discord](https://discord.gg/wHVSV52uw5). Binaries themselves are under Where.
+GitHub Release assets publish on each `v*` tag using calendar versioning, such as `v26.8.12`. TestFlight and Play internal builds ship on every green push to `master`. Play Closed Alpha is the interim external channel until Open testing is available. Older 0.x marketing versions are retired. You can find beta invite links on the [Wawona Discord](https://discord.gg/wHVSV52uw5), and the download links themselves are under Where below.
 
 </div>
 </details>
@@ -366,7 +377,7 @@ GitHub assets on each `v*` tag (CalVer `YY.M.D`, for example `v26.8.12`). TestFl
 </summary>
 <div class="faq-answer">
 
-[Download](/download/) for GitHub assets on `v*` tags. Ship: beta (stores) on `master` is TestFlight and Play internal. Discord also carries Closed Alpha / Open testing links when those tracks are live. You do not need Nix to run a downloaded binary. macOS is not an App Store feature target. Filename scheme for developers: [Prebuilt binary naming](/docs/prebuilt-naming/).
+Start at [Download](/download/) for GitHub assets on each release tag. Store betas for TestFlight and Play come from green `master` builds, and Discord carries Closed Alpha or Open testing links when those tracks are live. Mac is not limited by Mac App Store feature rules. Developers can read the filename scheme in [Prebuilt binary naming](/docs/prebuilt-naming/).
 
 </div>
 </details>
@@ -380,7 +391,7 @@ GitHub assets on each `v*` tag (CalVer `YY.M.D`, for example `v26.8.12`). TestFl
 </summary>
 <div class="faq-answer">
 
-On every product target. Bundled zsh plus Weston terminal. iPhone included. watchOS gets a constrained zsh. That is the **on-device shell**, not a VM or container. See [On-device shell](/docs/shell/) and [VMs and containers](/docs/vms/).
+A bundled on-device shell is **not** the Machines north star. Machines launch external guests over `wawona-bridge`. See [Shell](/docs/user/shell/) and [Machines](/docs/user/machines/).
 
 </div>
 </details>
@@ -394,7 +405,7 @@ On every product target. Bundled zsh plus Weston terminal. iPhone included. watc
 </summary>
 <div class="faq-answer">
 
-[repo.wawona.io/search](https://repo.wawona.io/search/) lists **Sileo / jailbreak** packages only: Mode B Wawona, tweaks, and native Wayland clients for jailbroken iOS. Not wasm. Not Termux. How to install: [Packages](/docs/packages/).
+[repo.wawona.io/search](https://repo.wawona.io/search/) lists packages for jailbroken iOS, including Mode B Wawona, tweaks, and native Wayland clients. Add the source in your jailbreak package manager. Installation steps are in [Packages](/docs/packages/).
 
 </div>
 </details>
@@ -408,7 +419,7 @@ On every product target. Bundled zsh plus Weston terminal. iPhone included. watc
 </summary>
 <div class="faq-answer">
 
-[Donate](/donate/) on this site. GitHub Sponsors (one-time or monthly) and [Ko-fi](https://ko-fi.com/aspauldingcode). The Sponsor button on [github.com/Wawona](https://github.com/Wawona) uses the same links.
+You can donate from [Donate](/donate/) on this site through GitHub Sponsors (one-time or monthly) or [Ko-fi](https://ko-fi.com/aspauldingcode). The Sponsor button on [github.com/Wawona](https://github.com/Wawona) uses the same links.
 
 </div>
 </details>
@@ -422,7 +433,7 @@ On every product target. Bundled zsh plus Weston terminal. iPhone included. watc
 </summary>
 <div class="faq-answer">
 
-Apple Silicon Darwin hosts, plus Linux for Linux artifacts. The flake dropped `x86_64-darwin` (nixpkgs 26.11 throws). See [Compilation](/docs/compilation/).
+Build from source on Apple Silicon Macs, and build Linux artifacts on Linux hosts. Intel Mac (`x86_64-darwin`) builds are no longer supported. See [Compilation](/docs/compilation/).
 
 </div>
 </details>
@@ -439,7 +450,7 @@ Apple Silicon Darwin hosts, plus Linux for Linux artifacts. The flake dropped `x
 </summary>
 <div class="faq-answer">
 
-Run any desktop software, on any platform, natively. Wawona is a native Wayland compositor (macOS, Android, Linux, and the iOS family), not a video stream of a remote desktop. Nested Weston and Niri ship on every target. Userspace DRM/KMS/GBM is [iland](/docs/iland/). Apple mobile stays App Store / Play shaped (Mode A). See [Getting Started](/docs/getting-started/) and [Architecture](/docs/architecture/).
+Wawona's goal is to run familiar desktop software on the devices you already have, as native windows rather than a video stream of another computer. It works on Mac, Linux, Android, iPhone, and iPad, and it can host full desktop sessions such as Weston or Niri. The display path uses [iland](/docs/iland/) in userspace, and the App Store and Play builds stay within store rules. See [Getting Started](/docs/getting-started/) and [Architecture](/docs/architecture/).
 
 </div>
 </details>
@@ -453,7 +464,7 @@ Run any desktop software, on any platform, natively. Wawona is a native Wayland 
 </summary>
 <div class="faq-answer">
 
-macOS is a first-class native target, not a Mac App Store sandbox. Mode A presents in a normal window with SIP on. Optional Desktop Replacement (Mode B) is a separate desktop-host build. Do not wait for a Mac store listing. Apple mobile stays store-strict; that strictness does not apply to macOS. See [Getting Started](/docs/getting-started/) and [Desktop and LockScreen](/docs/desktop/).
+Mac is a first-class target, and the Mac app is not limited by Mac App Store rules. The normal build draws inside a regular window with SIP left on. Optional Desktop Replacement ships only in a separate desktop-host build. Phone and tablet builds stay store-strict, but that strictness does not carry over to Mac. See [Getting Started](/docs/getting-started/) and [Desktop and LockScreen](/docs/desktop/).
 
 </div>
 </details>
@@ -467,13 +478,13 @@ macOS is a first-class native target, not a Mac App Store sandbox. Mode A presen
 </summary>
 <div class="faq-answer">
 
-Alex Spaulding maintains Wawona as open source (MIT). Donations keep development going: GitHub Sponsors or Ko-fi via [Donate](/donate/). Optional. The app and source stay available either way.
+Alex Spaulding maintains Wawona as open source under the MIT license. Donations through GitHub Sponsors or Ko-fi on [Donate](/donate/) help keep development moving. Giving is optional, and the app and source stay available either way.
 
 </div>
 </details>
 <details id="why-nix">
 <summary>
-    Why Nix?
+    How do I build from source?
     <button type="button" class="faq-share" data-faq-id="why-nix" title="Copy link to this question" aria-label="Copy link to this question">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
         <span class="faq-share-label">Link</span>
@@ -481,7 +492,7 @@ Alex Spaulding maintains Wawona as open source (MIT). Donations keep development
 </summary>
 <div class="faq-answer">
 
-Users do not need Nix to run a downloaded binary. Nix is how we cross-compile hermetically. Libraries live in flake inputs (`wwn-toolchain`, `iLand`, …), not as 27 C libraries in this repo. Determinate Nix plus FlakeHub is the documented path. Local source builds and `nix run .#wawona-*` need it.
+Use `cargo xtask` and Exact. See [Compilation](/docs/contributor/compilation/).
 
 </div>
 </details>
@@ -498,13 +509,13 @@ Users do not need Nix to run a downloaded binary. Nix is how we cross-compile he
 </summary>
 <div class="faq-answer">
 
-On macOS desktop-host: Settings → Desktop → **Enable Desktop Replacement** (Path B; Restart; no screen takeover), then **Replace now**. SIP must be fully disabled (`csrutil disable` in Recovery). Classic unloads WindowServer. iland userspace DRM/KMS/GBM presents fullscreen Metal (`libwayland-mac.dylib`, `iGetty` VTs). Aqua is not drawn. Still never `/dev/dri`. Logout or Ctrl+Option+Backspace returns Aqua. Restage with `nix run .#install`. LockScreen greeter and Android Default Home + LockScreen APIs are still planned. iOS and iPadOS: jailbreak tweak from [repo.wawona.io](https://repo.wawona.io) only (not in the App Store app). Not Linux. Not the same as [Wawona Swinging Bridge](/docs/swinging-bridge/). See [Desktop and LockScreen](/docs/desktop/) and [iland](/docs/iland/).
+On the Mac desktop-host build, open Settings → Desktop, turn on **Enable Desktop Replacement**, restart if asked, then choose **Replace now**. SIP must be fully disabled with `csrutil disable` in Recovery first. Classic Take Over unloads WindowServer and presents a fullscreen Metal session through iland, without drawing Aqua and without opening a real `/dev/dri` device. Logout or Ctrl+Option+Backspace returns you to normal macOS. The lock-screen greeter and Android Home or LockScreen replacement are still planned. On iPhone and iPad this path ships only as a jailbreak tweak from [repo.wawona.io](https://repo.wawona.io), never inside the App Store app. It is not available on Linux, and it is not the same product as [Wawona Swinging Bridge](/docs/swinging-bridge/). See [Desktop and LockScreen](/docs/desktop/) and [iland](/docs/iland/).
 
 </div>
 </details>
 <details id="fedora-waypipe">
 <summary>
-    How do I connect Wawona to a Fedora VM with SSH and waypipe?
+    How do I connect Wawona to a Fedora guest?
     <button type="button" class="faq-share" data-faq-id="fedora-waypipe" title="Copy link to this question" aria-label="Copy link to this question">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
         <span class="faq-share-label">Link</span>
@@ -512,15 +523,13 @@ On macOS desktop-host: Settings → Desktop → **Enable Desktop Replacement** (
 </summary>
 <div class="faq-answer">
 
-Use a **SSH + Waypipe** machine. The in-app VM kind is still planned; a Fedora guest you already run (UTM, VirtualBox, virt-manager) is this path. The guest must run **waypipe-rs v0.11.0**, not an older C `waypipe`.
+Run Fedora in an external runtime you already use (Apple Container, UTM, Colima, virt-manager, or a remote host). Product transport is **`wawona-bridge`**, not waypipe-rs. Install the Wawona guest agent for that OS so Wayland clients can attach.
 
-**On Fedora:** enable `sshd`. Install waypipe-rs 0.11.0 (`waypipe --version`). Cargo: `cargo install --git https://gitlab.freedesktop.org/mstoeckl/waypipe.git --tag v0.11.0 --locked`. Put it on `PATH` for the SSH user.
+If the guest is bridged, use `hostname -I` (or `ip -4 addr`) as **Host** with port **22**. If the hypervisor uses NAT, forward a host port such as `2222` to guest 22, then set Host to `127.0.0.1` and Port to `2222`.
 
-**IP and port:** if the guest is bridged, `hostname -I` (or `ip -4 addr`) is **Host**, port **22**. If the hypervisor NATs, forward a host port (for example `2222`) to guest 22, then Host `127.0.0.1` and Port `2222`.
+In Wawona, open Machines → **Add** (or **Edit**), create a remote profile, and fill **Host**, **User**, **Port**, auth, and the remote Wayland command (for example `weston-simple-shm`). Save, then Start. Machine Settings is for display, graphics, and input overrides, not the SSH address. If the surface never appears, enable **Disable GPU** on that machine.
 
-**In Wawona:** Machines → **Add** (or **Edit**). Type **SSH + Waypipe**. Fill **Host**, **User**, **Port**, auth, and **Remote Command** (a Wayland client on Fedora, for example `weston-simple-shm`). **Save**, then **Start**. **Machine Settings** is for display/graphics/input overrides, not the SSH address. If the surface never appears, enable **Disable GPU** on that machine.
-
-Full walkthrough: [Waypipe](/docs/waypipe/#tutorial-fedora-vm).
+See [Machines](/docs/user/machines/) and the [waypipe note](/docs/user/waypipe/) (not required).
 
 </div>
 </details>
@@ -534,7 +543,7 @@ Full walkthrough: [Waypipe](/docs/waypipe/#tutorial-fedora-vm).
 </summary>
 <div class="faq-answer">
 
-On Apple, Android, and Linux: Settings → About → Report a Bug on GitHub. That copies recent Wawona logs and opens the GitHub bug form with this platform, version, and host OS filled. **TestFlight:** crashes go to App Store Connect; for hangs, send Beta Feedback from the TestFlight app *and* use Report a Bug on GitHub (install channel TestFlight (Beta)). Sideloaded IPAs have no TestFlight crash mail. Those copied logs are the report. Full steps: [Report a bug](/docs/reporting-bugs/). Discord: [Wawona Discord](https://discord.gg/wHVSV52uw5).
+On Apple, Android, and Linux, open Settings → About → Report a Bug on GitHub. That copies recent Wawona logs and opens a GitHub bug form with your platform, version, and host OS already filled in. If you installed from TestFlight, crashes still go to App Store Connect; for hangs, send Beta Feedback from the TestFlight app and also file Report a Bug on GitHub with the TestFlight (Beta) install channel. Sideloaded IPAs do not get TestFlight crash mail, so the copied logs are the report. Full steps are in [Report a bug](/docs/reporting-bugs/), and you can also ask in the [Wawona Discord](https://discord.gg/wHVSV52uw5).
 
 </div>
 </details>
@@ -548,7 +557,7 @@ On Apple, Android, and Linux: Settings → About → Report a Bug on GitHub. Tha
 </summary>
 <div class="faq-answer">
 
-Three delivery paths: native port, container, or VM/remote over waypipe. A native port must match the Linux client streamed over waypipe (same protocols, same windowing path). Recipes live in `wwn-*` repos, not `Wawona/dependencies/libs/`. X11 is remote or nested XWayland only. No local X server. See [Porting](/docs/porting/).
+Guests run real Linux Wayland apps and attach over the Wawona bridge. Optional jailbreak software ships from [repo.wawona.io](https://repo.wawona.io/). See [Architecture](/docs/contributor/architecture/).
 
 </div>
 </details>
@@ -562,7 +571,7 @@ Three delivery paths: native port, container, or VM/remote over waypipe. A nativ
 </summary>
 <div class="faq-answer">
 
-Start from the live registry and `PROTOCOL_CATALOG` in `src/core/wayland/catalog.rs`. CI fails if an advertised global has no catalog row. Status stays human-reviewed. Spec links go to [wayland.app](https://wayland.app/). Regenerate with `scripts/gen-protocol-status.sh`.
+Start from the live registry and the `PROTOCOL_CATALOG` in `src/core/wayland/catalog.rs`. CI fails if an advertised global has no catalog row, while status values stay human-reviewed. Spec links point at [wayland.app](https://wayland.app/), and you can regenerate the published matrix with `scripts/gen-protocol-status.sh`.
 
 </div>
 </details>
@@ -576,22 +585,13 @@ Start from the live registry and `PROTOCOL_CATALOG` in `src/core/wayland/catalog
 </summary>
 <div class="faq-answer">
 
-Apple Silicon host. Determinate Nix. From the Wawona repo:
-
-```bash
-nix run .#wawona-macos
-nix run .#wawona-ios
-nix run .#wawona-android
-nix run .#wawona-linux
-```
-
-Other attributes: `wawona-macos-desktop-host`, `wawona-watchos-app-sim`, `wawona-tvos-sim`, `wawona-visionos-sim`. Prove the failing cell with `nix build` before pushing `development`. See [Getting Started](/docs/getting-started/), [Compilation](/docs/compilation/), and [Nix](/docs/nix-build-system/).
+Use an Apple Silicon Mac for Apple targets, then build with `cargo xtask` as documented in [Compilation](/docs/contributor/compilation/) and [Getting Started](/docs/user/getting-started/). Prove the failing target locally before you push `development`.
 
 </div>
 </details>
 <details id="nix-build-time">
 <summary>
-    How long does a local Nix build take?
+    How long does a local tip build take?
     <button type="button" class="faq-share" data-faq-id="nix-build-time" title="Copy link to this question" aria-label="Copy link to this question">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
         <span class="faq-share-label">Link</span>
@@ -599,7 +599,7 @@ Other attributes: `wawona-macos-desktop-host`, `wawona-watchos-app-sim`, `wawona
 </summary>
 <div class="faq-answer">
 
-Cold builds compile C/C++ substrate in `wwn-toolchain` and graphics in `iLand`, plus the Rust compositor, Weston, and Niri. Package and crate counts in older posts are stale. After `determinate-nixd login`, the org FlakeHub cache hits many store paths. See [Nix](/docs/nix-build-system/).
+A cold tip still has to fetch dependency slices and compile the Rust compositor plus Exact hosts, so the first run can take a while. Later builds reuse `.deps` slices via `cargo xtask deps get`. See [Compilation](/docs/contributor/compilation/).
 
 </div>
 </details>
@@ -613,7 +613,7 @@ Cold builds compile C/C++ substrate in `wwn-toolchain` and graphics in `iLand`, 
 </summary>
 <div class="faq-answer">
 
-Plan tens of gigabytes for a full Apple-family plus Android tree (Xcode SDKs dominate). Linux-only is smaller. ANGLE and SwiftShader are owned by `iLand` (L1), not the compositor repo. tvOS, watchOS, visionOS, and Linux are first-class targets alongside macOS, iOS, and Android.
+Plan on tens of gigabytes for a full Apple-family plus Android tree, because Xcode SDKs dominate disk use. A Linux-only tree is smaller. Graphics libraries such as ANGLE and SwiftShader live in the iLand stack rather than in the compositor repo. Apple TV, Apple Watch, Vision Pro, and Linux are first-class targets alongside Mac, iPhone, and Android.
 
 </div>
 </details>
@@ -627,7 +627,7 @@ Plan tens of gigabytes for a full Apple-family plus Android tree (Xcode SDKs dom
 </summary>
 <div class="faq-answer">
 
-Set `TEAM_ID` in `.envrc`. Schemes exist for iOS, iPadOS, tvOS, watchOS, and visionOS, not iOS-only. See [Compilation](/docs/compilation/).
+Set your Apple `TEAM_ID` in `.envrc`, then sign with the schemes for iPhone, iPad, Apple TV, Apple Watch, and Vision Pro. Signing is not limited to iPhone alone. See [Compilation](/docs/compilation/).
 
 </div>
 </details>

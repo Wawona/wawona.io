@@ -69,9 +69,9 @@ Developer reference: `/docs/prebuilt-naming/`. Do not hardcode unversioned
 ## Product boundaries
 
 Keep these distinct in docs and templates: **Wawona Swinging Bridge** (formerly
-anowaW), **Desktop / LockScreen**, **VMs / containers**, and **Wawona Runtime**
-Wasm packages. Runtime package management is always App Store / Play compliant
-(no Mode B Runtime). Store/TestFlight copy must never pitch jailbreak.
+anowaW), **Desktop / LockScreen**, and **Machines** (external guests over the
+bridge). Do not document an in-app VM, container, Relay, or product Wasm
+runtime. Store/TestFlight copy must never pitch jailbreak.
 
 See `.cursor/rules/wawona-product-map.mdc` and `.cursor/rules/wawona-io-product-map.mdc`.
 Public URL updates need a push to **`master`** (not only `development`).

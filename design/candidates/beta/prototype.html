@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beta — Wawona (Yosemite modernism prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    @import url("../../../generated/tokens.css");
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      z-index: 100;
+      padding: 0.75rem 1rem;
+      background: var(--button-bg);
+      color: var(--button-fg);
+      border-radius: 999px;
+    }
+    .skip:focus { left: 1rem; top: 1rem; outline: 3px solid var(--focus); }
+    .sky-hero {
+      position: relative;
+      min-height: 92vh;
+      background: linear-gradient(
+        180deg,
+        var(--base00) 0%,
+        color-mix(in srgb, var(--base0D) 18%, var(--base00)) 55%,
+        var(--base0F) 100%
+      );
+      overflow: hidden;
+    }
+    .orb-warm, .orb-cool {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .orb-warm {
+      width: 200px;
+      height: 200px;
+      background: var(--base08);
+      left: 8%;
+      top: 22%;
+    }
+    .orb-cool {
+      width: 220px;
+      height: 220px;
+      background: var(--base0C);
+      right: 10%;
+      top: 18%;
+    }
+    .nav-glass {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      margin: 1rem clamp(1rem, 4vw, 3rem) 0;
+      background: color-mix(in srgb, var(--nav-bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      border-radius: 16px;
+    }
+    .nav-glass a {
+      color: var(--fg);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .nav-glass a:hover { color: var(--link); }
+    .brand {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+    .horizon {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: var(--bg);
+      border-radius: 48% 48% 0 0 / 24px 24px 0 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 4rem 1.5rem 8rem;
+      max-width: 40rem;
+      margin: 0 auto;
+    }
+    .logo-wrap {
+      margin: 0 auto 2rem;
+      width: min(200px, 42vw);
+      padding: 1rem;
+      background: linear-gradient(180deg, var(--base0F) 0%, transparent 100%);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px color-mix(in srgb, var(--base0D) 15%, transparent);
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      display: block;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 1rem;
+    }
+    .sub {
+      color: var(--fg-muted);
+      font-size: 1.125rem;
+      margin: 0 0 2rem;
+    }
+    .cta-pill {
+      display: inline-block;
+      background: var(--button-bg);
+      color: var(--button-fg);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.875rem 2rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--base0D) 25%, transparent);
+    }
+    .cta-pill:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .stone-line {
+      width: 3rem;
+      height: 4px;
+      background: var(--base10);
+      border-radius: 4px;
+      margin: 2rem auto 0;
+    }
+    @media (max-width: 600px) {
+      .nav-glass nav a:not(:last-child) { display: none; }
+      .orb-warm, .orb-cool { opacity: 0.22; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sky-hero">
+    <div class="orb-warm" aria-hidden="true"></div>
+    <div class="orb-cool" aria-hidden="true"></div>
+    <div class="nav-glass">
+      <span class="brand">Wawona</span>
+      <nav aria-label="Primary">
+        <a href="/docs/">Docs</a>
+        <a href="/download/">Download</a>
+        <a href="/docs/contributor/">Learn</a>
+      </nav>
+    </div>
+    <div id="main" class="hero-inner">
+      <div class="logo-wrap">
+        <img src="../../../static/images/logo/Wawona-iOS-Default-1024x1024@1x.png" width="200" height="200" alt="Wawona app icon: bridge, sky, warm and cool orbs" />
+      </div>
+      <h1>Wayland on the host you already trust.</h1>
+      <p class="sub">Environmental calm, engineering precision. Launch Wayland apps from ExactUI across Apple, Android, and Linux.</p>
+      <a class="cta-pill" href="/download/">Download</a>
+      <div class="stone-line" aria-hidden="true"></div>
+    </div>
+    <div class="horizon" aria-hidden="true"></div>
+  </header>
+</body>
+</html>

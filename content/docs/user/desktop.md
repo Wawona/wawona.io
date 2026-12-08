@@ -1,7 +1,7 @@
 +++
 aliases = ["docs/desktop"]
 title = "Desktop and LockScreen"
-description = "macOS Classic Take Over is implemented. iOS: TrollStore IOMFB in-app and Sileo tweaks. Android Home still planned. Not Wawona Swinging Bridge."
+description = "Desktop and lock screen replacement (where available)."
 weight = 10
 date = 2026-08-25
 
@@ -91,15 +91,15 @@ While Aqua is up, honour Display Backend: `auto` is nested Wayland. Leaked `WWN_
 
 Classic Take Over runs `/Library/Application Support/Wawona/run-modeb.sh` and the copied `libwayland-mac.dylib`, not the app bundle alone. Wawona keeps these in sync automatically:
 
-- **`nix run .#install`** copies the app, LaunchAgents, **and** the Mode B helper + dylib + sudoers for this build (administrator once). No extra flags.
+- **`cargo xtask install`** copies the app, LaunchAgents, and the Mode B helper + dylib + sudoers for this build (administrator once).
 - **Opening Wawona** (desktop-host) syncs the helper when it is missing or points at an older build.
 - **Settings → Desktop → Enable** also syncs before arming Path B.
 
-After you change the helper, the Mode B dylib (`iLand`), or `igettyd` (`iGetty`), run `nix run .#install` or open the new build once. Install does **not** Take Over, unload WindowServer, or touch `watchdogd` beyond re-enabling a job that a prior session left disabled.
+After you change the helper, the Mode B dylib (`iLand`), or `igettyd` (`iGetty`), run `cargo xtask install` or open the new build once. Install does **not** Take Over, unload WindowServer, or touch `watchdogd` beyond re-enabling a job that a prior session left disabled.
 
-If the helper still points at a previous `/nix/store/…-wawona-macos` path, Classic Take Over uses the old `igettyd` and old dylib. Wawona fails closed in that case: sync the helper, do not Take Over with a mixed store.
+If the helper still points at an older install path, Classic Take Over can use stale pieces. Sync the helper first. Do not Take Over with a mixed install.
 
-Contributor compile notes: [Compilation](@/docs/contributor/compilation.md#install-and-updates-desktop-host).
+Contributor compile notes: [Compilation](@/docs/contributor/compilation.md).
 
 ### Safety (macOS 26)
 

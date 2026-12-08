@@ -1,7 +1,7 @@
 +++
 aliases = ["docs/settings"]
 title = "Settings"
-description = "Global prefs and per-machine overrides. Text Assist stays."
+description = "App-wide settings and per-machine overrides."
 weight = 4
 date = 2026-08-13
 
@@ -54,9 +54,8 @@ watchOS has no public Metal. GPU settings do not apply there. tvOS uses ANGLE an
 
 ## Machines
 
-Shake, swipe-back, tvOS long-press Menu, session thumbnails, and
-VM/container prefs share **Settings → Machines**. One section. Not the
-Machines window.
+Shake, swipe-back, tvOS long-press Menu, and session thumbnails share
+**Settings → Machines**. One section. Not the Machines window.
 
 ## iCloud Sync
 

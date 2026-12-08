@@ -1,0 +1,56 @@
+<script type="module">
+(async function () {
+  const nodes = document.querySelectorAll('pre code.language-mermaid, pre code[data-lang="mermaid"], pre.mermaid');
+  if (!nodes.length) return;
+  // The diagram source stays on the page as a code block. If the renderer
+  // cannot load or cannot parse it, the reader still has the text.
+  let mermaid;
+  try {
+    ({ default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs"));
+  } catch (err) {
+    return;
+  }
+  const style = getComputedStyle(document.documentElement);
+  const fg = style.getPropertyValue("--fg").trim() || "#efe9dd";
+  const bg = style.getPropertyValue("--bg").trim() || "#121110";
+  const line = style.getPropertyValue("--border").trim() || "#37322d";
+  const primary = style.getPropertyValue("--brand-primary").trim() || "#d96b43";
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: "base",
+    securityLevel: "strict",
+    themeVariables: {
+      background: bg,
+      primaryColor: bg,
+      primaryTextColor: fg,
+      primaryBorderColor: line,
+      lineColor: primary,
+      secondaryColor: bg,
+      tertiaryColor: bg,
+      fontFamily: "Plus Jakarta Sans, system-ui, sans-serif",
+    },
+  });
+  let i = 0;
+  for (const code of nodes) {
+    const pre = code.closest("pre") || code;
+    const source = (code.textContent || "").trim();
+    if (!source) continue;
+    const wrap = document.createElement("div");
+    wrap.className = "mermaid-wrapper";
+    wrap.setAttribute("data-source", source);
+    const id = "mermaid-diagram-" + Date.now() + "-" + (i++);
+    try {
+      const { svg } = await mermaid.render(id, source);
+      wrap.innerHTML = svg;
+      pre.replaceWith(wrap);
+    } catch (err) {
+      document.getElementById(id)?.remove();
+      document.getElementById("d" + id)?.remove();
+    }
+  }
+})();
+</script>
+<style>
+.mermaid-wrapper { overflow: auto; margin: 1rem 0; }
+.mermaid-wrapper svg { max-width: 100%; height: auto; }
+</style>
