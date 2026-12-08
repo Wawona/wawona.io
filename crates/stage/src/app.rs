@@ -503,7 +503,9 @@ impl App {
             }
         }
         let past = (scroll - self.hero_bottom * 0.55).max(0.0);
-        let fade = (1.0 - past / (viewport()[1].max(320.0) * 0.85)).clamp(0.12, 1.0);
+        // Keep enough amp at the page end that the sequoia stand reads as
+        // silhouettes, not a blank CSS grid behind the footer.
+        let fade = (1.0 - past / (viewport()[1].max(320.0) * 0.85)).clamp(0.4, 1.0);
         let next = fade;
         if (next - self.amp).abs() > 0.02 {
             self.amp = next;
@@ -512,16 +514,27 @@ impl App {
     }
 }
 
-/// Viewport size in CSS px, without scrollbars.
+/// Viewport size in CSS px. Prefer `innerHeight` so mobile URL-bar chrome
+/// matches what the visitor actually sees (clientHeight can be taller).
 fn viewport() -> [f32; 2] {
+    if let Some(w) = dom::window() {
+        let iw = w.inner_width().ok().and_then(|v| v.as_f64()).unwrap_or(0.0) as f32;
+        let ih = w.inner_height().ok().and_then(|v| v.as_f64()).unwrap_or(0.0) as f32;
+        if iw > 0.0 && ih > 0.0 {
+            return [iw, ih];
+        }
+    }
     dom::root().map_or([0.0, 0.0], |r| [r.client_width() as f32, r.client_height() as f32])
 }
 
 /// Grove Y from `.foot-grove` when present; scroll metrics otherwise.
 fn grove_marker_ground(doc_height: f32, scroll: f32, view_h: f32) -> f32 {
+    let from_scroll = grove_ground_from_scroll(doc_height, scroll, view_h);
     if let Some(marker) = dom::query(".foot-grove") {
         let r = dom::rect(&marker);
-        return grove_ground(r[1], r[1] + r[3], view_h);
+        let from_marker = grove_ground(r[1], r[1] + r[3], view_h);
+        // Take the lower (more visible) of the two so either signal can pin.
+        return from_marker.min(from_scroll);
     }
-    grove_ground_from_scroll(doc_height, scroll, view_h)
+    from_scroll
 }

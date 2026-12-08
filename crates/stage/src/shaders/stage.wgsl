@@ -186,18 +186,18 @@ fn scene(p: vec2<f32>) -> vec3<f32> {
     col = mix(col, mix(u.ink, u.terra, index), line * clamp(ink, 0.0, 0.9));
 
     let gy = u.ground - q.y;
-    if gy < 440.0 {
+    if gy < 520.0 {
         let far = trees(q + vec2(u.scroll * 0.04, 0.0), gy - 26.0, 86.0, 0.72, 3.0);
         let near = trees(q, gy, 148.0, 1.0, 19.0);
         let ridge = step(gy, 30.0 + 22.0 * vnoise(vec2(q.x * 0.008, 4.0)));
-        let a_far = select(0.17, 0.34, u.light > 0.5);
-        let a_near = select(0.36, 0.72, u.light > 0.5);
-        col = mix(col, mix(u.canvas, u.sage, a_far), far * step(th4, 0.72));
-        col = mix(
-            col,
-            mix(u.canvas, u.sage, a_near) * select(1.0, 0.82, u.light > 0.5),
-            max(near, ridge),
-        );
+        // Stronger than the old 0.17/0.36 mix so the stand stays visible
+        // after hero amp fades and on light canvas.
+        let a_far = select(0.42, 0.55, u.light > 0.5);
+        let a_near = select(0.62, 0.88, u.light > 0.5);
+        let far_col = mix(u.canvas, mix(u.sage, u.ink, 0.35), a_far);
+        let near_col = mix(u.canvas, mix(u.sage, u.ink, 0.45), a_near);
+        col = mix(col, far_col, far * step(th4, 0.55));
+        col = mix(col, near_col, max(near, ridge));
     }
 
     let tick = select(0.0, floor(u.time * 24.0), u.mode == 2);

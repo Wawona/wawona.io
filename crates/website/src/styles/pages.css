@@ -268,6 +268,11 @@
   background-color: var(--canvas-deep);
   width: 100%;
 }
+.next-image-wrapper picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .next-image-wrapper .next-image-target,
 .next-image-wrapper img {
   display: block;
@@ -275,8 +280,17 @@
   height: auto;
   border-radius: 0;
 }
-/* Drop the LQIP once the real JPEG has painted. Stops portrait shots from
-   showing a blurred strip under a forced landscape crop. */
+/* Absolute fill: portrait sources cannot leave a LQIP strip under a crop. */
+.gallery-card .next-image-wrapper picture,
+.gallery-card .next-image-wrapper img,
+.deck-shot .next-image-wrapper picture,
+.deck-shot .next-image-wrapper img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Drop the LQIP once the real JPEG has painted. */
 .next-image-wrapper.is-loaded {
   background-image: none !important;
 }
@@ -331,17 +345,15 @@
   transform: translateY(-2px);
 }
 .gallery-card .next-image-wrapper {
-  /* Keep the source aspect from the inline style. Portrait watchOS / iPadOS
-     shots must not be forced into 16:10 or the LQIP fills the gap. */
+  /* Keep the source aspect from the inline style. */
+  position: relative;
   width: 100%;
 }
 .gallery-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
   object-fit: contain;
+  object-position: center;
   background: var(--canvas-deep);
+  aspect-ratio: auto;
 }
 .gallery-card span {
   padding: 0.6rem 0.8rem 0.7rem;

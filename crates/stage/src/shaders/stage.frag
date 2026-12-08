@@ -173,14 +173,16 @@ vec3 scene(vec2 p) {
 
     // Sequoias stand on the last pixels of the page.
     float gy = u_ground - q.y;
-    if (gy < 440.0) {
+    if (gy < 520.0) {
         float far = trees(q + vec2(u_scroll * 0.04, 0.0), gy - 26.0, 86.0, 0.72, 3.0);
         float near = trees(q, gy, 148.0, 1.0, 19.0);
         float ridge = step(gy, 30.0 + 22.0 * vnoise(vec2(q.x * 0.008, 4.0)));
-        float aFar = u_light > 0.5 ? 0.34 : 0.17;
-        float aNear = u_light > 0.5 ? 0.72 : 0.36;
-        col = mix(col, mix(u_canvas, u_sage, aFar), far * step(th4, 0.72));
-        col = mix(col, mix(u_canvas, u_sage, aNear) * (u_light > 0.5 ? 0.82 : 1.0), max(near, ridge));
+        float aFar = u_light > 0.5 ? 0.55 : 0.42;
+        float aNear = u_light > 0.5 ? 0.88 : 0.62;
+        vec3 farCol = mix(u_canvas, mix(u_sage, u_ink, 0.35), aFar);
+        vec3 nearCol = mix(u_canvas, mix(u_sage, u_ink, 0.45), aNear);
+        col = mix(col, farCol, far * step(th4, 0.55));
+        col = mix(col, nearCol, max(near, ridge));
     }
 
     // Film grain: animated at 24 fps in full mode, still in soft mode.
