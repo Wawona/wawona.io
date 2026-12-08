@@ -216,14 +216,18 @@ html[data-shader="off"] canvas[data-backdrop] {
   }
 }
 @media (max-width: 520px) {
-  /* On a phone the mark stands in for the wordmark, so the brand and the
-     tools share one row and the bar stays two rows tall. The link keeps
-     its accessible name. */
+  /* Keep the Wawona wordmark beside the mark. Shrink type a notch so the
+     brand and tools still share one row. */
   .bar {
     column-gap: 0.5rem;
   }
-  .bar-brand span {
-    display: none;
+  .bar-brand {
+    gap: 0.4rem;
+    font-size: 1.15rem;
+  }
+  .bar-brand img {
+    width: 1.65rem;
+    height: 1.65rem;
   }
   .bar-tools {
     gap: 0.25rem;
