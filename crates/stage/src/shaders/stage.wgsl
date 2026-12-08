@@ -398,7 +398,8 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     // As it nears the viewport, approach fades 0→1 and lift drops so trunks
     // rise from below the fold instead of slamming mid-page.
     if u.layer == 0 {
-        let approach = smoothstep(u.view.y + 980.0, u.view.y + 140.0, u.ground);
+        // ground large (still below fold) → 0; ground near/at view → 1.
+        let approach = 1.0 - smoothstep(u.view.y + 140.0, u.view.y + 980.0, u.ground);
         if approach > 0.004 {
             let gy_fb = (u.res.y - in.pos.y) / max(u.px, 1.0);
             let lift = (1.0 - approach) * 460.0;
