@@ -398,15 +398,16 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
 
     // Sequoia stand: vertical rise only (no X from scroll). `u.ground` is
     // the page baseline in CSS Y. Approach runs in the last ~viewport of
-    // travel so trunks fade and lift up from below the fold.
+    // travel. Sink keeps the stand below the fold, then eases to zero so
+    // trunks rise from beneath the bottom (not drop from mid-page).
     if u.layer == 0 {
         // ground large (still below fold) → 0; ground near/at view → 1.
         let approach = 1.0 - smoothstep(u.view.y + 24.0, u.view.y + 560.0, u.ground);
         if approach > 0.004 {
             let gy_fb = (u.res.y - in.pos.y) / max(u.px, 1e-4);
-            // Lift starts ~one stand tall; ease out as approach hits 1.
-            let lift = (1.0 - approach) * (1.0 - approach) * 520.0;
-            let gy = gy_fb - lift;
+            // Positive sink pushes the ground line below the canvas.
+            let sink = (1.0 - approach) * (1.0 - approach) * 520.0;
+            let gy = gy_fb + sink;
             // Far row lags a little more so depth reads as vertical parallax.
             let depth = max(u.ground - u.view.y, 0.0);
             if gy > -48.0 && gy < 540.0 {

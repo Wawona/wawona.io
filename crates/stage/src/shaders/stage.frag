@@ -359,14 +359,15 @@ void main() {
     }
 
     // Sequoia stand: vertical rise only (see WGSL fs_main). gl_FragCoord is
-    // Y-up, so gy_fb is already height above the canvas bottom.
+    // Y-up, so gy_fb is already height above the canvas bottom. Sink keeps
+    // the stand under the fold, then eases away so trunks rise from below.
     if (u_layer == 0) {
         // ground large (still below fold) → 0; ground near/at view → 1.
         float approach = 1.0 - smoothstep(u_view.y + 24.0, u_view.y + 560.0, u_ground);
         if (approach > 0.004) {
             float gy_fb = gl_FragCoord.y / max(u_px, 1e-4);
-            float lift = (1.0 - approach) * (1.0 - approach) * 520.0;
-            float gy = gy_fb - lift;
+            float sink = (1.0 - approach) * (1.0 - approach) * 520.0;
+            float gy = gy_fb + sink;
             float depth = max(u_ground - u_view.y, 0.0);
             if (gy > -48.0 && gy < 540.0) {
                 vec2 q = floor(p / CELL) * CELL;
