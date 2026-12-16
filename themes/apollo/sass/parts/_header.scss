@@ -418,49 +418,49 @@ h6 {
 }
 
 [data-hint] {
-  --hint-dx: 0px;
+  --hint-x: 0px;
+  --hint-y: 0px;
+  --hint-max-w: calc(100vw - 16px);
   position: relative;
 
+  /* Fixed + JS clamp keeps every hint inside the viewport, even when the
+     control sits on an edge or under an overflow:clip ancestor. */
   &::after {
     content: attr(data-hint);
-    position: absolute;
-    bottom: -30px;
-    left: 50%;
-    transform: translateX(calc(-50% + var(--hint-dx))) translateY(5px);
+    position: fixed;
+    left: var(--hint-x);
+    top: var(--hint-y);
+    bottom: auto;
+    right: auto;
+    transform: translateY(5px);
     background: var(--bg-1);
     color: var(--text-0);
     padding: 0.25rem 0.6rem;
     border-radius: 6px;
     font-size: 0.75rem;
     font-weight: 600;
+    line-height: 1.25;
     white-space: nowrap;
+    max-width: var(--hint-max-w);
+    box-sizing: border-box;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    z-index: 1000;
+    z-index: 10000;
   }
 
   &:hover::after,
   &:focus-visible::after {
     opacity: 1;
     visibility: visible;
-    transform: translateX(calc(-50% + var(--hint-dx))) translateY(0);
-  }
-
-  &.hint-above::after {
-    bottom: auto;
-    top: -30px;
+    transform: translateY(0);
   }
 }
 
-.logo[data-hint]::after {
-  bottom: -35px;
-}
-
-.logo[data-hint].hint-above::after {
-  bottom: auto;
-  top: -35px;
+[data-hint-wrap]::after,
+[data-hint].hint-wrap::after {
+  white-space: normal;
 }
