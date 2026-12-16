@@ -5,20 +5,13 @@
 <!-- HERO -->
 <section class="lp-hero" id="hero-section">
     <div class="lp-hero-inner">
-        <p class="lp-hero-kicker lp-hero-anim">
-            {# Keep in sync with Wawona/VERSION until this reads GitHub latest-release. #}
-            <span class="lp-hero-pill">
-                <a id="lpHeroVersion" href="https://github.com/Wawona/Wawona/releases/latest" target="_blank" rel="noopener">v26.8.12</a>
-                <span>Open source</span>
-                <span>MIT License</span>
-            </span>
-        </p>
+        {# Copy pass by real_jarvis (https://github.com/realjarvis69). Design kept. #}
         <h1 class="lp-hero-title lp-hero-anim">
-            Run any desktop software,<br>
-            <span class="lp-hero-accent">on any platform.</span>
+            A Wayland compositor for<br>
+            <span class="lp-hero-accent">Apple and Android devices</span>
         </h1>
         <p class="lp-hero-sub lp-hero-anim">
-            A native Wayland compositor for macOS, Android, and the iOS family.
+            Run your favorite PC software natively.
         </p>
         <div class="lp-hero-actions lp-hero-anim">
             <a href="/download/" class="lp-btn lp-btn-primary">Download</a>
@@ -28,15 +21,6 @@
             <a href="https://github.com/Wawona/Wawona" target="_blank" rel="noopener">GitHub</a>
             <a href="https://discord.gg/wHVSV52uw5" target="_blank" rel="noopener">Discord</a>
         </p>
-        <ul class="lp-hero-platforms" aria-label="Supported platforms">
-            <li>macOS</li>
-            <li>Android</li>
-            <li>iOS</li>
-            <li>iPadOS</li>
-            <li>watchOS</li>
-            <li>tvOS</li>
-            <li>visionOS</li>
-        </ul>
     </div>
 </section>
 
@@ -100,11 +84,11 @@
                     class="lp-bd-logo lp-bd-logo-dark" />
             </div>
             <h2 class="lp-bd-title">A real compositor.</h2>
-            <p>Wawona is the Wayland host. Guests you already run (Apple Container, UTM, Colima, or SSH) attach over the bridge. No in-app VM or container engine.</p>
+            <p>Wawona is a native Wayland host. Guests you already run (Apple Container, UTM, Colima, or SSH) attach over the bridge.</p>
         </div>
         <div class="lp-points lp-reveal">
             <p><strong>Free and open source.</strong> MIT-licensed. No paywall, no telemetry. Read the code, fork it, send a patch.</p>
-            <p><strong>Store or sideload.</strong> Apple mobile and Play builds are meant to pass review. Sideload the IPA, APK, or dmg if you want. <a href="{{ get_url(path='@/docs/user/desktop.md') }}">Desktop and LockScreen</a> are coming soon on macOS and Android (iOS/iPadOS via <a href="https://repo.wawona.io" target="_blank" rel="noopener">repo.wawona.io</a> only). <a href="{{ get_url(path='@/docs/user/swinging-bridge.md') }}">Wawona Swinging Bridge</a> is a separate planned app bridge (formerly anowaW). Not Desktop, not MediaProjection.</p>
+            <p><strong>Store or sideload.</strong> Apple mobile and Play builds are shaped for store review. Or install a GitHub build (dmg, IPA, APK, AppImage). <a href="{{ get_url(path='@/docs/user/desktop.md') }}">Desktop and LockScreen</a> are coming soon on macOS and Android (iOS/iPadOS via <a href="https://repo.wawona.io" target="_blank" rel="noopener">repo.wawona.io</a>).</p>
             <p><strong>Guests over the bridge.</strong> Linux apps and nested compositors run on your guest. Wawona shows their windows. See <a href="{{ get_url(path='@/docs/user/machines.md') }}">Machines</a>.</p>
         </div>
     </div>
@@ -114,50 +98,48 @@
 <section class="lp-inside" id="inside">
     <div class="lp-inside-inner">
         <header class="lp-inside-header">
-            <div class="lp-arch-tag">Inside Wawona</div>
-            <h2 class="lp-arch-title">How it <span class="lp-gradient-text">works</span></h2>
-            <p class="lp-inside-lead">How the compositor is put together.</p>
+            <h2 class="lp-arch-title">How Wawona works</h2>
         </header>
 
         <ol class="lp-stack" aria-label="Wawona stack">
             <li class="lp-stack-layer">
                 <span class="lp-stack-kicker">Host UI</span>
-                <strong>SwiftUI, Compose, GTK</strong>
-                <span class="lp-stack-note">Native chrome. One window or scene per client where the OS allows it.</span>
+                <strong>Exact, Swift, Compose, GTK</strong>
+                <span class="lp-stack-note">Native chrome per host. One window or scene per client where the OS allows it.</span>
             </li>
             <li class="lp-stack-layer">
-                <span class="lp-stack-kicker">Rust core</span>
+                <span class="lp-stack-kicker">Host core</span>
                 <strong>Wayland compositor</strong>
-                <span class="lp-stack-note">Seats, surfaces, protocols. Swift, Kotlin/JNI, and GTK call the same core.</span>
+                <span class="lp-stack-note">Seats, surfaces, protocols in Rust. Every host calls the same core.</span>
             </li>
             <li class="lp-stack-layer">
                 <span class="lp-stack-kicker"><a class="lp-iland-link" href="https://github.com/Wawona/iLand" target="_blank" rel="noopener">iLand</a></span>
                 <strong>Userspace DRM / KMS / GBM</strong>
-                <span class="lp-stack-note">IOSurface + Metal on Apple. AHardwareBuffer on Android. No kernel DRM.</span>
+                <span class="lp-stack-note">IOSurface + Metal on Apple. AHardwareBuffer on Android. No real <code>/dev/dri</code>.</span>
             </li>
             <li class="lp-stack-layer">
                 <span class="lp-stack-kicker">Clients</span>
-                <strong>Weston, Niri, ports, waypipe</strong>
-                <span class="lp-stack-note">Native, container, or remote. Same protocols as Linux.</span>
+                <strong>Guests, ports, nested compositors</strong>
+                <span class="lp-stack-note">Apps run on your guest or remote host. Same Wayland protocols as Linux.</span>
             </li>
         </ol>
 
         <div class="lp-inside-grid">
             <article class="lp-inside-card">
-                <h3>One Rust core</h3>
-                <p>The compositor lives in Rust. Hosts do not get a second compositor. Swift, Kotlin/JNI, and GTK call the same core. UniFFI owns the product domain. The frame loop stays the <code>WWNCore*</code> C ABI in <a class="lp-iland-link" href="https://github.com/Wawona/Wawona/tree/development/src/ffi" target="_blank" rel="noopener"><code>src/ffi</code></a>. Swift and JNI call it.</p>
+                <h3>One host core</h3>
+                <p>All Wayland protocol logic lives in one Rust core. Hosts do not get a second compositor. Exact paints Machines and Settings. The frame loop stays the <code>WWNCore*</code> poll ABI.</p>
             </article>
             <article class="lp-inside-card">
                 <h3>Real host windows</h3>
-                <p>Each Wayland client is a host window or scene, not a fake desktop in one framebuffer. macOS uses SwiftUI windows (zoom, fullscreen, miniaturize). iPadOS and visionOS open one scene per client. Phone, tvOS, and Android fill the primary surface. watchOS runs one client.</p>
+                <p>Instead of one cage framebuffer, each Wayland client opens as a native host window or scene. macOS gets real windows. iPadOS and visionOS open one scene per client. Phone, tvOS, and Android fill the primary surface.</p>
             </article>
             <article class="lp-inside-card">
                 <h3>Userspace KMS</h3>
-                <p><a class="lp-iland-link" href="https://github.com/Wawona/iLand" target="_blank" rel="noopener"><code>iLand</code></a> emulates DRM, KMS, and GBM in userspace. Mode A is the store path: static, in-window. Mode B is the macOS Desktop/LockScreen <code>.dylib</code> path (planned; SIP fully disabled with <code>csrutil disable</code>, not partial; desktop-host builds only). Drivers stay userland: MoltenVK, KosmicKrisp, ANGLE, SwiftShader.</p>
+                <p><a class="lp-iland-link" href="https://github.com/Wawona/iLand" target="_blank" rel="noopener"><code>iLand</code></a> emulates DRM, KMS, and GBM in userspace. Mode A presents in-window. Mode B Desktop/LockScreen on macOS is planned and SIP-gated. No kernel DRM access.</p>
             </article>
             <article class="lp-inside-card">
                 <h3>Three ways to run it</h3>
-                <p>Native port today; container or VM Machine kinds are planned; remote over waypipe. Weston and Niri ship on every target. Machines picks the display backend: auto, Wayland, or DRM. No environment variables.</p>
+                <p>Attach a guest you already run (Apple Container, UTM, Colima), connect a remote Linux host over the bridge, or present native Wayland clients. Machines starts the session. No env-var rituals.</p>
             </article>
         </div>
     </div>
@@ -168,7 +150,7 @@
     <div class="lp-section-inner">
         <div class="lp-section-header">
             <h2>Explore</h2>
-            <p>Wawona is built by <a href="https://aspauldingcode.com" target="_blank" rel="noopener">Alex Spaulding</a> and anyone who wants to jump in. Chat, send a patch, or chip in if you can.</p>
+            <p>Built by <a href="https://aspauldingcode.com" target="_blank" rel="noopener">Alex Spaulding</a> and anyone who wants to jump in. Chat, send a patch, or chip in if you can.</p>
         </div>
     <nav class="lp-explore" aria-label="Explore">
         <a href="/docs/">Docs</a>
@@ -263,6 +245,7 @@
         <p>“Build bridges, not walls.”</p>
         <footer>Alex Spaulding, 2025</footer>
     </blockquote>
+    <p class="lp-copy-credit">Homepage copy by <a href="https://github.com/realjarvis69" target="_blank" rel="noopener">real_jarvis</a>.</p>
 </section>
 
 {% include "partials/homepage_scripts.html" %}
