@@ -13,18 +13,8 @@ template = "faq_section.html"
     max-width: 52rem;
     box-sizing: border-box;
 }
-.faq-content .faq-block {
-    margin: 0 0 0.55rem;
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-}
-.faq-content .faq-block:last-of-type,
-.faq-content .faq-block:has(+ h3) {
-    margin-bottom: 0;
-}
 .faq-content details {
-    margin: 0;
+    margin: 0 0 0.55rem;
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -33,6 +23,10 @@ template = "faq_section.html"
     background: var(--bg-1, var(--bg, #f5f9fe));
     overflow: visible;
     scroll-margin-top: var(--site-chrome-offset, 5.5rem);
+}
+.faq-content details:last-of-type,
+.faq-content details:has(+ h3) {
+    margin-bottom: 0;
 }
 .faq-content details:hover:not([open]),
 .faq-content details[open] {
