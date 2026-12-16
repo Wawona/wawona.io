@@ -11,4 +11,4 @@ Weston and Niri remain **real** Wayland compositor ports. Fake entry points do n
 
 They are **optional software**. Install later from [repo.wawona.io](https://repo.wawona.io/) for jailbroken iOS (and related hosts). The store app keeps the Wawona compositor and presents guest windows over the bridge.
 
-Port fidelity still applies: same protocols and windowing path as upstream on Linux. Substitute the platform underneath (libc, EGL to ANGLE, DRM to iland). Display backend remains a user setting (`auto` / `wayland` / `drm`).
+Port fidelity still applies: same protocols and windowing path as upstream on Linux. Substitute the platform underneath (libc, EGL to ANGLE, host present for DRM-shaped clients). Display backend remains a user setting (`auto` / `wayland` / `drm`).

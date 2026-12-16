@@ -33,7 +33,6 @@ main a:not(.stretched-link):not(.zola-anchor):not(.dl-btn):not(.lp-btn):not(.dn-
 .lp-footer a,
 .site-footer a,
 .lp-explore a,
-.lp-iland-link,
 .page-subtitle a,
 .posts-intro a,
 .docs-intro p a,
@@ -53,8 +52,6 @@ main a:not(.stretched-link):not(.zola-anchor):not(.dl-btn):not(.lp-btn):not(.dn-
 .lp-footer a:hover,
 .site-footer a:hover,
 .lp-explore a:hover,
-.lp-iland-link:hover,
-.lp-iland-link:focus,
 .page-subtitle a:hover,
 .posts-intro a:hover,
 .docs-intro p a:hover,
@@ -63,12 +60,6 @@ main a:not(.stretched-link):not(.zola-anchor):not(.dl-btn):not(.lp-btn):not(.dn-
     background: none !important;
     text-decoration: underline;
     text-underline-offset: 0.18em;
-}
-
-.lp-iland-link:hover code,
-.lp-iland-link:focus code {
-    color: var(--primary-color) !important;
-    background: transparent;
 }
 
 a.dn-btn:hover,

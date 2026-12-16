@@ -19,8 +19,8 @@ macOS is a first-class host. It is **never** App Store feature-gated. Do not app
 
 ## Present path
 
-- **Mode A** (default): static `libiland_userland.a`. Present via `WWNIlandPresenter` / CAMetalLayer **in the Wawona window**. SIP may stay **enabled**. WindowServer still composites Aqua around that window. In-window nested compositors and clients still work.
-- **Mode B** (Classic Desktop Replacement): prefix `DYLD_INSERT_LIBRARIES` (`libwayland-mac.dylib`) on the **session compositor exec only**. Needs SIP fully disabled (`csrutil disable` in Recovery), Settings → Desktop → Enable (Path B), then **Replace now**. `csrutil enable --without debug` is not enough. WindowServer is unloaded. iland DRM/KMS/GBM present fullscreen Metal. Aqua is not drawn. `iGetty` owns VTs. Still never `/dev/dri`. Details: [iland](@/docs/contributor/iland.md).
+- **Mode A** (default): present into a Metal layer **in the Wawona window**. SIP may stay **enabled**. WindowServer still composites Aqua around that window. In-window nested compositors and clients still work.
+- **Mode B** (Classic Desktop Replacement): prefix `DYLD_INSERT_LIBRARIES` (`libwayland-mac.dylib`) on the **session compositor exec only**. Needs SIP fully disabled (`csrutil disable` in Recovery), Settings → Desktop → Enable (Path B), then **Replace now**. `csrutil enable --without debug` is not enough. WindowServer is unloaded. Wawona presents fullscreen Metal. Aqua is not drawn. `iGetty` owns VTs. Still never `/dev/dri`. Details: [Desktop and LockScreen](@/docs/user/desktop.md).
 
 Host chrome is AppKit (zoom, fullscreen, miniaturize). CSD and forced SSD are both legal.
 
@@ -41,5 +41,3 @@ Separate app bridge for macOS apps on Wayland. Mode A in notarized builds as ava
 ## Guests
 
 Use Apple Container, UTM, Colima, or SSH. Wawona shows their windows. It does not ship its own VM or container engine. See [Machines](@/docs/user/machines.md).
-
-See [iland](@/docs/contributor/iland.md).

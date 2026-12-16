@@ -427,26 +427,6 @@ Wawona's job is host Wayland plus ExactUI. Guests are external (Apple Container,
 
 </div>
 </details>
-<details id="what-is-iland">
-<summary>
-    What is iland?
-    <button type="button" class="faq-share" data-faq-id="what-is-iland" title="Copy link to this question" aria-label="Copy link to this question">
-        <span class="faq-share-icon" aria-hidden="true">
-            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
-        </span>
-        <span class="faq-share-labels">
-            <span class="faq-share-label faq-share-label-idle">Link</span>
-            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
-        </span>
-    </button>
-</summary>
-<div class="faq-answer">
-
-iland is Wawona's userspace display stack ([iLand](https://github.com/Wawona/iLand)). It lets desktop environments and apps talk as if a normal Linux display device were present, while Wawona draws into a Metal or Android surface and never opens a real `/dev/dri` node. In the normal store-safe path, that picture appears inside a Wawona window. Classic Desktop Replacement is a separate Mac path that can take over the whole screen. It is not [Wawona Swinging Bridge](/docs/swinging-bridge/). See [iland](/docs/iland/).
-
-</div>
-</details>
 <details id="weston-and-niri">
 <summary>
     What compositors ship?
@@ -672,7 +652,7 @@ Build from source on Apple Silicon Macs, and build Linux artifacts on Linux host
 </summary>
 <div class="faq-answer">
 
-Wawona's goal is to run familiar desktop software on the devices you already have, as native windows rather than a video stream of another computer. It works on Mac, Linux, Android, iPhone, and iPad, and it can host full desktop sessions such as Weston or Niri. The display path uses [iland](/docs/iland/) in userspace, and the App Store and Play builds stay within store rules. See [Getting Started](/docs/getting-started/) and [Architecture](/docs/architecture/).
+Wawona's goal is to run familiar desktop software on the devices you already have, as native windows rather than a video stream of another computer. It works on Mac, Linux, Android, iPhone, and iPad, and it can host full desktop sessions such as Weston or Niri. Wawona is the compositor: it presents clients into host windows or scenes and never opens a real `/dev/dri` node. App Store and Play builds stay within store rules. See [Getting Started](/docs/getting-started/) and [Architecture](/docs/architecture/).
 
 </div>
 </details>
@@ -755,7 +735,7 @@ Use `cargo xtask` and Exact. See [Compilation](/docs/contributor/compilation/).
 </summary>
 <div class="faq-answer">
 
-On the Mac desktop-host build, open Settings → Desktop, turn on **Enable Desktop Replacement**, restart if asked, then choose **Replace now**. SIP must be fully disabled with `csrutil disable` in Recovery first. Classic Take Over unloads WindowServer and presents a fullscreen Metal session through iland, without drawing Aqua and without opening a real `/dev/dri` device. Logout or Ctrl+Option+Backspace returns you to normal macOS. The lock-screen greeter and Android Home or LockScreen replacement are still planned. On iPhone and iPad this path ships only as a jailbreak tweak from [repo.wawona.io](https://repo.wawona.io), never inside the App Store app. It is not available on Linux, and it is not the same product as [Wawona Swinging Bridge](/docs/swinging-bridge/). See [Desktop and LockScreen](/docs/desktop/) and [iland](/docs/iland/).
+On the Mac desktop-host build, open Settings → Desktop, turn on **Enable Desktop Replacement**, restart if asked, then choose **Replace now**. SIP must be fully disabled with `csrutil disable` in Recovery first. Classic Take Over unloads WindowServer and presents a fullscreen Metal session through Wawona, without drawing Aqua and without opening a real `/dev/dri` device. Logout or Ctrl+Option+Backspace returns you to normal macOS. The lock-screen greeter and Android Home or LockScreen replacement are still planned. On iPhone and iPad this path ships only as a jailbreak tweak from [repo.wawona.io](https://repo.wawona.io), never inside the App Store app. It is not available on Linux, and it is not the same product as [Wawona Swinging Bridge](/docs/swinging-bridge/). See [Desktop and LockScreen](/docs/desktop/).
 
 </div>
 </details>
@@ -901,7 +881,7 @@ A cold tip still has to fetch dependency slices and compile the Rust compositor 
 </summary>
 <div class="faq-answer">
 
-Plan on tens of gigabytes for a full Apple-family plus Android tree, because Xcode SDKs dominate disk use. A Linux-only tree is smaller. Graphics libraries such as ANGLE and SwiftShader live in the iLand stack rather than in the compositor repo. Apple TV, Apple Watch, Vision Pro, and Linux are first-class targets alongside Mac, iPhone, and Android.
+Plan on tens of gigabytes for a full Apple-family plus Android tree, because Xcode SDKs dominate disk use. A Linux-only tree is smaller. Graphics libraries such as ANGLE and SwiftShader are separate from the compositor core. Apple TV, Apple Watch, Vision Pro, and Linux are first-class targets alongside Mac, iPhone, and Android.
 
 </div>
 </details>

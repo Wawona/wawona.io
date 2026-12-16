@@ -8,11 +8,9 @@ date = 2026-08-25
 +++
 
 
-**macOS Classic Desktop Replacement exists** on `wawona-macos-desktop-host`. For one login session Wawona unloads Apple WindowServer (after IOWatchdog coverage) and presents a native compositor or kmscube on **iland userspace DRM/KMS/GBM**. That is a custom framebuffer: Linux-shaped KMS/GBM in process, mapped to a **fullscreen Metal** view. Wawona does not open `/dev/dri`. With WindowServer gone, this session does **not** composite Aqua (no Dock, menu bar, or Finder under the compositor). Logout returns Aqua. **LockScreen** (the greeter) and **Android** Default Home + LockScreen APIs are still in development.
+**macOS Classic Desktop Replacement exists** on `wawona-macos-desktop-host`. For one login session Wawona unloads Apple WindowServer (after IOWatchdog coverage) and presents a native compositor or kmscube as a **fullscreen Metal** session. Wawona does not open `/dev/dri`. With WindowServer gone, this session does **not** composite Aqua (no Dock, menu bar, or Finder under the compositor). Logout returns Aqua. **LockScreen** (the greeter) and **Android** Default Home + LockScreen APIs are still in development.
 
-How iland, Mode B `libwayland-mac.dylib`, and `iGetty` fit together: [iland](@/docs/contributor/iland.md).
-
-This is **not** [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md) (the app bridge). Do not confuse the two.
+Mode B `libwayland-mac.dylib` and `iGetty` fit with Classic Take Over below. This is **not** [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md) (the app bridge). Do not confuse the two.
 
 ## What this is
 
@@ -42,10 +40,10 @@ App Store / TestFlight materials must not discuss jailbreak, TrollStore, or fram
 
 | Mode | Artifact | When |
 |------|----------|------|
-| A (default) | `libiland_userland.a` | Always legal. In-window compositor. SIP may stay on. |
+| A (default) | In-window Metal present | Always legal. In-window compositor. SIP may stay on. |
 | B | `libwayland-mac.dylib` in `wawona-macos-desktop-host` | SIP **fully disabled** (`csrutil disable` in Recovery) **and** Settings → Desktop **and** Replace now. `csrutil enable --without debug` is not enough. |
 
-Default `.#wawona-macos` never ships the Mode B dylib. Mode A must keep working while you test Mode B. macOS is **never** App Store feature-gated. See [macOS](@/docs/user/macos.md).
+Default `wawona-macos` never ships the Mode B dylib. Mode A must keep working while you test Mode B. macOS is **never** App Store feature-gated. See [macOS](@/docs/user/macos.md).
 
 ### WindowServer options
 
@@ -78,7 +76,7 @@ Wawona --mode-b-probe      # KEEP_WS, WindowServer stays up
 
 `iGetty` owns VTs. Ctrl+Option+F1-F6 switches. F7-F9 overlay kmscube, gbm-es2-demo, vkcube-kms. Type `weston` or `niri` in a text VT. Wrappers detect Classic because **WindowServer is down**. They prefix `DYLD_INSERT_LIBRARIES` on that exec only (never export it in the login shell; Apple `/bin/*` is `arm64e`).
 
-Session compositor uses iland userspace DRM:
+Session compositor uses Wawona present:
 
 - weston `--backend=drm`
 - niri `NIRI_BACKEND=tty`
@@ -95,7 +93,7 @@ Classic Take Over runs `/Library/Application Support/Wawona/run-modeb.sh` and th
 - **Opening Wawona** (desktop-host) syncs the helper when it is missing or points at an older build.
 - **Settings → Desktop → Enable** also syncs before arming Path B.
 
-After you change the helper, the Mode B dylib (`iLand`), or `igettyd` (`iGetty`), run `cargo xtask install` or open the new build once. Install does **not** Take Over, unload WindowServer, or touch `watchdogd` beyond re-enabling a job that a prior session left disabled.
+After you change the helper, the Mode B dylib, or `igettyd` (`iGetty`), run `cargo xtask install` or open the new build once. Install does **not** Take Over, unload WindowServer, or touch `watchdogd` beyond re-enabling a job that a prior session left disabled.
 
 If the helper still points at an older install path, Classic Take Over can use stale pieces. Sync the helper first. Do not Take Over with a mixed install.
 
@@ -109,15 +107,15 @@ Never Take Over / unload `watchdogd` without sticky Path B ACK and live Disable.
 
 | Piece | Repo | Role |
 |-------|------|------|
-| Mode A archive | [`iLand`](https://github.com/Wawona/iLand) | `libiland_userland.a`, in-window present |
-| Mode B dylib | `iLand` `iland-baremetal` | `libwayland-mac.dylib`, Mach IPC → `framebufferd` |
+| Mode A present | [`Wawona`](https://github.com/Wawona/Wawona) | In-window Metal present |
+| Mode B dylib | [`Wawona`](https://github.com/Wawona/Wawona) | `libwayland-mac.dylib`, Mach IPC → `framebufferd` |
 | IOWatchdog Path B | [`iowatchdog-tools`](https://github.com/Wawona/iowatchdog-tools) | Sticky Disable ACK before unloading `watchdogd` |
 | VTs / getty | [`iGetty`](https://github.com/Wawona/iGetty) | `igettyd`, Doorman session, F1-F9 |
 | SIP + Settings + Take Over | [`Wawona`](https://github.com/Wawona/Wawona) | `WWNSipStatus`, `WWNDesktopReplacementController` |
-| Session weston DRM | [`repo.wawona.io` deb catalog](https://repo.wawona.io/deb) | `--backend=drm` over iland. Weston ships as a deb. No separate fork repo. |
+| Session weston DRM | [`repo.wawona.io` deb catalog](https://repo.wawona.io/deb) | `--backend=drm` on Classic. Weston ships as a deb. No separate fork repo. |
 | Session niri DRM | [`repo.wawona.io` deb catalog](https://repo.wawona.io/deb) | `NIRI_BACKEND=tty` after Classic. Niri ships as a deb. No separate fork repo. |
 
-Userspace only. Virtual `/dev/dri` terminates in iland. Never a kernel module.
+Userspace only. Never a kernel module. Never open `/dev/dri`.
 
 ## Still planned
 
@@ -137,4 +135,4 @@ Default Home App + LockScreen APIs. **No root required.** No MediaProjection "fa
 
 Neither path is part of the App Store Wawona app. Flavors: [Which build do I need?](@/docs/user/which-build.md).
 
-Canonical engineering notes: [iland-mode-a-b-desktop.md](https://github.com/Wawona/Wawona/blob/development/docs/iland-mode-a-b-desktop.md). Present sinks (including IOMFB): [linux-dmabuf](@/docs/contributor/linux-dmabuf.md).
+Present sinks (including IOMFB): [linux-dmabuf](@/docs/contributor/linux-dmabuf.md).

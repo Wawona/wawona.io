@@ -113,8 +113,8 @@
                 <span class="lp-stack-note">Seats, surfaces, protocols in Rust. Every host calls the same core.</span>
             </li>
             <li class="lp-stack-layer">
-                <span class="lp-stack-kicker"><a class="lp-iland-link" href="https://github.com/Wawona/iLand" target="_blank" rel="noopener">iLand</a></span>
-                <strong>Userspace DRM / KMS / GBM</strong>
+                <span class="lp-stack-kicker">Present</span>
+                <strong>Host graphics</strong>
                 <span class="lp-stack-note">IOSurface + Metal on Apple. AHardwareBuffer on Android. No real <code>/dev/dri</code>.</span>
             </li>
             <li class="lp-stack-layer">
@@ -134,8 +134,8 @@
                 <p>Instead of one cage framebuffer, each Wayland client opens as a native host window or scene. macOS gets real windows. iPadOS and visionOS open one scene per client. Phone, tvOS, and Android fill the primary surface.</p>
             </article>
             <article class="lp-inside-card">
-                <h3>Userspace KMS</h3>
-                <p><a class="lp-iland-link" href="https://github.com/Wawona/iLand" target="_blank" rel="noopener"><code>iLand</code></a> emulates DRM, KMS, and GBM in userspace. Mode A presents in-window. Mode B Desktop/LockScreen on macOS is planned and SIP-gated. No kernel DRM access.</p>
+                <h3>Host present</h3>
+                <p>Wawona presents Wayland clients through the host GPU path. Mode A stays in-window. Mode B Desktop/LockScreen on macOS is planned and SIP-gated. No kernel DRM access.</p>
             </article>
             <article class="lp-inside-card">
                 <h3>Three ways to run it</h3>

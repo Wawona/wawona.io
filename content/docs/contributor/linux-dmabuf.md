@@ -8,11 +8,11 @@ date = 2026-09-02
 +++
 
 
-Canonical matrix for `zwp_linux_dmabuf_v1` on every Wawona target. Complements [iland](@/docs/contributor/iland.md) and [Mode A and Mode B](@/docs/user/mode-a-b.md). Engineering source: [linux-dmabuf-zero-copy.md](https://github.com/Wawona/Wawona/blob/development/docs/linux-dmabuf-zero-copy.md).
+Canonical matrix for `zwp_linux_dmabuf_v1` on every Wawona target. Complements [Mode A and Mode B](@/docs/user/mode-a-b.md). Engineering source: [linux-dmabuf-zero-copy.md](https://github.com/Wawona/Wawona/blob/development/docs/linux-dmabuf-zero-copy.md).
 
 **Goal:** one `wl_buffer` object, no CPU blit on GPU sessions, every client backend (EGL, Vulkan WSI, DRM/KMS, waypipe) and every present sink on that OS.
 
-This is **not** Linux kernel dma-buf on Apple/Android. `iLand` emulates KMS/GBM over IOSurface (Apple) / AHardwareBuffer (Android). Never open `/dev/dri` or `/dev/kgsl`.
+This is **not** Linux kernel dma-buf on Apple/Android. Wawona maps buffers over IOSurface (Apple) / AHardwareBuffer (Android). Never open `/dev/dri` or `/dev/kgsl`.
 
 ## Modifier convention
 
@@ -36,9 +36,9 @@ Never advertise `DRM_FORMAT_MOD_LINEAR` on Apple or Android.
 | Host GBM/EGL | Linux | Real dma-buf fd |
 | SpriteKit | watchOS | SHM upload only |
 
-macOS Mode A must stay green while Classic and TrollStore sinks land. IOMFB is Mode B only. See [Desktop](@/docs/user/desktop.md) and [iland](@/docs/contributor/iland.md).
+macOS Mode A must stay green while Classic and TrollStore sinks land. IOMFB is Mode B only. See [Desktop](@/docs/user/desktop.md).
 
-## Client backends (`iLand`)
+## Client backends
 
 | Backend | Done means |
 |---|---|

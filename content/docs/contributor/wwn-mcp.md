@@ -7,7 +7,7 @@ date = 2026-08-16
 
 +++
 
-Use AI on Wawona only with **retrieval**. The stack (Wayland, Smithay, iland, Apple OS 26, store gates, multi-repo DAG) largely post-dates model training. Without MCP, agents invent wrong repos, wrong gates, and wrong windowing paths.
+Use AI on Wawona only with **retrieval**. The stack (Wayland, Smithay, Apple OS 26, store gates, multi-repo layout) largely post-dates model training. Without MCP, agents invent wrong repos, wrong gates, and wrong windowing paths.
 
 **WWN-MCP** (`wwn-mcp`) is a local-embeddings RAG + stdio [Model Context Protocol](https://modelcontextprotocol.io/) server. Any MCP host that can spawn a process works (Cursor, VS Code, Claude Desktop, Windsurf, Zed, …). There is **no** `https://mcp.wawona.io`. Transport is stdio only, same idea as [mcp-nixos](https://github.com/utensils/mcp-nixos).
 
@@ -104,7 +104,7 @@ UI evidence uses **agent-device**, not `osascript` / `screencapture`. Wayland cl
 
 ## What the corpus covers
 
-Wayland protocols, Weston / Niri / Smithay, iland DRM/KMS/GBM, ANGLE / MoltenVK / KosmicKrisp, Apple + Android UI stacks, store compliance, Fastlane / GHA, and the org repos (`wwn-toolchain` … `Wawona`, `wawona.io`, …).
+Wayland protocols, Weston / Niri / Smithay, ANGLE / MoltenVK / KosmicKrisp, Apple + Android UI stacks, store compliance, Fastlane / GHA, and the org repos (`wwn-toolchain` … `Wawona`, `wawona.io`, …).
 
 Product boundaries agents must not mix: **Wawona Swinging Bridge**, **Desktop / LockScreen**, and **Machines** (external guests over the bridge).
 

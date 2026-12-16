@@ -22,7 +22,7 @@ One backend owns protocol state, surfaces, and input. Host UI uses Exact. The co
 
 ### Native graphics
 
-Userspace DRM/KMS/GBM is `iLand`. Apple GPU targets use Metal (IOSurface). Android uses AHardwareBuffer. watchOS has no public Metal. tvOS GPU is available through ANGLE and MoltenVK to Metal.
+Wawona presents on the host GPU path. Apple GPU targets use Metal (IOSurface). Android uses AHardwareBuffer. watchOS has no public Metal. tvOS GPU is available through ANGLE and MoltenVK to Metal.
 
 ## Try it
 
