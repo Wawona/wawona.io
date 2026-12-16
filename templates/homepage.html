@@ -6,11 +6,11 @@
 <section class="lp-hero" id="hero-section">
     <div class="lp-hero-inner">
         <h1 class="lp-hero-title lp-hero-anim">
-            A Wayland compositor for<br>
-            <span class="lp-hero-accent">Apple and Android devices</span>
+            A rootless Wayland compositor for<br>
+            <span class="lp-hero-accent">phones, desktops, watches, and more</span>
         </h1>
         <p class="lp-hero-sub lp-hero-anim">
-            Run your favorite PC software natively.
+            Run your favorite Linux software natively, or from containers, virtual machines, and remote hosts.
         </p>
         <div class="lp-hero-actions lp-hero-anim">
             <a href="/download/" class="lp-btn lp-btn-primary">Download</a>
@@ -83,12 +83,12 @@
                     class="lp-bd-logo lp-bd-logo-dark" />
             </div>
             <h2 class="lp-bd-title">A real compositor.</h2>
-            <p>Wawona is a native Wayland host. Guests you already run (Apple Container, UTM, Colima, or SSH) attach over the bridge.</p>
+            <p>Wawona is a rootless, portable Wayland compositor. It runs across a family of hosts: iOS, iPadOS, macOS, visionOS, Apple TV, Apple Watch, Android, Wear OS, AsteroidOS, Linux (desktop, phone, and watch), Windows, the web, and more as hosts land. Guests you already run (Apple Container, UTM, Colima, or SSH) attach over <code>wawona-bridge</code>.</p>
         </div>
         <div class="lp-points lp-reveal">
-            <p><strong>Free and open source.</strong> MIT-licensed. No paywall, no telemetry. Read the code, fork it, send a patch.</p>
-            <p><strong>Store or sideload.</strong> Apple mobile and Play builds are shaped for store review. Or install a GitHub build (dmg, IPA, APK, AppImage). <a href="{{ get_url(path='@/docs/user/desktop.md') }}">Desktop and LockScreen</a> are coming soon on macOS and Android (iOS/iPadOS via <a href="https://repo.wawona.io" target="_blank" rel="noopener">repo.wawona.io</a>).</p>
-            <p><strong>Guests over the bridge.</strong> Linux apps and nested compositors run on your guest. Wawona shows their windows. See <a href="{{ get_url(path='@/docs/user/machines.md') }}">Machines</a>.</p>
+            <p><strong>Free and open source.</strong> The project is MIT-licensed. There is no paywall and no telemetry. Read the code, fork it, or send a patch.</p>
+            <p><strong>Store or sideload.</strong> Store builds for Apple mobile and Google Play follow each store’s rules. You can also install GitHub builds (disk image, IPA, APK, AppImage). <a href="{{ get_url(path='@/docs/user/desktop.md') }}">Desktop and LockScreen</a> are coming on macOS and Android, and on jailbroken iOS and iPadOS through <a href="https://repo.wawona.io" target="_blank" rel="noopener">repo.wawona.io</a>.</p>
+            <p><strong>Guests over the bridge.</strong> Linux apps and nested compositors keep running on your guest or remote machine. Wawona presents their windows on the device in your hand. See <a href="{{ get_url(path='@/docs/user/machines.md') }}">Machines</a>.</p>
         </div>
     </div>
 </section>
@@ -103,42 +103,42 @@
         <ol class="lp-stack" aria-label="Wawona stack">
             <li class="lp-stack-layer">
                 <span class="lp-stack-kicker">Host UI</span>
-                <strong>Expo Exact + shared <code>app.contract</code></strong>
-                <span class="lp-stack-note">One Contract for Machines and Settings. Exact hosts paint it natively on every platform.</span>
+                <strong>Expo Exact and a shared <code>app.contract</code></strong>
+                <span class="lp-stack-note">One Contract describes Machines and Settings. Exact paints that Contract with each host’s native controls, so the interface looks and feels right on every platform.</span>
             </li>
             <li class="lp-stack-layer">
                 <span class="lp-stack-kicker">Host core</span>
                 <strong>Wayland compositor</strong>
-                <span class="lp-stack-note">Seats, surfaces, protocols in Rust. Every host calls the same core.</span>
+                <span class="lp-stack-note">Input seats, surfaces, and protocols live in one Rust core. Every host calls that same core.</span>
             </li>
             <li class="lp-stack-layer">
                 <span class="lp-stack-kicker">Present</span>
                 <strong>Host graphics</strong>
-                <span class="lp-stack-note">IOSurface + Metal on Apple. AHardwareBuffer on Android. No real <code>/dev/dri</code>.</span>
+                <span class="lp-stack-note">Each host presents frames with its own graphics stack (for example Metal and IOSurface on Apple devices, or AHardwareBuffer on Android). Wawona does not open real kernel display devices such as <code>/dev/dri</code>.</span>
             </li>
             <li class="lp-stack-layer">
                 <span class="lp-stack-kicker">Clients</span>
-                <strong>Guests, ports, nested compositors</strong>
-                <span class="lp-stack-note">Apps run on your guest or remote host. Same Wayland protocols as Linux.</span>
+                <strong>Guests, ports, and nested compositors</strong>
+                <span class="lp-stack-note">Apps run on your guest or remote host and speak the same Wayland protocols they would on a Linux desktop.</span>
             </li>
         </ol>
 
         <div class="lp-inside-grid">
             <article class="lp-inside-card">
                 <h3>One host core</h3>
-                <p>All Wayland protocol logic lives in one Rust core. Hosts do not get a second compositor. Exact paints Machines and Settings. The frame loop stays the <code>WWNCore*</code> poll ABI.</p>
+                <p>All Wayland protocol logic lives in one Rust compositor core. Hosts do not get a second compositor. Exact paints Machines and Settings from the shared Contract. Frame handoff stays on the <code>WWNCore*</code> poll bridge (a C foreign function interface that hosts call into the Rust core).</p>
             </article>
             <article class="lp-inside-card">
                 <h3>Real host windows</h3>
-                <p>Instead of one cage framebuffer, each Wayland client opens as a native host window or scene. macOS gets real windows. iPadOS and visionOS open one scene per client. Phone, tvOS, and Android fill the primary surface.</p>
+                <p>Instead of stuffing every client into one shared framebuffer, each Wayland client can open as a native host window or scene where the operating system allows it. Desktops and multi-window tablets get separate windows. Phones, TVs, watches, and single-surface hosts fill the primary display.</p>
             </article>
             <article class="lp-inside-card">
                 <h3>Host present</h3>
-                <p>Wawona presents Wayland clients through the host GPU path. Mode A stays in-window. Mode B Desktop/LockScreen on macOS is planned and SIP-gated. No kernel DRM access.</p>
+                <p>Wawona presents Wayland clients through each host’s graphics processing unit (GPU) path. Ordinary Mode A use stays inside the app window. Mode B Desktop and LockScreen replacement is planned where the platform allows it (including macOS with System Integrity Protection fully disabled, Android home and lock APIs, and jailbroken iOS channels). Wawona never talks to real kernel Direct Rendering Manager (DRM) nodes.</p>
             </article>
             <article class="lp-inside-card">
                 <h3>Three ways to run it</h3>
-                <p>Attach a guest you already run (Apple Container, UTM, Colima), connect a remote Linux host over the bridge, or present native Wayland clients. Machines starts the session. No env-var rituals.</p>
+                <p>Attach a guest you already run (Apple Container, UTM, Colima), connect a remote Linux host over the bridge, or present native Wayland clients. Machines starts the session from the app. You should not need a pile of environment variables to make it work.</p>
             </article>
         </div>
     </div>
@@ -167,8 +167,8 @@
             <h3 id="lp-pkg-title">Search packages</h3>
         </div>
         <p class="lp-pkg-copy">
-            <strong>repo.wawona.io</strong> hosts Mode B Wawona, tweaks, and native Wayland
-            clients for jailbroken iOS.
+            <strong>repo.wawona.io</strong> hosts Mode B Wawona builds, tweaks, and native Wayland
+            clients for jailbroken iPhone and iPad.
         </p>
         <div class="lp-pkg-actions">
             <a class="lp-btn lp-btn-primary" href="https://repo.wawona.io/search/" target="_blank" rel="noopener">Search packages</a>
