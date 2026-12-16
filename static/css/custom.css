@@ -144,21 +144,34 @@ html:not(.donate-banner-off):not(.on-donate) {
     --site-chrome-offset: calc(10.5rem + env(safe-area-inset-top, 0px));
 }
 
+:root {
+    /* One site column for every non-docs route. Equal L/R frame gutters. */
+    --site-inline: 0.9rem;
+    --site-measure: var(--page-width, 920px);
+    /* Docs alone may widen into the frame for reading density. */
+    --docs-measure: 1120px;
+}
+
 html {
     scroll-padding-top: var(--site-chrome-offset);
     /* Stop scroll anchoring from yanking to top when sticky/TOC layout shifts. */
     overflow-anchor: none;
-    /* Reserve the scrollbar lane on BOTH edges. A right-only gutter makes
-       left chrome padding look larger than the right and shifts the whole
-       page when short routes (Posts) and tall routes (FAQ/home) disagree
-       about classic vs overlay scrollbars. */
-    scrollbar-gutter: stable both-edges;
+    /* Always-on vertical scrollbar lane. Same layout width on short Posts and
+       tall FAQ/home across Chromium, WebKit, and Gecko. Avoids both-edges
+       gutter quirks that still look uneven in some engines. */
+    overflow-y: scroll;
     overflow-x: clip;
+    scrollbar-gutter: auto;
 }
 
 body {
     overflow-x: clip;
     max-width: 100%;
+    min-width: 0;
+    /* Equal frame gutters (safe-area may differ per side on notched devices). */
+    padding-left: calc(var(--site-inline) + env(safe-area-inset-left, 0px));
+    padding-right: calc(var(--site-inline) + env(safe-area-inset-right, 0px));
+    box-sizing: border-box;
 }
 
 /* Homepage .content is full-bleed; clip so it cannot create a side gutter
@@ -413,13 +426,13 @@ html.light .not-found-window {
     scroll-margin-top: var(--site-chrome-offset);
 }
 
-/* Docs widen the article column only. Keep --page-width at Apollo 920 so
-   nav / banner / footer stay put when entering docs (less jarring jump). */
+/* Docs widen the article column only. Keep --page-width / --site-measure at
+   Apollo 920 so nav / banner / footer stay put when entering docs. */
 html.layout-docs,
 html.layout-docs-hub,
 html:has(.docs-shell),
 html:has(.docs-layout-hub) {
-    --docs-page-width: 1120px;
+    --docs-page-width: var(--docs-measure);
 }
 
 /* ===== THEME-AWARE NAVIGATION LOGO ===== */
@@ -851,29 +864,47 @@ nav .nav-search .nav-search-glass {
     line-height: 1.5;
 }
 
-/* Docs hub + articles: same centered measure as chrome via --docs-page-width. */
+/* Non-docs routes: one centered site column. Equal L/R space outside it. */
+body > .content:not(:has(.docs-shell)):not(:has(.docs-layout-hub)):not(:has(.lp-hero)),
+html:not(.layout-docs):not(.layout-docs-hub):not(.layout-home) body > .content {
+    width: 100%;
+    max-width: var(--site-measure);
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+
+.site-top nav,
+.donate-banner,
+.site-footer {
+    width: 100%;
+    max-width: var(--site-measure);
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+
+/* Docs hub + articles: widen into the frame. Chrome stays on --site-measure. */
 html.layout-docs-hub body > .content,
 html.layout-docs body > .content,
 .content:has(.docs-layout-hub),
 .content:has(.docs-shell) {
-    width: var(--docs-page-width);
-    max-width: var(--docs-page-width);
+    width: min(100%, var(--docs-page-width, var(--docs-measure)));
+    max-width: min(100%, var(--docs-page-width, var(--docs-measure)));
     flex: 0 1 auto;
     min-width: 0;
     margin-inline: auto;
     box-sizing: border-box;
 }
 
-/* Soothe the 920 → 1120 measure change when entering Docs from the rest. */
+/* Soothe the site → docs measure change. */
 @keyframes docs-measure-ease {
     from {
-        width: min(100%, var(--page-width, 920px));
-        max-width: min(100%, var(--page-width, 920px));
+        width: min(100%, var(--site-measure));
+        max-width: min(100%, var(--site-measure));
     }
 
     to {
-        width: var(--docs-page-width);
-        max-width: var(--docs-page-width);
+        width: min(100%, var(--docs-page-width, var(--docs-measure)));
+        max-width: min(100%, var(--docs-page-width, var(--docs-measure)));
     }
 }
 
@@ -884,22 +915,6 @@ html.layout-docs body > .content,
     .content:has(.docs-shell) {
         animation: docs-measure-ease 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-}
-
-/* Chrome stays on the site measure. Docs content uses --docs-page-width above. */
-html.layout-docs .site-top nav,
-html.layout-docs .donate-banner,
-html.layout-docs .site-footer,
-html.layout-docs-hub .site-top nav,
-html.layout-docs-hub .donate-banner,
-html.layout-docs-hub .site-footer,
-body:has(.docs-shell) .site-top nav,
-body:has(.docs-shell) .donate-banner,
-body:has(.docs-shell) .site-footer,
-body:has(.docs-layout-hub) .site-top nav,
-body:has(.docs-layout-hub) .donate-banner,
-body:has(.docs-layout-hub) .site-footer {
-    max-width: var(--page-width, 920px);
 }
 
 .docs-layout {
@@ -1541,12 +1556,15 @@ main .docs-card,
     box-sizing: border-box;
 }
 
-body > .content,
 body > .left-content,
-body > .right-content,
-body > .site-footer {
+body > .right-content {
     min-width: 0;
     max-width: 100%;
+}
+
+body > .content,
+body > .site-footer {
+    min-width: 0;
 }
 
 .site-top nav .left-nav {
@@ -1562,19 +1580,23 @@ body > .site-footer {
 /* Watch / tiny viewports: keep chrome and cards inside the layout box.
    Design stays the same; gutters tighten and nothing forces X scroll. */
 @media (max-width: 400px) {
+    :root {
+        --site-inline: 0.55rem;
+    }
+
     body {
-        padding-left: calc(0.55rem + env(safe-area-inset-left, 0px));
-        padding-right: calc(0.55rem + env(safe-area-inset-right, 0px));
+        padding-left: calc(var(--site-inline) + env(safe-area-inset-left, 0px));
+        padding-right: calc(var(--site-inline) + env(safe-area-inset-right, 0px));
     }
 
     .site-top {
-        --chrome-inline: calc(0.55rem + env(safe-area-inset-left, 0px));
-        --chrome-inline-end: calc(0.55rem + env(safe-area-inset-right, 0px));
+        --chrome-inline: calc(var(--site-inline) + env(safe-area-inset-left, 0px));
+        --chrome-inline-end: calc(var(--site-inline) + env(safe-area-inset-right, 0px));
     }
 
     body:has(.lp-hero) .content {
-        margin-left: calc(-1 * (0.55rem + env(safe-area-inset-left, 0px)));
-        margin-right: calc(-1 * (0.55rem + env(safe-area-inset-right, 0px)));
+        margin-left: calc(-1 * (var(--site-inline) + env(safe-area-inset-left, 0px)));
+        margin-right: calc(-1 * (var(--site-inline) + env(safe-area-inset-right, 0px)));
     }
 
     .site-top nav .logo span {
@@ -1616,19 +1638,23 @@ body > .site-footer {
 }
 
 @media (max-width: 280px) {
+    :root {
+        --site-inline: 0.4rem;
+    }
+
     body {
-        padding-left: calc(0.4rem + env(safe-area-inset-left, 0px));
-        padding-right: calc(0.4rem + env(safe-area-inset-right, 0px));
+        padding-left: calc(var(--site-inline) + env(safe-area-inset-left, 0px));
+        padding-right: calc(var(--site-inline) + env(safe-area-inset-right, 0px));
     }
 
     .site-top {
-        --chrome-inline: calc(0.4rem + env(safe-area-inset-left, 0px));
-        --chrome-inline-end: calc(0.4rem + env(safe-area-inset-right, 0px));
+        --chrome-inline: calc(var(--site-inline) + env(safe-area-inset-left, 0px));
+        --chrome-inline-end: calc(var(--site-inline) + env(safe-area-inset-right, 0px));
     }
 
     body:has(.lp-hero) .content {
-        margin-left: calc(-1 * (0.4rem + env(safe-area-inset-left, 0px)));
-        margin-right: calc(-1 * (0.4rem + env(safe-area-inset-right, 0px)));
+        margin-left: calc(-1 * (var(--site-inline) + env(safe-area-inset-left, 0px)));
+        margin-right: calc(-1 * (var(--site-inline) + env(safe-area-inset-right, 0px)));
     }
 
     /* Feed + donate remain in footer / menu; keep GH + search + theme + burger. */

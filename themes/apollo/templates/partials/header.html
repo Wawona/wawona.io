@@ -264,10 +264,10 @@
 
         .site-top {
             --chrome-gap: 0.5rem;
-            /* Match body gutters in themes/apollo/sass/main.scss so chrome
-               can cancel them and paint edge-to-edge over 100vw sections. */
-            --chrome-inline: calc(0.9rem + env(safe-area-inset-left, 0px));
-            --chrome-inline-end: calc(0.9rem + env(safe-area-inset-right, 0px));
+            /* Match body --site-inline gutters so chrome cancels them equally
+               and paints edge-to-edge without shifting the site column. */
+            --chrome-inline: calc(var(--site-inline, 0.9rem) + env(safe-area-inset-left, 0px));
+            --chrome-inline-end: calc(var(--site-inline, 0.9rem) + env(safe-area-inset-right, 0px));
             position: sticky;
             top: 0;
             z-index: 200;
@@ -275,6 +275,7 @@
             flex: 1 0 100%;
             width: auto;
             max-width: none;
+            min-width: 0;
             margin: 0 calc(-1 * var(--chrome-inline-end)) 0 calc(-1 * var(--chrome-inline));
             padding: env(safe-area-inset-top, 0px) var(--chrome-inline-end) 0 var(--chrome-inline);
             background-color: var(--bg-0, #121212);
@@ -298,7 +299,7 @@
         .site-top nav,
         .donate-banner {
             width: 100%;
-            max-width: var(--page-width, 920px);
+            max-width: var(--site-measure, var(--page-width, 920px));
             margin-left: auto;
             margin-right: auto;
             box-sizing: border-box;
