@@ -1,7 +1,7 @@
 +++
 aliases = ["docs/keyboard", "docs/keymapping"]
 title = "Keyboard and IME"
-description = "Host keyboard and IME on every platform. No layout picker in Settings."
+description = "Typing, keyboards, and on-screen text entry."
 weight = 6
 date = 2026-09-08
 

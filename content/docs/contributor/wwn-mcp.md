@@ -47,7 +47,7 @@ wwn-mcp index --local-siblings
 
 Bare `wwn-mcp` on a TTY prints host-setup help and exits. The agent must spawn it with piped stdin for the MCP server.
 
-Without Nix: `pip install -e ".[all]"` from a checkout, then `wwn-mcp index --knowledge`. Home-manager: `programs.wwn-mcp.enable = true;`.
+Install from a checkout (`pip install -e ".[all]"`), then `wwn-mcp index --knowledge`. Put `wwn-mcp` on your PATH for the editor.
 
 ### Zed
 
@@ -57,15 +57,13 @@ Zed needs an **absolute** `command` when launched from the Dock:
 {
   "context_servers": {
     "wwn-mcp": {
-      "command": "/Users/YOU/.nix-profile/bin/wwn-mcp",
+      "command": "/Users/YOU/.local/bin/wwn-mcp",
       "args": [],
       "env": {}
     }
   }
 }
 ```
-
-Avoid `nix run --refresh` in editor config. It times out Context Servers.
 
 ## Agent workflow (what to ask MCP)
 
@@ -98,7 +96,6 @@ Wire these in the same host config. They are separate stdio processes.
 | MCP name | Install / spawn | Use for |
 |----------|-----------------|--------|
 | **`wwn-mcp`** | `wwn-mcp` on PATH | Wawona + `wwn-*` RAG, patches, gates, protocols |
-| **`nixos`** | `uvx mcp-nixos` | Live nixpkgs / options / versions (not Wawona recipes) |
 | **`xcodebuild`** | [XcodeBuildMCP](https://github.com/getsentry/XcodeBuildMCP) | Build / install / run Apple sim + device (macOS + Xcode) |
 | **`lldb`** | [lldb-mcp](https://github.com/stass/lldb-mcp) | Attach, breakpoints, backtraces on device crashes |
 | **`agent-device`** | local CLI / MCP | App UI automation. [Debugging](@/docs/contributor/debugging.md) |
@@ -107,9 +104,9 @@ UI evidence uses **agent-device**, not `osascript` / `screencapture`. Wayland cl
 
 ## What the corpus covers
 
-Wayland protocols, Weston / Niri / Smithay, iland DRM/KMS/GBM, ANGLE / MoltenVK / KosmicKrisp, Apple + Android UI stacks, store compliance, Fastlane / GHA, and the org repos (`wwn-toolchain` … `Wawona`, `wawona.io`, Runtime Wasm, …).
+Wayland protocols, Weston / Niri / Smithay, iland DRM/KMS/GBM, ANGLE / MoltenVK / KosmicKrisp, Apple + Android UI stacks, store compliance, Fastlane / GHA, and the org repos (`wwn-toolchain` … `Wawona`, `wawona.io`, …).
 
-Product boundaries agents must not mix: **Wawona Swinging Bridge**, **Desktop / LockScreen**, **VMs / containers**, **Wawona Runtime** (`wpm` / Wasm. Always Mode A, no Mode B Runtime).
+Product boundaries agents must not mix: **Wawona Swinging Bridge**, **Desktop / LockScreen**, and **Machines** (external guests over the bridge).
 
 ## Useful tools (cheat sheet)
 

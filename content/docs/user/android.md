@@ -1,7 +1,7 @@
 +++
 aliases = ["docs/android"]
 title = "Android"
-description = "Exact Android host, OpenSSH portable, planned Desktop Home + Wawona Swinging Bridge."
+description = "Using Wawona on Android."
 weight = 7
 date = 2026-11-14
 
@@ -27,9 +27,9 @@ See [Desktop and LockScreen](@/docs/user/desktop.md).
 
 Separate app bridge for Android apps on Wayland. Mode A for Play-shaped builds; Mode B only outside Play requirements. See [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md).
 
-## VMs and containers (planned)
+## Guests
 
-Coming soon as Machine kinds on Android (and macOS / iOS / iPadOS / visionOS / Linux). Forbidden on tvOS and watchOS. See [VMs and containers](@/docs/user/vms-containers.md).
+Use an external guest (or remote) and attach over the bridge. Wawona does not ship its own VM or container engine. See [Machines](@/docs/user/machines.md).
 
 ## Packages
 

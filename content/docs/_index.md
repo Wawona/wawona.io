@@ -1,10 +1,10 @@
 +++
 title = "Documentation"
-description = "Wawona docs for users and contributors: Machines, packages (wpm and Sileo), platforms, Mode A and Mode B, graphics, Desktop, building, and the flake DAG."
+description = "Guides for using Wawona, plus deeper notes if you build or contribute."
 render = true
 sort_by = "weight"
 template = "docs_section.html"
 page_template = "docs_page.html"
 +++
 
-Wawona is a native Wayland compositor for macOS, Linux, Android, and the iOS family. Users run Machines. Contributors build the flake DAG.
+Start with the guides below. They cover installing a build, starting a machine, and day-to-day use. Contributor pages are for people who change Wawona itself.

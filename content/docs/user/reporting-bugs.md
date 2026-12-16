@@ -1,7 +1,7 @@
 +++
 aliases = ["docs/reporting-bugs"]
 title = "Report a bug"
-description = "TestFlight feedback, copied logs, and the GitHub bug form."
+description = "How to report a problem."
 weight = 6
 date = 2026-08-22
 

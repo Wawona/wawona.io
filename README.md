@@ -2,58 +2,48 @@
 
 ![Wawona Preview](static/images/wawona-screenshots/SplitPreviewWawonaio.jpg)
 
-Uses [Zola](https://www.getzola.org/) to generate the static site.
-
-### Prerequisites
-
-- [Zola](https://www.getzola.org/) (Follow the [official installation guide](https://www.getzola.org/documentation/getting-started/installation/) for your platform)
-
-### Using Nix (Recommended)
-
-If you have [Nix](https://nixos.org/) installed with flakes enabled, you don't need to manually install Zola. Nix will handle all dependencies and environment setup.
-
-**Start the development server:**
-```bash
-nix run
-```
-This command will:
-1. Fetch Zola.
-2. Start the development server at `http://127.0.0.1:1111`.
-3. Provide a network-accessible URL for other devices on the LAN.
+Public site for [Wawona](https://wawona.io/). Built with [Zola](https://www.getzola.org/).
 
 Donate is GitHub Sponsors (amount and monthly vs one-time in the URL). Ko-fi is the alternative. No Checkout API or payment keys.
 
-**Enter the development environment:**
+## Prerequisites
+
+Install [Zola](https://www.getzola.org/documentation/getting-started/installation/) for your platform. CI pins **0.22.1**.
+
+Examples:
+
 ```bash
-nix develop
+# macOS (Homebrew)
+brew install zola
+
+# Linux (release tarball; same path CI uses)
+# https://github.com/getzola/zola/releases
 ```
-This drops you into a shell with Zola.
 
-### Build Instructions without Nix
+Nix is not required.
 
-**Build the site:**
+## Build
+
 ```bash
 zola build
 ```
 
-**Serve the site locally:**
+## Serve locally
+
 ```bash
 zola serve
 ```
 
-#### If you're using zola via flatpak:
+Preview defaults to `http://127.0.0.1:1111`.
 
-**Build the site:**
+### Flatpak
+
 ```bash
 flatpak run org.getzola.zola build
-```
-
-**Serve the site locally:**
-```bash
 flatpak run org.getzola.zola serve
 ```
 
-### Cleaning the build directory
+## Clean
 
 ```bash
 rm -rf public/

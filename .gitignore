@@ -1,6 +1,11 @@
 # Zola output
 public/
 
+# Leftover Rust SSG / local preview paths (not used for production)
+dist/
+target/
+engineering/
+
 # Secrets (never commit)
 .env
 .env.*
