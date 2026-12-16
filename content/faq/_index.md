@@ -34,7 +34,8 @@ template = "faq_section.html"
     box-shadow: none;
 }
 .faq-content details summary {
-    padding: 0.55rem 2.5rem 0.55rem 0.7rem;
+    position: relative;
+    padding: 0.55rem 2.75rem 0.55rem 0.7rem;
     font-weight: 600;
     font-size: 0.92rem;
     font-family: var(--header-font, inherit);
@@ -76,6 +77,11 @@ template = "faq_section.html"
     color: var(--primary-color, var(--link, #306fb1));
 }
 .faq-content .faq-share {
+    /* Pin to the card's right edge, not the end of the question text. */
+    position: absolute;
+    right: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
     margin-left: 0;
     background: var(--bg-2, var(--bg-elevated, #d2d7dd));
     border: 1px solid var(--border-color, var(--border, #8f969f));
@@ -94,9 +100,14 @@ template = "faq_section.html"
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
+.faq-content .faq-block {
+    position: relative;
+}
 .faq-content .faq-block > .faq-share {
+    position: absolute;
     top: 0.3rem;
-    right: 0.35rem;
+    right: 0.4rem;
+    transform: none;
     padding: 0.2rem 0.4rem;
     border-radius: var(--r-2, 10px);
     font-size: 0.68rem;
