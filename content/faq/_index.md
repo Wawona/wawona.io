@@ -165,10 +165,13 @@ template = "faq_section.html"
 .faq-category:first-of-type {
     margin-top: 0.35rem;
 }
+/* .faq-intro uses shared page-lede rhythm from custom.css. */
 .faq-intro {
-    font-size: 0.9rem;
+    font-size: var(--page-lede-size, 1.05rem);
     color: var(--text-1, var(--fg-muted, #525b64));
-    margin: 0 0 0.4rem;
+    line-height: var(--page-lede-line, 1.55);
+    margin: 0 0 var(--page-lede-gap, 1.35rem);
+    max-width: 42rem;
 }
 </style>
 

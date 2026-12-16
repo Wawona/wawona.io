@@ -172,6 +172,10 @@ body {
     padding-left: calc(var(--site-inline) + env(safe-area-inset-left, 0px));
     padding-right: calc(var(--site-inline) + env(safe-area-inset-right, 0px));
     box-sizing: border-box;
+    /* Apollo wraps site-top + .content as flex lines. Short pages (Posts)
+       were vertically centering that second line in the body min-height.
+       Always pack chrome and page content to the top. */
+    align-content: flex-start;
 }
 
 /* Homepage .content is full-bleed; clip so it cannot create a side gutter
@@ -199,20 +203,59 @@ body > .content:has(.not-found-header) {
     min-height: calc(100dvh - var(--site-chrome-offset, 5.75rem));
 }
 
-/* Posts index: intro + denser cards under a short list. */
+/* Shared page title + lede rhythm (Posts, Gallery, FAQ, Docs, Download). */
+:root {
+    --page-title-margin-top: 1rem;
+    --page-title-margin-bottom: 0.35rem;
+    --page-lede-gap: 1.35rem;
+    --page-lede-size: 1.05rem;
+    --page-lede-line: 1.55;
+}
+
+#spa-main > .page-header,
+.docs-layout-hub .page-header,
+.docs-page-head > .page-header {
+    margin: var(--page-title-margin-top) 0 var(--page-title-margin-bottom);
+    text-align: left;
+}
+
+/* Sticky prev/next already sits above the docs title. Keep a tighter top. */
+.docs-shell > .docs-page-head > .page-header {
+    margin-top: 0.5rem;
+}
+
+.page-subtitle,
+.page-lede,
+.faq-intro,
+.docs-intro > p,
+#spa-main > .section-content > p:first-child,
+.gallery-intro > p:first-child {
+    font-size: var(--page-lede-size);
+    color: var(--text-1);
+    line-height: var(--page-lede-line);
+    margin: 0 0 var(--page-lede-gap);
+    max-width: 42rem;
+}
+
+.gallery-intro {
+    margin: 0;
+    max-width: 42rem;
+}
+
+.docs-intro > p {
+    max-width: none;
+}
+
+#spa-main > .section-content > p:first-child a,
+.page-subtitle a,
+.faq-intro a,
+.gallery-intro a {
+    font-weight: 600;
+}
+
+/* Posts index: denser cards under the shared lede. */
 .content:has(.post-list) .section-content {
     margin-bottom: 0.25rem;
-}
-
-.content:has(.post-list) .section-content > p:first-child {
-    font-size: 1.05rem;
-    color: var(--text-1);
-    margin: 0 0 1.35rem;
-    line-height: 1.55;
-}
-
-.content:has(.post-list) .section-content > p:first-child a {
-    font-weight: 600;
 }
 
 .post-list > ul {
@@ -857,12 +900,7 @@ nav .nav-search .nav-search-glass {
     }
 }
 
-.page-subtitle {
-    font-size: 1.05rem;
-    color: var(--text-1);
-    margin: -0.15rem 0 1.35rem;
-    line-height: 1.5;
-}
+/* .page-subtitle shares the page-lede rhythm above. */
 
 /* Non-docs routes: one centered site column. Equal L/R space outside it. */
 body > .content:not(:has(.docs-shell)):not(:has(.docs-layout-hub)):not(:has(.lp-hero)),
@@ -1066,11 +1104,7 @@ body:has(.docs-layout-hub) > .right-content {
     color: var(--text-1);
 }
 
-.docs-intro p {
-    color: var(--text-1);
-    margin: 0 0 1.75rem;
-    line-height: 1.55;
-}
+/* .docs-intro > p shares the page-lede rhythm above. */
 
 .docs-section-title {
     font-family: var(--header-font);
