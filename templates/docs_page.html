@@ -4,6 +4,30 @@
 {% set current = page.permalink %}
 {% set show_toc = config.extra.toc | default(value=false) and page.toc %}
 <div class="docs-shell{% if show_toc %} has-toc{% endif %}">
+    <nav class="docs-prevnext" aria-label="Nearby pages">
+        {% if page.higher %}
+        <a class="docs-prevnext-link docs-prevnext-prev" href="{{ page.higher.permalink }}">
+            <span class="docs-prevnext-arrow" aria-hidden="true">←</span>
+            <span class="docs-prevnext-copy">
+                <span class="docs-prevnext-label">Previous</span>
+                <span class="docs-prevnext-title">{{ page.higher.title }}</span>
+            </span>
+        </a>
+        {% else %}
+        <span class="docs-prevnext-spacer" aria-hidden="true"></span>
+        {% endif %}
+        {% if page.lower %}
+        <a class="docs-prevnext-link docs-prevnext-next" href="{{ page.lower.permalink }}">
+            <span class="docs-prevnext-copy">
+                <span class="docs-prevnext-label">Next</span>
+                <span class="docs-prevnext-title">{{ page.lower.title }}</span>
+            </span>
+            <span class="docs-prevnext-arrow" aria-hidden="true">→</span>
+        </a>
+        {% else %}
+        <span class="docs-prevnext-spacer" aria-hidden="true"></span>
+        {% endif %}
+    </nav>
     <header class="docs-page-head">
         {{ post_macros::page_header(title=page.title) }}
         {% if page.description %}
@@ -24,28 +48,6 @@
             <section class="body">
                 {{ page.content | safe }}
             </section>
-            <nav class="docs-prevnext" aria-label="Nearby pages">
-                {% if page.higher %}
-                <a class="docs-prevnext-link docs-prevnext-prev" href="{{ page.higher.permalink }}">
-                    <span class="docs-prevnext-arrow" aria-hidden="true">←</span>
-                    <span class="docs-prevnext-copy">
-                        <span class="docs-prevnext-label">Previous</span>
-                        <span class="docs-prevnext-title">{{ page.higher.title }}</span>
-                    </span>
-                </a>
-                {% else %}
-                <span class="docs-prevnext-spacer" aria-hidden="true"></span>
-                {% endif %}
-                {% if page.lower %}
-                <a class="docs-prevnext-link docs-prevnext-next" href="{{ page.lower.permalink }}">
-                    <span class="docs-prevnext-copy">
-                        <span class="docs-prevnext-label">Next</span>
-                        <span class="docs-prevnext-title">{{ page.lower.title }}</span>
-                    </span>
-                    <span class="docs-prevnext-arrow" aria-hidden="true">→</span>
-                </a>
-                {% endif %}
-            </nav>
         </article>
     </main>
     {% if show_toc %}
