@@ -135,13 +135,15 @@ a.dl-btn:focus-visible {
 }
 
 :root {
-    /* Nav-only chrome. Banner-open pages override below. JS scrollToHash measures live. */
-    --site-chrome-offset: calc(5.75rem + env(safe-area-inset-top, 0px));
+    /* Fallback only. syncSiteChromeOffset() overwrites with measured .site-top height.
+       Keep these at-or-under real chrome so sticky prev/next never clamps downward
+       over the doc title before JS runs. */
+    --site-chrome-offset: calc(3.1rem + env(safe-area-inset-top, 0px));
 }
 
 html:not(.donate-banner-off):not(.on-donate) {
-    /* Donate banner + goal row + nav inside sticky .site-top */
-    --site-chrome-offset: calc(10.5rem + env(safe-area-inset-top, 0px));
+    /* Donate banner + nav. Still a low fallback; live measure replaces it. */
+    --site-chrome-offset: calc(8rem + env(safe-area-inset-top, 0px));
 }
 
 :root {
@@ -1326,6 +1328,8 @@ main .docs-card,
    Always one row (nowrap); titles ellipsize on narrow viewports. */
 .docs-prevnext {
     position: sticky;
+    /* Must match real .site-top height (see syncSiteChromeOffset). If this is
+       taller than the bar's natural Y, sticky clamps downward over the title. */
     top: var(--site-chrome-offset);
     z-index: 25;
     display: flex;
@@ -1334,7 +1338,7 @@ main .docs-card,
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
-    margin: 0;
+    margin: 0 0 0.35rem;
     padding: 0.55rem 0;
     box-sizing: border-box;
     width: 100%;

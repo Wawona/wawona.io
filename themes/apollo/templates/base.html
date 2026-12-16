@@ -211,6 +211,9 @@
                 document.documentElement.classList.toggle("on-donate", isDonatePath());
                 document.documentElement.classList.toggle("donate-banner-off", hide);
                 document.body.classList.toggle("has-donate-banner", !hide);
+                if (typeof window.syncSiteChromeOffset === "function") {
+                    requestAnimationFrame(window.syncSiteChromeOffset);
+                }
             }
 
             window.syncDonateBanner = function () {
@@ -273,6 +276,30 @@
                 if (h > 0) return Math.ceil(h) + 12;
             }
             return 100;
+        }
+
+        /* Keep CSS sticky tops (docs prev/next, TOC, sidebar) on the real chrome
+           height. Oversized --site-chrome-offset clamps sticky bars downward and
+           covers the doc title. */
+        function syncSiteChromeOffset() {
+            const chrome = document.querySelector('.site-top');
+            if (!chrome) return;
+            const h = chrome.getBoundingClientRect().height;
+            if (!(h > 0)) return;
+            document.documentElement.style.setProperty(
+                '--site-chrome-offset',
+                Math.ceil(h) + 'px'
+            );
+        }
+        window.syncSiteChromeOffset = syncSiteChromeOffset;
+        syncSiteChromeOffset();
+        window.addEventListener('resize', syncSiteChromeOffset);
+        if (typeof ResizeObserver === 'function') {
+            const chrome = document.querySelector('.site-top');
+            if (chrome) {
+                const ro = new ResizeObserver(syncSiteChromeOffset);
+                ro.observe(chrome);
+            }
         }
 
         function scrollToHash(hash) {
@@ -363,6 +390,9 @@
             root.classList.toggle('layout-home', next === 'layout-home');
             root.classList.toggle('layout-docs', next === 'layout-docs');
             root.classList.toggle('layout-docs-hub', next === 'layout-docs-hub');
+            if (typeof window.syncSiteChromeOffset === 'function') {
+                requestAnimationFrame(window.syncSiteChromeOffset);
+            }
         }
         window.syncPageLayout = syncPageLayout;
 
