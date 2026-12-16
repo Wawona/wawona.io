@@ -1201,6 +1201,7 @@ main .docs-card,
 
 /* Keep the hamburger visible whenever the mobile panel is open, even if a
    resize/uncollapse race clears .nav-collapsed for a frame (Safari iOS). */
+.site-top.nav-menu-open .mobile-menu-btn,
 .site-top nav:has(.right-nav.active) .mobile-menu-btn,
 .site-top nav.nav-collapsed .mobile-menu-btn {
     display: flex !important;
@@ -1213,6 +1214,7 @@ main .docs-card,
     pointer-events: auto;
 }
 
+/* Closed collapsed tray stays absolute under the nav row. */
 .site-top nav.nav-collapsed .right-nav {
     position: absolute;
     top: 100%;
@@ -1220,16 +1222,23 @@ main .docs-card,
     right: 0;
     z-index: 20;
     background: var(--bg-0);
+    transform: none;
 }
 
-/* Open hamburger panel paints edge-to-edge without 100vw (scrollbar overflow).
-   Pull to .site-top padding edges via the chrome gutter vars. */
-.site-top nav.nav-collapsed .right-nav.active {
-    left: calc(-1 * var(--chrome-inline, 0.9rem));
-    right: calc(-1 * var(--chrome-inline-end, 0.9rem));
-    width: auto;
+/* Open panel: in-flow under the icon row so sticky .site-top grows to contain
+   it. Absolute + overflow-x:clip on .site-top was clipping the finished open
+   state (visible mid-transition, gone when settled; close then flashed). */
+.site-top nav.nav-collapsed .right-nav.active,
+.site-top.nav-menu-open nav.nav-collapsed .right-nav {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
     max-width: none;
     transform: none;
+    margin-left: calc(-1 * var(--chrome-inline, 0.9rem));
+    margin-right: calc(-1 * var(--chrome-inline-end, 0.9rem));
     padding-left: var(--chrome-inline, 0.9rem);
     padding-right: var(--chrome-inline-end, 0.9rem);
     padding-bottom: 0.85rem;
@@ -1238,6 +1247,7 @@ main .docs-card,
     border-bottom: 1px solid var(--border-color);
     overflow-x: hidden;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .docs-nav-bar {
@@ -1614,15 +1624,23 @@ html:has(.docs-prevnext) {
     }
 }
 
-/* Site chrome never wider than the layout box (absolute menus included).
+/* Site chrome never wider than the layout box.
    min-width:0 so a wide uncollapsed .right-nav cannot inflate the flex row
-   past the viewport on watch-sized widths. */
+   past the viewport on watch-sized widths.
+   overflow-x:clip forces overflow-y to clip/auto (CSS overflow pairing), which
+   hides an absolute hamburger panel that extends past the sticky chrome.
+   Keep the X clip only while the menu is closed; open = overflow visible. */
 .site-top {
     min-width: 0;
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
     box-sizing: border-box;
+}
+
+.site-top.nav-menu-open,
+.site-top:has(.right-nav.active) {
+    overflow: visible;
 }
 
 .site-top nav {

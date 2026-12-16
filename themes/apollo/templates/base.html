@@ -482,40 +482,72 @@
             if (btn) btn.setAttribute('aria-expanded', 'false');
         }
 
-        function closeMobileMenu() {
+        function clearMobileMenuHint() {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            if (!menuBtn) return;
+            /* iOS leaves :hover / focus hints stuck after the tap that opens. */
+            menuBtn.blur();
+            menuBtn.classList.remove('hint-above');
+            menuBtn.style.removeProperty('--hint-dx');
+        }
+
+        let _menuChromeTimer = 0;
+        function setMobileMenuOpen(open) {
+            const siteTop = document.querySelector('.site-top');
+            const siteNav = document.querySelector('.site-top .site-nav');
             const nav = document.querySelector('.site-nav .right-nav');
             const menuBtn = document.querySelector('.mobile-menu-btn');
-            if (nav) nav.classList.remove('active');
-            /* Icon X vs hamburger is driven by aria-expanded. Must clear both. */
-            if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-            closeDocsNav();
-            if (typeof window.syncNavCollapse === 'function') {
-                window.syncNavCollapse();
+            if (_menuChromeTimer) {
+                clearTimeout(_menuChromeTimer);
+                _menuChromeTimer = 0;
             }
+            if (nav) nav.classList.toggle('active', !!open);
+            if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            /* Opening must keep collapsed mode so the hamburger stays visible
+               (theme hides it without .nav-collapsed). */
+            if (open && siteNav) siteNav.classList.add('nav-collapsed');
+            if (open) {
+                if (siteTop) siteTop.classList.add('nav-menu-open');
+                document.documentElement.classList.add('nav-menu-open');
+            } else {
+                /* Keep overflow:visible / in-flow until max-height collapse
+                   finishes so close does not clip mid-animation. */
+                _menuChromeTimer = setTimeout(function () {
+                    _menuChromeTimer = 0;
+                    if (siteTop) siteTop.classList.remove('nav-menu-open');
+                    document.documentElement.classList.remove('nav-menu-open');
+                    if (typeof window.syncNavCollapse === 'function') {
+                        window.syncNavCollapse();
+                    }
+                    if (typeof window.syncSiteChromeOffset === 'function') {
+                        window.syncSiteChromeOffset();
+                    }
+                }, 360);
+            }
+            clearMobileMenuHint();
             if (typeof window.syncSiteChromeOffset === 'function') {
                 requestAnimationFrame(window.syncSiteChromeOffset);
+                if (open) {
+                    /* In-flow open panel changes sticky chrome height. */
+                    setTimeout(window.syncSiteChromeOffset, 360);
+                }
             }
+        }
+
+        function closeMobileMenu() {
+            setMobileMenuOpen(false);
+            closeDocsNav();
         }
         window.closeMobileMenu = closeMobileMenu;
 
         window.toggleMobileMenu = function () {
             if (_menuInterlock) return;
             _menuInterlock = true;
-            const siteNav = document.querySelector('.site-top .site-nav');
             const nav = document.querySelector('.site-nav .right-nav');
-            const menuBtn = document.querySelector('.mobile-menu-btn');
-            if (nav) {
-                const open = nav.classList.toggle('active');
-                if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                /* Opening the panel must keep collapsed mode so the hamburger
-                   stays visible (theme hides it without .nav-collapsed). */
-                if (open && siteNav) siteNav.classList.add('nav-collapsed');
-            }
+            const open = !(nav && nav.classList.contains('active'));
+            setMobileMenuOpen(open);
             closeDocsNav();
-            if (typeof window.syncSiteChromeOffset === 'function') {
-                requestAnimationFrame(window.syncSiteChromeOffset);
-            }
-            setTimeout(() => { _menuInterlock = false; }, 400);
+            setTimeout(() => { _menuInterlock = false; }, 360);
         };
 
         window.toggleDocsNav = function () {

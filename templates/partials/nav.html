@@ -196,13 +196,22 @@
                 const nav = navRoot();
                 if (!nav) return;
                 const links = nav.querySelector('.right-nav');
-                const menuOpen = !!(links && links.classList.contains('active'));
+                const siteTop = document.querySelector('.site-top');
+                const menuBtn = nav.querySelector('.mobile-menu-btn');
+                const menuOpen = !!(
+                    (links && links.classList.contains('active')) ||
+                    (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true')
+                );
                 /* Never drop collapsed mode while the hamburger panel is open.
                    iOS Safari resize/visualViewport events were uncollapsing
                    mid-open, which hides .mobile-menu-btn and lays the links
-                   out as a full horizontal navbar. */
+                   out as a full horizontal navbar.
+                   Do not key off .nav-menu-open: that class lingers through the
+                   close animation for overflow only. */
                 if (menuOpen) {
                     nav.classList.add('nav-collapsed');
+                    if (siteTop) siteTop.classList.add('nav-menu-open');
+                    document.documentElement.classList.add('nav-menu-open');
                     return;
                 }
                 if (!leftW || !rightW) measureNavGroups();
@@ -221,6 +230,9 @@
                     if (needed + HYSTERESIS <= available) {
                         nav.classList.remove('nav-collapsed');
                         if (links) links.classList.remove('active');
+                        if (siteTop) siteTop.classList.remove('nav-menu-open');
+                        document.documentElement.classList.remove('nav-menu-open');
+                        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
                     }
                 } else if (needed > available) {
                     nav.classList.add('nav-collapsed');
