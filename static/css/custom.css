@@ -135,15 +135,16 @@ a.dl-btn:focus-visible {
 }
 
 :root {
-    /* Fallback only. syncSiteChromeOffset() overwrites with measured .site-top height.
-       Keep these at-or-under real chrome so sticky prev/next never clamps downward
-       over the doc title before JS runs. */
-    --site-chrome-offset: calc(3.1rem + env(safe-area-inset-top, 0px));
+    /* Fallback only. syncSiteChromeOffset() overwrites with measured chrome.
+       Must stay UNDER real .site-top height: an oversized sticky top clamps
+       prev/next downward and leaves a gap under the site navbar (Safari iOS).
+       site-top already pads safe-area; do not add it again here. */
+    --site-chrome-offset: 3.25rem;
 }
 
 html:not(.donate-banner-off):not(.on-donate) {
-    /* Donate banner + nav. Still a low fallback; live measure replaces it. */
-    --site-chrome-offset: calc(8rem + env(safe-area-inset-top, 0px));
+    /* Donate banner + nav. Low on purpose; live measure replaces it. */
+    --site-chrome-offset: 6.25rem;
 }
 
 :root {
@@ -1198,6 +1199,20 @@ main .docs-card,
     position: relative;
 }
 
+/* Keep the hamburger visible whenever the mobile panel is open, even if a
+   resize/uncollapse race clears .nav-collapsed for a frame (Safari iOS). */
+.site-top nav:has(.right-nav.active) .mobile-menu-btn,
+.site-top nav.nav-collapsed .mobile-menu-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 30;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
 .site-top nav.nav-collapsed .right-nav {
     position: absolute;
     top: 100%;
@@ -1328,8 +1343,8 @@ main .docs-card,
    Always one row (nowrap); titles ellipsize on narrow viewports. */
 .docs-prevnext {
     position: sticky;
-    /* Must match real .site-top height (see syncSiteChromeOffset). If this is
-       taller than the bar's natural Y, sticky clamps downward over the title. */
+    /* Flush under live .site-nav bottom (syncSiteChromeOffset). Oversized
+       values leave a gap under site chrome; undersized values slide under it. */
     top: var(--site-chrome-offset);
     z-index: 25;
     display: flex;
@@ -1338,7 +1353,7 @@ main .docs-card,
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
-    margin: 0 0 0.35rem;
+    margin: 0;
     padding: 0.55rem 0;
     box-sizing: border-box;
     width: 100%;
@@ -1349,6 +1364,11 @@ main .docs-card,
     border-bottom: 1px solid var(--border-color);
     border-radius: 0;
     background: var(--bg-0, #121212);
+}
+
+/* Readable air below the sticky bar before the title (in-flow only). */
+.docs-shell > .docs-page-head {
+    padding-top: 0.35rem;
 }
 
 .docs-prevnext-spacer {

@@ -183,6 +183,9 @@
                 const left = nav.querySelector('.left-nav');
                 const right = nav.querySelector('.right-nav');
                 if (!left || !right) return;
+                /* Skip while the hamburger panel is open: measuring toggles
+                   layout classes and can shrink cached widths on WebKit. */
+                if (right.classList.contains('active')) return;
                 nav.classList.add('nav-measuring');
                 leftW = left.scrollWidth;
                 rightW = right.scrollWidth;
@@ -192,6 +195,16 @@
             function syncNavCollapse() {
                 const nav = navRoot();
                 if (!nav) return;
+                const links = nav.querySelector('.right-nav');
+                const menuOpen = !!(links && links.classList.contains('active'));
+                /* Never drop collapsed mode while the hamburger panel is open.
+                   iOS Safari resize/visualViewport events were uncollapsing
+                   mid-open, which hides .mobile-menu-btn and lays the links
+                   out as a full horizontal navbar. */
+                if (menuOpen) {
+                    nav.classList.add('nav-collapsed');
+                    return;
+                }
                 if (!leftW || !rightW) measureNavGroups();
                 const needed = leftW + rightW + GAP;
                 /* Use the layout viewport, not nav.clientWidth. An uncollapsed
@@ -207,7 +220,6 @@
                 if (collapsed) {
                     if (needed + HYSTERESIS <= available) {
                         nav.classList.remove('nav-collapsed');
-                        const links = nav.querySelector('.right-nav');
                         if (links) links.classList.remove('active');
                     }
                 } else if (needed > available) {

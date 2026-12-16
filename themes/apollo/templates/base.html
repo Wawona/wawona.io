@@ -278,27 +278,62 @@
             return 100;
         }
 
-        /* Keep CSS sticky tops (docs prev/next, TOC, sidebar) on the real chrome
-           height. Oversized --site-chrome-offset clamps sticky bars downward and
-           covers the doc title. */
+        /* Keep CSS sticky tops (docs prev/next, TOC, sidebar) flush under the
+           real site chrome. Measure the painted chrome bottom (nav row), never
+           an inflated .site-top box from an open hamburger panel. */
         function syncSiteChromeOffset() {
             const chrome = document.querySelector('.site-top');
             if (!chrome) return;
-            const h = chrome.getBoundingClientRect().height;
-            if (!(h > 0)) return;
-            document.documentElement.style.setProperty(
-                '--site-chrome-offset',
-                Math.ceil(h) + 'px'
-            );
+            const nav = chrome.querySelector('.site-nav');
+            const links = nav && nav.querySelector('.right-nav');
+            const menuOpen = !!(links && links.classList.contains('active'));
+            const chromeRect = chrome.getBoundingClientRect();
+            const navRect = nav ? nav.getBoundingClientRect() : null;
+            /* Open absolute panels can enlarge getBoundingClientRect(height) on
+               some WebKit builds. Always key off the nav row when the menu is
+               open; otherwise prefer the outer chrome bottom. */
+            let bottom;
+            if (menuOpen && navRect && navRect.height > 0) {
+                bottom = navRect.bottom;
+            } else if (chromeRect.height > 0) {
+                bottom = chromeRect.bottom;
+            } else if (navRect && navRect.height > 0) {
+                bottom = navRect.bottom;
+            } else {
+                return;
+            }
+            /* Stuck near the top: sticky `top` is a viewport offset. Otherwise
+               use intrinsic height so hash/TOC padding still works. */
+            let px;
+            if (chromeRect.top < 2) {
+                px = Math.round(Math.max(0, bottom));
+            } else {
+                px = Math.round(Math.max(0, bottom - chromeRect.top));
+            }
+            if (!(px > 0)) return;
+            const next = px + 'px';
+            if (document.documentElement.style.getPropertyValue('--site-chrome-offset') === next) {
+                return;
+            }
+            document.documentElement.style.setProperty('--site-chrome-offset', next);
         }
         window.syncSiteChromeOffset = syncSiteChromeOffset;
         syncSiteChromeOffset();
         window.addEventListener('resize', syncSiteChromeOffset);
+        window.addEventListener('scroll', syncSiteChromeOffset, { passive: true });
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', syncSiteChromeOffset);
+            window.visualViewport.addEventListener('scroll', syncSiteChromeOffset);
+        }
         if (typeof ResizeObserver === 'function') {
             const chrome = document.querySelector('.site-top');
             if (chrome) {
-                const ro = new ResizeObserver(syncSiteChromeOffset);
+                const ro = new ResizeObserver(function () {
+                    requestAnimationFrame(syncSiteChromeOffset);
+                });
                 ro.observe(chrome);
+                const nav = chrome.querySelector('.site-nav');
+                if (nav) ro.observe(nav);
             }
         }
 
@@ -454,19 +489,32 @@
             /* Icon X vs hamburger is driven by aria-expanded. Must clear both. */
             if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
             closeDocsNav();
+            if (typeof window.syncNavCollapse === 'function') {
+                window.syncNavCollapse();
+            }
+            if (typeof window.syncSiteChromeOffset === 'function') {
+                requestAnimationFrame(window.syncSiteChromeOffset);
+            }
         }
         window.closeMobileMenu = closeMobileMenu;
 
         window.toggleMobileMenu = function () {
             if (_menuInterlock) return;
             _menuInterlock = true;
+            const siteNav = document.querySelector('.site-top .site-nav');
             const nav = document.querySelector('.site-nav .right-nav');
             const menuBtn = document.querySelector('.mobile-menu-btn');
             if (nav) {
                 const open = nav.classList.toggle('active');
                 if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                /* Opening the panel must keep collapsed mode so the hamburger
+                   stays visible (theme hides it without .nav-collapsed). */
+                if (open && siteNav) siteNav.classList.add('nav-collapsed');
             }
             closeDocsNav();
+            if (typeof window.syncSiteChromeOffset === 'function') {
+                requestAnimationFrame(window.syncSiteChromeOffset);
+            }
             setTimeout(() => { _menuInterlock = false; }, 400);
         };
 
