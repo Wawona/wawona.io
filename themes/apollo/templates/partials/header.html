@@ -282,14 +282,14 @@
             border-bottom: 1px solid var(--border-color);
         }
 
+        /* Full-bleed paint without 100vw. 100vw includes the scrollbar and
+           creates horizontal overflow + left/right chrome shift on SPA routes. */
         .site-top::before {
             content: "";
             position: absolute;
-            left: 50%;
-            width: 100vw;
-            transform: translateX(-50%);
-            bottom: 0;
-            top: -4rem;
+            inset: -4rem 0 0 0;
+            width: auto;
+            transform: none;
             background-color: var(--bg-0, #121212);
             z-index: -1;
             pointer-events: none;

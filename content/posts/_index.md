@@ -1,6 +1,6 @@
 +++
 title = "Posts"
-description = "News and notes about Wawona. Subscribe with RSS or Atom."
+description = "Notes, releases, and news about Wawona. Subscribe with RSS or Atom."
 render = true
 paginate_by = 10
 sort_by = "date"
@@ -10,4 +10,4 @@ transparent = true
 generate_feeds = true
 +++
 
-<p class="posts-intro">News and notes about Wawona. Add the <a href="/atom.xml">Atom</a> feed to your reader if you want updates.</p>
+Notes, releases, and news about Wawona. Add the <a href="/posts/rss.xml" data-open-feed="rss">RSS</a> or <a href="/posts/atom.xml" data-open-feed="atom">Atom</a> feed to your reader.

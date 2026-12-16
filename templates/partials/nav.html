@@ -194,7 +194,15 @@
                 if (!nav) return;
                 if (!leftW || !rightW) measureNavGroups();
                 const needed = leftW + rightW + GAP;
-                const available = nav.clientWidth;
+                /* Use the layout viewport, not nav.clientWidth. An uncollapsed
+                   right-nav grows the nav (and flex .site-top min-content), so
+                   clientWidth looks "wide enough" and never collapses on
+                   watch-sized viewports. */
+                const available = Math.min(
+                    document.documentElement.clientWidth,
+                    (nav.parentElement && nav.parentElement.clientWidth) || Infinity,
+                    nav.clientWidth || Infinity
+                );
                 const collapsed = nav.classList.contains('nav-collapsed');
                 if (collapsed) {
                     if (needed + HYSTERESIS <= available) {

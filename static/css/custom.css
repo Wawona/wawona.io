@@ -148,10 +148,21 @@ html {
     scroll-padding-top: var(--site-chrome-offset);
     /* Stop scroll anchoring from yanking to top when sticky/TOC layout shifts. */
     overflow-anchor: none;
+    /* Reserve the scrollbar lane on BOTH edges. A right-only gutter makes
+       left chrome padding look larger than the right and shifts the whole
+       page when short routes (Posts) and tall routes (FAQ/home) disagree
+       about classic vs overlay scrollbars. */
+    scrollbar-gutter: stable both-edges;
+    overflow-x: clip;
 }
 
-/* Homepage .content is 100vw; keep that bleed from creating a side gutter
-   beside sticky .site-top without making html a scroll container (sticky). */
+body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+/* Homepage .content is full-bleed; clip so it cannot create a side gutter
+   beside sticky .site-top. Site-wide overflow-x above covers other routes. */
 body:has(.lp-hero),
 html.layout-home body,
 html.layout-docs body,
@@ -163,6 +174,60 @@ body:has(.docs-layout-hub) {
 
 .site-top {
     overflow-anchor: none;
+}
+
+/* Apollo .content min-height + footer margin-top:auto leaves a huge empty
+   band on short pages (Posts with one card). Keep sticky fill only for 404. */
+body > .content:not(:has(.not-found-header)) {
+    min-height: 0;
+}
+
+body > .content:has(.not-found-header) {
+    min-height: calc(100dvh - var(--site-chrome-offset, 5.75rem));
+}
+
+/* Posts index: intro + denser cards under a short list. */
+.content:has(.post-list) .section-content {
+    margin-bottom: 0.25rem;
+}
+
+.content:has(.post-list) .section-content > p:first-child {
+    font-size: 1.05rem;
+    color: var(--text-1);
+    margin: 0 0 1.35rem;
+    line-height: 1.55;
+}
+
+.content:has(.post-list) .section-content > p:first-child a {
+    font-weight: 600;
+}
+
+.post-list > ul {
+    padding-top: 0.25rem;
+}
+
+.post-list .list-item {
+    margin-bottom: 0.85rem;
+    padding: 1.1rem 1.25rem 1.15rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-1);
+}
+
+.post-list .list-item .post-header {
+    gap: 0.4rem;
+}
+
+.post-list .list-item .post-header h1 {
+    font-size: 1.2rem;
+    line-height: 1.35;
+}
+
+.post-list .list-item .meta .description {
+    margin-top: 0.15rem;
+    color: var(--text-1);
+    font-size: 0.92rem;
+    line-height: 1.45;
 }
 
 #spa-main:has(.not-found-header) {
@@ -348,13 +413,13 @@ html.light .not-found-window {
     scroll-margin-top: var(--site-chrome-offset);
 }
 
-/* Docs remap Apollo --page-width so nav, banner, footer, and .content share one measure. */
+/* Docs widen the article column only. Keep --page-width at Apollo 920 so
+   nav / banner / footer stay put when entering docs (less jarring jump). */
 html.layout-docs,
 html.layout-docs-hub,
 html:has(.docs-shell),
 html:has(.docs-layout-hub) {
     --docs-page-width: 1120px;
-    --page-width: var(--docs-page-width);
 }
 
 /* ===== THEME-AWARE NAVIGATION LOGO ===== */
@@ -799,7 +864,29 @@ html.layout-docs body > .content,
     box-sizing: border-box;
 }
 
-/* Explicit chrome max-width (class + :has) so SPA / no-JS still align. */
+/* Soothe the 920 → 1120 measure change when entering Docs from the rest. */
+@keyframes docs-measure-ease {
+    from {
+        width: min(100%, var(--page-width, 920px));
+        max-width: min(100%, var(--page-width, 920px));
+    }
+
+    to {
+        width: var(--docs-page-width);
+        max-width: var(--docs-page-width);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html.layout-docs-hub body > .content,
+    html.layout-docs body > .content,
+    .content:has(.docs-layout-hub),
+    .content:has(.docs-shell) {
+        animation: docs-measure-ease 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+/* Chrome stays on the site measure. Docs content uses --docs-page-width above. */
 html.layout-docs .site-top nav,
 html.layout-docs .donate-banner,
 html.layout-docs .site-footer,
@@ -812,7 +899,7 @@ body:has(.docs-shell) .site-footer,
 body:has(.docs-layout-hub) .site-top nav,
 body:has(.docs-layout-hub) .donate-banner,
 body:has(.docs-layout-hub) .site-footer {
-    max-width: var(--docs-page-width);
+    max-width: var(--page-width, 920px);
 }
 
 .docs-layout {
@@ -1062,16 +1149,16 @@ main .docs-card,
     background: var(--bg-0);
 }
 
-/* Open hamburger panel paints edge-to-edge so page content cannot
-   show in the gutters beside the 920px nav measure. */
+/* Open hamburger panel paints edge-to-edge without 100vw (scrollbar overflow).
+   Pull to .site-top padding edges via the chrome gutter vars. */
 .site-top nav.nav-collapsed .right-nav.active {
-    left: 50%;
-    right: auto;
-    width: 100vw;
-    max-width: 100vw;
-    transform: translateX(-50%) translateY(0);
-    padding-left: calc(0.9rem + env(safe-area-inset-left, 0px));
-    padding-right: calc(0.9rem + env(safe-area-inset-right, 0px));
+    left: calc(-1 * var(--chrome-inline, 0.9rem));
+    right: calc(-1 * var(--chrome-inline-end, 0.9rem));
+    width: auto;
+    max-width: none;
+    transform: none;
+    padding-left: var(--chrome-inline, 0.9rem);
+    padding-right: var(--chrome-inline-end, 0.9rem);
     padding-bottom: 0.85rem;
     box-sizing: border-box;
     background: var(--bg-0);
@@ -1301,18 +1388,17 @@ main .docs-card,
         padding-inline: 0;
     }
 
-    /* Full-bleed paint in the links row only. Absolute so 100vw
-       cannot stretch the docs grid the way width/margin on the
-       in-flow menu did. */
+    /* Full-bleed paint in the links row without 100vw (scrollbar overflow). */
     .docs-shell:has(.docs-nav-links.active)::after {
         content: "";
         grid-area: links;
         position: absolute;
         top: 0;
         bottom: 0;
-        left: 50%;
-        width: 100vw;
-        transform: translateX(-50%);
+        left: calc(-1 * (0.9rem + env(safe-area-inset-left, 0px)));
+        right: calc(-1 * (0.9rem + env(safe-area-inset-right, 0px)));
+        width: auto;
+        transform: none;
         background: var(--bg-0);
         border-bottom: 1px solid var(--border-color);
         pointer-events: none;
@@ -1406,6 +1492,7 @@ main .docs-card,
     .content:has(.docs-shell) {
         width: 100%;
         max-width: 100%;
+        animation: none;
     }
 
     .docs-layout {
@@ -1433,5 +1520,130 @@ main .docs-card,
 
     .mobile-menu-btn .hamburger-line {
         transition: none;
+    }
+}
+
+/* Site chrome never wider than the layout box (absolute menus included).
+   min-width:0 so a wide uncollapsed .right-nav cannot inflate the flex row
+   past the viewport on watch-sized widths. */
+.site-top {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    box-sizing: border-box;
+}
+
+.site-top nav {
+    width: 100%;
+    max-width: min(100%, var(--page-width, 920px));
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+body > .content,
+body > .left-content,
+body > .right-content,
+body > .site-footer {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.site-top nav .left-nav {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.site-top nav .left-nav > div {
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+/* Watch / tiny viewports: keep chrome and cards inside the layout box.
+   Design stays the same; gutters tighten and nothing forces X scroll. */
+@media (max-width: 400px) {
+    body {
+        padding-left: calc(0.55rem + env(safe-area-inset-left, 0px));
+        padding-right: calc(0.55rem + env(safe-area-inset-right, 0px));
+    }
+
+    .site-top {
+        --chrome-inline: calc(0.55rem + env(safe-area-inset-left, 0px));
+        --chrome-inline-end: calc(0.55rem + env(safe-area-inset-right, 0px));
+    }
+
+    body:has(.lp-hero) .content {
+        margin-left: calc(-1 * (0.55rem + env(safe-area-inset-left, 0px)));
+        margin-right: calc(-1 * (0.55rem + env(safe-area-inset-right, 0px)));
+    }
+
+    .site-top nav .logo span {
+        display: none;
+    }
+
+    .site-top nav .left-nav > div {
+        gap: 0.2rem;
+    }
+
+    .site-top nav .socials {
+        gap: 2px;
+    }
+
+    .site-top nav .right-nav a.nav-goal {
+        font-size: 0.62rem;
+        padding: 0.22rem 0.45rem;
+        row-gap: 0.2rem;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .post-list .list-item {
+        padding: 0.85rem 0.9rem;
+    }
+
+    .page-header {
+        font-size: 1.55rem;
+        word-break: break-word;
+    }
+
+    .faq-content,
+    .faq-content details,
+    .content,
+    .site-footer {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 280px) {
+    body {
+        padding-left: calc(0.4rem + env(safe-area-inset-left, 0px));
+        padding-right: calc(0.4rem + env(safe-area-inset-right, 0px));
+    }
+
+    .site-top {
+        --chrome-inline: calc(0.4rem + env(safe-area-inset-left, 0px));
+        --chrome-inline-end: calc(0.4rem + env(safe-area-inset-right, 0px));
+    }
+
+    body:has(.lp-hero) .content {
+        margin-left: calc(-1 * (0.4rem + env(safe-area-inset-left, 0px)));
+        margin-right: calc(-1 * (0.4rem + env(safe-area-inset-right, 0px)));
+    }
+
+    /* Feed + donate remain in footer / menu; keep GH + search + theme + burger. */
+    .site-top nav .nav-feed,
+    .site-top nav .nav-donate {
+        display: none;
+    }
+
+    .site-top nav .left-nav > div {
+        gap: 0.1rem;
+    }
+
+    #dark-mode-toggle,
+    .search-button,
+    .site-top nav .social {
+        padding: 0.25rem;
     }
 }
