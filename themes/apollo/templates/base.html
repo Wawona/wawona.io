@@ -335,24 +335,37 @@
             document.documentElement.style.setProperty('--site-chrome-offset', next);
         }
         window.syncSiteChromeOffset = syncSiteChromeOffset;
-        syncSiteChromeOffset();
-        window.addEventListener('resize', syncSiteChromeOffset);
-        window.addEventListener('scroll', syncSiteChromeOffset, { passive: true });
-        if (window.visualViewport) {
-            window.visualViewport.addEventListener('resize', syncSiteChromeOffset);
-            window.visualViewport.addEventListener('scroll', syncSiteChromeOffset);
+        /* Do not sync on every scroll / visualViewport.scroll. On mobile Safari a
+           fast fling to the edge rubber-bands, then the URL bar shows/hides and
+           those listeners rewrite --site-chrome-offset mid-settle. Sticky
+           prev/next jumps again: the polished-site "double bounce". Chrome
+           height only changes on real layout (banner, menu, rotate). */
+        let _chromeOffsetRaf = 0;
+        function scheduleSiteChromeOffset() {
+            if (_chromeOffsetRaf) return;
+            _chromeOffsetRaf = requestAnimationFrame(function () {
+                _chromeOffsetRaf = 0;
+                syncSiteChromeOffset();
+            });
         }
+        syncSiteChromeOffset();
+        window.addEventListener('resize', scheduleSiteChromeOffset);
+        window.addEventListener('orientationchange', scheduleSiteChromeOffset);
         if (typeof ResizeObserver === 'function') {
             const chrome = document.querySelector('.site-top');
             if (chrome) {
-                const ro = new ResizeObserver(function () {
-                    requestAnimationFrame(syncSiteChromeOffset);
-                });
+                const ro = new ResizeObserver(scheduleSiteChromeOffset);
                 ro.observe(chrome);
                 const nav = chrome.querySelector('.site-nav');
                 if (nav) ro.observe(nav);
+                const banner = chrome.querySelector('.donate-banner');
+                if (banner) ro.observe(banner);
             }
         }
+        /* No scroll / scroll-settle sync. A post-fling timeout rewrote
+           --site-chrome-offset after Safari URL-bar settle and looked like a
+           second bounce on sticky prev/next. Chrome height only changes on
+           real layout (banner, menu, rotate); ResizeObserver covers that. */
 
         function scrollToHash(hash) {
             if (!hash) return false;
