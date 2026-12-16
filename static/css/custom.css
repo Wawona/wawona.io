@@ -1322,12 +1322,20 @@ main .docs-card,
 
 /* Sticky prev/next under site chrome. Link style, never card chrome.
    Always one row (nowrap); titles ellipsize on narrow viewports. */
+/* Docs root scroll: rubber-band overscroll desyncs sticky prev/next under the
+   sticky site chrome (prev/next slides behind the navbar). Contain it. */
+html.layout-docs,
+html.layout-docs body {
+    overscroll-behavior-y: none;
+}
+
 .docs-prevnext {
     position: sticky;
     /* Flush under live .site-nav bottom (syncSiteChromeOffset). Oversized
-       values leave a gap under site chrome; undersized values slide under it. */
+       values leave a gap under site chrome; undersized values slide under it.
+       Keep below .site-top (z-index 200), never above the navbar. */
     top: var(--site-chrome-offset);
-    z-index: 25;
+    z-index: 150;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;

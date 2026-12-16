@@ -284,28 +284,45 @@
         function syncSiteChromeOffset() {
             const chrome = document.querySelector('.site-top');
             if (!chrome) return;
+            const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+            const viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+            const maxScroll = Math.max(0,
+                (document.documentElement.scrollHeight || 0) - viewH);
+            /* Safari / Chrome rubber-band: getBoundingClientRect().bottom shrinks
+               while top goes negative. Using that bottom as sticky `top` pulls
+               docs prev/next up under the site navbar. Skip those frames. */
+            if (scrollY < -0.5 || scrollY > maxScroll + 0.5) return;
+            if (window.visualViewport) {
+                const vv = window.visualViewport;
+                if (Math.abs(vv.offsetTop) > 0.5 || Math.abs(vv.offsetLeft) > 0.5) return;
+            }
             const nav = chrome.querySelector('.site-nav');
             const links = nav && nav.querySelector('.right-nav');
             const menuOpen = !!(links && links.classList.contains('active'));
             const chromeRect = chrome.getBoundingClientRect();
             const navRect = nav ? nav.getBoundingClientRect() : null;
-            /* Open absolute panels can enlarge getBoundingClientRect(height) on
-               some WebKit builds. Always key off the nav row when the menu is
-               open; otherwise prefer the outer chrome bottom. */
+            /* Open panels can enlarge getBoundingClientRect(height) on some
+               WebKit builds. Key off the nav row while the menu is open. */
             let bottom;
+            let height;
             if (menuOpen && navRect && navRect.height > 0) {
                 bottom = navRect.bottom;
+                height = navRect.height;
             } else if (chromeRect.height > 0) {
                 bottom = chromeRect.bottom;
+                height = chromeRect.height;
             } else if (navRect && navRect.height > 0) {
                 bottom = navRect.bottom;
+                height = navRect.height;
             } else {
                 return;
             }
-            /* Stuck near the top: sticky `top` is a viewport offset. Otherwise
-               use intrinsic height so hash/TOC padding still works. */
+            /* Stuck at top: sticky `top` is a viewport offset. If rubber-band
+               translated chrome (top < 0), use intrinsic height, not bottom. */
             let px;
-            if (chromeRect.top < 2) {
+            if (chromeRect.top < -0.5) {
+                px = Math.round(Math.max(0, height));
+            } else if (chromeRect.top < 2) {
                 px = Math.round(Math.max(0, bottom));
             } else {
                 px = Math.round(Math.max(0, bottom - chromeRect.top));
