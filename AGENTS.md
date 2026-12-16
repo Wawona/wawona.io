@@ -75,3 +75,9 @@ Wasm packages. Runtime package management is always App Store / Play compliant
 
 See `.cursor/rules/wawona-product-map.mdc` and `.cursor/rules/wawona-io-product-map.mdc`.
 Public URL updates need a push to **`master`** (not only `development`).
+
+## Code scanning
+
+GitHub CodeQL default setup covers Actions, JavaScript/TypeScript, and Python only.
+There is no Rust in this repo after the Zola restore. Do not re-add `rust` to
+code scanning unless a Rust crate returns.
