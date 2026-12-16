@@ -78,6 +78,10 @@ template = "faq_section.html"
 }
 .faq-content .faq-share {
     /* Pin to the card's right edge, not the end of the question text. */
+    --faq-share-ok: #43a047;
+    --faq-share-ok-bg: color-mix(in srgb, #43a047 14%, var(--bg-1, var(--bg, #f5f9fe)));
+    --faq-share-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --faq-share-ease: cubic-bezier(0.22, 1, 0.36, 1);
     position: absolute;
     right: 0.4rem;
     top: 50%;
@@ -86,19 +90,28 @@ template = "faq_section.html"
     background: var(--bg-2, var(--bg-elevated, #d2d7dd));
     border: 1px solid var(--border-color, var(--border, #8f969f));
     border-radius: var(--r-2, 10px);
-    padding: 0.2rem 0.4rem;
+    padding: 0.2rem 0.45rem;
     font-size: 0.68rem;
+    line-height: 1;
     color: var(--text-2, var(--fg-muted, #525b64));
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 0.2rem;
+    gap: 0.28rem;
     opacity: 0;
     z-index: 2;
     pointer-events: auto;
     flex-shrink: 0;
+    overflow: hidden;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+    transition:
+        color 0.38s var(--faq-share-ease),
+        border-color 0.38s var(--faq-share-ease),
+        background-color 0.38s var(--faq-share-ease),
+        opacity 0.2s ease,
+        transform 0.42s var(--faq-share-spring),
+        box-shadow 0.38s var(--faq-share-ease);
 }
 .faq-content .faq-block {
     position: relative;
@@ -108,9 +121,6 @@ template = "faq_section.html"
     top: 0.3rem;
     right: 0.4rem;
     transform: none;
-    padding: 0.2rem 0.4rem;
-    border-radius: var(--r-2, 10px);
-    font-size: 0.68rem;
 }
 .faq-content details summary:hover .faq-share,
 .faq-content .faq-block:hover > .faq-share {
@@ -122,21 +132,128 @@ template = "faq_section.html"
         opacity: 1;
     }
 }
-.faq-content .faq-share:hover {
+.faq-content .faq-share:hover,
+.faq-content .faq-share:focus-visible {
     background: var(--bg-1, var(--bg, #f5f9fe));
-    border-color: var(--primary-color, var(--link, #306fb1));
-    color: var(--primary-color, var(--link, #306fb1)) !important;
+    border-color: var(--primary-color, var(--link, #ef5350));
+    color: var(--primary-color, var(--link, #ef5350)) !important;
 }
-.faq-content .faq-share svg {
-    width: 10px;
-    height: 10px;
+.faq-content .faq-share-icon {
+    position: relative;
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
+    display: block;
+}
+.faq-content .faq-share-icon svg {
+    position: absolute;
+    inset: 0;
+    width: 11px;
+    height: 11px;
+    overflow: visible;
+}
+.faq-content .faq-share-chain {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    transform-origin: 50% 50%;
+    transition:
+        opacity 0.22s ease,
+        transform 0.34s var(--faq-share-spring);
+}
+.faq-content .faq-share-check {
+    opacity: 0;
+    transform: scale(0.4);
+    transform-origin: 50% 50%;
+    transition:
+        opacity 0.2s ease 0.06s,
+        transform 0.42s var(--faq-share-spring) 0.05s;
+}
+.faq-content .faq-share-check-path {
+    /* Dash length set in JS from getTotalLength() so every engine agrees. */
+    transition: stroke-dashoffset 0.45s var(--faq-share-ease) 0.1s;
+}
+.faq-content .faq-share-labels {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    width: var(--faq-share-label-w, auto);
+    overflow: hidden;
+    transition: width 0.48s var(--faq-share-spring);
+}
+.faq-content .faq-share-label {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition:
+        opacity 0.28s var(--faq-share-ease),
+        transform 0.4s var(--faq-share-spring),
+        color 0.35s var(--faq-share-ease);
+}
+.faq-content .faq-share-label-idle {
+    opacity: 1;
+    transform: translateY(0);
+}
+.faq-content .faq-share-label-done {
+    opacity: 0;
+    transform: translateY(0.42em);
+    pointer-events: none;
 }
 .faq-content .faq-share.copied,
 .faq-content .faq-share.copied:hover,
 .faq-content .faq-share.copied:focus-visible {
-    color: #4CAF50 !important;
-    border-color: #4CAF50;
-    background: var(--bg-1, var(--bg, #f5f9fe));
+    color: var(--faq-share-ok) !important;
+    border-color: var(--faq-share-ok);
+    background: var(--faq-share-ok-bg);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--faq-share-ok) 28%, transparent);
+}
+.faq-content details summary .faq-share.copied {
+    transform: translateY(-50%) scale(1.045);
+}
+.faq-content .faq-block > .faq-share.copied {
+    transform: scale(1.045);
+}
+.faq-content .faq-share.copied .faq-share-chain {
+    opacity: 0;
+    transform: scale(0.32) rotate(-30deg);
+}
+.faq-content .faq-share.copied .faq-share-check {
+    opacity: 1;
+    transform: scale(1);
+}
+/* stroke-dashoffset:0 is applied inline in setFaqShareCopied (beats pathLength quirks). */
+.faq-content .faq-share.copied .faq-share-label-idle {
+    opacity: 0;
+    transform: translateY(-0.42em);
+}
+.faq-content .faq-share.copied .faq-share-label-done {
+    opacity: 1;
+    transform: translateY(0);
+}
+@supports not (background: color-mix(in srgb, red 10%, white)) {
+    .faq-content .faq-share {
+        --faq-share-ok-bg: var(--bg-1, var(--bg, #f5f9fe));
+    }
+    .faq-content .faq-share.copied,
+    .faq-content .faq-share.copied:hover,
+    .faq-content .faq-share.copied:focus-visible {
+        box-shadow: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .faq-content .faq-share,
+    .faq-content .faq-share-chain,
+    .faq-content .faq-share-check,
+    .faq-content .faq-share-check-path,
+    .faq-content .faq-share-labels,
+    .faq-content .faq-share-label {
+        transition: none !important;
+    }
+    .faq-content .faq-share.copied .faq-share-check-path {
+        stroke-dashoffset: 0;
+    }
 }
 .faq-content details .faq-answer {
     padding: 0.45rem 0.75rem 0.65rem;
@@ -194,8 +311,14 @@ template = "faq_section.html"
 <summary>
     Who founded the Wawona Organization?
     <button type="button" class="faq-share" data-faq-id="who-founded" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -211,8 +334,14 @@ template = "faq_section.html"
 <summary>
     What is a Machine?
     <button type="button" class="faq-share" data-faq-id="what-is-a-machine" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -225,8 +354,14 @@ A Machine is a saved link to a Linux guest or remote. Start opens the bridge, St
 <summary>
     What is Wawona Swinging Bridge?
     <button type="button" class="faq-share" data-faq-id="swinging-bridge" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -239,8 +374,14 @@ Wawona Swinging Bridge is coming soon. It will turn apps on your Mac or Android 
 <summary>
     Which iPhone and iPad versions can run Wawona?
     <button type="button" class="faq-share" data-faq-id="ios-supported-versions" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -268,8 +409,14 @@ channel matrix.
 <summary>
     What platforms are available, planned, blocked, or forbidden?
     <button type="button" class="faq-share" data-faq-id="platforms-gates" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -284,8 +431,14 @@ Wawona's job is host Wayland plus ExactUI. Guests are external (Apple Container,
 <summary>
     What is iland?
     <button type="button" class="faq-share" data-faq-id="what-is-iland" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -298,8 +451,14 @@ iland is Wawona's userspace display stack ([iLand](https://github.com/Wawona/iLa
 <summary>
     What compositors ship?
     <button type="button" class="faq-share" data-faq-id="weston-and-niri" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -312,8 +471,14 @@ Wawona can run Weston and Niri as real desktop environments you start from Machi
 <summary>
     What Wayland protocols are supported?
     <button type="button" class="faq-share" data-faq-id="protocol-support" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -329,8 +494,14 @@ The live matrix is on [Protocol Support](/docs/protocols/). The set of advertise
 <summary>
     When will Desktop and LockScreen ship?
     <button type="button" class="faq-share" data-faq-id="when-desktop" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -343,8 +514,14 @@ Classic Take Over already works on the special Mac desktop-host build. There is 
 <summary>
     Does Wawona run VMs or containers itself?
     <button type="button" class="faq-share" data-faq-id="vms-containers" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -357,8 +534,14 @@ No. Wawona shows Linux windows from guests you already run (Apple Container, UTM
 <summary>
     When do pre-built and store beta builds come out?
     <button type="button" class="faq-share" data-faq-id="when-releases" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -374,8 +557,14 @@ GitHub Release assets publish on each `v*` tag using calendar versioning, such a
 <summary>
     Where can I get pre-built binaries?
     <button type="button" class="faq-share" data-faq-id="pre-built-binaries" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -388,8 +577,14 @@ Start at [Download](/download/) for GitHub assets on each release tag. Store bet
 <summary>
     Where can I use a local shell?
     <button type="button" class="faq-share" data-faq-id="local-shell" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -402,8 +597,14 @@ A bundled on-device shell is **not** the Machines north star. Machines launch ex
 <summary>
     Where do I search for packages?
     <button type="button" class="faq-share" data-faq-id="where-packages" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -416,8 +617,14 @@ A bundled on-device shell is **not** the Machines north star. Machines launch ex
 <summary>
     Where can I donate?
     <button type="button" class="faq-share" data-faq-id="where-donate" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -430,8 +637,14 @@ You can donate from [Donate](/donate/) on this site through GitHub Sponsors (one
 <summary>
     Where can I build from source?
     <button type="button" class="faq-share" data-faq-id="intel-macs" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -447,8 +660,14 @@ Build from source on Apple Silicon Macs, and build Linux artifacts on Linux host
 <summary>
     Why choose Wawona?
     <button type="button" class="faq-share" data-faq-id="why-choose-wawona" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -461,8 +680,14 @@ Wawona's goal is to run familiar desktop software on the devices you already hav
 <summary>
     Why macOS?
     <button type="button" class="faq-share" data-faq-id="why-macos" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -475,8 +700,14 @@ Mac is a first-class target, and the Mac app is not limited by Mac App Store rul
 <summary>
     Why donate?
     <button type="button" class="faq-share" data-faq-id="why-donate" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -489,8 +720,14 @@ Alex Spaulding maintains Wawona as open source under the MIT license. Donations 
 <summary>
     How do I build from source?
     <button type="button" class="faq-share" data-faq-id="why-nix" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -506,8 +743,14 @@ Use `cargo xtask` and Exact. See [Compilation](/docs/contributor/compilation/).
 <summary>
     How does Desktop Replacement work?
     <button type="button" class="faq-share" data-faq-id="desktop-replacement" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -520,8 +763,14 @@ On the Mac desktop-host build, open Settings → Desktop, turn on **Enable Deskt
 <summary>
     How do I connect Wawona to a Fedora guest?
     <button type="button" class="faq-share" data-faq-id="fedora-waypipe" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -540,8 +789,14 @@ See [Machines](/docs/user/machines/) and the [waypipe note](/docs/user/waypipe/)
 <summary>
     How do I report a bug?
     <button type="button" class="faq-share" data-faq-id="report-a-bug" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -554,8 +809,14 @@ On Apple, Android, and Linux, open Settings → About → Report a Bug on GitHub
 <summary>
     How do I port Linux software?
     <button type="button" class="faq-share" data-faq-id="port-linux-software" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -568,8 +829,14 @@ Guests run real Linux Wayland apps and attach over the Wawona bridge. Optional j
 <summary>
     How do I contribute protocol implementations?
     <button type="button" class="faq-share" data-faq-id="contribute-protocols" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -582,8 +849,14 @@ Start from the live registry and the `PROTOCOL_CATALOG` in `src/core/wayland/cat
 <summary>
     How do I test locally?
     <button type="button" class="faq-share" data-faq-id="test-locally" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -596,8 +869,14 @@ Use an Apple Silicon Mac for Apple targets, then build with `cargo xtask` as doc
 <summary>
     How long does a local tip build take?
     <button type="button" class="faq-share" data-faq-id="nix-build-time" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -610,8 +889,14 @@ A cold tip still has to fetch dependency slices and compile the Rust compositor 
 <summary>
     How much disk space does a local build need?
     <button type="button" class="faq-share" data-faq-id="storage-space" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">
@@ -624,8 +909,14 @@ Plan on tens of gigabytes for a full Apple-family plus Android tree, because Xco
 <summary>
     How do I sign Apple-family builds locally?
     <button type="button" class="faq-share" data-faq-id="ios-signing" title="Copy link to this question" aria-label="Copy link to this question">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span class="faq-share-label">Link</span>
+        <span class="faq-share-icon" aria-hidden="true">
+            <svg class="faq-share-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg class="faq-share-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="faq-share-check-path" d="M5 12.6 9.7 17.3 19.4 7.1"/></svg>
+        </span>
+        <span class="faq-share-labels">
+            <span class="faq-share-label faq-share-label-idle">Link</span>
+            <span class="faq-share-label faq-share-label-done" aria-hidden="true">Copied</span>
+        </span>
     </button>
 </summary>
 <div class="faq-answer">

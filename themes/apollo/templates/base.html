@@ -757,6 +757,66 @@
             }
         });
 
+        function measureFaqShareWidths(btn, force) {
+            if (!btn) return;
+            if (!force && btn.dataset.faqShareMeasured === '1') return;
+            const labels = btn.querySelector('.faq-share-labels');
+            const idle = btn.querySelector('.faq-share-label-idle');
+            const done = btn.querySelector('.faq-share-label-done');
+            const path = btn.querySelector('.faq-share-check-path');
+            if (!labels || !idle || !done) return;
+            /* Measure each label's intrinsic width while stacked; opacity must
+               not affect scrollWidth. */
+            const idleW = Math.ceil(idle.scrollWidth);
+            const doneW = Math.ceil(done.scrollWidth);
+            if (!(idleW > 0) || !(doneW > 0)) return;
+            btn.dataset.faqShareIdleW = String(idleW);
+            btn.dataset.faqShareDoneW = String(doneW);
+            if (!btn.classList.contains('copied')) {
+                labels.style.setProperty('--faq-share-label-w', idleW + 'px');
+            }
+            btn.dataset.faqShareMeasured = '1';
+            if (path && typeof path.getTotalLength === 'function') {
+                try {
+                    const len = path.getTotalLength();
+                    if (len > 0) {
+                        path.style.strokeDasharray = String(len);
+                        if (!btn.classList.contains('copied')) {
+                            path.style.strokeDashoffset = String(len);
+                        }
+                        path.dataset.faqDashLen = String(len);
+                    }
+                } catch (ignore) { /* leave undashed */ }
+            }
+        }
+
+        function setFaqShareCopied(btn, copied) {
+            if (!btn) return;
+            measureFaqShareWidths(btn);
+            const labels = btn.querySelector('.faq-share-labels');
+            const path = btn.querySelector('.faq-share-check-path');
+            const idleW = parseInt(btn.dataset.faqShareIdleW || '0', 10);
+            const doneW = parseInt(btn.dataset.faqShareDoneW || '0', 10);
+            if (labels && idleW > 0 && doneW > 0) {
+                labels.style.setProperty(
+                    '--faq-share-label-w',
+                    (copied ? doneW : idleW) + 'px'
+                );
+            }
+            if (path && path.dataset.faqDashLen) {
+                path.style.strokeDashoffset = copied ? '0' : path.dataset.faqDashLen;
+            }
+            btn.classList.toggle('copied', !!copied);
+            btn.setAttribute(
+                'aria-label',
+                copied ? 'Link copied' : 'Copy link to this question'
+            );
+            const doneLabel = btn.querySelector('.faq-share-label-done');
+            if (doneLabel) {
+                doneLabel.setAttribute('aria-hidden', copied ? 'false' : 'true');
+            }
+        }
+
         window.copyFaqLink = async function (event, id, button) {
             if (event) {
                 event.preventDefault();
@@ -789,18 +849,35 @@
             if (details && details.tagName === 'DETAILS') details.open = true;
             const btn = button || (event && event.currentTarget);
             if (btn && ok) {
-                btn.classList.add('copied');
-                const label = btn.querySelector('.faq-share-label');
-                const prev = label ? label.textContent : '';
-                if (label) label.textContent = 'Copied';
-                btn.setAttribute('aria-label', 'Link copied');
-                setTimeout(function () {
-                    btn.classList.remove('copied');
-                    if (label) label.textContent = prev || 'Link';
-                    btn.setAttribute('aria-label', 'Copy link to this question');
-                }, 1600);
+                if (btn._faqShareTimer) {
+                    clearTimeout(btn._faqShareTimer);
+                    btn._faqShareTimer = 0;
+                }
+                /* Force a frame at idle width so the spring always plays, even
+                   on a rapid re-click while already copied. */
+                setFaqShareCopied(btn, false);
+                void btn.offsetWidth;
+                setFaqShareCopied(btn, true);
+                btn._faqShareTimer = setTimeout(function () {
+                    btn._faqShareTimer = 0;
+                    setFaqShareCopied(btn, false);
+                }, 1800);
             }
         };
+
+        function measureAllFaqShares(force) {
+            document.querySelectorAll('button.faq-share').forEach(function (btn) {
+                measureFaqShareWidths(btn, force);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            measureAllFaqShares(false);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    measureAllFaqShares(true);
+                });
+            }
+        });
 
         function faqShareHit(el) {
             return el && el.closest ? el.closest('button.faq-share') : null;
