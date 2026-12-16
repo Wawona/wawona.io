@@ -525,14 +525,14 @@
                     if (typeof window.syncSiteChromeOffset === 'function') {
                         window.syncSiteChromeOffset();
                     }
-                }, 360);
+                }, 420);
             }
             clearMobileMenuHint();
             if (typeof window.syncSiteChromeOffset === 'function') {
                 requestAnimationFrame(window.syncSiteChromeOffset);
                 if (open) {
                     /* In-flow open panel changes sticky chrome height. */
-                    setTimeout(window.syncSiteChromeOffset, 360);
+                    setTimeout(window.syncSiteChromeOffset, 420);
                 }
             }
         }
@@ -550,7 +550,7 @@
             const open = !(nav && nav.classList.contains('active'));
             setMobileMenuOpen(open);
             closeDocsNav();
-            setTimeout(() => { _menuInterlock = false; }, 360);
+            setTimeout(() => { _menuInterlock = false; }, 420);
         };
 
         window.toggleDocsNav = function () {

@@ -216,44 +216,41 @@
     }
   }
 
-  /* Mobile panel: never `transition: all` and never `transform` here.
-     Sticky .site-top + overflow-x:clip already forces overflow-y clipping;
-     a compositing transform lets the open panel paint during the transition
-     then vanish when fully open while `.active` stays set (Safari iOS). */
+  /* Mobile panel: same motion language as Docs Navigation
+     (max-height + opacity + slight translateY, 0.4s ease-out).
+     Stay in-flow while collapsed so open/close never jumps absolute↔static.
+     .site-top.nav-menu-open lifts overflow:clip for the transition. */
   &.nav-collapsed .right-nav {
+    position: relative;
     width: 100%;
     flex-direction: column;
     align-items: stretch;
     padding-top: 0;
+    padding-bottom: 0;
     gap: 0;
     max-height: 0;
     opacity: 0;
     overflow: hidden;
     visibility: hidden;
     pointer-events: none;
-    transform: none;
-    transition:
-      max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.22s ease,
-      padding-top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-      visibility 0s linear 0.35s;
+    transform: translateY(-8px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
     &.active {
-      max-height: min(70vh, 28rem);
+      max-height: min(70vh, 40rem);
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      padding-top: 1rem;
-      gap: 0.75rem;
-      transition:
-        max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.2s ease,
-        padding-top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 0s linear 0s;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transform: none;
+      padding-top: 0.5rem;
+      padding-bottom: 0.85rem;
     }
 
     a {
-      padding: 0.5rem 0;
+      padding: 0.55rem 0;
       border-bottom: 1px solid var(--border-color);
       width: 100%;
     }

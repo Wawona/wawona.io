@@ -1205,40 +1205,20 @@ main .docs-card,
     pointer-events: auto;
 }
 
-/* Closed collapsed tray stays absolute under the nav row. */
-.site-top nav.nav-collapsed .right-nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    background: var(--bg-0);
-    transform: none;
-}
-
-/* Open panel: in-flow under the icon row so sticky .site-top grows to contain
-   it. Absolute + overflow-x:clip on .site-top was clipping the finished open
-   state (visible mid-transition, gone when settled; close then flashed). */
-.site-top nav.nav-collapsed .right-nav.active,
-.site-top.nav-menu-open nav.nav-collapsed .right-nav {
-    position: static;
-    top: auto;
-    left: auto;
-    right: auto;
+/* Collapsed tray stays in-flow (max-height 0 when closed). Full-bleed paint
+   while the menu is open or still collapsing, matching Docs Navigation. */
+.site-top.nav-menu-open nav.nav-collapsed .right-nav,
+.site-top nav.nav-collapsed .right-nav.active {
     width: 100%;
     max-width: none;
-    transform: none;
+    box-sizing: border-box;
     margin-left: calc(-1 * var(--chrome-inline, 0.9rem));
     margin-right: calc(-1 * var(--chrome-inline-end, 0.9rem));
     padding-left: var(--chrome-inline, 0.9rem);
     padding-right: var(--chrome-inline-end, 0.9rem);
-    padding-bottom: 0.85rem;
-    box-sizing: border-box;
     background: var(--bg-0);
     border-bottom: 1px solid var(--border-color);
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    z-index: 20;
 }
 
 .docs-nav-bar {
@@ -1612,6 +1592,11 @@ html:has(.docs-prevnext) {
 
     .mobile-menu-btn .hamburger-line {
         transition: none;
+    }
+
+    .site-top nav.nav-collapsed .right-nav {
+        transition: none !important;
+        transform: none !important;
     }
 }
 
