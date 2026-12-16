@@ -1,24 +1,26 @@
-
-# IDE / Editor junk
-# OS junk
-# Secrets (never commit)
 # Zola output
-*.swo
-*.swp
-.DS_Store
-.DS_Store?
-.Spotlight-V100
-.Trashes
-._*
+public/
+
+# Leftover Rust SSG / local preview paths (not used for production)
+dist/
+target/
+engineering/
+
+# Secrets (never commit)
 .env
 .env.*
-.idea/
+
+# IDE / Editor junk
 .vscode/
-/dist/
-/target/
-Thumbs.db
+.idea/
+*.swp
+*.swo
+
+# OS junk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
 ehthumbs.db
-public/
-engineering/evidence/playwright/node_modules/
-engineering/evidence/playwright/package-lock.json
-engineering/evidence/playwright/shots/
+Thumbs.db

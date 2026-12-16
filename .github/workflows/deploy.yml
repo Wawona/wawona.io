@@ -1,5 +1,5 @@
-# Build the Rust static site and deploy to GitHub Pages.
-name: Deploy site to Pages
+# Workflow to build and deploy a Zola site to GitHub Pages
+name: Deploy Zola site to Pages
 
 on:
   push:
@@ -23,17 +23,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          fetch-depth: 0
+          fetch-depth: 0    # Fetch all history for git-related variables
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        with:
-          shared-key: wawona-io-pages
+      - name: Install Zola
+        run: |
+          # Pin matches README. No Nix required.
+          ZOLA_VERSION="0.22.1"
+          curl -L https://github.com/getzola/zola/releases/download/v$ZOLA_VERSION/zola-v$ZOLA_VERSION-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          sudo mv zola /usr/local/bin/
 
       - name: Install curl-impersonate
         run: |
@@ -54,10 +51,8 @@ jobs:
           SPONSORS_READ_TOKEN: ${{ secrets.SPONSORS_READ_TOKEN }}
         run: python3 scripts/fetch_donation_totals.py
 
-      - name: Build site
-        run: |
-          cargo xtask colors
-          cargo xtask build --out dist
+      - name: Build
+        run: zola build --output-dir ./public
 
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
@@ -65,7 +60,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: ./dist
+          path: ./public
 
   deploy:
     permissions:

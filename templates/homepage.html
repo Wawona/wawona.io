@@ -100,12 +100,12 @@
                     class="lp-bd-logo lp-bd-logo-dark" />
             </div>
             <h2 class="lp-bd-title">A real compositor.</h2>
-            <p>Bundled ports are native. A VM or container Machine is <em>planned</em> for macOS, iOS, iPadOS, Android, and Linux. SSH plus waypipe is there today when you want another machine.</p>
+            <p>Wawona is the Wayland host. Guests you already run (Apple Container, UTM, Colima, or SSH) attach over the bridge. No in-app VM or container engine.</p>
         </div>
         <div class="lp-points lp-reveal">
             <p><strong>Free and open source.</strong> MIT-licensed. No paywall, no telemetry. Read the code, fork it, send a patch.</p>
             <p><strong>Store or sideload.</strong> Apple mobile and Play builds are meant to pass review. Sideload the IPA, APK, or dmg if you want. <a href="{{ get_url(path='@/docs/user/desktop.md') }}">Desktop and LockScreen</a> are coming soon on macOS and Android (iOS/iPadOS via <a href="https://repo.wawona.io" target="_blank" rel="noopener">repo.wawona.io</a> only). <a href="{{ get_url(path='@/docs/user/swinging-bridge.md') }}">Wawona Swinging Bridge</a> is a separate planned app bridge (formerly anowaW). Not Desktop, not MediaProjection.</p>
-            <p><strong>Native, guest, or remote.</strong> Weston, Niri, and the catalog run as native ports. <a href="{{ get_url(path='@/docs/user/vms-containers.md') }}">VMs and containers</a> are planned Machine kinds. Remote Linux over SSH and waypipe works today. The compositor draws the clients either way.</p>
+            <p><strong>Guests over the bridge.</strong> Linux apps and nested compositors run on your guest. Wawona shows their windows. See <a href="{{ get_url(path='@/docs/user/machines.md') }}">Machines</a>.</p>
         </div>
     </div>
 </section>

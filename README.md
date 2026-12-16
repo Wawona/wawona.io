@@ -1,20 +1,50 @@
 # Wawona.io
 
-Public site for [Wawona](https://wawona.io/).
+![Wawona Preview](static/images/wawona-screenshots/SplitPreviewWawonaio.jpg)
+
+Public site for [Wawona](https://wawona.io/). Built with [Zola](https://www.getzola.org/).
+
+Donate is GitHub Sponsors (amount and monthly vs one-time in the URL). Ko-fi is the alternative. No Checkout API or payment keys.
+
+## Prerequisites
+
+Install [Zola](https://www.getzola.org/documentation/getting-started/installation/) for your platform. CI pins **0.22.1**.
+
+Examples:
+
+```bash
+# macOS (Homebrew)
+brew install zola
+
+# Linux (release tarball; same path CI uses)
+# https://github.com/getzola/zola/releases
+```
+
+Nix is not required.
 
 ## Build
 
 ```bash
-cargo xtask build
-cargo xtask serve
+zola build
 ```
 
-Preview defaults to `http://127.0.0.1:8765`.
+## Serve locally
 
-Donate is GitHub Sponsors (amount and monthly vs one-time in the URL). Ko-fi is the alternative. No Checkout API or payment keys.
+```bash
+zola serve
+```
+
+Preview defaults to `http://127.0.0.1:1111`.
+
+### Flatpak
+
+```bash
+flatpak run org.getzola.zola build
+flatpak run org.getzola.zola serve
+```
 
 ## Clean
 
 ```bash
-rm -rf dist/
+rm -rf public/
 ```

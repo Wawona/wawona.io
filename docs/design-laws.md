@@ -13,7 +13,7 @@ Machine-readable twin: `laws.json`. Hard laws fail closed. Soft laws are artisti
 7. **Decorative justification required.** Every non-semantic visual element needs a written rationale in the candidate brief.
 8. **Typography hierarchy.** Heading levels and body measure must be intentional and consistent across routes.
 9. **Spacing system.** Spacing uses the token scale only.
-10. **Responsive layout.** 320–1920px viewports + TV and watch-class browsers: readable without horizontal pan for primary content.
+10. **Responsive layout.** 320-1920px viewports + TV and watch-class browsers: readable without horizontal pan for primary content.
 11. **Content preservation.** Migration manifest parity before Zola removal from production build.
 12. **Browser-native first.** Prefer HTML/CSS/native focus/selection over custom canvas or heavy JS frameworks.
 13. **Runtime deps justified.** Every browser dependency listed in `engineering/decisions/` with size and purpose.
@@ -22,7 +22,7 @@ Machine-readable twin: `laws.json`. Hard laws fail closed. Soft laws are artisti
 16. **Failed experiments documented.** Rejected candidates stay under `design/candidates/` with failure reasons.
 17. **No self-approval.** Implementer ≠ acceptance judge for the same candidate.
 18. **Hard constraints beat scores.** A 99/100 candidate that violates a hard law is rejected.
-19. **No unauthorized public deploy.** Local preview and PR only until human authorization. **Authorized 2026-12-07:** `deploy_authorized = true`; GitHub Pages builds `cargo xtask` on `master`.
+19. **No unauthorized public deploy.** Local preview and PR only until human authorization. **Authorized 2026-12-07:** `deploy_authorized = true`; GitHub Pages builds Zola on `master`.
 20. **Resource budgets.** Orchestration respects `engineering/graph/budgets.toml`.
 
 ## Amendments
