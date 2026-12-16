@@ -7,18 +7,21 @@ template = "faq_section.html"
 +++
 
 <style>
-/* High-density FAQ: stacked rows, not spaced cards.
-   Width stays locked open or closed (no shrink-wrap on summary). */
+/* Dense FAQ rows with a real gap between cards so radii and borders stay intact. */
 .faq-content {
     width: min(100%, 52rem);
     max-width: 52rem;
     box-sizing: border-box;
 }
 .faq-content .faq-block {
-    margin: 0;
+    margin: 0 0 0.55rem;
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
+}
+.faq-content .faq-block:last-of-type,
+.faq-content .faq-block:has(+ h3) {
+    margin-bottom: 0;
 }
 .faq-content details {
     margin: 0;
@@ -26,19 +29,10 @@ template = "faq_section.html"
     min-width: 0;
     box-sizing: border-box;
     border: 1px solid var(--border-color, var(--border, #8f969f));
-    border-bottom-width: 0;
     border-radius: var(--r-2, 10px);
     background: var(--bg-1, var(--bg, #f5f9fe));
-    overflow: hidden;
+    overflow: visible;
     scroll-margin-top: var(--site-chrome-offset, 5.5rem);
-}
-.faq-content .faq-block:first-of-type details,
-.faq-content h3.faq-category + .faq-block details {
-    border-top-width: 1px;
-}
-.faq-content .faq-block:last-of-type details,
-.faq-content .faq-block:has(+ h3) details {
-    border-bottom-width: 1px;
 }
 .faq-content details:hover:not([open]),
 .faq-content details[open] {
@@ -46,16 +40,16 @@ template = "faq_section.html"
     box-shadow: none;
 }
 .faq-content details summary {
-    padding: 0.32rem 2.5rem 0.32rem 0.55rem;
+    padding: 0.55rem 2.5rem 0.55rem 0.7rem;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-family: var(--header-font, inherit);
     color: var(--text-0, var(--fg, #1c252f));
     cursor: pointer;
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
@@ -64,12 +58,13 @@ template = "faq_section.html"
     line-height: 1.35;
     border-radius: var(--r-2, 10px);
 }
+.faq-content details[open] summary {
+    border-radius: var(--r-2, 10px) var(--r-2, 10px) 0 0;
+    color: var(--text-0, var(--fg, #1c252f)) !important;
+}
 .faq-content details summary:hover,
 .faq-content details summary:focus-visible {
     background-color: var(--bg-2, var(--bg-elevated, #d2d7dd)) !important;
-    color: var(--text-0, var(--fg, #1c252f)) !important;
-}
-.faq-content details[open] summary {
     color: var(--text-0, var(--fg, #1c252f)) !important;
 }
 .faq-content details summary::-webkit-details-marker {
@@ -139,17 +134,17 @@ template = "faq_section.html"
     background: var(--bg-1, var(--bg, #f5f9fe));
 }
 .faq-content details .faq-answer {
-    padding: 0.35rem 0.65rem 0.5rem;
+    padding: 0.45rem 0.75rem 0.65rem;
     border-top: 1px solid var(--border-color, var(--border, #8f969f));
     margin: 0;
-    font-size: 0.86rem;
-    line-height: 1.4;
+    font-size: 0.88rem;
+    line-height: 1.45;
     max-width: 100%;
     overflow-x: auto;
     box-sizing: border-box;
 }
 .faq-content details .faq-answer p {
-    margin: 0.28rem 0;
+    margin: 0.35rem 0;
 }
 .faq-content details .faq-answer p:first-child {
     margin-top: 0;
@@ -168,13 +163,13 @@ template = "faq_section.html"
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--text-1, var(--fg-muted, #525b64));
-    margin: 0.55rem 0 0.12rem;
+    margin: 1.1rem 0 0.45rem;
     font-family: var(--header-font, inherit);
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 .faq-category:first-of-type {
-    margin-top: 0.15rem;
+    margin-top: 0.35rem;
 }
 .faq-intro {
     font-size: 0.9rem;
