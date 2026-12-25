@@ -76,7 +76,7 @@
 
     {# Preload Logos and Icons for Performance #}
     {% if config.extra.logo %}
-    <link rel="preload" as="image" href="{{ get_url(path=config.extra.logo) }}" />
+    <link rel="preload" as="image" href="{{ get_url(path='images/logo/Wawona-light-128.webp') }}" />
     {% endif %}
     {% for social in config.extra.socials %}
     <link rel="preload" as="image" href="{{ get_url(path='icons/social/' ~ social.icon ~ '.svg') }}" />
