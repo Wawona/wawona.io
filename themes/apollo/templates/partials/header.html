@@ -452,28 +452,16 @@
 
     {# Search #}
     {%- if config.build_search_index -%}
-    {%- if config.search.index_format -%}
-    {%- set search_index_format = config.search.index_format -%}
-    {%- elif config.extra.index_format -%}
-    {# Necessary to support Zola 0.17.X, as it doesn't have access to config.search.index_format #}
-    {# See: https://github.com/getzola/zola/issues/2165 #}
-    {%- set search_index_format = config.extra.index_format -%}
-    {%- else -%}
-    {%- set search_index_format = "elasticlunr_json" -%}
-    {%- endif -%}
-
-    {%- if search_index_format == "elasticlunr_javascript" -%}
-    <script defer src="{{ get_url(path='search_index.' ~ lang ~ '.js', cachebust=true) | safe }}"></script>
-    {%- endif -%}
-
-    {# Main search script #}
-    <script defer src="{{ get_url(path='js/fzf.umd.min.js', cachebust=true) | safe }}"></script>
-    <script defer src="{{ get_url(path='js/searchFZF.js', cachebust=true) | safe }}"></script>
+    <script defer src="{{ get_url(path='js/searchFZF.js', cachebust=true) | safe }}"
+        id="site-search-loader"
+        data-index="{{ get_url(path='search_index.' ~ lang ~ '.js', cachebust=true) | safe }}"
+        data-fzf="{{ get_url(path='js/fzf.umd.min.js', cachebust=true) | safe }}"></script>
     {%- endif -%}
 
     {# Mermaid.js diagram rendering: loaded globally for docs/blog pages #}
     <script type="module">
-        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        let mermaidPromise;
+        let renderGeneration = 0;
 
         /**
          * Read a CSS variable from :root and return its resolved value.
@@ -551,6 +539,18 @@
          * and runs this again.
          */
         async function initMermaid() {
+            const generation = ++renderGeneration;
+            if (!collectMermaidBlocks().length && !document.querySelector('.mermaid-wrapper[data-source]')) return;
+            let mermaid;
+            try {
+                const module = await (mermaidPromise ||= import('https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'));
+                mermaid = module.default;
+            } catch (error) {
+                mermaidPromise = undefined;
+                console.warn('[Mermaid] Failed to load renderer:', error);
+                return;
+            }
+            if (generation !== renderGeneration) return;
             mermaid.initialize(buildMermaidConfig());
 
             document.querySelectorAll('.mermaid-wrapper[data-source]').forEach(wrapper => {
@@ -570,6 +570,7 @@
                 const id = 'mermaid-diagram-' + Date.now() + '-' + (idx++);
                 try {
                     const { svg } = await mermaid.render(id, block.source);
+                    if (generation !== renderGeneration || !block.el.isConnected) return;
                     const wrapper = document.createElement('div');
                     wrapper.className = 'mermaid-wrapper';
                     wrapper.dataset.source = block.source;
