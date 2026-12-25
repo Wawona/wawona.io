@@ -1920,6 +1920,8 @@ body > .content:has(#spa-main .support-atlas) #spa-main {
 .support-protocol-cell { display: flex; flex-direction: column; align-items: center; gap: .16rem; text-decoration: none !important; }
 .support-protocol-map,.support-source-link,.support-north-table small,.support-protocol-cell small { display: block; font-size: .72rem; margin-top: .18rem; }
 .support-table td { vertical-align: top; }
+/* Keep both map/proof lines real text in one native line box container. */
+.support-protocol-cell .support-protocol-map { font-family: inherit; white-space: pre; line-height: calc(1.6em + .3375rem); margin-block: .01rem -.17rem; padding: 0; background: transparent !important; border: none; overflow: visible; }
 /* Compact, modeless task inspector. The full copy payload is optional text. */
 .support-dot-order > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
 .support-dot-order ol { margin: .35rem 0; padding-left: 1.3rem; font-size: .78rem; }
