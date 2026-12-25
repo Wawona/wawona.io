@@ -55,10 +55,20 @@ with sync_playwright() as p:
             for path in ("/", "/gallery/", "/docs/"):
                 requests.clear()
                 page.goto("https://wawona.io" + path, wait_until="domcontentloaded")
-                page.evaluate("document.fonts.ready")
-                assert page.evaluate("document.fonts.check('16px Inter')")
-                assert page.evaluate("""[...document.fonts].some(f => f.family === 'Inter'
-                                         && f.status === 'loaded')""")
+                # Force style resolution before awaiting font readiness. Firefox
+                # can resolve the initial ready promise before its first layout.
+                page.locator("#spa-main").wait_for(state="visible")
+                font = page.evaluate("""async () => {
+                    const family = getComputedStyle(document.documentElement).fontFamily;
+                    const faces = await document.fonts.load('16px Inter', 'Wawona');
+                    await document.fonts.ready;
+                    return { family, loaded: faces.map(f => [f.family, f.status]),
+                             checked: document.fonts.check('16px Inter', 'Wawona') };
+                }""")
+                assert font["checked"] and "Inter" in font["family"], font
+                assert any(name.strip('"\\\'') == "Inter" and status == "loaded"
+                           for name, status in font["loaded"]), font
+                assert any("/fonts/vendor/" in u for u in requests), requests
                 assert not any("fonts.googleapis.com" in u or "fonts.gstatic.com" in u for u in requests)
                 assert not any(u.endswith("SymbolsNerdFont-Slider.woff2") for u in requests)
                 assert not any(u.endswith(("JetBrainsMono-Regular.ttf", "JetBrainsMono-Bold.ttf"))
