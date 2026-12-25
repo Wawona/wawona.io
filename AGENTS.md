@@ -2,6 +2,10 @@
 
 Static site (Zola) for https://wawona.io. This file is for agents working in `wawona.io/`.
 
+## Design philosophy
+
+[DESIGN.md](DESIGN.md) is the canonical website design standard. Follow it for every page, template, UI change, compatibility visualization and weekly audit. Preserve existing shared theme, native web behavior, evidence integrity and measured performance. Verify changes across Chromium, Firefox and WebKit, light/dark and responsive layouts. Do not invent a new page-specific design system or claim visual proof without real captures.
+
 ## Voice
 
 Public copy, docs, templates, UI strings, and comments that ship in HTML must sound like a person wrote them.
