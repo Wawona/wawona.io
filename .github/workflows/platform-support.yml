@@ -47,4 +47,5 @@ jobs:
       - name: Build and validate static pages
         run: |
           zola build
+          python3 scripts/compact-search-index.py public
           python3 scripts/test-platform-support.py public

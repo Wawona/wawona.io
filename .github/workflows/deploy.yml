@@ -79,7 +79,9 @@ jobs:
           python3 scripts/export-platform-support.py
       - name: Build
         if: steps.branch-plan.outputs.publish == 'true'
-        run: zola build --output-dir ./public
+        run: |
+          zola build --output-dir ./public
+          python3 scripts/compact-search-index.py ./public
 
       - name: Setup Pages
         if: steps.branch-plan.outputs.publish == 'true'

@@ -627,19 +627,46 @@
         }
 
         // ── SPA click handler ─────────────────────────────────────────────────
+        const _spaPending = new Map();
+        function _spaFetch(url) {
+            const key = _spaCanonical(url);
+            if (_spaCache.has(key)) return Promise.resolve(_spaCache.get(key));
+            if (_spaPending.has(key)) return _spaPending.get(key);
+            const pending = fetch(key).then(async response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const content = doc.getElementById('spa-main');
+                if (!content) throw new Error('Missing SPA content');
+                _spaCacheSet(key, content.innerHTML, doc.title,
+                    doc.querySelector('.left-content')?.innerHTML, doc.querySelector('.right-content')?.innerHTML);
+                return _spaCache.get(key);
+            }).finally(() => _spaPending.delete(key));
+            _spaPending.set(key, pending);
+            return pending;
+        }
+
+        function _spaLink(link) {
+            return link && link.origin === location.origin && (!link.target || link.target === "_self") &&
+                !link.hasAttribute('download') && !link.pathname.startsWith('/api/') &&
+                link.getAttribute('href') !== '#' && !link.hasAttribute('onclick') &&
+                !link.hasAttribute('data-open-feed');
+        }
+
+        function _spaPrefetch(event) {
+            const link = event.target.closest('a');
+            if (!_spaLink(link) || isHomePath(location.pathname) || isHomePath(link.pathname) ||
+                _spaCanonical(link.href) === _spaCanonical(location.href) ||
+                navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || '') ||
+                _spaPending.size || !link.pathname.endsWith('/')) return;
+            _spaFetch(link.href).catch(() => {});
+        }
+        document.addEventListener('pointerover', _spaPrefetch);
+        document.addEventListener('focusin', _spaPrefetch);
+        document.addEventListener('pointerdown', _spaPrefetch, { passive: true });
+
         document.addEventListener('click', async (e) => {
             const link = e.target.closest('a');
-            if (
-                !link ||
-                link.target === '_blank' ||
-                link.host !== window.location.host ||
-                link.hasAttribute('download') ||
-                link.pathname.startsWith('/api/') ||
-                link.getAttribute('href') === '#' ||
-                link.hasAttribute('onclick') ||
-                link.hasAttribute('data-open-feed') ||
-                e.ctrlKey || e.metaKey || e.shiftKey
-            ) return;
+            if (!_spaLink(link) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
             // Same-page heading links (docs TOC, FAQ ids, zola-anchor).
             // Native hash scroll ignores sticky chrome height when the donate
@@ -689,22 +716,8 @@
             try {
                 spaMain.style.opacity = '0.5';
 
-                const response = await fetch(url);
-                if (!response.ok) throw new Error('Network response was not ok');
-
-                const htmlText = await response.text();
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(htmlText, 'text/html');
-                const newContent = doc.getElementById('spa-main');
-
-                if (newContent) {
-                    const left = doc.querySelector('.left-content');
-                    const right = doc.querySelector('.right-content');
-                    _spaCacheSet(url, newContent.innerHTML, doc.title, left && left.innerHTML, right && right.innerHTML);
-                    _spaRestoreFromCache(spaMain, _spaCache.get(_spaCanonical(url)), url, true);
-                } else {
-                    window.location.href = url;
-                }
+                const entry = await _spaFetch(url);
+                _spaRestoreFromCache(spaMain, entry, url, true);
             } catch (error) {
                 console.error('SPA navigation failed:', error);
                 window.location.href = url;
@@ -741,20 +754,8 @@
 
             // Cache miss: fetch
             try {
-                const response = await fetch(url);
-                const htmlText = await response.text();
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(htmlText, 'text/html');
-                const newContent = doc.getElementById('spa-main');
-
-                if (newContent) {
-                    const left = doc.querySelector('.left-content');
-                    const right = doc.querySelector('.right-content');
-                    _spaCacheSet(url, newContent.innerHTML, doc.title, left && left.innerHTML, right && right.innerHTML);
-                    _spaRestoreFromCache(spaMain, _spaCache.get(key), url, false);
-                } else {
-                    window.location.reload();
-                }
+                const entry = await _spaFetch(url);
+                _spaRestoreFromCache(spaMain, entry, url, false);
             } catch (e) {
                 window.location.reload();
             }
