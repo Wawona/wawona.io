@@ -35,9 +35,11 @@
 {% endif %}
 
 <!DOCTYPE html>
-<html lang="en" class="dark{% if current_path is starting_with("/donate") %} on-donate{% endif %}{{ initial_layout_class }}">
+<html lang="en" class="dark{% if current_path is starting_with("/donate") %} on-donate{% endif %}{{ initial_layout_class }}{% block route_layout_class %}{% endblock route_layout_class %}">
 
 {% include "partials/header.html" %}
+{% block route_head %}{% endblock route_head %}
+</head>
 
 <body>
     <div class="site-top">

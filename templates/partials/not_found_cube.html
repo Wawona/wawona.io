@@ -6,6 +6,15 @@
   const root = document.currentScript.closest(".not-found-header");
   const body = root.querySelector(".not-found-window-body");
   let canvas = body.querySelector(".not-found-cube");
+  // Programmatic view replacements also clean up the 404-only head and timer.
+  const routeExit = new MutationObserver(() => {
+    if (root.isConnected) return;
+    routeExit.disconnect();
+    root._notFoundTeardown?.();
+    document.documentElement.classList.remove("layout-not-found");
+    document.getElementById("not-found-early-style")?.remove();
+  });
+  routeExit.observe(root.parentElement, {childList: true});
 
   function fallback() {
     canvas.remove();
