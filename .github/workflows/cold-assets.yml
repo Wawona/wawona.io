@@ -1,0 +1,34 @@
+name: Cold asset verification
+on:
+  pull_request:
+    paths:
+      - 'themes/**'
+      - 'templates/**'
+      - 'static/fonts/**'
+      - 'scripts/test-cold-assets.py'
+      - '.github/workflows/cold-assets.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Build actual production pages
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./zola build
+          python3 scripts/compact-search-index.py public
+      - name: Install pinned browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cold-venv"
+          "$RUNNER_TEMP/cold-venv/bin/pip" install playwright==1.62.0
+          "$RUNNER_TEMP/cold-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Verify cold asset and site behavior
+        run: |
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-cold-assets.py --engine "${{ matrix.engine }}"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-site-consistency.py --engine "${{ matrix.engine }}"

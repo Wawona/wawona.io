@@ -44,22 +44,22 @@
             <div class="lp-showcase-track" id="showcaseTrack">
                 <div class="lp-showcase-slide active" data-title="{{ slide_plasma.title }}">
                     <div class="lp-showcase-img-container">
-                        {{ img::optimized_image(path=slide_plasma.local_image | trim_start_matches(pat="/"), alt=slide_plasma.alt, widths=[400, 800, 1600], quality=80, aspect_ratio="16/9") }}
+                        {{ img::optimized_image(path=slide_plasma.local_image | trim_start_matches(pat="/"), alt=slide_plasma.alt, widths=[400, 800, 1600], quality=80, aspect_ratio="16/9", sizes="(max-width: 920px) calc(100vw - 54px), 890px") }}
                     </div>
                 </div>
                 <div class="lp-showcase-slide" data-title="{{ slide_xfce.title }}">
                     <div class="lp-showcase-img-container">
-                        {{ img::optimized_image(path=slide_xfce.local_image | trim_start_matches(pat="/"), alt=slide_xfce.alt, widths=[400, 800, 1600], quality=80, aspect_ratio="16/9") }}
+                        {{ img::optimized_image(path=slide_xfce.local_image | trim_start_matches(pat="/"), alt=slide_xfce.alt, widths=[400, 800, 1600], quality=80, aspect_ratio="16/9", sizes="(max-width: 920px) calc(100vw - 54px), 890px") }}
                     </div>
                 </div>
                 <div class="lp-showcase-slide" data-title="{{ slide_cosmic.title }}">
                     <div class="lp-showcase-img-container">
-                        {{ img::optimized_image(path=slide_cosmic.local_image | trim_start_matches(pat="/"), alt=slide_cosmic.alt, widths=[400, 800, 1600], quality=80, aspect_ratio="16/9") }}
+                        {{ img::optimized_image(path=slide_cosmic.local_image | trim_start_matches(pat="/"), alt=slide_cosmic.alt, widths=[400, 800, 1600], quality=80, aspect_ratio="16/9", sizes="(max-width: 920px) calc(100vw - 54px), 890px") }}
                     </div>
                 </div>
                 <div class="lp-showcase-slide" data-title="{{ slide_weston.title }}">
                     <div class="lp-showcase-img-container">
-                        {{ img::optimized_image(path=slide_weston.local_image | trim_start_matches(pat="/"), alt=slide_weston.alt, widths=[400, 800, 1600], quality=80, aspect_ratio="16/9") }}
+                        {{ img::optimized_image(path=slide_weston.local_image | trim_start_matches(pat="/"), alt=slide_weston.alt, widths=[400, 800, 1600], quality=80, aspect_ratio="16/9", sizes="(max-width: 920px) calc(100vw - 54px), 890px") }}
                     </div>
                 </div>
             </div>

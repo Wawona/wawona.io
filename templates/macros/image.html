@@ -1,4 +1,4 @@
-{% macro optimized_image(path, alt, widths="", quality=75, priority=false, aspect_ratio="16/9", class="") %}
+{% macro optimized_image(path, alt, widths="", quality=75, priority=false, aspect_ratio="16/9", class="", sizes="(max-width: 768px) 100vw, 50vw") %}
 {# Tera doesn't allow array literals in macro signatures, so we handle the default here #}
 {% set target_widths = widths %}
 {% if target_widths == "" %}
@@ -16,13 +16,13 @@
     <picture>
 
         {# WebP Generation #}
-        {% set webp_srcset = "" %}
+        {% set_global webp_srcset = "" %}
         {% for w in target_widths %}
         {% set res = resize_image(path=path, width=w, op="fit_width", format="webp", quality=quality) %}
-        {% set webp_srcset = webp_srcset ~ res.url ~ " " ~ w ~ "w" %}
-        {% if not loop.last %}{% set webp_srcset = webp_srcset ~ ", " %}{% endif %}
+        {% set_global webp_srcset = webp_srcset ~ res.url ~ " " ~ w ~ "w" %}
+        {% if not loop.last %}{% set_global webp_srcset = webp_srcset ~ ", " %}{% endif %}
         {% endfor %}
-        <source type="image/webp" srcset="{{ webp_srcset }}" sizes="(max-width: 768px) 100vw, 50vw">
+        <source type="image/webp" srcset="{{ webp_srcset }}" sizes="{{ sizes }}">
 
         {# Fallback IMG + Load Handler #}
         {% set fallback = resize_image(path=path, width=target_widths | last, op="fit_width", format="jpeg", quality=quality) %}
