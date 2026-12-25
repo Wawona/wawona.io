@@ -1,0 +1,16 @@
+<section class="support-agent" id="agent-work" aria-labelledby="agent-work-title">
+    <h2 id="agent-work-title">Agent handoff</h2>
+    <p>Select a task, platform tile, or matrix cell to scope the next action. The same versioned JSON is available to agents directly.</p>
+    <a href="/data/platform-support-v1.json" download>Download machine-readable matrix and tree</a>
+    <div class="support-agent-panel" hidden>
+        <label for="support-agent-payload">Selected task and immutable evidence</label>
+        <textarea id="support-agent-payload" readonly rows="6" spellcheck="false"></textarea>
+        <div class="support-agent-actions">
+            <button type="button" data-agent-copy>Copy task + deep link</button>
+            <button type="button" data-agent-close>Close</button>
+            <span data-agent-status role="status" aria-live="polite"></span>
+        </div>
+        <a data-agent-evidence href="#support-evidence">Inspect evidence</a> · <a data-agent-target-link href="/support/">Target work</a>
+    </div>
+    <noscript>Copy the cell link, then use the visible target work and versioned JSON above. The atlas and evidence links work without JavaScript.</noscript>
+</section>

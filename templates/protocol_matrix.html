@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block main_content %}
+{% set matrix = load_data(path="data/platform-support.json") %}
+{% set north = load_data(path="data/north-star.json") %}
+{% set unknown = matrix.unknown %}
+<div class="support-atlas">
+    <header class="support-heading">
+        <p class="support-kicker">Engineering evidence · Development snapshots</p>
+        <h1>Wayland protocol matrix</h1>
+        <p><a href="/data/platform-support-v1.json" download>Agent JSON v1</a> · <a href="https://github.com/Wawona/Wawona/blob/{{ north.commit }}/NORTH_STAR.md">North Star</a></p>
+        <p>Snapshot <time datetime="{{ matrix.as_of }}">{{ matrix.as_of | date(format="%d %b %Y, %H:%M UTC") }}</time>. <a href="/support/">← All platform capabilities and sources</a></p>
+    </header>
+    <ul class="support-legend" aria-label="Status legend">
+    {% for status in matrix.statuses %}
+        <li><span class="support-badge is-{{ status.id }}"><span aria-hidden="true">{{ status.symbol }}</span> {{ status.label }}</span></li>
+    {% endfor %}
+    </ul>
+    <details class="support-status-definitions"><summary>What each status means</summary>
+        <dl>{% for status in matrix.statuses %}<dt>{{ status.label }}</dt><dd>{{ status.description }}</dd>{% endfor %}</dl>
+    </details>
+    {% include "partials/support_agent.html" %}
+    <section aria-labelledby="protocol-title">
+        <h2 id="protocol-title">Full Wayland interface matrix</h2>
+        <p>All {{ matrix.protocols | length }} interfaces in the pinned shared registry. The catalog's version and implementation classification are shown separately. Catalog implementation is not native mapping or behavior proof. Each cell shows North Star device profile mapping and proof separately, then historical development observations. Empty records mean unknown; click a cell for a scoped task.</p>
+            <div class="support-scroll support-protocol-scroll" tabindex="0" role="region" aria-labelledby="protocol-title">
+                <table class="support-table support-table-protocol">
+                    <caption>Per-interface runtime evidence. Symbols match the status legend above.</caption>
+                    <thead><tr><th scope="col">Interface / version</th><th scope="col">Shared catalog</th>{% for target in matrix.targets %}<th scope="col">{{ target.label }}</th>{% endfor %}</tr></thead>
+                    <tbody>
+                    {% for protocol in matrix.protocols %}
+                        <tr><th scope="row">{% if protocol.path %}<a href="https://github.com/Wawona/Wawona/blob/{{ matrix.scope_sha }}/{{ protocol.path }}">{{ protocol.id }}</a>{% else %}{{ protocol.id }}{% endif %}<small>v{{ protocol.version }}</small></th><td>{% if protocol.catalog == "Functional" %}Implemented (catalog){% elif protocol.catalog == "Partial" %}Partial (catalog){% else %}{{ protocol.catalog }} (catalog){% endif %}</td>
+                        {% for target in matrix.targets %}
+                            {% set protocols = matrix.protocol_claims | get(key=target.id, default=matrix.empty) %}
+                            {% set fallback = matrix.protocol_defaults | get(key=target.id, default=unknown) %}
+                            {% set claim = protocols | get(key=protocol.id, default=fallback) %}
+                            {% set target_claims = north.claims | get(key=target.id, default=matrix.empty) %}
+                            {% set records = target_claims | get(key="protocol:" ~ protocol.id, default=[]) %}
+                            <td id="p-{{ target.id }}-{{ protocol.id }}">
+                                <a href="#p-{{ target.id }}-{{ protocol.id }}" data-agent-select data-agent-target="{{ target.id }}" data-agent-subject="protocol:{{ protocol.id }}" class="support-protocol-cell" aria-label="{{ target.label }} {{ protocol.id }}: select engineering task">
+                                    {% if records | length == 0 %}<span class="support-protocol-map">Map ?</span><span class="support-protocol-map">Proof ?</span>{% else %}{% for record in records %}<small>{{ record.profile }}: {{ record.mapping }} / {{ record.status }}</small>{% endfor %}{% endif %}
+                                    {% for status in matrix.statuses %}{% if status.id == claim.status %}<span class="support-dot is-{{ status.id }}" title="Historical: {{ status.label }}" aria-label="Historical: {{ status.label }}">{{ status.symbol }}</span>{% endif %}{% endfor %}
+                                </a>
+                                {% if claim.source and claim.status != "not-applicable" %}<a class="support-source-link" href="/support/#evidence-{{ claim.source }}">Evidence</a>{% endif %}
+                            </td>
+                        {% endfor %}
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        <p><a href="/docs/contributor/protocols/">Read the full shared protocol catalog</a>.</p>
+    </section>
+</div>
+{% endblock main_content %}

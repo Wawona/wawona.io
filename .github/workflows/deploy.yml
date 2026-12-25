@@ -8,6 +8,8 @@ on:
   # Refresh Ko-fi + GitHub Sponsors totals without a content push.
   schedule:
     - cron: "17 15 * * *"
+    # Branch changes only: skip unchanged snapshots and donation refresh.
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: read
@@ -19,13 +21,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.branch-plan.outputs.publish }}
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0    # Fetch all history for git-related variables
 
+      - name: Discover public branch heads
+        id: branch-observation
+        run: python3 scripts/sync-branches.py --refresh --previous-url https://wawona.io/data/branches-v1.json --github-output
+      - name: Decide deployment
+        id: branch-plan
+        env:
+          CHECK_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule == '*/30 * * * *' }}
+          CHANGED: ${{ steps.branch-observation.outputs.changed }}
+        run: |
+          if [ "$CHECK_ONLY" = "true" ] && [ "$CHANGED" != "true" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install Zola
+        if: steps.branch-plan.outputs.publish == 'true'
         run: |
           # Pin matches README. No Nix required.
           ZOLA_VERSION="0.22.1"
@@ -33,6 +52,7 @@ jobs:
           sudo mv zola /usr/local/bin/
 
       - name: Install curl-impersonate
+        if: steps.branch-plan.outputs.publish == 'true'
         run: |
           # Ko-fi sits behind Cloudflare. Plain curl gets a challenge page.
           ver=2.2.3
@@ -46,23 +66,33 @@ jobs:
           echo "CURL_IMPERSONATE=$bin" >> "$GITHUB_ENV"
 
       - name: Fetch donation totals
+        if: steps.branch-plan.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SPONSORS_READ_TOKEN: ${{ secrets.SPONSORS_READ_TOKEN }}
         run: python3 scripts/fetch_donation_totals.py
 
+      - name: Refresh canonical ledger and agent export
+        if: steps.branch-plan.outputs.publish == 'true'
+        run: |
+          python3 scripts/sync-north-star.py --follow-development
+          python3 scripts/export-platform-support.py
       - name: Build
+        if: steps.branch-plan.outputs.publish == 'true'
         run: zola build --output-dir ./public
 
       - name: Setup Pages
+        if: steps.branch-plan.outputs.publish == 'true'
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - name: Upload artifact
+        if: steps.branch-plan.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: ./public
 
   deploy:
+    if: needs.build.outputs.publish == 'true'
     permissions:
       contents: read
       pages: write
