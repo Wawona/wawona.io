@@ -1,0 +1,21 @@
+{% set banner_fonts = load_data(path="data/banner-critical-font.json") %}
+{% if is_home_page %}
+{% set banner_font = banner_fonts.faces.home %}
+{% else %}
+{% set banner_font = banner_fonts.faces.banner %}
+{% endif %}
+<link rel="preload" as="font" type="font/woff2" media="(max-width: 767px)" crossorigin href="data:font/woff2;base64,{{ banner_font.base64 | safe }}">
+<style>
+    @font-face {
+        font-family: "Wawona Banner Critical";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url("data:font/woff2;base64,{{ banner_font.base64 | safe }}") format("woff2");
+    }
+    @media (max-width: 767px) {
+        .donate-banner {
+            font-family: "Wawona Banner Critical", var(--text-font);
+        }
+    }
+</style>

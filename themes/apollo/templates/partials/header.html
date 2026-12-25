@@ -78,8 +78,12 @@
     {% if config.extra.logo %}
     <link rel="preload" as="image" href="{{ get_url(path='images/logo/Wawona-light-128.webp') }}" />
     {% endif %}
+    {# Shared mobile banner glyphs; the donation route already hides the banner. #}
+    {% if not current_path is starting_with("/donate") %}
+    {% include "partials/banner_critical_font.html" %}
+    {% endif %}
     {# Critical hero glyphs are available before the first visible homepage markup. #}
-    {% if current_path == "/" %}
+    {% if is_home_page %}
     {% include "partials/homepage_critical_fonts.html" %}
     {% endif %}
     {# The slider glyphs are only used by the donation and download forms. #}

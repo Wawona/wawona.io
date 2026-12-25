@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducibly derive two small mobile fallback faces from vendored Inter.
+"""Reproducibly derive the mobile hero and donation-banner faces from vendored Inter.
 
 Run with fonttools 4.57.0 and brotli 1.1.0 to regenerate. --check uses only
 the Python standard library and guards against stale copy/font inputs.
@@ -19,7 +19,10 @@ SOURCE = ROOT / "static/fonts/vendor/UcCo3FwrK3iLTcviYwY.woff2"
 LICENSE = ROOT / "static/fonts/vendor/inter-OFL.txt"
 OUTPUT = ROOT / "data/landing-critical-fonts.json"
 HOME = ROOT / "templates/homepage.html"
-AXES = {"title": (620, [14, 32]), "subtitle": (400, 14)}
+BASE = ROOT / "themes/apollo/templates/base.html"
+BANNER_OUTPUT = ROOT / "data/banner-critical-font.json"
+BANNER_FEATURES = ["kern", "liga", "clig", "calt", "ccmp", "locl", "mark", "mkmk", "rlig", "tnum"]
+AXES = {"title": (620, [14, 32])}
 
 
 def digest(data):
@@ -37,6 +40,80 @@ def copy_text():
     return result
 
 
+def banner_copy():
+    source = BASE.read_text()
+    pieces = []
+    for cls in ("donate-banner-lead", "donate-banner-goal-raised", "donate-banner-goal-left",
+                "donate-banner-go", "donate-banner-dismiss"):
+        match = re.search(rf'<([a-z]+)\b[^>]*class="[^"]*\b{cls}\b[^"]*"[^>]*>(.*?)</\1>', source, re.S)
+        if not match:
+            raise ValueError(f"Cannot find banner copy: {cls}")
+        text = re.sub(r"\{\{.*?\}\}", "0123456789,.", match[2], flags=re.S)
+        pieces.append(" ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split()))
+    # Dynamic currency values can change without regenerating the glyphs.
+    return " ".join(pieces) + " $0123456789,.-\u00a0\u202f"
+
+
+def generate_banner():
+    from fontTools.subset import Options, Subsetter
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+
+    result = {
+        "source": SOURCE.relative_to(ROOT).as_posix(),
+        "sourceSha256": digest(SOURCE.read_bytes()),
+        "license": LICENSE.relative_to(ROOT).as_posix(),
+        "features": BANNER_FEATURES,
+        "faces": {},
+    }
+    banner = banner_copy()
+    for name, text in (("banner", banner), ("home", banner + " " + copy_text()["subtitle"])):
+        font = TTFont(SOURCE, recalcTimestamp=False)
+        options = Options()
+        options.layout_features = BANNER_FEATURES  # includes tabular figures (tnum)
+        options.name_IDs = ["*"]
+        subset = Subsetter(options=options)
+        subset.populate(text=text)
+        subset.subset(font)
+        font = instantiateVariableFont(font, {"wght": (400, 700), "opsz": 14}, inplace=True)
+        family = "Wawona Banner " + ("Home " if name == "home" else "") + "Critical"
+        postscript = family.replace(" ", "")
+        names = {1: family, 3: postscript + ";DerivedInter4.001", 4: family,
+                 6: postscript, 16: family}
+        for entry in font["name"].names:
+            if entry.nameID in names:
+                entry.string = names[entry.nameID].encode(entry.getEncoding())
+        font.flavor = "woff2"
+        font.recalcTimestamp = False
+        buffer = io.BytesIO()
+        font.save(buffer)
+        data = buffer.getvalue()
+        result["faces"][name] = {
+            "text": text, "weight": [400, 700], "opsz": 14,
+            "bytes": len(data), "sha256": digest(data),
+            "base64": base64.b64encode(data).decode("ascii"),
+        }
+    BANNER_OUTPUT.write_text(json.dumps(result, indent=2) + "\n")
+
+
+def check_banner():
+    result = json.loads(BANNER_OUTPUT.read_text())
+    assert result["source"] == SOURCE.relative_to(ROOT).as_posix()
+    assert result["sourceSha256"] == digest(SOURCE.read_bytes())
+    assert result["license"] == LICENSE.relative_to(ROOT).as_posix() and LICENSE.is_file()
+    assert result["features"] == BANNER_FEATURES
+    assert set(result["faces"]) == {"banner", "home"}
+    banner = banner_copy()
+    for name, text in (("banner", banner), ("home", banner + " " + copy_text()["subtitle"])):
+        record = result["faces"][name]
+        assert record["text"] == text, "Regenerate critical font after changing its copy"
+        assert (record["weight"], record["opsz"]) == ([400, 700], 14)
+        data = base64.b64decode(record["base64"], validate=True)
+        assert data[:4] == b"wOF2" and len(data) == record["bytes"]
+        assert digest(data) == record["sha256"]
+
+
+
 def generate():
     from fontTools import __version__
     from fontTools.subset import Options, Subsetter
@@ -50,8 +127,8 @@ def generate():
         "license": LICENSE.relative_to(ROOT).as_posix(),
         "faces": {},
     }
-    for name, text in copy_text().items():
-        weight, opsz = AXES[name]
+    for name, (weight, opsz) in AXES.items():
+        text = copy_text()[name]
         font = TTFont(SOURCE, recalcTimestamp=False)
         options = Options()
         options.layout_features = ["*"]
@@ -83,6 +160,7 @@ def generate():
             "base64": base64.b64encode(data).decode("ascii"),
         }
     OUTPUT.write_text(json.dumps(result, indent=2) + "\n")
+    generate_banner()
 
 
 def check():
@@ -91,13 +169,15 @@ def check():
     assert result["sourceSha256"] == digest(SOURCE.read_bytes())
     assert result["license"] == LICENSE.relative_to(ROOT).as_posix() and LICENSE.is_file()
     assert set(result["faces"]) == set(AXES)
-    for name, text in copy_text().items():
+    for name in AXES:
+        text = copy_text()[name]
         record = result["faces"][name]
         assert record["text"] == text, f"Regenerate fallback font after changing {name} copy"
         assert (record["weight"], record["opsz"]) == AXES[name]
         data = base64.b64decode(record["base64"], validate=True)
         assert data[:4] == b"wOF2" and len(data) == record["bytes"]
         assert digest(data) == record["sha256"]
+    check_banner()
     print("Critical mobile font inputs and payload hashes: PASS")
 
 
