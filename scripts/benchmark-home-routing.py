@@ -11,6 +11,8 @@ parser.add_argument('--after', type=pathlib.Path, required=True, help="Build wit
 parser.add_argument('--browser')
 parser.add_argument('--runs', type=int, default=5)
 parser.add_argument('--output', type=pathlib.Path, required=True)
+parser.add_argument('--skip-cold', action='store_true')
+parser.add_argument('--warm-widths', type=int, nargs='+', default=[390,1280])
 args=parser.parse_args()
 for port,root in [(8785,args.before),(8786,args.after)]:
  s=ThreadingHTTPServer(('127.0.0.1',port),functools.partial(Quiet,directory=root));Thread(target=s.serve_forever,daemon=True).start()
@@ -19,7 +21,7 @@ async def main():
  async with async_playwright() as p:
   b=await p.chromium.launch(executable_path=args.browser,args=['--no-sandbox','--disable-dev-shm-usage'],ignore_default_args=['--disable-back-forward-cache'])
   results=[]
-  for mode in ('touch','hover','keyboard'):
+  for mode in (() if args.skip_cold else ('touch','hover','keyboard')):
    for path in ('/docs/','/faq/'):
     for i in range(args.runs):
      for variant in (('base','after') if i%2==0 else ('after','base')):
@@ -48,7 +50,7 @@ async def main():
       finally:await c.close()
   # Retain the same document for the repeated route loop, allow Chromium
   # back/forward cache, and record real DOM/listener and heap counts after GC.
-  for width in (390,1280):
+  for width in args.warm_widths:
    for variant in ('base','after'):
     port=8785 if variant=='base' else 8786
     c=await b.new_context(viewport={'width':width,'height':844},device_scale_factor=1,reduced_motion='reduce',service_workers='block')
@@ -71,7 +73,7 @@ async def main():
        path=target if direction=='out' else '/'
        previous=await page.evaluate('__key'); n=len(req);t=time.monotonic()
        if direction=='out': await page.locator(f'.site-nav a[href="{target}"]').first.evaluate('(a)=>a.click()')
-       else: await page.evaluate('history.back()')
+       else: await page.go_back(wait_until='domcontentloaded')
        await page.wait_for_url(f'http://127.0.0.1:{port}{path}',wait_until='domcontentloaded')
        await page.wait_for_function('path=>location.pathname===path&&Boolean(document.querySelector(".lp-hero"))===(path==="/")&&!document.querySelector("#spa-main").hasAttribute("aria-busy")',arg=path)
        await page.evaluate('__ready()')

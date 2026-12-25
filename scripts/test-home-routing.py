@@ -44,6 +44,10 @@ GEOMETRY = """() => {
     return [title.width, title.height, hero.width, hero.x, document.querySelector('.lp-hero-actions').offsetTop,
             banner.x, banner.y, banner.width, banner.height, nav.y, nav.height];
 }"""
+FAQ_GEOMETRY = """() => [...document.querySelectorAll('.faq-content details > summary')].map(e => {
+    const button=e.querySelector('.faq-share'), b=button.getBoundingClientRect(), r=e.getBoundingClientRect();
+    return [r.height,r.width,b.width,b.height,b.x-r.x,Number(button.dataset.faqShareMeasured)];
+})"""
 RESOURCES = """() => {
     const r = homeResources;
     return {activeSignals:r.signals.filter(s=>!s.aborted).length, intervals:r.intervals.size,
@@ -74,7 +78,7 @@ def begin(page, origin, path='/'):
     page.evaluate('document.fonts.ready')
 
 
-def fixture(context, build, requests, held=None):
+def fixture(context, build, requests, held=None, parser_hold=None):
     build = build.resolve()
     def serve(route):
         u = urlparse(route.request.url)
@@ -85,6 +89,9 @@ def fixture(context, build, requests, held=None):
                     held.append(route)
                     return
             return route.abort()
+        if parser_hold is not None and not parser_hold and u.path == '/js/cinematic.js':
+            parser_hold.append(route)
+            return
         path = (build / unquote(u.path).lstrip('/')).resolve()
         if not path.is_relative_to(build): return route.abort()
         if path.is_dir(): path /= 'index.html'
@@ -98,6 +105,7 @@ def scenario(browser, args, origin, width, theme, reduced):
                                   color_scheme=theme, reduced_motion=reduced,
                                   has_touch=width < 768)
     context.add_init_script("(" + INIT + ")()")
+    if args.engine=='chromium': context.grant_permissions(['clipboard-read','clipboard-write'])
     # External release calls are isolated; all real site assets use this build.
     requests, errors, held, failures = [], [], [], []
     page = context.new_page()
@@ -105,6 +113,11 @@ def scenario(browser, args, origin, width, theme, reduced):
     page.on('requestfailed', lambda request: failures.append(request.url))
     fixture(context,args.build,requests,held)
     try:
+        begin(page, origin, '/faq/')
+        direct_faq = page.evaluate(FAQ_GEOMETRY)
+        assert direct_faq and all(g[-1] == 1 for g in direct_faq)
+        if args.screenshots and reduced=='reduce':
+            page.screenshot(path=args.screenshots/f'{args.engine}-{width}-{theme}-faq-direct.png', animations='disabled')
         begin(page, origin)
         key = page.evaluate('homeDocumentKey')
         before = page.evaluate(GEOMETRY)
@@ -124,6 +137,14 @@ def scenario(browser, args, origin, width, theme, reduced):
             dest = '/docs/' if i%2==0 else '/faq/'
             visit(page, dest)
             assert page.evaluate('homeDocumentKey') == key
+            if dest == '/faq/':
+                page.evaluate('document.fonts.ready')
+                routed_faq = page.evaluate(FAQ_GEOMETRY)
+                assert len(routed_faq) == len(direct_faq)
+                assert all(abs(a-b) <= 1 for row,expected in zip(routed_faq,direct_faq)
+                           for a,b in zip(row,expected)), (routed_faq,direct_faq)
+                if args.screenshots and reduced=='reduce' and i==1:
+                    page.screenshot(path=args.screenshots/f'{args.engine}-{width}-{theme}-faq-routed.png', animations='disabled')
             off = page.evaluate(RESOURCES)
             assert off['activeSignals'] == mount['activeSignals'] - 1, off
             assert not off['mounted'] and off['observers'] == off['intervals'] == off['activeFetches'] == 0, off
@@ -168,6 +189,37 @@ def scenario(browser, args, origin, width, theme, reduced):
             if i == 0 and args.screenshots:
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=args.screenshots/f'{args.engine}-{width}-{theme}-{reduced}-returned.png', animations='disabled')
+        # FAQ native disclosure and Share still work after the new home route.
+        visit(page, '/faq/')
+        first = page.locator('.faq-content details').first
+        summary = first.locator('summary')
+        summary.focus()
+        page.keyboard.press('Enter')
+        assert first.get_attribute('open') is not None
+        page.keyboard.press('Space')
+        assert first.get_attribute('open') is None
+        first.locator('.faq-share').focus()
+        page.keyboard.press('Enter')
+        ident = first.get_attribute('id')
+        page.wait_for_url(origin+'/faq/#'+ident)
+        assert first.get_attribute('open') is not None
+        if args.engine=='chromium':
+            assert page.evaluate('navigator.clipboard.readText()') == origin+'/faq/#'+ident
+        page.go_back(wait_until='domcontentloaded')
+        state(page,'/')
+        # A delayed clipboard response from the departed FAQ must not replace
+        # the current home URL or reopen a removed disclosure.
+        visit(page,'/faq/')
+        page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+            value: {writeText: () => new Promise(resolve => window.finishStaleCopy = resolve)},
+            configurable: true})""")
+        page.locator('.faq-share').first.evaluate('(button)=>button.click()')
+        page.wait_for_function('typeof window.finishStaleCopy==="function"')
+        page.go_back(wait_until='domcontentloaded')
+        state(page,'/')
+        page.evaluate('window.finishStaleCopy()')
+        page.wait_for_timeout(80)
+        assert page.evaluate('location.pathname') == '/'
         # Separate gallery scope stays canonical hard navigation.
         visit(page, '/gallery/')
         assert page.evaluate('homeDocumentKey') != key
@@ -204,6 +256,22 @@ def main():
                     for reduced in ('reduce','no-preference'):
                         row=scenario(browser,args,origin,width,theme,reduced)
                         results.append(row); print(json.dumps(row),flush=True)
+            # Hold a real deferred script: the DOM is interactive, but the initial
+            # route cache has not been seeded by DOMContentLoaded yet.
+            early = browser.new_context(viewport={'width':390,'height':844})
+            early.add_init_script("(" + INIT + ")()")
+            pending_script = []
+            fixture(early,args.build,[],parser_hold=pending_script)
+            page = early.new_page()
+            page.goto(origin+'/',wait_until='commit')
+            page.wait_for_function("document.readyState==='interactive' && document.querySelector('#spa-main')")
+            assert pending_script
+            key = page.evaluate('homeDocumentKey')
+            visit(page,'/docs/')
+            assert page.evaluate('homeDocumentKey') != key, 'Early home click must use the canonical page'
+            try: pending_script[0].abort()
+            except Exception: pass
+            early.close()
             context=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844})
             fixture(context,args.build,[])
             page=context.new_page()

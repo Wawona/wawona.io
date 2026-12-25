@@ -493,7 +493,7 @@
         }
         function needsHomeReload(from, to) {
             return (isHomePath(from) || isHomePath(to)) &&
-                (!_spaHomeSession || !homeSessionPath(from) || !homeSessionPath(to));
+                (!_spaHomeSession || !_spaCurrentKey || !homeSessionPath(from) || !homeSessionPath(to));
         }
         function isHomePath(pathname) {
             const normalized = pathname.replace(/\/$/, '') || '/';
@@ -535,6 +535,9 @@
         // Restore a cached page into #spa-main and the side columns.
         function _spaRestoreFromCache(spaMain, entry, url, pushState) {
             if (window.unmountHomepage) window.unmountHomepage();
+            spaMain.querySelectorAll('button.faq-share').forEach(btn => {
+                if (btn._faqShareTimer) clearTimeout(btn._faqShareTimer);
+            });
             spaMain.classList.remove('lp-reveal-ready');
             if (!homeSessionPath(new URL(url, location.origin).pathname)) _spaHomeSession = false;
             spaMain.innerHTML = entry.html;
@@ -567,6 +570,7 @@
             if (window.initNotes) window.initNotes();
             if (window.initMermaid) window.initMermaid();
             if (window.runCinematicSetup) window.runCinematicSetup();
+            initFaqShares();
             if (window.syncDonateBanner) window.syncDonateBanner();
             if (window.syncNavCollapse) window.syncNavCollapse();
             closeMobileMenu();
@@ -939,37 +943,43 @@
             }
         });
 
-        function measureFaqShareWidths(btn, force) {
-            if (!btn) return;
-            if (!force && btn.dataset.faqShareMeasured === '1') return;
+        // Read geometry for the whole FAQ before writing any inline styles.
+        // This keeps the initial routed page identical to a canonical load
+        // without forcing one layout for every question.
+        function readFaqShareWidths(btn, force) {
+            if (!btn || (!force && btn.dataset.faqShareMeasured === '1')) return;
             const labels = btn.querySelector('.faq-share-labels');
             const idle = btn.querySelector('.faq-share-label-idle');
             const done = btn.querySelector('.faq-share-label-done');
             const path = btn.querySelector('.faq-share-check-path');
             if (!labels || !idle || !done) return;
-            /* Measure each label's intrinsic width while stacked; opacity must
-               not affect scrollWidth. */
             const idleW = Math.ceil(idle.scrollWidth);
             const doneW = Math.ceil(done.scrollWidth);
             if (!(idleW > 0) || !(doneW > 0)) return;
+            let len = 0;
+            if (path && typeof path.getTotalLength === 'function') {
+                try { len = path.getTotalLength(); } catch (ignore) { /* leave undashed */ }
+            }
+            return {btn, labels, path, idleW, doneW, len};
+        }
+
+        function applyFaqShareWidths(measurement) {
+            if (!measurement) return;
+            const {btn, labels, path, idleW, doneW, len} = measurement;
+            const copied = btn.classList.contains('copied');
             btn.dataset.faqShareIdleW = String(idleW);
             btn.dataset.faqShareDoneW = String(doneW);
-            if (!btn.classList.contains('copied')) {
-                labels.style.setProperty('--faq-share-label-w', idleW + 'px');
-            }
+            if (!copied) labels.style.setProperty('--faq-share-label-w', idleW + 'px');
             btn.dataset.faqShareMeasured = '1';
-            if (path && typeof path.getTotalLength === 'function') {
-                try {
-                    const len = path.getTotalLength();
-                    if (len > 0) {
-                        path.style.strokeDasharray = String(len);
-                        if (!btn.classList.contains('copied')) {
-                            path.style.strokeDashoffset = String(len);
-                        }
-                        path.dataset.faqDashLen = String(len);
-                    }
-                } catch (ignore) { /* leave undashed */ }
+            if (len > 0) {
+                path.style.strokeDasharray = String(len);
+                if (!copied) path.style.strokeDashoffset = String(len);
+                path.dataset.faqDashLen = String(len);
             }
+        }
+
+        function measureFaqShareWidths(btn, force) {
+            applyFaqShareWidths(readFaqShareWidths(btn, force));
         }
 
         function setFaqShareCopied(btn, copied) {
@@ -1005,9 +1015,12 @@
                 event.stopPropagation();
             }
             if (!id) return;
+            const generation = _spaNavigation;
             const url = new URL(window.location.href);
             url.hash = id;
             const text = url.origin + url.pathname.replace(/\/?$/, '/') + '#' + id;
+            const stillHere = () => generation === _spaNavigation && location.pathname === url.pathname &&
+                (!button || button.isConnected);
             let ok = false;
             try {
                 if (navigator.clipboard && window.isSecureContext) {
@@ -1015,6 +1028,7 @@
                     ok = true;
                 }
             } catch (ignore) { /* fall through */ }
+            if (!stillHere()) return;
             if (!ok) {
                 const ta = document.createElement('textarea');
                 ta.value = text;
@@ -1026,6 +1040,7 @@
                 try { ok = document.execCommand('copy'); } catch (ignore) { ok = false; }
                 document.body.removeChild(ta);
             }
+            if (!stillHere()) return;
             history.replaceState({}, '', url.pathname + url.search + '#' + id);
             const details = document.getElementById(id);
             if (details && details.tagName === 'DETAILS') details.open = true;
@@ -1048,18 +1063,21 @@
         };
 
         function measureAllFaqShares(force) {
-            document.querySelectorAll('button.faq-share').forEach(function (btn) {
-                measureFaqShareWidths(btn, force);
-            });
+            Array.from(document.querySelectorAll('button.faq-share'), btn =>
+                readFaqShareWidths(btn, force)).forEach(applyFaqShareWidths);
         }
-        document.addEventListener('DOMContentLoaded', function () {
+
+        function initFaqShares() {
+            if (!document.querySelector('.faq-content')) return;
             measureAllFaqShares(false);
-            if (document.fonts && document.fonts.ready) {
+            const generation = _spaNavigation;
+            if (document.fonts?.status === 'loading') {
                 document.fonts.ready.then(function () {
-                    measureAllFaqShares(true);
+                    if (generation === _spaNavigation) measureAllFaqShares(true);
                 });
             }
-        });
+        }
+        document.addEventListener('DOMContentLoaded', initFaqShares);
 
         function faqShareHit(el) {
             return el && el.closest ? el.closest('button.faq-share') : null;
