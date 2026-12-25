@@ -3,12 +3,24 @@
 {% import "macros/image.html" as img %}
 
 {% block main_content %}
+{% set archive = load_data(path="static/data/gallery-archive-v1.json") %}
 
 <style>
     /* Intro spacing comes from shared page-lede rules in custom.css. */
     .gallery-intro {
         max-width: 42rem;
     }
+    {% if archive.entries | length > 0 %}
+    .archive-discovery { margin-bottom: 2rem; }
+    .archive-discovery li { margin: .3rem 0; }
+    .gallery-item.archive-item img { object-fit: contain; }
+    .gallery-item.archive-item:focus-visible .gallery-overlay,
+    .gallery-item.archive-item:focus-visible .gallery-info,
+    .gallery-item.archive-item:focus-visible .gallery-cta {
+        opacity: 1;
+        transform: none;
+    }
+    {% endif %}
 
     .gallery-grid {
         display: grid;
@@ -431,16 +443,51 @@
 </div>
 {% endif %}
 
+{% if archive.entries | length > 0 %}
+<details class="archive-discovery">
+    <summary>Browse reviewed archive by platform, device or feature</summary>
+    {% for facet in archive.facets %}
+    <details>
+        <summary>{{ facet.kind | capitalize }}: {{ facet.label }} ({{ facet.slugs | length }})</summary>
+        <ul>
+            {% for slug in facet.slugs %}
+            {% set entry = archive.entries | filter(attribute="slug", value=slug) | first %}
+            <li><a href="{{ get_url(path='@/gallery/' ~ slug ~ '.md') }}">{{ entry.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </details>
+    {% endfor %}
+    <p><a href="/data/gallery-archive-v1.json">Reviewed archive data (JSON)</a></p>
+</details>
+{% endif %}
+
 <div class="gallery-grid">
     {% for page in section.pages %}
+    {% if page.extra.archive_id %}
+    <a class="gallery-item archive-item" href="{{ page.permalink }}" id="{{ page.slug }}" data-index="{{ loop.index0 }}"
+        data-src="{{ get_url(path=page.extra.local_image) }}" data-title="{{ page.title }}" data-desc="{{ page.description | default(value='') }}">
+    {% else %}
     <div class="gallery-item" data-index="{{ loop.index0 }}" data-src="{{ get_url(path=page.extra.local_image) }}"
         data-title="{{ page.title }}" data-desc="{{ page.description | default(value='') }}">
+    {% endif %}
         {% if page.extra.local_image %}
         {% set gpath = page.extra.local_image | trim_start_matches(pat="/") %}
+        {% set gallery_widths = [400, 800, 1200] %}
+        {% set gallery_alt = page.title %}
+        {% if page.extra.archive_id %}
+            {% set gallery_alt = page.extra.alt %}
+            {% if page.extra.width < 400 %}
+                {% set gallery_widths = [page.extra.width] %}
+            {% elif page.extra.width < 800 %}
+                {% set gallery_widths = [400, page.extra.width] %}
+            {% elif page.extra.width < 1200 %}
+                {% set gallery_widths = [400, 800, page.extra.width] %}
+            {% endif %}
+        {% endif %}
         {{ img::optimized_image(
         path=gpath,
-        alt=page.title,
-        widths=[400, 800, 1200],
+        alt=gallery_alt,
+        widths=gallery_widths,
         quality=80,
         priority=loop.first,
         aspect_ratio="16/10"
@@ -453,9 +500,9 @@
                 <p class="gallery-desc">{{ page.description }}</p>
                 {% endif %}
             </div>
-            <div class="gallery-cta">Click to Zoom +</div>
+            <div class="gallery-cta">{% if page.extra.archive_id %}View image and details{% else %}Click to Zoom +{% endif %}</div>
         </div>
-    </div>
+    {% if page.extra.archive_id %}</a>{% else %}</div>{% endif %}
     {% endfor %}
 </div>
 
@@ -508,7 +555,11 @@
             title: item.getAttribute('data-title'),
             desc: item.getAttribute('data-desc')
         });
+        {% if archive.entries | length > 0 %}
+        if (!item.matches('a[href]')) item.addEventListener('click', () => openLightbox(i));
+        {% else %}
         item.addEventListener('click', () => openLightbox(i));
+        {% endif %}
     });
 
     const lightbox = document.getElementById('galleryLightbox');
