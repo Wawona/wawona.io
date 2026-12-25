@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "pages": {
+    "content/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/compatibility/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/compatibility/protocols.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/docs/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/docs/contributor/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/docs/contributor/architecture.md": {
+      "counts": {
+        "acronym-first-use|VM": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/ci.md": {
+      "counts": {
+        "acronym-first-use|WLCS": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/compilation.md": {
+      "counts": {
+        "acronym-first-use|NDK": 1,
+        "acronym-first-use|UI": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/dag.md": {
+      "counts": {
+        "acronym-first-use|VM": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/debugging.md": {
+      "counts": {
+        "acronym-first-use|AI": 1,
+        "acronym-first-use|MCP": 1,
+        "acronym-first-use|UI": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/linux-dmabuf.md": {
+      "counts": {
+        "acronym-first-use|AHB": 1,
+        "acronym-first-use|CI": 1,
+        "acronym-first-use|CPU": 1,
+        "acronym-first-use|DRM": 1,
+        "acronym-first-use|GBM": 1,
+        "acronym-first-use|GPU": 1,
+        "acronym-first-use|IOMFB": 1,
+        "acronym-first-use|IPA": 1,
+        "acronym-first-use|KGSL": 1,
+        "acronym-first-use|KMS": 1,
+        "acronym-first-use|OS": 1,
+        "acronym-first-use|SHM": 1,
+        "acronym-first-use|VM": 1,
+        "acronym-first-use|WSI": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/nested-compositors.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/docs/contributor/porting.md": {
+      "counts": {
+        "acronym-first-use|DRM": 1,
+        "acronym-first-use|KMS": 1,
+        "acronym-first-use|POSIX": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/prebuilt-naming.md": {
+      "counts": {
+        "acronym-first-use|AAB": 1,
+        "acronym-first-use|APK": 1,
+        "acronym-first-use|ASC": 1,
+        "acronym-first-use|CI": 1,
+        "acronym-first-use|DMG": 1,
+        "acronym-first-use|GHA": 1,
+        "acronym-first-use|ID": 1,
+        "acronym-first-use|IPA": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/protocols.md": {
+      "counts": {
+        "acronym-first-use|XDG": 1
+      },
+      "excess": {}
+    },
+    "content/docs/contributor/wwn-mcp.md": {
+      "counts": {
+        "acronym-first-use|ABI": 1,
+        "acronym-first-use|AI": 1,
+        "acronym-first-use|CLI": 1,
+        "acronym-first-use|DAG": 1,
+        "acronym-first-use|DB": 1,
+        "acronym-first-use|GHA": 1,
+        "acronym-first-use|MCP": 1,
+        "acronym-first-use|OS": 1,
+        "acronym-first-use|RAG": 1,
+        "acronym-first-use|TTY": 1,
+        "acronym-first-use|UI": 1,
+        "acronym-first-use|XML": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/docs/user/android.md": {
+      "counts": {
+        "acronym-first-use|API": 1,
+        "acronym-first-use|APT": 1,
+        "acronym-first-use|DRM": 1,
+        "acronym-first-use|ICD": 1,
+        "acronym-first-use|JNI": 1,
+        "acronym-first-use|KGSL": 1,
+        "acronym-first-use|SSH": 1,
+        "acronym-first-use|VM": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/desktop.md": {
+      "counts": {
+        "acronym-first-use|ACK": 1,
+        "acronym-first-use|API": 1,
+        "acronym-first-use|APT": 1,
+        "acronym-first-use|CLI": 1,
+        "acronym-first-use|DRM": 1,
+        "acronym-first-use|IOMFB": 1,
+        "acronym-first-use|IPA": 1,
+        "acronym-first-use|IPC": 1,
+        "acronym-first-use|SIP": 1,
+        "acronym-first-use|SPI": 1,
+        "acronym-first-use|VT": 1,
+        "acronym-first-use|WS": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/getting-started.md": {
+      "counts": {
+        "acronym-first-use|SSH": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/graphics.md": {
+      "counts": {
+        "acronym-first-use|API": 1,
+        "acronym-first-use|CPU": 1,
+        "acronym-first-use|DRM": 1,
+        "acronym-first-use|ES": 1,
+        "acronym-first-use|GPU": 1,
+        "acronym-first-use|ICD": 1,
+        "acronym-first-use|IPA": 1,
+        "acronym-first-use|KGSL": 1,
+        "acronym-first-use|SHM": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/keyboard.md": {
+      "counts": {
+        "acronym-first-use|CJK": 1,
+        "acronym-first-use|HID": 1,
+        "acronym-first-use|IME": 1,
+        "acronym-first-use|OS": 1,
+        "acronym-first-use|UI": 1,
+        "acronym-first-use|XKB": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/machines.md": {
+      "counts": {
+        "acronym-first-use|SSH": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/macos.md": {
+      "counts": {
+        "acronym-first-use|CSD": 1,
+        "acronym-first-use|JIT": 1,
+        "acronym-first-use|SIP": 1,
+        "acronym-first-use|SSD": 1,
+        "acronym-first-use|SSH": 1,
+        "acronym-first-use|VM": 1,
+        "acronym-first-use|VT": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/mode-a-b.md": {
+      "counts": {
+        "acronym-first-use|JIT": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/packages.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/docs/user/platforms.md": {
+      "counts": {
+        "acronym-first-use|OS": 1,
+        "acronym-first-use|UI": 1,
+        "acronym-first-use|VM": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/reporting-bugs.md": {
+      "counts": {
+        "acronym-first-use|EXIF": 1,
+        "acronym-first-use|IPA": 1,
+        "acronym-first-use|OS": 1,
+        "acronym-first-use|SSH": 1,
+        "acronym-first-use|URL": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/settings.md": {
+      "counts": {
+        "acronym-first-use|DRM": 1,
+        "acronym-first-use|EDR": 1,
+        "acronym-first-use|GPU": 1,
+        "acronym-first-use|HDR": 1,
+        "acronym-first-use|ICD": 1,
+        "acronym-first-use|IME": 1,
+        "acronym-first-use|KGSL": 1,
+        "acronym-first-use|OS": 1,
+        "acronym-first-use|SSD": 1,
+        "acronym-first-use|UI": 1,
+        "sentence-long|long": 1
+      },
+      "excess": {
+        "sentence-long|long": [
+          4
+        ]
+      }
+    },
+    "content/docs/user/shell.md": {
+      "counts": {
+        "acronym-first-use|PTY": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/swinging-bridge.md": {
+      "counts": {
+        "acronym-first-use|DE": 1,
+        "acronym-first-use|HID": 1,
+        "acronym-first-use|IOMFB": 1,
+        "acronym-first-use|JIT": 1,
+        "acronym-first-use|SIP": 1,
+        "acronym-first-use|VM": 1,
+        "sentence-long|long": 1
+      },
+      "excess": {
+        "sentence-long|long": [
+          14
+        ]
+      }
+    },
+    "content/docs/user/usage.md": {
+      "counts": {
+        "acronym-first-use|DRM": 1,
+        "acronym-first-use|IME": 1
+      },
+      "excess": {}
+    },
+    "content/docs/user/waypipe.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/docs/user/which-build.md": {
+      "counts": {
+        "acronym-first-use|AAB": 1,
+        "acronym-first-use|APK": 1,
+        "acronym-first-use|IPA": 1
+      },
+      "excess": {}
+    },
+    "content/donate/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/donate/thanks.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/download/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/faq/_index.md": {
+      "counts": {
+        "acronym-first-use|CI": 1,
+        "acronym-first-use|GPU": 1,
+        "acronym-first-use|IPA": 1,
+        "acronym-first-use|NAT": 1,
+        "acronym-first-use|OS": 1,
+        "acronym-first-use|SDK": 1,
+        "acronym-first-use|SIP": 1,
+        "acronym-first-use|SSH": 1,
+        "acronym-first-use|VM": 1,
+        "heading-skip|1:3": 1,
+        "owner-fact-blocker|faq-shipping-context": 1,
+        "paragraph-long|long": 1,
+        "sentence-long|long": 3
+      },
+      "excess": {
+        "paragraph-long|long": [
+          16
+        ],
+        "sentence-long|long": [
+          7,
+          7,
+          2
+        ]
+      }
+    },
+    "content/gallery/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/android-emu.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/linux.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/machines-ipados.md": {
+      "counts": {
+        "acronym-first-use|OS": 1
+      },
+      "excess": {}
+    },
+    "content/gallery/machines-macos.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/machines-visionos.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/multi-window.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/native-compositing.md": {
+      "counts": {
+        "acronym-first-use|DRM": 1,
+        "acronym-first-use|GBM": 1,
+        "acronym-first-use|KMS": 1
+      },
+      "excess": {}
+    },
+    "content/gallery/nested-plasma.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/nested-weston.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/nested-xfce.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/support-exact3-macos.md": {
+      "counts": {
+        "acronym-first-use|UI": 1
+      },
+      "excess": {}
+    },
+    "content/gallery/support-wayland-windows.md": {
+      "counts": {
+        "acronym-first-use|GPU": 1,
+        "acronym-first-use|SHM": 1
+      },
+      "excess": {}
+    },
+    "content/gallery/tv-os.md": {
+      "counts": {
+        "acronym-first-use|ES": 1,
+        "acronym-first-use|UI": 1
+      },
+      "excess": {}
+    },
+    "content/gallery/vision-os-machines.md": {
+      "counts": {
+        "acronym-first-use|UI": 1
+      },
+      "excess": {}
+    },
+    "content/gallery/vision-os.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/watch-os.md": {
+      "counts": {
+        "acronym-first-use|CPU": 1,
+        "acronym-first-use|GPU": 1,
+        "acronym-first-use|SDK": 1,
+        "acronym-first-use|SHM": 1
+      },
+      "excess": {}
+    },
+    "content/posts/_index.md": {
+      "counts": {
+        "acronym-first-use|RSS": 1
+      },
+      "excess": {}
+    },
+    "content/posts/introducing-wawona.md": {
+      "counts": {
+        "acronym-first-use|API": 1,
+        "acronym-first-use|FAQ": 1,
+        "acronym-first-use|GPU": 1,
+        "acronym-first-use|SSH": 1,
+        "acronym-first-use|UI": 1
+      },
+      "excess": {}
+    }
+  }
+}

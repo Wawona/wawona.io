@@ -1,0 +1,58 @@
+name: Documentation quality
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'docs/doc-quality*'
+      - 'scripts/grade-docs.py'
+      - 'scripts/test-grade-docs.py'
+      - 'templates/**'
+      - 'themes/**'
+      - 'static/**'
+      - 'config.toml'
+      - '.github/workflows/doc-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Test grader
+        run: python3 scripts/test-grade-docs.py
+      - name: Install pinned Zola
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          sudo mv zola /usr/local/bin/
+      - name: Build actual output
+        run: zola build --output-dir "$RUNNER_TEMP/doc-quality-site"
+      - name: Grade and reject regressions
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          baseline=docs/doc-quality-baseline.json
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:docs/doc-quality-baseline.json" 2>/dev/null; then
+            git show "$BASE_SHA:docs/doc-quality-baseline.json" > "$RUNNER_TEMP/doc-quality-base.json"
+            baseline="$RUNNER_TEMP/doc-quality-base.json"
+          fi
+          python3 scripts/grade-docs.py --built-dir "$RUNNER_TEMP/doc-quality-site" \
+            --check-baseline --against "$baseline" --json "$RUNNER_TEMP/doc-quality.json" \
+            --markdown "$RUNNER_TEMP/doc-quality.md"
+      - name: Upload page-by-page diagnostic report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: doc-quality-report
+          path: |
+            ${{ runner.temp }}/doc-quality.json
+            ${{ runner.temp }}/doc-quality.md
+          if-no-files-found: ignore
