@@ -145,6 +145,51 @@ def capture(browser, root, port, candidate, shots):
     return results, frames
 
 
+def native_boundary(browser, port, candidate):
+    """Enter and leave the gallery through actual native route links."""
+    origin = f'http://127.0.0.1:{port}'
+    context = browser.new_context(viewport={'width':1000,'height':700}, device_scale_factor=2,
+                                  color_scheme='light', reduced_motion='reduce')
+    page = context.new_page()
+    errors, requests = [], []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('request', lambda request: requests.append(request.url))
+    page.goto(origin + '/', wait_until='domcontentloaded')
+    page.locator('.lp-hero').wait_for()
+    page.evaluate("window.galleryBoundaryProbe = 'home'")
+    page.locator('.site-nav a[href="/gallery/"]').first.evaluate('(a)=>a.click()')
+    page.wait_for_url(origin + '/gallery/')
+    page.locator('.gallery-grid').wait_for()
+    assert page.evaluate('typeof window.galleryBoundaryProbe') == 'undefined', 'Gallery entry was not a native document'
+    assert not any('/gallery-detail.js' in url or '/gallery-sharpen.js' in url for url in requests), 'Cold boundary loaded zoom code'
+
+    def open_and_zoom(value):
+        page.locator('.gallery-item[data-src$="support-asteroid-stock-calculator.jpg"]').click()
+        page.wait_for_function('lightboxImg.complete && lightboxImg.naturalWidth > 0')
+        page.wait_for_timeout(500)
+        zoom(page, value)
+        if candidate:
+            page.wait_for_function("document.querySelector('.lightbox-detail')?.dataset.mode === 'sharpened'")
+        assert page.locator('#zoomLevel').inner_text() == f'{value}%'
+        page.keyboard.press('Escape')
+        assert not page.locator('#galleryLightbox').is_visible()
+        assert not page.locator('.lightbox-detail').count()
+
+    open_and_zoom(400)
+    page.evaluate("window.galleryBoundaryProbe = 'gallery'")
+    page.locator('.site-nav a[href="/"]').first.evaluate('(a)=>a.click()')
+    page.wait_for_url(origin + '/')
+    page.locator('.lp-hero').wait_for()
+    assert page.evaluate('typeof window.galleryBoundaryProbe') == 'undefined', 'Returning home was not a native document'
+    page.go_back(wait_until='domcontentloaded')
+    page.wait_for_url(origin + '/gallery/')
+    page.locator('.gallery-grid').wait_for()
+    open_and_zoom(200)
+    assert not errors, errors
+    context.close()
+    return {'native_entry': True, 'native_exit': True, 'back_lightbox': True}
+
+
 def stress(browser, port, candidate, cycles=50):
     """Exercise repeated zoom/pan/reset with a worker result possibly in flight."""
     context = browser.new_context(viewport={'width':1000,'height':700}, device_scale_factor=2,
@@ -210,12 +255,15 @@ def main():
             final,ff=capture(browser,args.candidate_dir,18781,True,args.screenshots)
             base_stress=stress(browser,18780,False)
             candidate_stress=stress(browser,18781,True)
+            base_boundary=native_boundary(browser,18780,False)
+            candidate_boundary=native_boundary(browser,18781,True)
             browser.close()
-        report={'engine':args.engine,'baseline':base,'candidate':final,'comparison':compare(bf,ff),'stress':{'baseline':base_stress,'candidate':candidate_stress}}
+        report={'engine':args.engine,'baseline':base,'candidate':final,'comparison':compare(bf,ff),'stress':{'baseline':base_stress,'candidate':candidate_stress},'native_boundary':{'baseline':base_boundary,'candidate':candidate_boundary}}
         for label,rows in [('baseline',base),('candidate',final)]:
             timing=[r['two_frame_ms'] for r in rows]
             print(label, len(rows), 'captures; two-frame median/p95',round(statistics.median(timing),2),percentile(timing,.95))
         print('Repeated 500% pan/reset stress:',base_stress,candidate_stress)
+        print('Native home/gallery/back lightbox:',base_boundary,candidate_boundary)
         if args.report:
             args.report.parent.mkdir(parents=True,exist_ok=True)
             args.report.write_text(json.dumps(report,indent=2)+'\n')
