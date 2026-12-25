@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "observed_at": "2026-12-25T16:29:10Z",
+  "observed_at": "2026-12-25T16:34:43Z",
   "status": "current",
   "repositories": {
     "Wawona/Wawona": {
       "status": "current",
-      "observed_at": "2026-12-25T16:29:10Z",
+      "observed_at": "2026-12-25T16:34:43Z",
       "method": "public REST API",
       "branches": {
         "ben/android-exact3-native-package": {
@@ -13,15 +13,15 @@
           "change": "unchanged"
         },
         "ben/linux-exact3-product": {
-          "head": "b8df305bb690581c31154812e1209a784554490e",
-          "change": "unchanged"
+          "head": "e0f37783278e933509a63904e5dd4cafa83647c5",
+          "change": "changed"
         },
         "ben/north-star": {
           "head": "2e624ed50819f959ce5890cb47c84105f776b25e",
           "change": "unchanged"
         },
         "ben/web-exact3-authenticated-presentation": {
-          "head": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
+          "head": "73827c7f7820164e54e3b749538b2a40c7c4fd8e",
           "change": "changed"
         },
         "checkpoint/006-round": {
@@ -56,7 +56,7 @@
     },
     "Wawona/exact": {
       "status": "current",
-      "observed_at": "2026-12-25T16:29:10Z",
+      "observed_at": "2026-12-25T16:34:43Z",
       "method": "public REST API",
       "branches": {
         "ben/asteroidos-exact3-native": {
@@ -123,22 +123,22 @@
     "mac": {
       "repo": "Wawona/Wawona",
       "ref": "feat/exact3-bridge-matrix-guide",
-      "pin": "c3ed576923a27b993c2b2560f8269002d3fdba78",
+      "pin": "e34ef608664722a14142f451bd5a8aa126389863",
       "head": "e34ef608664722a14142f451bd5a8aa126389863",
-      "status": "ahead (proof stale)"
+      "status": "matches"
     },
     "web_product": {
       "repo": "Wawona/Wawona",
       "ref": "ben/web-exact3-authenticated-presentation",
       "pin": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
-      "head": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
-      "status": "matches"
+      "head": "73827c7f7820164e54e3b749538b2a40c7c4fd8e",
+      "status": "ahead (proof stale)"
     },
     "web_transport": {
       "repo": "Wawona/Wawona",
       "ref": "ben/web-exact3-authenticated-presentation",
       "pin": "b21cf19d2862d6918a32c4e4d47d5fc2dcc45f9b",
-      "head": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
+      "head": "73827c7f7820164e54e3b749538b2a40c7c4fd8e",
       "status": "ahead (proof stale)"
     },
     "android_core": {
@@ -146,7 +146,7 @@
       "ref": "ben/android-exact3-native-package",
       "pin": "9ada7d6412c335fa80c4dbd0f8cece093740db2a",
       "head": "811fb0eb288fd07a9e7acbd8cc5609e84f14d7c7",
-      "status": "ahead (proof stale)"
+      "status": "stale"
     },
     "android_apk": {
       "repo": "Wawona/Wawona",
@@ -158,9 +158,9 @@
     "exact": {
       "repo": "Wawona/exact",
       "ref": "feat/exact3-wawona-platforms-hermes",
-      "pin": "0be9b7aa70e4313a5b7e77402a4897b6b3cb431f",
+      "pin": "18f20985fd8dde5e3111e5fe5e55598e6483236e",
       "head": "18f20985fd8dde5e3111e5fe5e55598e6483236e",
-      "status": "ahead (proof stale)"
+      "status": "matches"
     },
     "asteroid": {
       "repo": "Wawona/exact",
@@ -180,8 +180,8 @@
       "repo": "Wawona/Wawona",
       "ref": "ben/linux-exact3-product",
       "pin": "b8df305bb690581c31154812e1209a784554490e",
-      "head": "b8df305bb690581c31154812e1209a784554490e",
-      "status": "matches"
+      "head": "e0f37783278e933509a63904e5dd4cafa83647c5",
+      "status": "stale"
     },
     "linux_exact": {
       "repo": "Wawona/exact",

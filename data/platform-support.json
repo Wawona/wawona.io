@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25T16:28:00Z",
+  "as_of": "2026-12-25T16:34:00Z",
   "scope_sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
   "sources": {
     "scope": {
@@ -27,20 +27,20 @@
       "note": "Earlier staged UI and platform evidence, build gaps and transport boundaries."
     },
     "mac": {
-      "sha": "c3ed576923a27b993c2b2560f8269002d3fdba78",
-      "path": "docs/evidence/exact3-016/manifest.json",
+      "sha": "e34ef608664722a14142f451bd5a8aa126389863",
+      "path": "docs/evidence/exact3-017/manifest.json",
       "repo": "Wawona/Wawona",
       "pr": 257,
-      "label": "macOS v44 signed artifact",
-      "note": "AppKit build and strict signing passed; four matched-size light/dark screenshots. Single disclosure chevrons, native action buttons and Settings search restored. Web admission regressed by six raw SF symbol errors; pointer drag/Save/Cancel still blocked by TCC."
+      "label": "macOS v45 signed artifact and shared Contract admission",
+      "note": "Portable symbol roles restored four host checks to 0 errors, 5 warnings. Native macOS build/signature and four matching-size captures passed; v45 static Web build/HTTP smoke passed; live macOS drag/Save/Cancel still blocked by TCC."
     },
     "exact": {
-      "sha": "0be9b7aa70e4313a5b7e77402a4897b6b3cb431f",
-      "path": "host/macos/Cargo.toml",
+      "sha": "18f20985fd8dde5e3111e5fe5e55598e6483236e",
+      "path": "kernel/tables/schema.json",
       "repo": "Wawona/exact",
       "pr": 2,
       "label": "Exact 3 AppKit host",
-      "note": "Companion framework revision pinned by the macOS v44 product evidence."
+      "note": "Pinned v45 framework revision registers portable chevron-down, pin-slash and tag roles; no raw SF names in shared product."
     },
     "linux": {
       "sha": "b8df305bb690581c31154812e1209a784554490e",
@@ -476,22 +476,22 @@
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check macOS v44 passed: 0 errors, 15 warnings."
+        "note": "Exact check macOS v45 passed: 0 errors, 5 warnings."
       },
       "host": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact 3 AppKit v44 artifact built and strict signature verified."
+        "note": "Exact 3 AppKit v45 artifact built and strict signature verified."
       },
       "package": {
         "status": "verified",
         "source": "mac",
-        "note": "Wawona v44 build exited 0, strict signature verification passed. Not a release."
+        "note": "Wawona v45 build exited 0, strict signature verification passed. Not a release."
       },
       "launch": {
         "status": "verified",
         "source": "mac",
-        "note": "Signed v44 launched and captured dark/light Machines and Display Settings at 1100 × 760 content points."
+        "note": "Signed v45 launched and captured dark/light Machines and Display Settings at 1100 × 760 content points."
       },
       "interaction": {
         "status": "partial",
@@ -503,7 +503,7 @@
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check ios v44 passed: 0 errors, 15 warnings. Simulator linked build and runtime remain planned."
+        "note": "Exact check ios v45 passed: 0 errors, 5 warnings. Simulator linked build and runtime remain planned."
       },
       "package": {
         "status": "blocked",
@@ -552,7 +552,7 @@
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check android v44 passed: 0 errors, 15 warnings; current APK/runtime not verified."
+        "note": "Exact check android v45 passed: 0 errors, 5 warnings; current APK/runtime not verified."
       },
       "package": {
         "status": "blocked",
@@ -582,14 +582,14 @@
     },
     "web": {
       "contract": {
-        "status": "blocked",
+        "status": "verified",
         "source": "mac",
-        "note": "Latest v44 shared Contract check rejects six raw SF Symbol expressions. Earlier v43 check and static build passed; portable Exact symbol registry fix required."
+        "note": "Shared v45 Contract restores portable role admission with 0 errors and 5 warnings. Actual latest PR260 branch integration remains a distinct check."
       },
       "package": {
         "status": "partial",
-        "source": "web_product",
-        "note": "Actual isolated PR260 Exact 3 product static build exit 0. Merged v44 contract admission remains blocked; not a release."
+        "source": "mac",
+        "note": "v45 static Web build and HTTP smoke passed; isolated PR260 real product build also previously passed. Latest combined browser runtime not yet verified; not a release."
       },
       "launch": {
         "status": "verified",
@@ -2185,9 +2185,9 @@
       "target": "macos",
       "source": "mac",
       "gallery_id": "support-exact3-macos",
-      "path": "docs/evidence/exact3-016/v44_machines_dark.png",
-      "sha256": "a3cd2ecec6d2ce0eee18fcc4a817237683492af881c1b1eb78f7d534ec8293d3",
-      "local_sha256": "a2c7164882f0edb6c85184ede24de7d6a62c189f0935a5adc23d95e43adcf5a1",
+      "path": "docs/evidence/exact3-017/v45_machines_dark.png",
+      "sha256": "db00ca6ebc10a99b988c076bdf2e1b38b152f53c57cbbfa0dbbc18cc2fffb8a2",
+      "local_sha256": "d23b6e43c409cba7d07989c1ad24d6d9f83535f629d76eef736bf5e0814c6bd5",
       "original_width": 2200,
       "original_height": 1624
     },
@@ -2195,9 +2195,9 @@
       "target": "macos",
       "source": "mac",
       "gallery_id": "support-exact3-macos-light",
-      "path": "docs/evidence/exact3-016/v44_machines_light.png",
-      "sha256": "b13cee8faf40fbad2fad98ce80c1f980f651ae9ec77581638078f34fbecce54a",
-      "local_sha256": "f1d2c35aac09583e055fa37f2c7b38fc400ab5d994643c8fa1b9f1a92b0817d2",
+      "path": "docs/evidence/exact3-017/v45_machines_light.png",
+      "sha256": "ffd85aa25a9e237b51be3a9ca96dc448f3e8f3b1c851024b1efe0c060d4fd237",
+      "local_sha256": "7731283dc324e8913f33df4014e5a5ed3f128cbae3122f60cd72fbd6fc4f2484",
       "original_width": 2200,
       "original_height": 1624
     },
@@ -2309,7 +2309,7 @@
     "web": {
       "priority": "P0",
       "use_case": "Access client surfaces in a real DOM interface under browser constraints",
-      "next": "Resolve merged Contract portable symbol errors, then demonstrate real end-to-end client pixels and authenticated seat, audit browser-native UI/accessibility and physical devices.",
+      "next": "Verify latest v45 integrated product in three browsers; then demonstrate real end-to-end client pixels and authenticated Wayland seat, audit browser-native UI/accessibility and physical devices.",
       "source": "web_product"
     },
     "visionos": {

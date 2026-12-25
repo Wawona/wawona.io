@@ -96,19 +96,19 @@ width = 240
 height = 240
 
 [entries."support-exact3-macos"]
-title = "macOS Exact 3 v44 Machines (dark)"
-description = "Machines in the signed macOS v44 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
+title = "macOS Exact 3 v45 Machines (dark)"
+description = "Machines in the signed macOS v45 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
 local_image = "/images/wawona-screenshots/support-exact3-macos.jpg"
-alt = "macOS Exact 3 v44 Machines (dark)"
+alt = "macOS Exact 3 v45 Machines (dark)"
 permalink = "/gallery/support-exact3-macos/"
 width = 960
 height = 709
 
 [entries."support-exact3-macos-light"]
-title = "macOS Exact 3 v44 Machines (light)"
-description = "Machines in the signed macOS v44 artifact, light theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
+title = "macOS Exact 3 v45 Machines (light)"
+description = "Machines in the signed macOS v45 artifact, light theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
 local_image = "/images/wawona-screenshots/support-exact3-macos-light.jpg"
-alt = "macOS Exact 3 v44 Machines (light)"
+alt = "macOS Exact 3 v45 Machines (light)"
 permalink = "/gallery/support-exact3-macos-light/"
 width = 960
 height = 709
