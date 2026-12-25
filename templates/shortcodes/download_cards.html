@@ -1003,9 +1003,13 @@
     #surveySkipModal .dl-btn-secondary:focus-visible {
         background: var(--bg-2) !important;
         color: var(--text-0) !important;
-        outline: none;
         box-shadow: none;
         filter: brightness(1.04);
+    }
+
+    #surveySkipModal .dl-btn-secondary:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 3px;
     }
 
     .dl-access.is-locked {
@@ -1186,6 +1190,7 @@
     .dl-btn {
         background: var(--primary-color);
         color: #fff !important;
+        font-family: var(--text-font, inherit);
         padding: 0.6rem 1.25rem;
         border-radius: var(--dl-r-ctrl);
         font-weight: 700;

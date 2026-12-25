@@ -35,7 +35,9 @@ template = "faq_section.html"
 }
 .faq-content details summary {
     position: relative;
-    padding: 0.55rem 2.75rem 0.55rem 0.7rem;
+    padding: 0.55rem 0.7rem;
+    min-block-size: max(44px, 2.75rem);
+    overflow-wrap: anywhere;
     font-weight: 600;
     font-size: 0.92rem;
     font-family: var(--header-font, inherit);
@@ -44,7 +46,8 @@ template = "faq_section.html"
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: space-between;
+    gap: 0.65rem;
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
@@ -62,22 +65,8 @@ template = "faq_section.html"
     background-color: var(--bg-2, var(--bg-elevated, #d2d7dd)) !important;
     color: var(--text-0, var(--fg, #1c252f)) !important;
 }
-.faq-content details summary::-webkit-details-marker {
-    display: none;
-}
-.faq-content details summary::before {
-    content: "▶";
-    font-size: 0.55rem;
-    color: var(--text-2, var(--fg-muted, #525b64));
-    transition: transform 0.15s ease;
-    flex-shrink: 0;
-}
-.faq-content details[open] summary::before {
-    transform: rotate(90deg);
-    color: var(--primary-color, var(--link, #306fb1));
-}
 .faq-content .faq-share {
-    /* Pin to the card's right edge, not the end of the question text. */
+    /* The Link action is distinct from the native disclosure. */
     --faq-share-ok: #43a047;
     --faq-share-ok-bg: color-mix(in srgb, #43a047 14%, var(--bg-1, var(--bg, #f5f9fe)));
     --faq-share-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -93,7 +82,7 @@ template = "faq_section.html"
     padding: 0.2rem 0.45rem;
     font-size: 0.68rem;
     line-height: 1;
-    color: var(--text-2, var(--fg-muted, #525b64));
+    color: var(--text-1, var(--fg-muted, #525b64));
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -113,6 +102,21 @@ template = "faq_section.html"
         transform 0.42s var(--faq-share-spring),
         box-shadow 0.38s var(--faq-share-ease);
 }
+/* Keep the share button before the chevron without covering question text.
+ * The anonymous question text remains a wrapping flex item. */
+.faq-content details > summary .faq-share {
+    position: static;
+    margin-inline-start: auto;
+    transform: none;
+    min-inline-size: 44px;
+    min-block-size: 32px;
+    justify-content: center;
+    font-family: var(--text-font, inherit);
+}
+.faq-content .faq-share:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
 .faq-content .faq-block {
     position: relative;
 }
@@ -123,7 +127,9 @@ template = "faq_section.html"
     transform: none;
 }
 .faq-content details summary:hover .faq-share,
-.faq-content .faq-block:hover > .faq-share {
+.faq-content details summary:focus-within .faq-share,
+.faq-content .faq-block:hover > .faq-share,
+.faq-content .faq-block:focus-within > .faq-share {
     opacity: 1;
 }
 @media (hover: none) {
@@ -136,7 +142,7 @@ template = "faq_section.html"
 .faq-content .faq-share:focus-visible {
     background: var(--bg-1, var(--bg, #f5f9fe));
     border-color: var(--primary-color, var(--link, #ef5350));
-    color: var(--primary-color, var(--link, #ef5350)) !important;
+    color: var(--text-0, var(--fg, #1c252f)) !important;
 }
 .faq-content .faq-share-icon {
     position: relative;
@@ -210,7 +216,7 @@ template = "faq_section.html"
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--faq-share-ok) 28%, transparent);
 }
 .faq-content details summary .faq-share.copied {
-    transform: translateY(-50%) scale(1.045);
+    transform: scale(1.045);
 }
 .faq-content .faq-block > .faq-share.copied {
     transform: scale(1.045);

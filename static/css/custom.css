@@ -1852,9 +1852,11 @@ body > .content:has(#spa-main .support-atlas) #spa-main {
     list-style: none;
     cursor: pointer;
 }
-.support-atlas details > summary::-webkit-details-marker { display: none; }
-.support-atlas details > summary::marker { content: ""; }
-.support-atlas details > summary::after {
+/* Shared native disclosure marker and keyboard focus; each route retains its
+ * intended card radius, content density and visual hierarchy. */
+:is(.support-atlas,.faq-content) details > summary::-webkit-details-marker { display: none; }
+:is(.support-atlas,.faq-content) details > summary::marker { content: ""; }
+:is(.support-atlas,.faq-content) details > summary::after {
     content: "";
     flex: 0 0 .48rem;
     width: .48rem;
@@ -1864,9 +1866,9 @@ body > .content:has(#spa-main .support-atlas) #spa-main {
     transform: rotate(45deg) translateY(-2px);
     opacity: .65;
 }
-.support-atlas details[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+:is(.support-atlas,.faq-content) details[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
 .support-atlas details > summary:hover { background: color-mix(in srgb,var(--text-0) 6%,transparent); color: var(--text-0) !important; }
-.support-atlas details > summary:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -3px; }
+:is(.support-atlas,.faq-content) details > summary:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -3px; }
 .support-target > summary { padding: .65rem .85rem; border-radius: 13px; }
 .support-target-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; min-width: 0; }
 .support-target-heading small { color: var(--support-muted); font-size: .8rem; }
