@@ -1,6 +1,12 @@
 {% extends "page.html" %}
 
 {% block main_content %}
+    <style>
+        /* The frame owns the 16:9 geometry; canvas intrinsic size must not
+           participate in flex layout (especially Gecko's software path). */
+        .not-found-window-body { flex: 0 0 auto; width: 100%; }
+        .not-found-cube { position: absolute; inset: 0; }
+    </style>
     <main class="not-found-header">
         <h1 class="not-found-sr">404 Page not found</h1>
         <div class="lp-showcase-frame not-found-window">

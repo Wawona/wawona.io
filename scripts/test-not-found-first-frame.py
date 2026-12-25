@@ -144,10 +144,21 @@ def main():
                                     first = page.evaluate("window.cubeDraws[0]")
                                     assert first["ready"] == "loading", first
                                     assert (first["w"] > 200 and first["h"] > 150), first
+                                    shape = page.locator(".not-found-window-body").evaluate("""e => {
+                                      const rect=e.getBoundingClientRect();
+                                      return {w:rect.width,h:rect.height};
+                                    }""")
+                                    expected_h=max(200,shape["w"]*9/16)
+                                    assert abs(shape["h"]-expected_h)<=2, shape
+                                    assert abs(first["w"]/first["h"]-shape["w"]/shape["h"])<=.03, (first,shape)
                                     # Gray = 128,128,128 background; a real coloured
                                     # surface must already occupy at least one sample.
                                     assert any(max(abs(c - 128) for c in rgb) > 20 for rgb in first["samples"]), first
                                     assert page.evaluate("!!performance.getEntriesByName('wawona-404-cube-first-frame').length")
+                                    # Preserve the independent banner/root fix:
+                                    # a 404 is not the root-section home page.
+                                    assert not page.evaluate("document.documentElement.classList.contains('layout-home')")
+                                    assert page.locator("#donationBanner").count() == 1
                                     if motion == "no-preference":
                                         assert page.evaluate("new Set(window.cubeDraws.map(d => JSON.stringify(d.samples))).size >= 2")
                                     else:
@@ -175,7 +186,7 @@ def main():
                 if not args.expect_broken:
                     # A device without GL renders exactly the same moving cube
                     # through bounded software rasterization. Nothing is fetched.
-                    ctx = browser.new_context(viewport={"width":390,"height":844})
+                    ctx = browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=3)
                     page = ctx.new_page()
                     page.route(re.compile(r"^https?://(?!127\.0\.0\.1:)"), lambda r: r.abort())
                     page.add_init_script(f"({OBSERVE})()")
@@ -193,6 +204,7 @@ def main():
                     software = page.evaluate("window.cubeDraws.slice(0,3)")
                     assert all(d["backend"]=="software" and d["ready"]=="loading" for d in software), software
                     assert software[0]["samples"] != software[-1]["samples"], software
+                    assert max(software[0]["w"],software[0]["h"]) == 512, software
                     assert any(max(abs(c-128) for c in rgb)>20 for rgb in software[0]["samples"]), software
                     if args.screenshots:
                         page.locator(".not-found-window-body").screenshot(path=str(args.screenshots / f"{args.engine}-software-prefix.png"),timeout=5000)

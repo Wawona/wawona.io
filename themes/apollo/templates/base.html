@@ -1,6 +1,11 @@
 {% import "macros/macros.html" as post_macros %}
 
 {% set current_path = current_path | default(value="/") %}
+{# 404 has no current_path; only the actual root section is the homepage. #}
+{% set_global is_home_page = false %}
+{% if section is defined and section.path == "/" %}
+{% set_global is_home_page = true %}
+{% endif %}
 
 {# Donation goal. Goal stays in config. Raised is Ko-fi goal progress plus
    GitHub Sponsors lifetime receipts (data/donation.json, refresh via
@@ -21,7 +26,7 @@
 
 {# First-paint route layout before any visible content or JS. #}
 {% set initial_layout_class = "" %}
-{% if current_path == "/" %}
+{% if is_home_page %}
 {% set initial_layout_class = " layout-home" %}
 {% elif current_path == "/docs" or current_path == "/docs/" %}
 {% set initial_layout_class = " layout-docs-hub" %}
