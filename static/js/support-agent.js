@@ -45,7 +45,7 @@
                 `Target profile design: ${profile.native_ui}; ${profile.windows}; ${profile.input}; ${profile.constraints}`,
                 protocol ? `Shared catalog: ${protocol.catalog} v${protocol.version}; implementation https://github.com/Wawona/Wawona/blob/${m.scope_sha}/${protocol.path}` : `Gate: ${ledgerSubject}`,
                 `North Star mapping/proof: ${records.length ? records.map(r => `${r.profile}: ${r.mapping || 'not a protocol mapping'} / ${r.status} (${r.note}) ${r.source_url || ''}`).join('; ') : 'unknown; no device-specific ledger record'}`,
-                `Historical observation (not North Star proof): ${historical ? historical.status + ' — ' + historical.note : 'unknown'}`,
+                `Historical observation (not North Star proof): ${historical ? historical.status + ': ' + historical.note : 'unknown'}`,
                 `Evidence: ${canonical(m, source)}; PR https://github.com/${source.repo}/pull/${source.pr}`,
                 `${work.priority} target next action: ${work.next}`,
                 protocol ? `Scoped check: implement or prove ${protocol.id} v${protocol.version} on this device via native/adapted semantics; otherwise verify unavailable/negative test. Record advertisement, behavior, and artifact hash; do not infer from registry.` : `Scoped check: prove ${ledgerSubject} with actual target/profile, pinned commits, command, expected/observed result, exit status, and artifact hash. Avoid unsupported claims.`,
