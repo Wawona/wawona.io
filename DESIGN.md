@@ -52,6 +52,17 @@ The site should feel immediate without trading away the interface or its integri
 - Optimize images, use existing fonts/assets with sensible delivery, minimize client JavaScript, requests and dependencies. Prefer deletion and shared components to new abstractions and wrappers. Bundle or defer only when real measurements support it.
 - Benchmark comparable before/after builds with a fixed environment, route and interaction, same cache/network conditions, multiple samples and median/tail. Record first render, navigation duration, transfer bytes, request count, client work, output size and authored/dependency changes where applicable. Do not silently trade slower primary interactions for a smaller artifact. Reject unmeasured claims.
 
+### 2028 moonshot targets
+
+Treat these as intentionally extreme engineering ambitions, not release claims or reasons to cut features:
+
+- Instant-feeling interaction for every route. Warm click-to-visible p95 at or below one 60Hz frame (16.7ms), and favorable-network cold navigation below 100ms; approach the actual network round-trip lower bound in constrained conditions. Aim for a 1ms synchronous interaction budget.
+- Zero avoidable network round trips, duplicate requests or redundant bytes. Fully cached routes should require no network transfer. Target under 20 KiB compressed initial JavaScript and under 100 KiB critical transfer including assets, ultimately approaching zero JavaScript and 10 KiB critical transfer on static routes.
+- Zero avoidable layout shifts, long tasks, unnecessary rendering, dead code, dependency bloat, security vulnerabilities, accessibility blockers, broken links and incorrect or stale evidence.
+- 100/100 independent visual consistency, readability, accessibility and performance goals, with evidence from real browsers and device profiles. Preserve features, usefulness, all design rules and security.
+
+Record the measured gap to each goal; research and test the most aggressive credible ways to eliminate it. Consider native browser speculation and prerendering, back-forward cache eligibility, immutable content-addressed assets, better static rendering, reduced DOM and JS, font and image delivery, and CDN/cache behavior. Respect browser support, bandwidth, memory, privacy and the freshness of live evidence. Compare strategies fairly rather than adding a technology for its own sake. Do not equate test scores with field performance or claim zero latency.
+
 ## 6. Design review and acceptance
 
 The site earns its quality through objective tests and independent visual review, not the agent's opinion.
@@ -65,6 +76,6 @@ For each change:
 5. Verify factual content, accessibility and performance budgets. Review changed dependencies, duplication and authored lines. Preserve historical evidence, accurate URLs, security and private data. Run existing CI. Keep changes in a focused pull request; no false pass or self-grade.
 6. Independently score 100 points: visual consistency (25), readability and information hierarchy (25), responsive/accessibility/interaction behavior (25), speed and maintainability (15), evidence accuracy (10). Target at least 90 with no critical defects and no verified regression. A build pass is not a design pass.
 
-Daily audit and polish: identify and prioritize the largest real problems, consolidate existing components and eliminate redundant code/content with measured before/after results. Never redesign solely to produce activity. If no measurable improvement exists, retain the current design. Aim to make Wawona.io among the fastest sites by 2028, with independently reproducible cross-site comparisons instead of unsupported world-record claims. Include live navigation on wawona.io and repo.wawona.io, and compare against aspauldingcode.com under identical cache and network conditions. Separate actual cold load, warm navigation, prefetched interaction and render latency. Preserve visual character and usefulness on both sites. Reuse this document, not increasingly elaborate one-off prompts.
+Daily audit and polish through December 31, 2028: identify and prioritize the largest real problems, consolidate existing components and eliminate redundant code/content with measured before/after results. Never redesign solely to produce activity. If no measurable improvement exists, retain the current design. Aim to make Wawona.io among the fastest sites by 2028, with independently reproducible cross-site comparisons instead of unsupported world-record claims. Include live navigation on wawona.io and repo.wawona.io, and compare against aspauldingcode.com under identical cache and network conditions. Separate actual cold load, warm navigation, prefetched interaction and render latency. Preserve visual character and usefulness on both sites. Reuse this document, not increasingly elaborate one-off prompts.
 
 **The guiding question:** can someone understand, navigate and trust Wawona.io without friction, on the device and browser they already use?
