@@ -15,7 +15,13 @@ SEASONAL = ("/js/christmas.js", "/css/christmas.css")
 SELECTORS = "#christmas-bow, #christmas-snow, #christmas-snow-toggle"
 GEOMETRY = """() => {
     const rect = s => {const r=document.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
-    return {logo:rect('.site-nav .logo'), nav:rect('.site-nav'), hero:rect('.lp-hero-title'),
+    // The preexisting hero entrance animates translateY; compare the real
+    // layout coordinates independently of the compositor's animation clock.
+    const hero = document.querySelector('.lp-hero-title');
+    const h = hero.getBoundingClientRect();
+    let layoutY = 0;
+    for (let e = hero; e; e = e.offsetParent) layoutY += e.offsetTop;
+    return {logo:rect('.site-nav .logo'), nav:rect('.site-nav'), hero:[h.x,layoutY,h.width,h.height],
             client:document.documentElement.clientWidth, scroll:document.documentElement.scrollWidth};
 }"""
 
@@ -114,6 +120,7 @@ def main():
                     page.wait_for_timeout(250)
                     assert transform != page.locator("#christmas-snow").evaluate("e=>getComputedStyle(e,'::before').transform")
                     if args.screenshots:
+                        page.wait_for_function('() => document.querySelector(".lp-hero-title").getAnimations().every(a=>a.playState==="finished")', timeout=10000)
                         page.screenshot(path=args.screenshots / f"{args.engine}-{width}-{theme}.png", animations="allow")
                     toggle = page.locator("#christmas-snow-toggle")
                     toggle.press("Enter")
