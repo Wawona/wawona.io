@@ -1,0 +1,49 @@
+name: Gallery zoom rendering
+on:
+  pull_request:
+    paths:
+      - 'templates/gallery.html'
+      - 'static/js/gallery-sharpen.js'
+      - 'static/js/gallery-detail.js'
+      - 'scripts/test-gallery-zoom.py'
+      - '.github/workflows/gallery-zoom.yml'
+permissions:
+  contents: read
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Build matched base and candidate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          git worktree add --detach "$RUNNER_TEMP/gallery-base" "$BASE_SHA"
+          "$PWD/zola" --root "$RUNNER_TEMP/gallery-base" build --base-url http://127.0.0.1:18780 --output-dir "$RUNNER_TEMP/gallery-base-built"
+          ./zola build --base-url http://127.0.0.1:18781 --output-dir "$RUNNER_TEMP/gallery-candidate-built"
+      - name: Install pinned test browser and image comparison
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gallery-venv"
+          "$RUNNER_TEMP/gallery-venv/bin/pip" install playwright==1.62.0 Pillow==13.0.0
+          "$RUNNER_TEMP/gallery-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Exercise real gallery zoom and capture matched crops
+        run: |
+          "$RUNNER_TEMP/gallery-venv/bin/python" scripts/test-gallery-zoom.py \
+            --baseline-dir "$RUNNER_TEMP/gallery-base-built" --candidate-dir "$RUNNER_TEMP/gallery-candidate-built" \
+            --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/gallery-zoom-evidence/captures" \
+            --report "$RUNNER_TEMP/gallery-zoom-evidence/results.json"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gallery-zoom-${{ matrix.engine }}
+          path: ${{ runner.temp }}/gallery-zoom-evidence
+          retention-days: 14
+          if-no-files-found: ignore

@@ -285,6 +285,14 @@
         transform-origin: center center;
     }
 
+    .lightbox-detail {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
     .lightbox-img-container img.switching {
         opacity: 0.3;
     }
@@ -483,7 +491,7 @@
     <!-- Zoom Toolbar -->
     <div class="zoom-toolbar" onclick="event.stopPropagation()">
         <button class="zoom-btn" id="zoomOut" aria-label="Zoom out">−</button>
-        <input type="range" class="zoom-slider" id="zoomSlider" min="100" max="500" value="100" step="10">
+        <input type="range" class="zoom-slider" id="zoomSlider" aria-label="Zoom level" min="100" max="500" value="100" step="10">
         <button class="zoom-btn" id="zoomIn" aria-label="Zoom in">+</button>
         <span class="zoom-level" id="zoomLevel">100%</span>
         <button class="zoom-reset" id="zoomReset">Reset</button>
@@ -534,6 +542,23 @@
     let dragStartX = 0, dragStartY = 0;
     let dragStartPanX = 0, dragStartPanY = 0;
 
+    let imageReady = false;
+    let detailRefinement, detailLoading;
+    const canRefine = () => currentZoom > 100 && imageReady && !isDragging &&
+        lightbox.isConnected && lightbox.classList.contains('active');
+    function discardDetail() { detailRefinement?.discard(); }
+    function scheduleDetail() {
+        discardDetail();
+        if (!canRefine()) return;
+        if (detailRefinement) { detailRefinement.schedule(); return; }
+        // Load the scaler only on zoom intent, not on gallery navigation.
+        detailLoading ||= import('{{ get_url(path="js/gallery-detail.js") }}').then(({ createGalleryDetail }) => {
+            if (!lightbox.isConnected) return;
+            detailRefinement = createGalleryDetail({ lightbox, lbImg, lbImgContainer, canRefine });
+            detailRefinement.schedule();
+        }).catch(() => { detailLoading = null; });
+    }
+
     function setZoom(value, resetPan = false) {
         currentZoom = Math.max(100, Math.min(500, value));
         if (zoomSlider) zoomSlider.value = currentZoom;
@@ -546,6 +571,8 @@
 
         const scale = currentZoom / 100;
         if (lbImg) lbImg.style.transform = `scale(${scale}) translate(${panX / scale}px, ${panY / scale}px)`;
+
+        scheduleDetail();
 
         if (lbImgContainer) {
             if (currentZoom > 100) {
@@ -571,6 +598,7 @@
             if (currentZoom <= 100) return;
             e.preventDefault();
             isDragging = true;
+            discardDetail();
             dragStartX = e.clientX;
             dragStartY = e.clientY;
             dragStartPanX = panX;
@@ -590,16 +618,20 @@
     document.addEventListener('mouseup', () => {
         if (isDragging) {
             isDragging = false;
+            scheduleDetail();
             if (lbImgContainer) lbImgContainer.classList.remove('dragging');
         }
     });
 
+    let imageRevision = 0;
     function showImage(index) {
         const item = galleryData[index];
         if (!item) return;
         currentIndex = index;
+        const revision = ++imageRevision;
 
         // Reset zoom on image switch
+        imageReady = false;
         resetZoom();
 
         // Fade out
@@ -607,19 +639,30 @@
         if (lbCaption) lbCaption.classList.add('switching');
 
         setTimeout(() => {
-            if (lbImg) lbImg.src = item.src;
+            if (revision !== imageRevision || !lightbox.isConnected || !lightbox.classList.contains('active')) return;
+            if (lbImg) {
+                lbImg.src = item.src;
+                lbImg.alt = item.title;
+                if (lbImg.complete && lbImg.naturalWidth && lbImg.src === item.src) { imageReady = true; scheduleDetail(); }
+            }
             if (lbTitle) lbTitle.textContent = item.title;
             if (lbDesc) lbDesc.textContent = item.desc;
             if (lbCounter) lbCounter.textContent = `${index + 1} / ${galleryData.length}`;
         }, 150);
 
         const fadeIn = () => {
+            if (revision !== imageRevision) return;
             if (lbImg) lbImg.classList.remove('switching');
             if (lbCaption) lbCaption.classList.remove('switching');
         };
 
         if (lbImg) {
-            lbImg.onload = fadeIn;
+            lbImg.onload = () => {
+                if (revision !== imageRevision || lbImg.src !== item.src) return;
+                imageReady = true;
+                fadeIn();
+                scheduleDetail();
+            };
             setTimeout(fadeIn, 400);
         }
     }
@@ -635,6 +678,8 @@
     function closeLightbox() {
         if (!lightbox) return;
         lightbox.classList.remove('active');
+        ++imageRevision;
+        imageReady = false;
         document.body.style.overflow = '';
         resetZoom();
     }
@@ -661,8 +706,8 @@
     document.addEventListener('keydown', (e) => {
         if (!lightbox || !lightbox.classList.contains('active')) return;
         if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') prevImage();
-        if (e.key === 'ArrowRight') nextImage();
+        if (e.target !== zoomSlider && e.key === 'ArrowLeft') prevImage();
+        if (e.target !== zoomSlider && e.key === 'ArrowRight') nextImage();
         if (e.key === '+' || e.key === '=') setZoom(currentZoom + 25);
         if (e.key === '-' || e.key === '_') setZoom(currentZoom - 25);
         if (e.key === '0') resetZoom();
