@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25T04:09:00Z",
+  "as_of": "2026-12-25T04:31:00Z",
   "scope_sha": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
   "sources": {
     "scope": {
@@ -43,20 +43,20 @@
       "note": "Companion framework revision pinned by the macOS v38 product evidence."
     },
     "linux": {
-      "sha": "aa8ec657fce1c6035341549147664c7a12f42230",
-      "path": "docs/linux-exact3/README.md",
+      "sha": "df9d2e41e20b5c7ab4faf91acb1f756386db583e",
+      "path": "docs/linux-exact3/control-size-product-check.json",
       "repo": "Wawona/Wawona",
       "pr": 258,
       "label": "Linux product draft",
-      "note": "78 host unit tests pass, 45 display tests ignored, 7 split tests pass. Actual product contract rejects ControlSize; no product launch or screenshot."
+      "note": "The latest product check advanced beyond ControlSize to AccessibilityCurrent; product launch, interaction and client presentation still unverified."
     },
     "linux_exact": {
-      "sha": "f91c09442cf4d04c1f239543ee798b73a06771f3",
+      "sha": "92c22d2bab434852765c6ba9c2d3f196e26440c1",
       "path": "host/linux/Cargo.toml",
       "repo": "Wawona/exact",
       "pr": 3,
       "label": "Exact 3 GTK host",
-      "note": "Native Linux framework draft; host compilation and distinct product acceptance gates."
+      "note": "119 desktop admission tests passed; stock GTK implicit control sizing preserved. Explicit unsupported values still refused."
     },
     "windows": {
       "sha": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
@@ -532,12 +532,12 @@
       "contract": {
         "status": "blocked",
         "source": "linux",
-        "note": "Latest committed checkpoint advances beyond NavigationPresentation but rejects Linux ControlSize."
+        "note": "Pinned product check advances beyond ControlSize to unsupported Linux AccessibilityCurrent."
       },
       "host": {
         "status": "verified",
-        "source": "linux",
-        "note": "GTK host compilation passed on the pinned Exact checkpoint; 78 unit tests pass, 45 display-dependent tests ignored; 7 split tests pass. No display claim."
+        "source": "linux_exact",
+        "note": "119 desktop admission tests passed; no display claim. Earlier GTK host build and split suite passed."
       },
       "package": {
         "status": "blocked",
@@ -2128,6 +2128,98 @@
       "status": "not-applicable",
       "source": "scope",
       "note": "Vehicle template-only host; not a direct Wayland protocol endpoint."
+    }
+  },
+  "work": {
+    "macos": {
+      "priority": "P0",
+      "use_case": "Desktop apps in independent native AppKit windows",
+      "next": "Prove live Add/Edit/Save, resize and divider drags at matched sizes; migrate the remaining four ordinary UI call sites into shared Contract primitives; capture actual Wayland client lifecycle, not just the product UI.",
+      "source": "mac"
+    },
+    "windows": {
+      "priority": "P0",
+      "use_case": "Rootless desktop apps with native Win32 chrome and taskbar",
+      "next": "Integrate the genuine Exact 3 native host and product package, then run real hardware GL/EGL/Vulkan buffer import; keep the proven SHM and CSD/SSD paths in regression tests.",
+      "source": "windows_ci"
+    },
+    "linux": {
+      "priority": "P0",
+      "use_case": "Rootless clients on supported Linux Wayland/X11 desktops",
+      "next": "Implement native AccessibilityCurrent semantics without weakening admission. Complete product SDK link and launch with stock GTK/libadwaita, then prove native client surfaces, lifecycle and input.",
+      "source": "linux"
+    },
+    "ios": {
+      "priority": "P0",
+      "use_case": "Mobile access to a permitted Linux client with UIKit scenes",
+      "next": "Resolve Exact 3 simulator module_link and prove a real linked product on simulator and phone; validate touch, text, permissions and lifecycle.",
+      "source": "integration"
+    },
+    "ipados": {
+      "priority": "P0",
+      "use_case": "Adaptive client workspace with keyboard, pointer and external display where permitted",
+      "next": "Resolve Exact 3 module_link, prove adaptive split and independent app scenes on an iPad profile; test multitasking and output changes.",
+      "source": "integration"
+    },
+    "android": {
+      "priority": "P0",
+      "use_case": "Native touch and desktop-mode client experience where available",
+      "next": "Package libwawona.so and attach real Wayland client pixels; run on handset and tablet, checking resize, input/IME and hardware import independently.",
+      "source": "integration"
+    },
+    "web": {
+      "priority": "P1",
+      "use_case": "Access client surfaces in a real DOM interface under browser constraints",
+      "next": "Attach an authenticated Wayland seat; demonstrate end-to-end browser client pixels and input, then audit accessibility and desktop split behavior.",
+      "source": "integration"
+    },
+    "visionos": {
+      "priority": "P1",
+      "use_case": "Client content in system-managed spatial and 2D windows",
+      "next": "Build and launch the Exact 3 spatial presenter. Verify gaze/gesture/focus, real client content and permitted window placement on actual device profile.",
+      "source": "integration"
+    },
+    "tvos": {
+      "priority": "P1",
+      "use_case": "Remote-controlled, readable client workflow on the living-room display",
+      "next": "Wire focus-engine presenter and CLI; prove remote navigation, back and text entry, then a permitted real client display path.",
+      "source": "integration"
+    },
+    "watchos": {
+      "priority": "P1",
+      "use_case": "Compact native watch workflow, not shrunken desktop chrome",
+      "next": "Implement native watch presenter; test Crown/touch, lifecycle and power limits with a genuine supported client use case.",
+      "source": "integration"
+    },
+    "wearos": {
+      "priority": "P1",
+      "use_case": "Round or square native watch workflow with rotary support when present",
+      "next": "Complete native rotary and tile behavior, link the actual product and verify device-specific resource limits and client presentation.",
+      "source": "integration"
+    },
+    "asteroidos": {
+      "priority": "P1",
+      "use_case": "Native wearable client workflow on supported device hardware",
+      "next": "Implement the stock Qt/QML host and runtime pin; prove real device display, touch, focus and power behavior.",
+      "source": "integration"
+    },
+    "carplay": {
+      "priority": "P2",
+      "use_case": "Driver-safe machine status and permitted controls through approved templates",
+      "next": "Verify approved category and template entitlement, permitted input focus and negative tests; no arbitrary client rendering.",
+      "source": "scope"
+    },
+    "android_auto": {
+      "priority": "P2",
+      "use_case": "Approved template-based glance or controls within projection restrictions",
+      "next": "Verify app category and template entitlement on an allowed host; negative-test arbitrary surfaces and unsafe interaction.",
+      "source": "scope"
+    },
+    "external_display": {
+      "priority": "P2",
+      "use_case": "Additional output from a supported host, not a standalone desktop OS",
+      "next": "Test actual output attach/detach, scale, placement and permitted input routing; capture real frames and fallback behavior.",
+      "source": "integration"
     }
   }
 }

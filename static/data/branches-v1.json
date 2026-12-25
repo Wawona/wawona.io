@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-25T04:36:45Z",
+  "status": "current",
+  "repositories": {
+    "Wawona/Wawona": {
+      "status": "current",
+      "observed_at": "2026-12-25T04:36:45Z",
+      "method": "public REST API",
+      "branches": {
+        "ben/linux-exact3-product": {
+          "head": "df9d2e41e20b5c7ab4faf91acb1f756386db583e",
+          "change": "unchanged"
+        },
+        "ben/north-star": {
+          "head": "8811c2d61dd489708e7a2397b0780ac883ccea07",
+          "change": "unchanged"
+        },
+        "checkpoint/006-round": {
+          "head": "9c5350d8310f2d76c2706b540edb33b6e7f431dd",
+          "change": "unchanged"
+        },
+        "cursor/wawona-windows-exact-ui-3-x-machines-gui-96d4": {
+          "head": "c4bade622a709dc7b9fb2b260c347ea78d587190",
+          "change": "unchanged"
+        },
+        "cursor/windows-native-wayland-present": {
+          "head": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+          "change": "unchanged"
+        },
+        "deps/publish-src-slice": {
+          "head": "ea0d23f19ea97d257276f90314e157802e6af06a",
+          "change": "unchanged"
+        },
+        "development": {
+          "head": "353ce5a0c8cf7f1fe40bcca2b94479058efd78d1",
+          "change": "unchanged"
+        },
+        "feat/exact3-bridge-matrix-guide": {
+          "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
+          "change": "unchanged"
+        },
+        "master": {
+          "head": "dd745564ffe4e28628c9cf2525c620bcfd4ebed5",
+          "change": "unchanged"
+        }
+      }
+    },
+    "Wawona/exact": {
+      "status": "current",
+      "observed_at": "2026-12-25T04:36:45Z",
+      "method": "public REST API",
+      "branches": {
+        "ben/linux-exact3-native": {
+          "head": "92c22d2bab434852765c6ba9c2d3f196e26440c1",
+          "change": "unchanged"
+        },
+        "cursor/windows-exact-ui-machines": {
+          "head": "ff2240635acfa85999c9b0342a38177400c26611",
+          "change": "unchanged"
+        },
+        "development": {
+          "head": "5434f4325d31fbd138e17a8021faa5e781aef1dd",
+          "change": "unchanged"
+        },
+        "exact3-upstream-base": {
+          "head": "040fb9ae6c0775eb124309e387b815b4a0767720",
+          "change": "unchanged"
+        },
+        "feat/exact3-wawona-platforms-hermes": {
+          "head": "0be9b7aa70e4313a5b7e77402a4897b6b3cb431f",
+          "change": "unchanged"
+        },
+        "master": {
+          "head": "5434f4325d31fbd138e17a8021faa5e781aef1dd",
+          "change": "unchanged"
+        },
+        "platforms/matrix": {
+          "head": "ca79a375356318afcd7a8e3ceeb7db81085aa9e0",
+          "change": "unchanged"
+        },
+        "sync/upstream-main-20251205-b": {
+          "head": "3b9027bea6b9991c281bce5cd8902d595fe1ae1e",
+          "change": "unchanged"
+        }
+      }
+    }
+  },
+  "evidence_refs": {
+    "scope": {
+      "repo": "Wawona/Wawona",
+      "ref": "feat/exact3-bridge-matrix-guide",
+      "pin": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
+      "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
+      "status": "ahead (proof stale)"
+    },
+    "registry": {
+      "repo": "Wawona/Wawona",
+      "ref": "feat/exact3-bridge-matrix-guide",
+      "pin": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
+      "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
+      "status": "ahead (proof stale)"
+    },
+    "integration": {
+      "repo": "Wawona/Wawona",
+      "ref": "feat/exact3-bridge-matrix-guide",
+      "pin": "11fc677a884587be6b6ab62f08362b203d3970e8",
+      "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
+      "status": "stale"
+    },
+    "mac": {
+      "repo": "Wawona/Wawona",
+      "ref": "feat/exact3-bridge-matrix-guide",
+      "pin": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
+      "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
+      "status": "ahead (proof stale)"
+    },
+    "exact": {
+      "repo": "Wawona/exact",
+      "ref": "feat/exact3-wawona-platforms-hermes",
+      "pin": "0be9b7aa70e4313a5b7e77402a4897b6b3cb431f",
+      "head": "0be9b7aa70e4313a5b7e77402a4897b6b3cb431f",
+      "status": "matches"
+    },
+    "linux": {
+      "repo": "Wawona/Wawona",
+      "ref": "ben/linux-exact3-product",
+      "pin": "df9d2e41e20b5c7ab4faf91acb1f756386db583e",
+      "head": "df9d2e41e20b5c7ab4faf91acb1f756386db583e",
+      "status": "matches"
+    },
+    "linux_exact": {
+      "repo": "Wawona/exact",
+      "ref": "ben/linux-exact3-native",
+      "pin": "92c22d2bab434852765c6ba9c2d3f196e26440c1",
+      "head": "92c22d2bab434852765c6ba9c2d3f196e26440c1",
+      "status": "matches"
+    },
+    "windows": {
+      "repo": "Wawona/Wawona",
+      "ref": "cursor/windows-native-wayland-present",
+      "pin": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "head": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "status": "matches"
+    },
+    "windows_ci": {
+      "repo": "Wawona/Wawona",
+      "ref": "cursor/windows-native-wayland-present",
+      "pin": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "head": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "status": "matches"
+    },
+    "clipboard": {
+      "repo": "Wawona/Wawona",
+      "ref": "cursor/windows-native-wayland-present",
+      "pin": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "head": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "status": "matches"
+    },
+    "ime": {
+      "repo": "Wawona/Wawona",
+      "ref": "cursor/windows-native-wayland-present",
+      "pin": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "head": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "status": "matches"
+    },
+    "dnd": {
+      "repo": "Wawona/Wawona",
+      "ref": "cursor/windows-native-wayland-present",
+      "pin": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "head": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "status": "matches"
+    },
+    "ports": {
+      "repo": "Wawona/Wawona",
+      "ref": "cursor/windows-native-wayland-present",
+      "pin": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "head": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
+      "status": "matches"
+    },
+    "north-star": {
+      "repo": "Wawona/Wawona",
+      "ref": "ben/north-star",
+      "pin": "dd2cd11aa0ee307834e53846bd8867b43064f72f",
+      "head": "8811c2d61dd489708e7a2397b0780ac883ccea07",
+      "status": "diverged (proof stale)"
+    }
+  }
+}

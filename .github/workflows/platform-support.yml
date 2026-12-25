@@ -6,6 +6,14 @@ on:
       - 'content/support/**'
       - 'content/gallery/**'
       - 'data/platform-support.json'
+      - 'data/north-star.json'
+      - 'data/branch-observation.json'
+      - 'static/data/**'
+      - 'static/js/support-agent.js'
+      - 'scripts/sync-north-star.py'
+      - 'scripts/sync-branches.py'
+      - 'scripts/export-platform-support.py'
+      - '.github/workflows/deploy.yml'
       - 'data/gallery.toml'
       - 'templates/**'
       - 'themes/**'
@@ -24,7 +32,12 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Check reviewed snapshot
-        run: python3 scripts/sync-platform-support.py
+        run: |
+          python3 scripts/sync-platform-support.py
+          python3 scripts/sync-north-star.py --verify-upstream
+          python3 scripts/sync-branches.py --test
+          python3 scripts/sync-branches.py
+          python3 scripts/export-platform-support.py --check
       - name: Install pinned Zola
         run: |
           curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
