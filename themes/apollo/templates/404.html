@@ -12,12 +12,8 @@
                 </div>
                 <span class="lp-showcase-bar-title">404 Page not found</span>
             </div>
-            <div class="lp-showcase-track not-found-window-body">
-                <canvas class="not-found-cube" width="512" height="512" role="img"
-                    aria-hidden="true"></canvas>
-            </div>
+            {% include "partials/not_found_cube.html" %}
+            <noscript><p class="not-found-fallback">Page not found</p></noscript>
         </div>
-        <p class="not-found-fallback" data-not-found-fallback hidden>Page not found</p>
-        <script type="module" src="{{ get_url(path='js/not-found-cube.js') }}"></script>
     </main>
 {% endblock main_content %}
