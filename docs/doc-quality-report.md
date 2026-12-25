@@ -180,4 +180,3 @@ Lowest machine scores first; path and physical line identify the copy. Run the g
 - Line 25: acronym-first-use. Define 'SSD' on first use: server side decoration (SSD).
 - Line 27: acronym-first-use. Define 'SSH' on first use: Secure Shell (SSH).
 - Line 43: acronym-first-use. Define 'VM' on first use: virtual machine (VM).
-

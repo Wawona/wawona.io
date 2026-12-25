@@ -553,7 +553,7 @@ def report_markdown(report, sitemap_count=None):
         for f in [f for f in page["findings"] if f["gate"]][:8]:
             rows.append(f"- Line {f['line']}: {f['rule']}. {f['message']}")
         rows.append("")
-    return "\n".join(rows) + "\n"
+    return "\n".join(rows).rstrip() + "\n"
 
 
 def main():
