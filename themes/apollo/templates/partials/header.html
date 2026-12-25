@@ -78,18 +78,11 @@
     {% if config.extra.logo %}
     <link rel="preload" as="image" href="{{ get_url(path='images/logo/Wawona-light-128.webp') }}" />
     {% endif %}
-    {% for social in config.extra.socials %}
-    <link rel="preload" as="image" href="{{ get_url(path='icons/social/' ~ social.icon ~ '.svg') }}" />
-    {% endfor %}
+    {# The slider glyphs are only used by the donation and download forms. #}
+    {% if current_path is starting_with("/donate/") or current_path is starting_with("/download/") %}
     <link rel="preload" as="font" type="font/woff2" crossorigin
         href="{{ get_url(path='fonts/nerd/SymbolsNerdFont-Slider.woff2') }}" />
-
-    {# Premium Fonts from Google Fonts CDN #}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
-        rel="stylesheet">
+    {% endif %}
 
     {# Syntax theme #}
     {% if config.markdown.highlighting.style | default(value="") == "class" %}
