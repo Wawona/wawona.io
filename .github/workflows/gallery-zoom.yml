@@ -1,0 +1,87 @@
+name: Gallery zoom rendering
+on:
+  pull_request:
+    paths:
+      - 'templates/gallery.html'
+      - 'static/js/gallery-sharpen.js'
+      - 'static/js/gallery-detail.js'
+      - 'scripts/test-gallery-zoom.py'
+      - '.github/workflows/gallery-zoom.yml'
+permissions:
+  contents: read
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Build matched base and candidate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          # The base tree contains unrelated LFS visual snapshots, some of which
+          # no longer exist remotely. None of the source gallery JPEGs use LFS.
+          GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$RUNNER_TEMP/gallery-base" "$BASE_SHA"
+          python3 - "$RUNNER_TEMP/gallery-base" "$PWD" <<'PYTHON'
+          import sys
+          from pathlib import Path
+          for checkout in sys.argv[1:]:
+              images = list((Path(checkout) / 'static/images/wawona-screenshots').glob('*.jpg'))
+              assert images, f'No source images in {checkout}'
+              for image in images:
+                  with image.open('rb') as source:
+                      assert source.read(3) == b'\xff\xd8\xff', f'Not a real JPEG: {image}'
+          PYTHON
+          "$PWD/zola" --root "$RUNNER_TEMP/gallery-base" build --base-url http://127.0.0.1:18780 --output-dir "$RUNNER_TEMP/gallery-base-built"
+          ./zola build --base-url http://127.0.0.1:18781 --output-dir "$RUNNER_TEMP/gallery-candidate-built"
+      - name: Compare production HTML byte parity at the same origin
+        run: |
+          ./zola build --base-url http://127.0.0.1:18780 --output-dir "$RUNNER_TEMP/gallery-candidate-parity"
+          mkdir -p "$RUNNER_TEMP/gallery-zoom-evidence"
+          python3 - "$RUNNER_TEMP/gallery-base-built" "$RUNNER_TEMP/gallery-candidate-parity" "$RUNNER_TEMP/gallery-zoom-evidence/byte-proof.json" <<'PYTHON'
+          import gzip
+          import json
+          import sys
+          from pathlib import Path
+          base, candidate, report = map(Path, sys.argv[1:])
+          original = {p.relative_to(base) for p in base.rglob('*.html')}
+          final = {p.relative_to(candidate) for p in candidate.rglob('*.html')}
+          assert original == final, 'HTML route inventory changed'
+          changed = sorted(str(p) for p in original if (base / p).read_bytes() != (candidate / p).read_bytes())
+          assert changed == ['gallery/index.html'], f'Unrelated route changed: {changed}'
+          def size(root, path):
+              data = (root / path).read_bytes()
+              return {'raw': len(data), 'gzip': len(gzip.compress(data, mtime=0))}
+          a, b = size(base, 'gallery/index.html'), size(candidate, 'gallery/index.html')
+          assert b['gzip'] - a['gzip'] <= 1024, 'Gallery cold HTML gzip growth exceeds 1 KiB'
+          result = {'routes': len(original), 'changed': changed, 'gallery_before': a, 'gallery_after': b,
+                    'lazy_detail': size(candidate, 'js/gallery-detail.js'),
+                    'lazy_worker': size(candidate, 'js/gallery-sharpen.js')}
+          report.write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result))
+          PYTHON
+      - name: Install pinned test browser and image comparison
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gallery-venv"
+          "$RUNNER_TEMP/gallery-venv/bin/pip" install playwright==1.62.0 Pillow==13.0.0
+          "$RUNNER_TEMP/gallery-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Exercise real gallery zoom and capture matched crops
+        run: |
+          "$RUNNER_TEMP/gallery-venv/bin/python" scripts/test-gallery-zoom.py \
+            --baseline-dir "$RUNNER_TEMP/gallery-base-built" --candidate-dir "$RUNNER_TEMP/gallery-candidate-built" \
+            --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/gallery-zoom-evidence/captures" \
+            --report "$RUNNER_TEMP/gallery-zoom-evidence/results.json"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gallery-zoom-${{ matrix.engine }}
+          path: ${{ runner.temp }}/gallery-zoom-evidence
+          retention-days: 14
+          if-no-files-found: ignore
