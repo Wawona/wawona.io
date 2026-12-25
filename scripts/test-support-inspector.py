@@ -12,7 +12,7 @@ atlas=json.loads((ROOT/'data/platform-support-v1.json').read_text())
 targets=len(atlas['historical']['targets'])
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=args.browser,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
- for w,h in [(320,640),(390,844),(768,1024),(1440,1000)]:
+ for w,h in [(320,640),(390,844),(768,1024),(1440,1000),(1780,900)]:
   ctx=b.new_context(viewport={'width':w,'height':h},permissions=['clipboard-read','clipboard-write'],has_touch=w<768,is_mobile=w<768)
   page=ctx.new_page(); requests=[]
   def route(r):

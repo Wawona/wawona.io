@@ -127,7 +127,8 @@
         {% for target in matrix.targets %}
             {% set claims = matrix.claims | get(key=target.id, default=matrix.empty) %}
             <details id="target-{{ target.id }}" class="support-target">
-                <summary><strong>{{ target.label }}</strong><span>{% if target.id == "external_display" %}Cross-platform output capability{% else %}{{ target.exact_host }}{% endif %}</span></summary>
+                <summary><span class="support-target-heading"><strong>{{ target.label }}</strong><small>{% if target.id == "external_display" %}Cross-platform output capability{% else %}{{ target.exact_host }}{% endif %}</small></span></summary>
+                <div class="support-target-body">
                 {% set profile = north.policy.profiles | get(key=target.id) %}
                 {% set work = matrix.work | get(key=target.id) %}
                 {% set target_claims = north.claims | get(key=target.id, default=matrix.empty) %}
@@ -151,6 +152,7 @@
                     {% endif %}
                 {% endfor %}
                 <a href="#matrix-title">Return to matrix ↑</a>
+                </div>
             </details>
         {% endfor %}
         </div>
@@ -179,12 +181,26 @@
         <h2 id="branch-title">Live branch watch</h2>
         <p>Latest published observation: {{ branches.observed_at }} ({{ branches.status }}). Public refs are checked every 30 minutes; a changed inventory triggers the next static site deployment, while the daily deployment refreshes the timestamp. This is not a real-time service. A changed branch never changes historical proof.</p>
         <a href="/data/branches-v1.json" download>Branch inventory JSON v1</a>
-        {% if branches.north_star_follow %}<p>Canonical ledger follow: {{ branches.north_star_follow.status }} · {{ branches.north_star_follow.note | default(value="Pinned public branch ledger verified.") }}</p>{% endif %}
+        {% if branches.north_star_follow %}
+        {% set follow = branches.north_star_follow %}
+        <div class="support-ledger-status">
+            <p><strong>Canonical ledger</strong> {% if follow.status == "retained" %}<span class="support-badge is-partial">Last known ledger retained</span>{% elif follow.status == "validated" or follow.status == "current" %}<span class="support-badge is-verified">{{ follow.status | capitalize }}</span>{% else %}<span class="support-badge is-unknown">{{ follow.status }}</span>{% endif %}</p>
+            {% if follow.status == "retained" %}<p>Refresh not completed. The existing validated revision remains pinned; branch observations may still be current.</p>{% endif %}
+            {% if follow.pin %}<p>Pinned revision <a href="https://github.com/Wawona/Wawona/blob/{{ follow.pin }}/NORTH_STAR.md"><code>{{ follow.pin | truncate(length=12, end="") }}</code></a></p>{% endif %}
+            {% if follow.note %}<details><summary>Refresh details</summary><p><code>{{ follow.note }}</code></p></details>{% endif %}
+        </div>
+        {% endif %}
+        <div class="support-branch-list">
         {% for repo, observation in branches.repositories %}
-        <details class="support-target"><summary>{{ repo }} · {{ observation.branches | length }} observed branches · {{ observation.status }}</summary>
-            {% if observation.error %}<p>{{ observation.error }}. Last known branches retained; no deletions inferred.</p>{% endif %}
-            {% for name, branch in observation.branches %}<p><a href="https://github.com/{{ repo }}/tree/{{ branch.head }}"><code>{{ name }}</code></a> · {{ branch.change }} · <code>{{ branch.head | truncate(length=12, end="") }}</code></p>{% endfor %}
+        <details class="support-target"><summary><span class="support-target-heading"><strong>{{ repo }}</strong><small>{{ observation.branches | length }} observed branches</small><span class="support-badge {% if observation.status == "current" %}is-verified{% else %}is-partial{% endif %}">{{ observation.status | capitalize }}</span></span></summary>
+            <div class="support-target-body">
+            {% if observation.error %}<p><strong>Last known branches retained.</strong> No deletions inferred.</p><details><summary>Observation error</summary><p><code>{{ observation.error }}</code></p></details>{% endif %}
+            <ul class="support-branch-rows">
+            {% for name, branch in observation.branches %}<li><a href="https://github.com/{{ repo }}/tree/{{ branch.head }}"><code>{{ name }}</code></a><span>{{ branch.change }}</span><code>{{ branch.head | truncate(length=12, end="") }}</code></li>{% endfor %}
+            </ul>
+            </div>
         </details>{% endfor %}
+        </div>
     </section>
     <section id="support-evidence" aria-labelledby="evidence-title">
         <h2 id="evidence-title">Evidence and revisions</h2>
