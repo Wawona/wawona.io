@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25T05:52:18Z",
+  "as_of": "2026-12-25T15:39:30Z",
   "scope_sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
   "sources": {
     "scope": {
@@ -108,12 +108,12 @@
       "note": "Local patched GTK/Wayland; publishing recipe to Ports was blocked."
     },
     "asteroid": {
-      "sha": "07e1fbd3d70215f4bda2a0a572959b2fafb31463",
-      "path": "host/asteroid/qt/evidence-002.json",
+      "sha": "966f948d62d5680ca03f49d8e1d1ac77d0cd84e7",
+      "path": "host/asteroid/qt/pairs/native/evidence/evidence-006.json",
       "repo": "Wawona/exact",
       "pr": 4,
-      "label": "AsteroidOS Exact host and demo evidence",
-      "note": "27 Rust unit tests passed plus four QML grammar checks. All 147 Contract sources inventoried; 117 compile passes, 4 terminal compile passes, 26 generic refusals and 7 boot failures. 87 headless CPU reference frames (3 uniform), zero native captures or native verification. Complete Qt SDK and native toolkit build blocked."
+      "label": "AsteroidOS Qt 6.10 native desktop comparison",
+      "note": "Actual pinned qml-asteroid toolkit built in 110 steps; 240×240 square-screen original/Exact Hello captures byte-identical. Real QTest native action and switch events reached Rust; software FlatMesh and switch glyph not rendered. Original Calculator alone ran; Exact grid, ARM and physical watch not verified."
     },
     "asteroid_cpu": {
       "sha": "07e1fbd3d70215f4bda2a0a572959b2fafb31463",
@@ -719,22 +719,22 @@
       "host": {
         "status": "partial",
         "source": "asteroid",
-        "note": "27 Rust model and host tests passed; four QML grammar checks passed. Complete Qt SDK/toolkit build blocked; no native host executable or native capture."
+        "note": "Pinned Qt 6.10 and qml-asteroid compiled. Genuine desktop QML fixture; watch ARM native host, GPU and integrated product not verified."
       },
       "launch": {
-        "status": "not-run",
+        "status": "partial",
         "source": "asteroid",
-        "note": "No native lab or Wawona product launch. 87 CPU-only reference frames are not native proof."
+        "note": "Real native square-screen Hello lab matches the original byte-for-byte. No Wawona product or physical watch launch."
       },
       "interaction": {
-        "status": "not-run",
+        "status": "partial",
         "source": "asteroid",
-        "note": "No native screen or interaction proof; demo catalog includes 26 compile refusals, 7 boot failures and 3 uniform frames."
+        "note": "QTest clicked stock action and switch controls and Rust applied state changes. Switch glyph, full application workflows and round-watch inputs unverified."
       },
       "package": {
         "status": "blocked",
         "source": "asteroid",
-        "note": "Complete Qt development SDK retrieval blocked. Genuine native toolkit build and integrated product packaging not proved."
+        "note": "Desktop Qt SDK locked and built; ARM watch SDK/package and Wawona product integration remain unverified."
       }
     },
     "visionos": {
@@ -2261,7 +2261,7 @@
     "asteroidos": {
       "priority": "P1",
       "use_case": "Native wearable client workflow on supported device hardware",
-      "next": "Complete the pinned Qt SDK and stock AsteroidOS toolkit build, launch native comparison lab, fix demo compile/boot failures, and prove real watch display, touch, focus, back navigation and power behavior. CPU reference frames are not a pass.",
+      "next": "Build actual paired native Calculator grid and watch-native controls, complete all QML example pairs, prove round/flat-tire geometry, ARM watch packaging, display, touch, focus, back navigation and power. Desktop-native fixture is partial evidence, not device proof.",
       "source": "asteroid"
     },
     "carplay": {

@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "commit": "55c7a92025b26a741cfb41588fba9160cc2819c8",
+  "commit": "2e624ed50819f959ce5890cb47c84105f776b25e",
   "source_sha256": {
     "policy": "aed1aa968e999c0176fc2e0ed76c0cead01b2d9c47b6764febef173f55dae81c",
     "ledger": "73c5647966f6266af4396b7b429a48cdf760d5f3026ce7b8aa3c92f9b629d30f",
     "scope": "ac63e4d42f2e6a0e407505f1d46edc310530b302fa3ca616bb946f74df3fb8b9",
     "registry": "ba8ce03e7b943c216f7daa5604f8b73acd38c0160677d0650e7052981b2c7b1a",
-    "north_star": "f17a78e3efd77c7c04695b8520c6c2446b80772b2d1b1022c2439bf9aedc3676"
+    "north_star": "e07e46c7e978db3342d6d7706d811e4c9999e2c4d1f5904c8842c1f7fe90d6fe"
   },
   "artifact_sha256": {},
   "policy": {
