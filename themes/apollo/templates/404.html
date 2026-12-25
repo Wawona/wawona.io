@@ -11,8 +11,9 @@
            A larger footer can scroll beneath this fixed reservation. */
         body:has(> .content .not-found-header) {
             display: flex; flex-flow: column nowrap; min-height: 100dvh;
+            align-items: stretch; justify-content: flex-start;
         }
-        body:has(> .content .not-found-header) > .site-top { flex: 0 0 auto; }
+        body:has(> .content .not-found-header) > .site-top { flex: 0 0 auto; align-self: stretch; }
         body > .content:has(.not-found-header) {
             --404-footer-height: calc(5.748rem + 3px);
             flex: 1 0 auto; min-height: 0;

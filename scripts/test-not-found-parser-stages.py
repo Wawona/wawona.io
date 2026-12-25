@@ -84,7 +84,7 @@ def main():
     p.add_argument("--engine", choices=("chromium", "firefox", "webkit"), default="chromium")
     p.add_argument("--browser")
     p.add_argument("--runs", type=int, default=2)
-    p.add_argument("--width", type=int, choices=(320,390,1440))
+    p.add_argument("--width", type=int, choices=(320,390,430,1440))
     p.add_argument("--screenshots", type=Path, required=True)
     p.add_argument("--expect-broken", action="store_true")
     args = p.parse_args()
@@ -107,7 +107,7 @@ def main():
             options["firefox_user_prefs"] = {"webgl.disabled":False,"webgl.force-enabled":True}
         browser = getattr(pw,args.engine).launch(**options)
         try:
-            for width, height, dpr in ((320,700,2),(390,844,2),(1440,900,1)):
+            for width, height, dpr in ((320,700,2),(390,844,2),(430,932,3),(1440,900,1)):
                 if args.width and width != args.width:
                     continue
                 for theme in ("light","dark"):
@@ -142,19 +142,26 @@ def main():
                                   const r=e.getBoundingClientRect();
                                   const s=getComputedStyle(e); const b=e.querySelector('.not-found-window-body');
                                   const bw=r.width-parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth);
+                                  const top=document.querySelector('.site-top').getBoundingClientRect();
+                                  const nav=document.querySelector('.site-nav').getBoundingClientRect();
+                                  const banner=document.querySelector('.donate-banner').getBoundingClientRect();
                                   return {x:r.x,y:r.y,w:r.width,h:r.height,
+                                    chromeX:top.x,chromeWidth:top.width,navX:nav.x,navWidth:nav.width,bannerHeight:banner.height,
                                     body:b?b.getBoundingClientRect().height:Math.max(200,bw*9/16),
                                     chrome:document.querySelector(".site-top").getBoundingClientRect().height,bodyHeight:document.body.getBoundingClientRect().height,mainHeight:document.querySelector("#spa-main").getBoundingClientRect().height,draws:window.cubeDraws.length,ready:document.readyState};
                                 }""")
                                 vals.append(box)
                                 assert box["ready"]=="loading",box
+                                if not args.expect_broken:
+                                    assert abs(box["chromeX"])<=1 and abs(box["chromeWidth"]-width)<=1,box
+                                    assert abs(box["navX"]-box["x"])<=1 and abs(box["navWidth"]-box["w"])<=1 and box["bannerHeight"]>0,box
                                 if stage<4:
                                     assert box["draws"]==0,box
                                 # Record every paint boundary for representative baseline/mobile and desktop.
-                                capture = stage in (1,4) or (width in (390,1440) and theme=="dark" and motion=="reduce" and run==0)
+                                capture = stage in (1,4) or (width in (390,430,1440) and theme=="dark" and motion=="reduce" and run==0)
                                 if capture and not (args.expect_broken and stage==0):
                                     im=screenshot(card); images[stage]=im
-                                    if width in (390,1440) and theme=="dark" and motion=="reduce" and run==0:
+                                    if width in (390,430,1440) and theme=="dark" and motion=="reduce" and run==0:
                                         im.save(args.screenshots/f"{args.engine}-{width}-stage{stage}.png")
                                         page.screenshot(path=str(args.screenshots/f"{args.engine}-{width}-stage{stage}-viewport.png"),timeout=6000)
                                     if not args.expect_broken:
