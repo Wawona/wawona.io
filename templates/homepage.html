@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% import "macros/image.html" as img %}
 {% macro home_page(section) %}
+{# Inline the complete landing stylesheet before its first visible element.
+   The SPA keeps this style with the same fragment; no added request or late layout. #}
+{% include "partials/homepage_styles.html" %}
 
 <!-- HERO -->
 <section class="lp-hero" id="hero-section">
