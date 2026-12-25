@@ -3,6 +3,7 @@
 import argparse
 import http.server
 import json
+import os
 import pathlib
 import re
 import threading
@@ -120,6 +121,12 @@ def main():
     assert (style.start() > hero.start()) == args.expect_broken, "unexpected stylesheet / hero parser order"
     server, origin, release, waiting, completed = serve(args.built_dir.resolve())
     records = []
+    # The pinned Playwright screenshot helper normally waits for
+    # document.fonts.ready; Firefox and WebKit cannot resolve that promise
+    # while the parser is intentionally blocked on the HTML tail.
+    # Capture the actual in-progress document without that helper wait.
+    # The final capture still explicitly waits for fonts after releasing it.
+    os.environ["PW_TEST_SCREENSHOT_NO_FONTS_READY"] = "1"
     try:
         with sync_playwright() as pw:
             engine = getattr(pw, args.engine)
