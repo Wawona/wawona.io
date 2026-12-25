@@ -386,22 +386,9 @@ Wawona Swinging Bridge is coming soon. It will turn apps on your Mac or Android 
 </summary>
 <div class="faq-answer">
 
-Wawona's iPhone and iPad products start at iOS **13.0**, so iOS 11 and 12 are
-not supported. Every artifact compiles with the latest iPhoneOS SDK. The App
-Store IPA and the Sileo `.deb` keep a Mach-O floor of **13.0**, while the
-TrollStore `.tipa` uses floor **14.0**.
+The current Exact-based development policy sets the App Store and TestFlight minimum at iOS 17.0. Separate jailbreak packaging targets older versions from iOS 13, where the device supports the installation method.
 
-| iOS version | Mode A normal IPA | TrollStore `.tipa` | Sileo jailbroken `.deb` |
-|---:|---|---|---|
-| 13 | iOS 13+ binary | Not available | iOS 13+ binary |
-| 14-16 | iOS 13+ binary | iOS 14+ binary | iOS 13+ binary |
-| 17 | iOS 13+ binary | 17.0 only | iOS 13+ binary where jailbroken |
-| 18 | iOS 13+ binary | Not a permanent-signing target | iOS 13+ binary where jailbroken |
-| 26 | iOS 13+ binary | TrollStore Lite lab only on jailbroken iOS | iOS 13+ binary where jailbroken |
-
-“Available where jailbroken” does not promise a jailbreak for every device
-or point release. See [Mode A and Mode B](/docs/mode-a-b/) for the full
-channel matrix.
+These targets are not a promise of a published or tested release. See [Mode A and Mode B](/docs/mode-a-b/) and [Download](/download/).
 
 </div>
 </details>
@@ -421,9 +408,7 @@ channel matrix.
 </summary>
 <div class="faq-answer">
 
-Wawona targets Mac, iPhone, iPad, Apple TV, Apple Watch, Vision Pro, Android, and Linux. Each feature is marked available, planned, blocked by the OS, or forbidden by product policy, rather than a vague "unsupported."
-
-Wawona's job is host Wayland plus ExactUI. Guests are external (Apple Container, UTM, Colima, or SSH) over [`wawona-bridge`](/docs/user/machines/). Classic Desktop Replacement on the special Mac desktop-host build when SIP is fully off remains a separate Mode B path. Lock-screen / Home replacement work stays planned. Jailbroken iOS packages live on [repo.wawona.io](https://repo.wawona.io/). TrollStore `.tipa` sideload is on [Download](/download/). See [Platforms](/docs/user/platforms/), [Graphics](/docs/user/graphics/), and [Desktop and LockScreen](/docs/user/desktop/).
+See the [platform evidence atlas](/compatibility/) for every target, current status and test evidence. It distinguishes planned work, builds, demonstrated capabilities and device restrictions. The [protocol atlas](/compatibility/protocols/) shows individual Wayland interfaces by host.
 
 </div>
 </details>
@@ -443,7 +428,7 @@ Wawona's job is host Wayland plus ExactUI. Guests are external (Apple Container,
 </summary>
 <div class="faq-answer">
 
-Wawona can run Weston and Niri as real desktop environments you start from Machines. You can choose how they attach to the display, instead of being stuck on a single nested-only path.
+Wawona itself is the compositor. It does **not** ship Weston or Niri. Software such as these can run on an external machine, typically connected using Secure Shell (SSH) and Wawona Bridge. Native Wayland software can also run on hosts where that support is verified. See [Machines](/docs/machines/) and the [platform evidence atlas](/compatibility/).
 
 </div>
 </details>
@@ -486,7 +471,7 @@ The live matrix is on [Protocol Support](/docs/protocols/). The set of advertise
 </summary>
 <div class="faq-answer">
 
-Classic Take Over already works on the special Mac desktop-host build. There is no public date yet for the Mac lock-screen greeter or for Android Home and LockScreen replacement. On iPhone and iPad, those features will ship only through [repo.wawona.io](https://repo.wawona.io), not inside the App Store app. See [Desktop and LockScreen](/docs/desktop/), and see the How section below for the engage steps.
+Desktop and lock-screen replacement are separate experimental research paths, not ordinary Wawona features. There is no verified public release date here. See [Desktop and LockScreen](/docs/desktop/) and the [platform evidence atlas](/compatibility/).
 
 </div>
 </details>
@@ -652,7 +637,7 @@ Build from source on Apple Silicon Macs, and build Linux artifacts on Linux host
 </summary>
 <div class="faq-answer">
 
-Wawona's goal is to run familiar desktop software on the devices you already have, as native windows rather than a video stream of another computer. It works on Mac, Linux, Android, iPhone, and iPad, and it can host full desktop sessions such as Weston or Niri. Wawona is the compositor: it presents clients into host windows or scenes and never opens a real `/dev/dri` node. App Store and Play builds stay within store rules. See [Getting Started](/docs/getting-started/) and [Architecture](/docs/architecture/).
+Wawona aims to make Wayland applications feel like native applications on the device you already use, rather than showing a video of an entire remote desktop. It presents client windows or scenes through the host operating system. Check [platform evidence](/compatibility/) for what has actually been demonstrated.
 
 </div>
 </details>
@@ -735,7 +720,7 @@ Use `cargo xtask` and Exact. See [Compilation](/docs/contributor/compilation/).
 </summary>
 <div class="faq-answer">
 
-On the Mac desktop-host build, open Settings → Desktop, turn on **Enable Desktop Replacement**, restart if asked, then choose **Replace now**. SIP must be fully disabled with `csrutil disable` in Recovery first. Classic Take Over unloads WindowServer and presents a fullscreen Metal session through Wawona, without drawing Aqua and without opening a real `/dev/dri` device. Logout or Ctrl+Option+Backspace returns you to normal macOS. The lock-screen greeter and Android Home or LockScreen replacement are still planned. On iPhone and iPad this path ships only as a jailbreak tweak from [repo.wawona.io](https://repo.wawona.io), never inside the App Store app. It is not available on Linux, and it is not the same product as [Wawona Swinging Bridge](/docs/swinging-bridge/). See [Desktop and LockScreen](/docs/desktop/).
+Ordinary Wawona leaves the host desktop running. Earlier privileged desktop replacement experiments are separate and are not current setup instructions. Do not change your Mac's system security settings to use Wawona. See [Desktop and LockScreen](/docs/desktop/) for research context.
 
 </div>
 </details>

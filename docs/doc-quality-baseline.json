@@ -139,20 +139,7 @@
       "excess": {}
     },
     "content/docs/user/desktop.md": {
-      "counts": {
-        "acronym-first-use|ACK": 1,
-        "acronym-first-use|API": 1,
-        "acronym-first-use|APT": 1,
-        "acronym-first-use|CLI": 1,
-        "acronym-first-use|DRM": 1,
-        "acronym-first-use|IOMFB": 1,
-        "acronym-first-use|IPA": 1,
-        "acronym-first-use|IPC": 1,
-        "acronym-first-use|SIP": 1,
-        "acronym-first-use|SPI": 1,
-        "acronym-first-use|VT": 1,
-        "acronym-first-use|WS": 1
-      },
+      "counts": {},
       "excess": {}
     },
     "content/docs/user/getting-started.md": {
@@ -162,17 +149,7 @@
       "excess": {}
     },
     "content/docs/user/graphics.md": {
-      "counts": {
-        "acronym-first-use|API": 1,
-        "acronym-first-use|CPU": 1,
-        "acronym-first-use|DRM": 1,
-        "acronym-first-use|ES": 1,
-        "acronym-first-use|GPU": 1,
-        "acronym-first-use|ICD": 1,
-        "acronym-first-use|IPA": 1,
-        "acronym-first-use|KGSL": 1,
-        "acronym-first-use|SHM": 1
-      },
+      "counts": {},
       "excess": {}
     },
     "content/docs/user/keyboard.md": {
@@ -193,21 +170,11 @@
       "excess": {}
     },
     "content/docs/user/macos.md": {
-      "counts": {
-        "acronym-first-use|CSD": 1,
-        "acronym-first-use|JIT": 1,
-        "acronym-first-use|SIP": 1,
-        "acronym-first-use|SSD": 1,
-        "acronym-first-use|SSH": 1,
-        "acronym-first-use|VM": 1,
-        "acronym-first-use|VT": 1
-      },
+      "counts": {},
       "excess": {}
     },
     "content/docs/user/mode-a-b.md": {
-      "counts": {
-        "acronym-first-use|JIT": 1
-      },
+      "counts": {},
       "excess": {}
     },
     "content/docs/user/packages.md": {
@@ -215,11 +182,7 @@
       "excess": {}
     },
     "content/docs/user/platforms.md": {
-      "counts": {
-        "acronym-first-use|OS": 1,
-        "acronym-first-use|UI": 1,
-        "acronym-first-use|VM": 1
-      },
+      "counts": {},
       "excess": {}
     },
     "content/docs/user/reporting-bugs.md": {
@@ -234,23 +197,9 @@
     },
     "content/docs/user/settings.md": {
       "counts": {
-        "acronym-first-use|DRM": 1,
-        "acronym-first-use|EDR": 1,
-        "acronym-first-use|GPU": 1,
-        "acronym-first-use|HDR": 1,
-        "acronym-first-use|ICD": 1,
-        "acronym-first-use|IME": 1,
-        "acronym-first-use|KGSL": 1,
-        "acronym-first-use|OS": 1,
-        "acronym-first-use|SSD": 1,
-        "acronym-first-use|UI": 1,
-        "sentence-long|long": 1
+        "acronym-first-use|UI": 1
       },
-      "excess": {
-        "sentence-long|long": [
-          4
-        ]
-      }
+      "excess": {}
     },
     "content/docs/user/shell.md": {
       "counts": {
@@ -286,11 +235,7 @@
       "excess": {}
     },
     "content/docs/user/which-build.md": {
-      "counts": {
-        "acronym-first-use|AAB": 1,
-        "acronym-first-use|APK": 1,
-        "acronym-first-use|IPA": 1
-      },
+      "counts": {},
       "excess": {}
     },
     "content/donate/_index.md": {
@@ -317,14 +262,9 @@
         "acronym-first-use|SSH": 1,
         "acronym-first-use|VM": 1,
         "heading-skip|1:3": 1,
-        "owner-fact-blocker|faq-shipping-context": 1,
-        "paragraph-long|long": 1,
         "sentence-long|long": 3
       },
       "excess": {
-        "paragraph-long|long": [
-          16
-        ],
         "sentence-long|long": [
           7,
           7,

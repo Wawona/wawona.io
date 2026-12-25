@@ -7,34 +7,27 @@ date = 2026-12-07
 
 +++
 
-Wawona has two privilege classes.
+Wawona distinguishes ordinary application distribution from privileged research builds. Distribution eligibility is not a guarantee that a feature or release is available.
 
-**Mode A** is what ships in the App Store, TestFlight, and Play Store. It stays inside store rules.
-
-**Mode B** is for TrollStore sideload, jailbroken installs from [repo.wawona.io](https://repo.wawona.io/), SIP-off Mac Desktop, and root Android. Mode B never ships inside a store binary.
+- **Mode A:** ordinary applications intended to follow the host operating system and store rules.
+- **Mode B:** separate privileged or experimental paths, where the host and distribution channel allow them. Not part of the ordinary store application.
 
 ## iOS / iPadOS channels
 
-| Channel | How you get it | Extra vs store |
-|--|--|--|
-| **App Store / TestFlight** | Apple | Mode A only |
-| **TrollStore** | `.tipa` from [Download](/download/) | Privileged present / Desktop path |
-| **Jailbreak packages** | [repo.wawona.io](https://repo.wawona.io/) | Full Mode B: Desktop, LockScreen, Swinging Bridge, host packages |
+| Channel | Intended use |
+|---|---|
+| App Store and TestFlight | Ordinary Exact-based application. Current development policy sets the minimum iOS version at 17.0. |
+| TrollStore and jailbreak packages | Separate privileged packaging paths. The current engineering target is iOS 13 through 27, where the device and installation method permit it. |
 
-Store copy never mentions TrollStore, jailbreak, or JIT. This site and the package host may.
+These are [development distribution targets](https://github.com/Wawona/Wawona/blob/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1/docs/agent-rules/wawona-ship-channels.md), not claims that binaries are published or tested across every version.
 
 ## Quick matrix
 
-| | Mode A | Mode B |
-|--|--|--|
-| Who | App Store, TestFlight, Play | TrollStore / jailbreak / SIP-off Mac / root Android |
-| Desktop / LockScreen (iOS) | No | Yes (tipa and/or jailbreak) |
-| Swinging Bridge (iOS) | No | Jailbreak packages only |
-| Optional packages | No | [repo.wawona.io](https://repo.wawona.io/) |
+Ordinary applications do not require privileged desktop or lock-screen replacement. Those experiments and the proposed Swinging Bridge have separate feature and device gates. Review the [platform evidence atlas](/compatibility/) for what has been demonstrated.
 
 ## Related
 
-- [Packages](@/docs/user/packages.md)
-- [Desktop](@/docs/user/desktop.md)
-- [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md)
 - [Which build do I need?](@/docs/user/which-build.md)
+- [Download](/download/) and [jailbreak package repository](https://repo.wawona.io/)
+- [Desktop research](@/docs/user/desktop.md)
+- [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md)
