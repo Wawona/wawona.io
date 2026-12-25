@@ -5,6 +5,14 @@
       "counts": {},
       "excess": {}
     },
+    "content/compatibility/_index.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/compatibility/protocols.md": {
+      "counts": {},
+      "excess": {}
+    },
     "content/docs/_index.md": {
       "counts": {},
       "excess": {}
@@ -427,14 +435,6 @@
         "acronym-first-use|SSH": 1,
         "acronym-first-use|UI": 1
       },
-      "excess": {}
-    },
-    "content/support/_index.md": {
-      "counts": {},
-      "excess": {}
-    },
-    "content/support/protocols.md": {
-      "counts": {},
       "excess": {}
     }
   }

@@ -55,7 +55,7 @@ Docs-only scored pages: **28**, mean **85.9/100**. Objective findings: **122**.
 | [content/gallery/support-exact3-macos.md](../content/gallery/support-exact3-macos.md) | public | 95 | 24 | 1 | 0 |
 | [content/gallery/vision-os-machines.md](../content/gallery/vision-os-machines.md) | public | 95 | 19 | 1 | 0 |
 | [content/posts/_index.md](../content/posts/_index.md) | public | 95 | 15 | 1 | 0 |
-| [content/docs/_index.md](../content/docs/_index.md) | public | 100 | 25 | 0 | 0 |
+| [content/docs/_index.md](../content/docs/_index.md) | public | 100 | 41 | 0 | 0 |
 | [content/docs/contributor/nested-compositors.md](../content/docs/contributor/nested-compositors.md) | contributor | 100 | 76 | 0 | 0 |
 | [content/docs/user/packages.md](../content/docs/user/packages.md) | user | 100 | 91 | 0 | 0 |
 | [content/docs/user/waypipe.md](../content/docs/user/waypipe.md) | user | 100 | 28 | 0 | 0 |
@@ -72,12 +72,12 @@ Docs-only scored pages: **28**, mean **85.9/100**. Objective findings: **122**.
 | [content/gallery/vision-os.md](../content/gallery/vision-os.md) | public | 100 | 17 | 0 | 0 |
 | [content/docs/contributor/protocols.md](../content/docs/contributor/protocols.md) | contributor | generated catalog | 49 | 1 | 0 |
 | [content/_index.md](../content/_index.md) | public | template/no Markdown prose | 0 | 0 | 0 |
+| [content/compatibility/_index.md](../content/compatibility/_index.md) | public | template/no Markdown prose | 0 | 0 | 0 |
+| [content/compatibility/protocols.md](../content/compatibility/protocols.md) | public | template/no Markdown prose | 0 | 0 | 0 |
 | [content/docs/contributor/_index.md](../content/docs/contributor/_index.md) | contributor | not rendered | 0 | 0 | 0 |
 | [content/docs/user/_index.md](../content/docs/user/_index.md) | user | not rendered | 0 | 0 | 0 |
 | [content/donate/_index.md](../content/donate/_index.md) | public | template/no Markdown prose | 0 | 0 | 0 |
 | [content/donate/thanks.md](../content/donate/thanks.md) | public | template/no Markdown prose | 0 | 0 | 0 |
-| [content/support/_index.md](../content/support/_index.md) | public | template/no Markdown prose | 0 | 0 | 0 |
-| [content/support/protocols.md](../content/support/protocols.md) | public | template/no Markdown prose | 0 | 0 | 0 |
 
 ## Priority findings
 

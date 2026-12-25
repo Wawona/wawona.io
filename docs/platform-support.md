@@ -1,7 +1,7 @@
 # Platform support evidence
 
-The public atlas is at `/support/`; the full 158-interface table is at
-`/support/protocols/`. Both are static Zola pages. The overview does not load
+The public atlas is at `/compatibility/`; the full 158-interface table is at
+`/compatibility/protocols/`. Both are static Zola pages. The overview does not load
 the larger protocol table or fetch GitHub at runtime. No client-side code is
 needed for the map, table or details.
 
