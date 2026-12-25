@@ -2,12 +2,12 @@
 
 Machine editorial hygiene, not human comprehension, factual accuracy, or AI authorship. Scores range from 0 to 100. See the rubric and source links in [Documentation quality grader](doc-quality.md).
 
-Markdown source inventory: **57** pages (55 render-enabled; 49 with scored prose). Mean machine score (scored pages only): **91.9/100**. Objective findings across source pages: **111**.
-Built sitemap: **57** URLs (includes generated routes where applicable).
+Markdown source inventory: **58** pages (56 render-enabled; 50 with scored prose). Mean machine score (scored pages only): **92.1/100**. Objective findings across source pages: **110**.
+Built sitemap: **58** URLs (includes generated routes where applicable).
 
 | Rule | Findings |
 | --- | ---: |
-| acronym-first-use | 106 |
+| acronym-first-use | 105 |
 | sentence-long | 4 |
 | heading-skip | 1 |
 
@@ -44,7 +44,6 @@ Docs-only scored pages: **28**, mean **90.6/100**. Objective findings: **77**.
 | [content/docs/user/settings.md](../content/docs/user/settings.md) | user | 95 | 235 | 1 | 0 |
 | [content/docs/user/shell.md](../content/docs/user/shell.md) | user | 95 | 44 | 1 | 0 |
 | [content/gallery/machines-ipados.md](../content/gallery/machines-ipados.md) | public | 95 | 23 | 1 | 0 |
-| [content/gallery/support-exact3-macos.md](../content/gallery/support-exact3-macos.md) | public | 95 | 24 | 1 | 0 |
 | [content/gallery/vision-os-machines.md](../content/gallery/vision-os-machines.md) | public | 95 | 19 | 1 | 0 |
 | [content/posts/_index.md](../content/posts/_index.md) | public | 95 | 15 | 1 | 0 |
 | [content/docs/_index.md](../content/docs/_index.md) | public | 100 | 41 | 0 | 0 |
@@ -67,6 +66,8 @@ Docs-only scored pages: **28**, mean **90.6/100**. Objective findings: **77**.
 | [content/gallery/nested-plasma.md](../content/gallery/nested-plasma.md) | public | 100 | 17 | 0 | 0 |
 | [content/gallery/nested-weston.md](../content/gallery/nested-weston.md) | public | 100 | 21 | 0 | 1 |
 | [content/gallery/nested-xfce.md](../content/gallery/nested-xfce.md) | public | 100 | 15 | 0 | 0 |
+| [content/gallery/support-exact3-macos-light.md](../content/gallery/support-exact3-macos-light.md) | public | 100 | 27 | 0 | 0 |
+| [content/gallery/support-exact3-macos.md](../content/gallery/support-exact3-macos.md) | public | 100 | 27 | 0 | 0 |
 | [content/gallery/vision-os.md](../content/gallery/vision-os.md) | public | 100 | 17 | 0 | 0 |
 | [content/docs/contributor/protocols.md](../content/docs/contributor/protocols.md) | contributor | generated catalog | 49 | 1 | 0 |
 | [content/_index.md](../content/_index.md) | public | template/no Markdown prose | 0 | 0 | 0 |
@@ -82,14 +83,14 @@ Docs-only scored pages: **28**, mean **90.6/100**. Objective findings: **77**.
 Lowest machine scores first; path and physical line identify the copy. Run the grader for the complete list (including advisory cues).
 
 ### content/faq/_index.md
-- Line 308: heading-skip. Heading level skips a parent; use a logical hierarchy.
-- Line 349: acronym-first-use. Define 'SSH' on first use: Secure Shell (SSH).
-- Line 369: sentence-long. Sentence has 30 words; threshold 28. Split or shorten without losing detail.
-- Line 451: acronym-first-use. Define 'CI' on first use: continuous integration (CI).
-- Line 451: sentence-long. Sentence has 35 words; threshold 28. Split or shorten without losing detail.
-- Line 480: acronym-first-use. Define 'VM' on first use: virtual machine (VM).
-- Line 660: acronym-first-use. Define 'SIP' on first use: System Integrity Protection (SIP).
-- Line 743: acronym-first-use. Define 'OS' on first use: operating system (OS).
+- Line 314: heading-skip. Heading level skips a parent; use a logical hierarchy.
+- Line 355: acronym-first-use. Define 'SSH' on first use: Secure Shell (SSH).
+- Line 375: sentence-long. Sentence has 30 words; threshold 28. Split or shorten without losing detail.
+- Line 457: acronym-first-use. Define 'CI' on first use: continuous integration (CI).
+- Line 457: sentence-long. Sentence has 35 words; threshold 28. Split or shorten without losing detail.
+- Line 486: acronym-first-use. Define 'VM' on first use: virtual machine (VM).
+- Line 666: acronym-first-use. Define 'SIP' on first use: System Integrity Protection (SIP).
+- Line 749: acronym-first-use. Define 'OS' on first use: operating system (OS).
 
 ### content/docs/user/swinging-bridge.md
 - Line 14: acronym-first-use. Define 'HID' on first use: human interface device (HID).

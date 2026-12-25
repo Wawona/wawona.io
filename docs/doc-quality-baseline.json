@@ -322,10 +322,12 @@
       "counts": {},
       "excess": {}
     },
+    "content/gallery/support-exact3-macos-light.md": {
+      "counts": {},
+      "excess": {}
+    },
     "content/gallery/support-exact3-macos.md": {
-      "counts": {
-        "acronym-first-use|UI": 1
-      },
+      "counts": {},
       "excess": {}
     },
     "content/gallery/support-wayland-windows.md": {

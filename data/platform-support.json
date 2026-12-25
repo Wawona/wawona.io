@@ -1,22 +1,22 @@
 {
-  "as_of": "2026-12-25T05:03:00Z",
-  "scope_sha": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+  "as_of": "2026-12-25T05:52:18Z",
+  "scope_sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
   "sources": {
     "scope": {
-      "sha": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+      "sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
       "path": "platforms.json",
       "repo": "Wawona/Wawona",
       "pr": 259,
       "label": "Platform scope",
-      "note": "Canonical ALL_TARGETS scope: 18 including planned iPhone Duo, Android foldables and Android XR. The existing adapter field does not establish runtime support."
+      "note": "Proposed North Star ALL_TARGETS scope: 18 targets, including planned foldables and Android XR. Adapter fields do not establish device proof; proposal is not a released product."
     },
     "registry": {
-      "sha": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+      "sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
       "path": "docs/protocol-status.md",
       "repo": "Wawona/Wawona",
       "pr": 259,
       "label": "Shared protocol registry",
-      "note": "Canonical shared interface registry, unchanged at the 18-target North Star pin. Catalog labels are not device proof."
+      "note": "Shared registry at the proposed 21-gate North Star revision, with the same 158 protocol interfaces. Catalog labels do not establish device proof."
     },
     "integration": {
       "sha": "11fc677a884587be6b6ab62f08362b203d3970e8",
@@ -27,12 +27,12 @@
       "note": "Earlier staged UI and platform evidence, build gaps and transport boundaries."
     },
     "mac": {
-      "sha": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
-      "path": "docs/evidence/exact3-011/manifest.json",
+      "sha": "af5c389c48e6fe420d61ecc03283fa153030cecc",
+      "path": "docs/evidence/exact3-014/manifest.json",
       "repo": "Wawona/Wawona",
       "pr": 257,
-      "label": "macOS v38 artifact",
-      "note": "Exact build and strict signature pass; Machines, Settings and Add screenshots at a narrow 600pt capture width. Native toolbar binding restored. Product live pointer drags blocked by TCC; cold Edit display fallback is not a verified save. Four unrelated UI call sites still use wayland-present."
+      "label": "macOS v42 signed artifact",
+      "note": "AppKit product build and strict signature verification passed. Dark and light Machines, cold Edit and Display Settings screenshots at 1100 × 760 points. Ordinary product interface sites no longer use wayland-present; only two compositor surfaces remain. Live pointer drag and save/cancel are blocked by macOS accessibility permissions. Web static build passed, runtime not tested; iOS and Android checks only."
     },
     "exact": {
       "sha": "0be9b7aa70e4313a5b7e77402a4897b6b3cb431f",
@@ -40,7 +40,7 @@
       "repo": "Wawona/exact",
       "pr": 2,
       "label": "Exact 3 AppKit host",
-      "note": "Companion framework revision pinned by the macOS v38 product evidence."
+      "note": "Companion framework revision pinned by the macOS v42 product evidence."
     },
     "linux": {
       "sha": "df9d2e41e20b5c7ab4faf91acb1f756386db583e",
@@ -106,6 +106,22 @@
       "pr": 256,
       "label": "Windows Ports handoff",
       "note": "Local patched GTK/Wayland; publishing recipe to Ports was blocked."
+    },
+    "asteroid": {
+      "sha": "07e1fbd3d70215f4bda2a0a572959b2fafb31463",
+      "path": "host/asteroid/qt/evidence-002.json",
+      "repo": "Wawona/exact",
+      "pr": 4,
+      "label": "AsteroidOS Exact host and demo evidence",
+      "note": "27 Rust unit tests passed plus four QML grammar checks. All 147 Contract sources inventoried; 117 compile passes, 4 terminal compile passes, 26 generic refusals and 7 boot failures. 87 headless CPU reference frames (3 uniform), zero native captures or native verification. Complete Qt SDK and native toolkit build blocked."
+    },
+    "asteroid_cpu": {
+      "sha": "07e1fbd3d70215f4bda2a0a572959b2fafb31463",
+      "path": "host/asteroid/qt/cpu-reference-overview.jpg",
+      "repo": "Wawona/exact",
+      "pr": 4,
+      "label": "AsteroidOS demo CPU-only reference overview",
+      "note": "Actual reference-renderer frames, not native Qt/QML host screenshots or Wawona product proof. Uniform frames do not pass. The full archive and test matrix are linked by the host receipt."
     }
   },
   "statuses": [
@@ -427,34 +443,34 @@
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check macos passed: 0 errors, 5 warnings."
+        "note": "Exact check macos v42 passed: 0 errors, 5 warnings."
       },
       "host": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact 3 AppKit artifact built and strict codesign passed."
+        "note": "Exact 3 AppKit v42 artifact built; strict code signature verification passed."
       },
       "package": {
         "status": "verified",
         "source": "mac",
-        "note": "Wawona v38 build exited 0 and strict signature verification passed. Not a release."
+        "note": "Wawona v42 build exited 0 and strict signature verification passed. Not a release."
       },
       "launch": {
         "status": "verified",
         "source": "mac",
-        "note": "Machines, Settings and Add screenshots exist from the v38 artifact."
+        "note": "Signed v42 launched and captured Machines dark/light, cold Edit and Display Settings at 1100 × 760 content points."
       },
       "interaction": {
         "status": "partial",
         "source": "mac",
-        "note": "Native toolbar binding restored and narrow screens captured. Product live pointer drags blocked by TCC; cold Edit save not verified."
+        "note": "Native-style sidebar and toolbar, machine status and capsule action visible. Live pointer drags and Save/Cancel are blocked by macOS TCC accessibility permission (-1719). Capture is not interaction proof."
       }
     },
     "ios": {
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check ios passed with 0 errors, 5 warnings; not a simulator build."
+        "note": "Exact check ios v42 passed: 0 errors, 5 warnings. Simulator linked build and runtime remain planned."
       },
       "package": {
         "status": "blocked",
@@ -503,7 +519,7 @@
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check android passed with 0 errors, 5 warnings."
+        "note": "Exact check android v42 passed: 0 errors, 5 warnings. Product build and runtime remain planned in this checkpoint."
       },
       "package": {
         "status": "partial",
@@ -530,12 +546,12 @@
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check web passed with 0 errors, 5 warnings."
+        "note": "Exact check web v42 passed: 0 errors, 5 warnings."
       },
       "package": {
         "status": "partial",
-        "source": "integration",
-        "note": "Earlier browser UI audit was recorded; complete product ship gate not shown."
+        "source": "mac",
+        "note": "Exact v42 static web build exited 0. Browser runtime and full product ship gate were not tested in this checkpoint."
       },
       "launch": {
         "status": "partial",
@@ -702,18 +718,23 @@
     "asteroidos": {
       "host": {
         "status": "partial",
-        "source": "integration",
-        "note": "Scaffolded 240x240 host cargo check; native Qt/QML shell and runtime pin pending."
+        "source": "asteroid",
+        "note": "27 Rust model and host tests passed; four QML grammar checks passed. Complete Qt SDK/toolkit build blocked; no native host executable or native capture."
       },
       "launch": {
         "status": "not-run",
-        "source": "integration",
-        "note": "No native Exact 3 product launch."
+        "source": "asteroid",
+        "note": "No native lab or Wawona product launch. 87 CPU-only reference frames are not native proof."
       },
       "interaction": {
         "status": "not-run",
-        "source": "integration",
-        "note": "No native UI audit recorded."
+        "source": "asteroid",
+        "note": "No native screen or interaction proof; demo catalog includes 26 compile refusals, 7 boot failures and 3 uniform frames."
+      },
+      "package": {
+        "status": "blocked",
+        "source": "asteroid",
+        "note": "Complete Qt development SDK retrieval blocked. Genuine native toolkit build and integrated product packaging not proved."
       }
     },
     "visionos": {
@@ -2126,10 +2147,20 @@
       "target": "macos",
       "source": "mac",
       "gallery_id": "support-exact3-macos",
-      "path": "docs/evidence/exact3-011/v38_machines_dark.png",
-      "sha256": "c7e8a3fb9ba99f44724a204d077f832a568ff5a457dec701e971ff1d2bc6b723",
-      "local_sha256": "7f798c3b862c691851b30b374506f588ea571829b98cbb77822e0fc0ef398794",
-      "original_width": 1200,
+      "path": "docs/evidence/exact3-014/v42_machines_dark.png",
+      "sha256": "22939b3ac61f6dbb0bc5635d2337a0e400799e27b59c00f27ced3ef79582872c",
+      "local_sha256": "869bf17721bf583c4ca6923bdcc6dd1e3fc6d3dd2d518b0f1c29c320cb686769",
+      "original_width": 2200,
+      "original_height": 1624
+    },
+    {
+      "target": "macos",
+      "source": "mac",
+      "gallery_id": "support-exact3-macos-light",
+      "path": "docs/evidence/exact3-014/v42_machines_light.png",
+      "sha256": "e94df78f357236073f66822cf101f49d5238122fb986a015c03d79c11b217806",
+      "local_sha256": "f26d3cf0e4b809b6fb3245680b3128a07c67588a90b8294621aa8035c2c360ef",
+      "original_width": 2200,
       "original_height": 1624
     },
     {
@@ -2164,7 +2195,7 @@
     "macos": {
       "priority": "P0",
       "use_case": "Desktop apps in independent native AppKit windows",
-      "next": "Prove live Add/Edit/Save, resize and divider drags at matched sizes; migrate the remaining four ordinary UI call sites into shared Contract primitives; capture actual Wayland client lifecycle, not just the product UI.",
+      "next": "Prove live Add/Edit/Save/Cancel, window and divider drags at matched sizes in an authorized macOS session; compare native controls to stock references and capture actual Wayland client lifecycle separately. Keep ordinary interface rendering in Contract.",
       "source": "mac"
     },
     "windows": {
@@ -2200,8 +2231,8 @@
     "web": {
       "priority": "P1",
       "use_case": "Access client surfaces in a real DOM interface under browser constraints",
-      "next": "Attach an authenticated Wayland seat; demonstrate end-to-end browser client pixels and input, then audit accessibility and desktop split behavior.",
-      "source": "integration"
+      "next": "Static web build v42 passed; prove interactive browser launch and authenticated Wayland seat. Demonstrate end-to-end client pixels and input, then audit accessibility and desktop split behavior.",
+      "source": "mac"
     },
     "visionos": {
       "priority": "P1",
@@ -2230,8 +2261,8 @@
     "asteroidos": {
       "priority": "P1",
       "use_case": "Native wearable client workflow on supported device hardware",
-      "next": "Implement the stock Qt/QML host and runtime pin; prove real device display, touch, focus and power behavior.",
-      "source": "integration"
+      "next": "Complete the pinned Qt SDK and stock AsteroidOS toolkit build, launch native comparison lab, fix demo compile/boot failures, and prove real watch display, touch, focus, back navigation and power behavior. CPU reference frames are not a pass.",
+      "source": "asteroid"
     },
     "carplay": {
       "priority": "P2",
