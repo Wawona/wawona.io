@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract exact docs article fragments from the final Zola HTML.
+"""Extract exact docs and FAQ fragments from the final Zola HTML.
 
 The HTML remains the canonical public entry, including redirects and no-JS
 navigation. JSON is merely a short same-origin transport for the client router.
@@ -95,7 +95,8 @@ def main():
         pages[path] = (original, source)
         digest.update(str(path.relative_to(args.build)).encode())
         digest.update(source.encode("utf-8"))
-        if path.is_relative_to(args.build / "docs") and path.name == "index.html":
+        if path.name == "index.html" and (path.is_relative_to(args.build / "docs") or
+                                            path == args.build / "faq" / "index.html"):
             docs[path] = route
     for path in sorted([*args.build.rglob("*.css"), *args.build.rglob("*.js")]):
         digest.update(str(path.relative_to(args.build)).encode())
@@ -130,7 +131,7 @@ def main():
         count += 1
         source_bytes += len(pages[path][1].encode("utf-8"))
         route_bytes += len(payload.encode("utf-8"))
-    print(f"Docs route fragments: {count}, HTML {source_bytes} bytes, fragments {route_bytes} bytes; release {release}")
+    print(f"Docs and FAQ route fragments: {count}, HTML {source_bytes} bytes, fragments {route_bytes} bytes; release {release}")
 
 
 if __name__ == "__main__":

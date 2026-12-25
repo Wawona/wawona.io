@@ -31,7 +31,7 @@
     }
 
     /* ===== REVEAL SYSTEM ===== */
-    .lp-reveal {
+    .lp-reveal-ready .lp-reveal {
         opacity: 0;
         transform: translateY(28px);
         transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1);
@@ -42,13 +42,13 @@
         transform: translateY(0) !important;
     }
 
-    .lp-feature-text,
-    .lp-feature-visual,
-    .lp-col-card,
-    .lp-platform,
-    .lp-arch-chip,
-    .lp-stat,
-    .lp-points p {
+    .lp-reveal-ready .lp-feature-text,
+    .lp-reveal-ready .lp-feature-visual,
+    .lp-reveal-ready .lp-col-card,
+    .lp-reveal-ready .lp-platform,
+    .lp-reveal-ready .lp-arch-chip,
+    .lp-reveal-ready .lp-stat,
+    .lp-reveal-ready .lp-points p {
         opacity: 0;
         transform: translateY(14px);
         transition: opacity .5s cubic-bezier(.16, 1, .3, 1), transform .5s cubic-bezier(.16, 1, .3, 1);
@@ -1966,3 +1966,7 @@
         }
     }
 </style>
+<script>
+    // Enable reveal styling before the first visible section, only with script support.
+    if (typeof IntersectionObserver === 'function') document.getElementById('spa-main').classList.add('lp-reveal-ready');
+</script>
