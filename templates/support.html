@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block main_content %}
+{% set matrix = load_data(path="data/platform-support.json") %}
+{% set gallery = load_data(path="data/gallery.toml") %}
+{% set unknown = matrix.unknown %}
+<div class="support-atlas">
+    <header class="support-heading">
+        <p class="support-kicker">Engineering evidence · Development snapshots</p>
+        <h1>Platform support</h1>
+        <p class="support-lede">One Rust compositor, one Exact UI 3 contract, many native hosts. Explore what builds, what runs, and which Wayland capabilities actually have proof.</p>
+        <div class="support-meta"><span>{{ matrix.targets | length }} targets</span><span>{{ matrix.protocols | length }} protocol interfaces</span><span>Snapshot <time datetime="{{ matrix.as_of }}">{{ matrix.as_of | date(format="%d %b %Y, %H:%M UTC") }}</time></span></div>
+        <p class="support-caution">Development evidence from open PRs, not a release or a certification claim. Native UI, compositor rendering, protocol behavior and GPU import are separate checks.</p>
+        <a href="#support-evidence">Sources and revision pins ↓</a>
+    </header>
+    <ul class="support-legend" aria-label="Status legend">
+    {% for status in matrix.statuses %}
+        <li><span class="support-badge is-{{ status.id }}"><span aria-hidden="true">{{ status.symbol }}</span> {{ status.label }}</span></li>
+    {% endfor %}
+    </ul>
+    <details class="support-status-definitions"><summary>What each status means</summary>
+        <dl>{% for status in matrix.statuses %}<dt>{{ status.label }}</dt><dd>{{ status.description }}</dd>{% endfor %}</dl>
+    </details>
+    <section aria-labelledby="support-map-title">
+        <h2 id="support-map-title">Platform map</h2>
+        <p>Every tile is one target, with equal weight. Color and symbols show recorded checks, not a percentage of completion. Dots follow capability matrix order within Exact UI and Wayland. Select any tile for an evidence summary.</p>
+        <div class="support-map">
+        {% for group in matrix.groups %}
+            <section class="support-family" aria-label="{{ group.label }}">
+                <h3>{{ group.label }}</h3>
+                <div class="support-tiles">
+                {% for id in group.targets %}
+                    {% for target in matrix.targets %}{% if target.id == id %}
+                    {% set claims = matrix.claims | get(key=id, default=matrix.empty) %}
+                    <a class="support-tile" href="#target-{{ id }}">
+                        <strong>{{ target.label }}</strong>
+                        <span class="support-host">{{ target.exact_host }}</span>
+                        {% for group_label in ["Exact UI", "Wayland"] %}
+                        <span class="support-tile-label">{{ group_label }}</span>
+                        <span class="support-tile-checks">
+                            {% for gate in matrix.gates %}{% if gate.group == group_label %}
+                                {% set claim = claims | get(key=gate.id, default=unknown) %}
+                                {% for status in matrix.statuses %}{% if status.id == claim.status %}
+                                    <span class="support-dot is-{{ status.id }}" title="{{ gate.label }}: {{ status.label }}" aria-label="{{ gate.label }}: {{ status.label }}">{{ status.symbol }}</span>
+                                {% endif %}{% endfor %}
+                            {% endif %}{% endfor %}
+                        </span>
+                        {% endfor %}
+                    </a>
+                    {% endif %}{% endfor %}
+                {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+        </div>
+    </section>
+    <section aria-labelledby="proof-title">
+        <h2 id="proof-title">Captured evidence</h2>
+        <p>Actual upstream screenshots, pinned to the development revisions below. Images do not substitute for interaction or protocol tests.</p>
+        <div class="support-shots">
+        {% for shot in matrix.screenshots %}
+            {% set entry = gallery.entries | get(key=shot.gallery_id) %}
+            {% set source = matrix.sources | get(key=shot.source) %}
+            <figure>
+                <a href="https://github.com/{{ source.repo }}/blob/{{ source.sha }}/{{ shot.path }}" aria-label="Open original screenshot: {{ entry.title }}"><img src="{{ get_url(path=entry.local_image) }}" alt="{{ entry.alt }}" width="{{ entry.width }}" height="{{ entry.height }}" loading="lazy" decoding="async"></a>
+                <figcaption><strong>{{ entry.title }}</strong><p>{{ entry.description }}</p><a href="https://github.com/{{ source.repo }}/pull/{{ source.pr }}">PR #{{ source.pr }}</a> · <a href="https://github.com/{{ source.repo }}/blob/{{ source.sha }}/{{ shot.path }}">Original {{ shot.original_width }} × {{ shot.original_height }}</a></figcaption>
+            </figure>
+        {% endfor %}
+        </div>
+    </section>
+    <section aria-labelledby="matrix-title">
+        <h2 id="matrix-title">Capability matrix</h2>
+        <p>Scroll horizontally inside the table on smaller screens. Every status is readable without color; select a recorded result to jump to its source.</p>
+        <div class="support-scroll" tabindex="0" role="region" aria-labelledby="matrix-title">
+            <table class="support-table">
+                <caption>Exact UI 3 and Wayland capabilities for {{ matrix.targets | length }} targets</caption>
+                <thead><tr><th scope="col">Capability</th>{% for target in matrix.targets %}<th scope="col"><a href="#target-{{ target.id }}">{{ target.label }}</a></th>{% endfor %}</tr></thead>
+                <tbody>
+                {% for gate in matrix.gates %}
+                    <tr class="{% if gate.id == 'contract' or gate.id == 'frame' %}support-start{% endif %}"><th scope="row"><small>{{ gate.group }}</small>{{ gate.label }}</th>
+                    {% for target in matrix.targets %}
+                        {% set claims = matrix.claims | get(key=target.id, default=matrix.empty) %}
+                        {% set claim = claims | get(key=gate.id, default=unknown) %}
+                        <td>{% for status in matrix.statuses %}{% if status.id == claim.status %}
+                            {% if claim.source %}<a href="#evidence-{{ claim.source }}" class="support-badge is-{{ status.id }}" title="{{ claim.note }}" aria-label="{{ status.label }}: {{ claim.note }}"><span aria-hidden="true">{{ status.symbol }}</span> {{ status.label }}</a>{% else %}<span class="support-badge is-{{ status.id }}"><span aria-hidden="true">{{ status.symbol }}</span> {{ status.label }}</span>{% endif %}
+                        {% endif %}{% endfor %}</td>
+                    {% endfor %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section aria-labelledby="target-title">
+        <h2 id="target-title">Per-target evidence</h2>
+        <p>Expand a platform for specific results and limits. Unlisted checks are unknown, not passed.</p>
+        <div class="support-details">
+        {% for target in matrix.targets %}
+            {% set claims = matrix.claims | get(key=target.id, default=matrix.empty) %}
+            <details id="target-{{ target.id }}" class="support-target">
+                <summary><strong>{{ target.label }}</strong><span>{{ target.exact_host }}</span></summary>
+                <p>Scope: Exact UI {{ target.exact_ui }}, product {{ target.product }}. These scope labels do not establish a verified build.</p>
+                {% for gate in matrix.gates %}
+                    {% set claim = claims | get(key=gate.id, default=unknown) %}
+                    {% if claim.source %}
+                        <div class="support-result"><span><strong>{{ gate.label }}</strong>{% for status in matrix.statuses %}{% if status.id == claim.status %}<span class="support-badge is-{{ status.id }}">{{ status.symbol }} {{ status.label }}</span>{% endif %}{% endfor %}</span><p>{{ claim.note }} <a href="#evidence-{{ claim.source }}">Evidence</a></p></div>
+                    {% endif %}
+                {% endfor %}
+                <a href="#matrix-title">Return to matrix ↑</a>
+            </details>
+        {% endfor %}
+        </div>
+    </section>
+    <section class="support-protocol-cta" aria-labelledby="protocol-title">
+        <h2 id="protocol-title">Every Wayland interface</h2>
+        <p>{{ matrix.protocols | length }} interfaces × {{ matrix.targets | length }} platforms. Compare all protocol versions and the shared registry classification with target-specific runtime evidence. The full matrix loads only when requested.</p>
+        <a class="support-action" href="/support/protocols/">Explore the full protocol matrix →</a>
+    </section>
+    <section id="support-evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">Evidence and revisions</h2>
+        <p>All source links point to immutable commits. PR links show ongoing work and may have moved since the snapshot was recorded. Unknown cells stay unknown until a target-specific result is recorded.</p>
+        <div class="support-sources">
+            {% for id, source in matrix.sources %}
+            <article id="evidence-{{ id }}">
+                <h3>{{ source.label }}</h3>
+                <p>{{ source.note }}</p>
+                <a href="https://github.com/{{ source.repo }}/blob/{{ source.sha }}/{{ source.path }}">Source <code>{{ source.sha | truncate(length=12, end="") }}</code></a> · <a href="https://github.com/{{ source.repo }}/pull/{{ source.pr }}">PR #{{ source.pr }}</a>{% if source.run %} · <a href="{{ source.run }}">CI run</a>{% endif %}
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock main_content %}

@@ -77,6 +77,24 @@ local_image = "/images/wawona-screenshots/wawona_nested_xfce.jpg"
 alt = "XFCE nested in Wawona on macOS"
 permalink = "/gallery/nested-xfce/"
 
+[entries."support-exact3-macos"]
+title = "macOS Exact 3 v38 Machines"
+description = "Machines in the signed macOS v38 artifact, captured at 600pt width. Shows native UI rendering, not protocol conformance or full interaction proof."
+local_image = "/images/wawona-screenshots/support-exact3-macos.jpg"
+alt = "macOS Exact 3 v38 Machines"
+permalink = "/gallery/support-exact3-macos/"
+width = 709
+height = 960
+
+[entries."support-wayland-windows"]
+title = "Windows GTK Wayland CSD"
+description = "Patched GTK4 client in a native Windows Wawona window using SHM and client-side decoration. Not hardware GPU import."
+local_image = "/images/wawona-screenshots/support-wayland-windows.jpg"
+alt = "Windows GTK Wayland CSD"
+permalink = "/gallery/support-wayland-windows/"
+width = 828
+height = 629
+
 [entries."tv-os"]
 title = "tvOS"
 description = "Machines on Apple TV: native tvOS, the same compositor catalog."
