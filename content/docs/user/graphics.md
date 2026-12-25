@@ -7,24 +7,22 @@ date = 2026-08-25
 
 +++
 
-Pixels come from `wl_shm` (CPU) or GPU buffers that Wawona imports and presents on the host. Wawona never opens `/dev/dri` or `/dev/kgsl`.
-
-On macOS **Mode A**, present is an in-window Metal layer while Aqua stays up. On **Classic Desktop Replacement** (Mode B dylib + `iGetty`), WindowServer is down and Wawona presents fullscreen Metal. See [Desktop and LockScreen](@/docs/user/desktop.md).
-
-Zero-copy `zwp_linux_dmabuf_v1` (modifiers, present sinks including IOMobileFramebuffer on TrollStore/Sileo, completion gates): [linux-dmabuf](@/docs/contributor/linux-dmabuf.md).
+Wayland clients supply their rendered images through shared memory or graphics buffers. Wawona's compositor presents those images through the host's graphics system.
 
 ## Drivers
 
-| API | Apple GPU targets | Android |
-|-----|-------------------|--------|
-| Vulkan | KosmicKrisp (Apple Silicon + macOS 26+ default), else MoltenVK | System or SwiftShader |
-| GLES / GL | ANGLE | ANGLE or system |
+The [current graphics engineering policy](https://github.com/Wawona/Wawona/blob/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1/docs/agent-rules/wawona-host-wayland.md) specifies:
 
-KosmicKrisp is macOS only. iOS, iPadOS, visionOS, and tvOS use MoltenVK. No kernel DRM/KGSL ICDs. No opening `/dev/dri` or `/dev/kgsl`.
+| Host | Graphics target |
+|---|---|
+| Apple operating systems, version 26 or newer | KosmicKrisp (Vulkan on Metal) |
+| Older Apple operating systems | MoltenVK (Vulkan on Metal) |
+| Android, Linux and Windows | System Vulkan |
+
+OpenGL is intended to run through Zink, which translates OpenGL commands to Vulkan. The product policy does not offer a graphics-driver picker. These are architecture choices, not proof that every device can run every graphics application programming interface (API).
 
 ## Platform ceilings
 
-- **tvOS GPU** is available. OpenGL ES goes through ANGLE to Metal. Vulkan goes through MoltenVK to Metal. The Vulkan loader does not work on tvOS, so clients dispatch straight to the ICD (`WWN_VULKAN_LIBRARY`). No KosmicKrisp. No IOKit.
-- **watchOS present** is SpriteKit GPU blit of SHM frames. **watchOS GL/VK** is blocked (no public Metal). `WWN_WATCHOS_METAL=1` is research only and never in the store Watch IPA.
+Some devices have limited graphics interfaces, memory or display capabilities. A host may support central processing unit (CPU) shared-memory rendering before graphics processing unit (GPU) buffer import or accelerated OpenGL/Vulkan is verified.
 
-Settings → Graphics picks the ICD. Nested clients and waypipe follow that choice.
+Check [platform evidence](/compatibility/) and [protocol evidence](/compatibility/protocols/) for each host. Contributors can consult the [Linux direct memory access buffer (DMA-BUF) reference](@/docs/contributor/linux-dmabuf.md) for technical context.

@@ -7,18 +7,16 @@ date = 2026-12-07
 
 +++
 
-Release names look like `Wawona-{date}-{platform}-{arch}.{ext}`. Store uploads add a build number before the extension.
+Start at [Download](/download/). Choose an artifact published for your operating system, device architecture and installation method. If none is listed, check the [platform evidence atlas](/compatibility/) for work in progress rather than assuming a build is available.
 
-| You have | Take |
+| Installation method | Format to look for, when published |
 |---|---|
-| Mac (Apple silicon) | `Wawona-{date}-macOS-arm64.dmg` |
-| iPhone / iPad (App Store / TestFlight) | store IPA, or the App Store control on [Download](/download/) |
-| iPhone / iPad sideload | `.ipa` from [Download](/download/) |
-| iPhone / iPad with TrollStore | `.tipa` from [Download](/download/) |
-| iPhone / iPad jailbreak | packages from [repo.wawona.io](https://repo.wawona.io/) |
-| Android (Play) | AAB / APK from the store beta |
-| Linux | `Wawona-{date}-Linux-{arch}.AppImage` |
-| Windows | when that host ships |
-| Web | when that host ships |
+| Apple Silicon Mac | .dmg macOS disk image |
+| Apple App Store or TestFlight | Official store listing or beta invitation |
+| Apple sideloading | .ipa application archive, if your installation method supports it |
+| TrollStore or jailbreak | Compatible .tipa or .deb package; see [package repository](https://repo.wawona.io/) |
+| Android | Google Play listing or a compatible .apk file (Android application package) |
+| Linux | Matching architecture and .AppImage, where published |
+| Other hosts and devices | The relevant host's distribution channel when verified and published |
 
-Mac builds are not limited by Mac App Store feature rules.
+An Android App Bundle (.aab) is a store upload format, not a direct Android installer. See [Mode A and Mode B](@/docs/user/mode-a-b.md) for Apple version and privilege policy. A filename example is not evidence of a released build.
