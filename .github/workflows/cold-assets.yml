@@ -7,6 +7,8 @@ on:
       - 'static/fonts/**'
       - 'scripts/test-cold-assets.py'
       - 'scripts/test-landing-first-paint.py'
+      - 'scripts/generate-landing-critical-fonts.py'
+      - 'data/landing-critical-fonts.json'
       - '.github/workflows/cold-assets.yml'
 permissions:
   contents: read
@@ -22,6 +24,7 @@ jobs:
       - name: Build actual production pages
         run: |
           curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          python3 scripts/generate-landing-critical-fonts.py --check
           ./zola build
           python3 scripts/compact-search-index.py public
       - name: Install pinned browser
@@ -33,8 +36,8 @@ jobs:
         run: |
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-cold-assets.py --engine "${{ matrix.engine }}"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-site-consistency.py --engine "${{ matrix.engine }}"
-          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/landing-first-paint/normal"
-          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --runs 1 --stall-inter --screenshots "$RUNNER_TEMP/landing-first-paint/stalled"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --require-font-parity --screenshots "$RUNNER_TEMP/landing-first-paint/normal"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --runs 1 --stall-inter --require-font-parity --screenshots "$RUNNER_TEMP/landing-first-paint/stalled"
       - name: Upload first-paint captures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

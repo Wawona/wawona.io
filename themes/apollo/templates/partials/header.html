@@ -78,6 +78,10 @@
     {% if config.extra.logo %}
     <link rel="preload" as="image" href="{{ get_url(path='images/logo/Wawona-light-128.webp') }}" />
     {% endif %}
+    {# Critical hero glyphs are available before the first visible homepage markup. #}
+    {% if current_path == "/" %}
+    {% include "partials/homepage_critical_fonts.html" %}
+    {% endif %}
     {# The slider glyphs are only used by the donation and download forms. #}
     {% if current_path is starting_with("/donate/") or current_path is starting_with("/download/") %}
     <link rel="preload" as="font" type="font/woff2" crossorigin
