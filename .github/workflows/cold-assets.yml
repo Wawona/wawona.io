@@ -6,6 +6,7 @@ on:
       - 'templates/**'
       - 'static/fonts/**'
       - 'scripts/test-cold-assets.py'
+      - 'scripts/test-landing-first-paint.py'
       - '.github/workflows/cold-assets.yml'
 permissions:
   contents: read
@@ -32,3 +33,12 @@ jobs:
         run: |
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-cold-assets.py --engine "${{ matrix.engine }}"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-site-consistency.py --engine "${{ matrix.engine }}"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/landing-first-paint"
+      - name: Upload first-paint captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: landing-first-paint-${{ matrix.engine }}
+          path: ${{ runner.temp }}/landing-first-paint
+          retention-days: 14
+          if-no-files-found: ignore
