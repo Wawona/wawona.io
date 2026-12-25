@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "observed_at": "2026-12-25T16:22:12Z",
+  "observed_at": "2026-12-25T16:29:10Z",
   "status": "current",
   "repositories": {
     "Wawona/Wawona": {
       "status": "current",
-      "observed_at": "2026-12-25T16:22:12Z",
+      "observed_at": "2026-12-25T16:29:10Z",
       "method": "public REST API",
       "branches": {
         "ben/android-exact3-native-package": {
           "head": "811fb0eb288fd07a9e7acbd8cc5609e84f14d7c7",
-          "change": "changed"
+          "change": "unchanged"
         },
         "ben/linux-exact3-product": {
           "head": "b8df305bb690581c31154812e1209a784554490e",
-          "change": "changed"
+          "change": "unchanged"
         },
         "ben/north-star": {
           "head": "2e624ed50819f959ce5890cb47c84105f776b25e",
           "change": "unchanged"
         },
         "ben/web-exact3-authenticated-presentation": {
-          "head": "eabc15ad8154ff645e2744e2804b80b12a0c24aa",
-          "change": "unchanged"
+          "head": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
+          "change": "changed"
         },
         "checkpoint/006-round": {
           "head": "9c5350d8310f2d76c2706b540edb33b6e7f431dd",
@@ -46,7 +46,7 @@
         },
         "feat/exact3-bridge-matrix-guide": {
           "head": "e34ef608664722a14142f451bd5a8aa126389863",
-          "change": "changed"
+          "change": "unchanged"
         },
         "master": {
           "head": "dd745564ffe4e28628c9cf2525c620bcfd4ebed5",
@@ -56,7 +56,7 @@
     },
     "Wawona/exact": {
       "status": "current",
-      "observed_at": "2026-12-25T16:22:12Z",
+      "observed_at": "2026-12-25T16:29:10Z",
       "method": "public REST API",
       "branches": {
         "ben/asteroidos-exact3-native": {
@@ -127,11 +127,18 @@
       "head": "e34ef608664722a14142f451bd5a8aa126389863",
       "status": "ahead (proof stale)"
     },
+    "web_product": {
+      "repo": "Wawona/Wawona",
+      "ref": "ben/web-exact3-authenticated-presentation",
+      "pin": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
+      "head": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
+      "status": "matches"
+    },
     "web_transport": {
       "repo": "Wawona/Wawona",
       "ref": "ben/web-exact3-authenticated-presentation",
       "pin": "b21cf19d2862d6918a32c4e4d47d5fc2dcc45f9b",
-      "head": "eabc15ad8154ff645e2744e2804b80b12a0c24aa",
+      "head": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
       "status": "ahead (proof stale)"
     },
     "android_core": {

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25T16:18:36Z",
+  "as_of": "2026-12-25T16:28:00Z",
   "scope_sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
   "sources": {
     "scope": {
@@ -146,6 +146,15 @@
       "pr": 261,
       "label": "Android pinned APK packaging attempt",
       "note": "Real SDK/NDK/Kotlin, 3 xtask tests pass, byte-identical staged core. Packaging interrupted before APK due shared disk floor. Hosted build pending; no device proof."
+    },
+    "web_product": {
+      "sha": "6e51ac3ed7c2d6ab47a56e7ff2dc1cb53834bc40",
+      "path": "docs/evidence/exact3-web-002/manifest.json",
+      "repo": "Wawona/Wawona",
+      "pr": 260,
+      "label": "Actual Exact 3 browser product checkpoint",
+      "note": "Isolated actual product build and scoped desktop/phone interaction passed Chromium, Firefox and WebKit in hosted virtual browser profiles. Actual merge admission failed six raw SF Symbol errors. Native Wayland client frames/input, physical devices and full accessibility remain unverified.",
+      "run": "https://github.com/Wawona/Wawona/actions/runs/51812879898"
     }
   },
   "statuses": [
@@ -579,18 +588,18 @@
       },
       "package": {
         "status": "partial",
-        "source": "integration",
-        "note": "Earlier v43 static Web build/HTTP smoke passed; isolated product branch tests are ongoing. Latest shared v44 admission blocked."
+        "source": "web_product",
+        "note": "Actual isolated PR260 Exact 3 product static build exit 0. Merged v44 contract admission remains blocked; not a release."
       },
       "launch": {
-        "status": "partial",
-        "source": "integration",
-        "note": "Mobile and desktop screens audited; desktop split gap remains."
+        "status": "verified",
+        "source": "web_product",
+        "note": "Actual isolated Wawona product launched in Chromium, Firefox and WebKit desktop 1100×760 and phone 390×844 virtual profiles. No physical device or real client launch proved."
       },
       "interaction": {
         "status": "partial",
-        "source": "web_transport",
-        "note": "Read-only explicit capability and session switch tested. No real authenticated Wayland seat input."
+        "source": "web_product",
+        "note": "Machine search/filter, empty/clear, desktop split, phone navigation, keyboard/touch and viewer mount smoke passed in all three engines. Full accessibility and authenticated Wayland seat remain unverified."
       },
       "frame": {
         "status": "partial",
@@ -2201,6 +2210,46 @@
       "local_sha256": "62eb48773a9005358a9c28f2ebdbd215654c5efd153f7bd0efb6361e4475b6ac",
       "original_width": 828,
       "original_height": 629
+    },
+    {
+      "target": "asteroidos",
+      "source": "asteroid",
+      "gallery_id": "support-asteroid-stock-calculator",
+      "path": "host/asteroid/qt/pairs/native/evidence/007-original-calculator-after.png",
+      "sha256": "7a983f5965bf73634f2143f03eecdd28107e9bb79043f6380c1feb6aefb16c1b",
+      "local_sha256": "cd92607cdeae38f10010069332c85ef829e598652716dfe6055eaa4ae3a40f9d",
+      "original_width": 240,
+      "original_height": 240
+    },
+    {
+      "target": "asteroidos",
+      "source": "asteroid",
+      "gallery_id": "support-asteroid-exact-calculator",
+      "path": "host/asteroid/qt/pairs/native/evidence/007-exact-calculator-after.png",
+      "sha256": "d1fd50f6e2fe50f7772808005136c401296e2693ec3536d5bcaaf77ffe4ef655",
+      "local_sha256": "95adc6b8419cbb6bea4a5a7f717f393bcea33969b8c32f604362b0cf518b9116",
+      "original_width": 240,
+      "original_height": 240
+    },
+    {
+      "target": "web",
+      "source": "web_product",
+      "gallery_id": "support-web-chromium-desktop",
+      "path": "docs/evidence/exact3-web-002/chromium-product-desktop-initial.png",
+      "sha256": "afa3f3adeadc05b9fe69c3e64faa18deb8d762294441c2d17d8c90fe6688de2a",
+      "local_sha256": "243f87b183ffe1a6ad628c8340556ffd6623080d96c6118147341520e3efc139",
+      "original_width": 1100,
+      "original_height": 760
+    },
+    {
+      "target": "web",
+      "source": "web_product",
+      "gallery_id": "support-web-webkit-phone",
+      "path": "docs/evidence/exact3-web-002/webkit-product-phone-initial.png",
+      "sha256": "c5ac6db178ae5fb8817b0db2415876151b4d74f53f197cf3abc56b5c76f78064",
+      "local_sha256": "78447705da395d75b7a29f8dba65db94b76932cf9fafeef67632d2e4a390d157",
+      "original_width": 390,
+      "original_height": 844
     }
   ],
   "empty": {},
@@ -2260,8 +2309,8 @@
     "web": {
       "priority": "P0",
       "use_case": "Access client surfaces in a real DOM interface under browser constraints",
-      "next": "Restore portable Exact symbol roles to fix latest shared v44 admission; prove isolated v43 browser product tests, then actual Wayland pixels and authenticated scoped seat. No input until real proof.",
-      "source": "mac"
+      "next": "Resolve merged Contract portable symbol errors, then demonstrate real end-to-end client pixels and authenticated seat, audit browser-native UI/accessibility and physical devices.",
+      "source": "web_product"
     },
     "visionos": {
       "priority": "P1",

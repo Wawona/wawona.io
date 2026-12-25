@@ -21,6 +21,7 @@ REFS = {
     "registry": ("Wawona/Wawona", "ben/north-star"),
     "integration": ("Wawona/Wawona", "feat/exact3-bridge-matrix-guide"),
     "mac": ("Wawona/Wawona", "feat/exact3-bridge-matrix-guide"),
+    "web_product": ("Wawona/Wawona", "ben/web-exact3-authenticated-presentation"),
     "web_transport": ("Wawona/Wawona", "ben/web-exact3-authenticated-presentation"),
     "android_core": ("Wawona/Wawona", "ben/android-exact3-native-package"),
     "android_apk": ("Wawona/Wawona", "ben/android-exact3-native-package"),
