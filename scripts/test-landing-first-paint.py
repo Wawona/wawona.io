@@ -24,7 +24,7 @@ SAMPLE = """() => {
     const buttonRect = button.getBoundingClientRect();
     const transform = getComputedStyle(actions).transform;
     const dy = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42;
-    const critical = [...document.fonts].filter(f => f.family.includes('Wawona Hero'));
+    const critical = [...document.fonts].filter(f => f.family.includes('Wawona Hero Title') || f.family.includes('Wawona Banner Critical'));
     const textWidths = element => {
         const widths = [];
         const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);

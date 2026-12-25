@@ -1,6 +1,5 @@
 {% set hero_fonts = load_data(path="data/landing-critical-fonts.json") %}
 <link rel="preload" as="font" type="font/woff2" media="(max-width: 767px)" crossorigin href="data:font/woff2;base64,{{ hero_fonts.faces.title.base64 | safe }}">
-<link rel="preload" as="font" type="font/woff2" media="(max-width: 767px)" crossorigin href="data:font/woff2;base64,{{ hero_fonts.faces.subtitle.base64 | safe }}">
 <style>
     @font-face {
         font-family: "Wawona Hero Title";
@@ -8,12 +7,5 @@
         font-weight: 620;
         font-display: swap;
         src: url("data:font/woff2;base64,{{ hero_fonts.faces.title.base64 | safe }}") format("woff2");
-    }
-    @font-face {
-        font-family: "Wawona Hero Subtitle";
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url("data:font/woff2;base64,{{ hero_fonts.faces.subtitle.base64 | safe }}") format("woff2");
     }
 </style>

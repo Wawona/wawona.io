@@ -7,6 +7,8 @@ on:
       - 'static/fonts/**'
       - 'scripts/test-cold-assets.py'
       - 'scripts/test-landing-first-paint.py'
+      - 'scripts/test-banner-first-paint.py'
+      - 'data/banner-critical-font.json'
       - 'scripts/generate-landing-critical-fonts.py'
       - 'data/landing-critical-fonts.json'
       - '.github/workflows/cold-assets.yml'
@@ -38,6 +40,12 @@ jobs:
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-site-consistency.py --engine "${{ matrix.engine }}"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --require-font-parity --screenshots "$RUNNER_TEMP/landing-first-paint/normal"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --runs 1 --stall-inter --require-font-parity --screenshots "$RUNNER_TEMP/landing-first-paint/stalled"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --runs 2 --strict --oracle --screenshots "$RUNNER_TEMP/landing-first-paint/banner-normal"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --stall-inter --strict --oracle --screenshots "$RUNNER_TEMP/landing-first-paint/banner-stalled"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --all-routes --widths 390 --themes dark --stall-inter --strict --oracle
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --routes /docs/,/docs/user/getting-started/,/faq/,/compatibility/,/download/,/gallery/ --widths 320,430 --themes dark --stall-inter --strict --oracle
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --routes /,/docs/,/donate/ --widths 320,390,430 --themes dark --hidden --strict
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --routes / --widths 390 --themes dark --dismiss-click --strict
       - name: Upload first-paint captures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
