@@ -1,0 +1,322 @@
+{% set texture = load_data(path="data/not-found-texture.json") %}
+<script>
+(() => {
+  // The parser creates and draws the actual scene in one task. No script,
+  // texture, font fetch or asynchronous GPU renderer setup precedes frame one.
+  const root = document.currentScript.closest(".not-found-header");
+  const body = document.createElement("div");
+  body.className = "lp-showcase-track not-found-window-body";
+  let canvas = document.createElement("canvas");
+  canvas.className = "not-found-cube";
+  canvas.setAttribute("aria-hidden", "true");
+  body.append(canvas);
+  document.currentScript.before(body);
+
+  function fallback() {
+    body.remove();
+    const p = document.createElement("p");
+    p.className = "not-found-fallback";
+    p.textContent = "Page not found";
+    root.append(p);
+  }
+
+/* kmscube.c vertices, colors, normals, and draw() rotation. */
+const V = [
+  -1, -1, +1, +1, -1, +1, -1, +1, +1, +1, +1, +1,
+  +1, -1, -1, -1, -1, -1, +1, +1, -1, -1, +1, -1,
+  +1, -1, +1, +1, -1, -1, +1, +1, +1, +1, +1, -1,
+  -1, -1, -1, -1, -1, +1, -1, +1, -1, -1, +1, +1,
+  -1, +1, +1, +1, +1, +1, -1, +1, -1, +1, +1, -1,
+  -1, -1, -1, +1, -1, -1, -1, -1, +1, +1, -1, +1,
+];
+const C = [
+  0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1,
+  1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0,
+  1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0,
+  0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1,
+  0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0,
+  0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1,
+];
+const N = [
+  0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1,
+  0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1,
+  1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0,
+  -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0,
+  0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0,
+  0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0,
+];
+const UV4 = [0, 0, 1, 0, 0, 1, 1, 1];
+
+
+
+  const vertex = `#version 300 es
+    uniform mat3 rotation;
+    uniform vec2 scale;
+    in vec3 position;
+    in vec3 normal;
+    in vec3 color;
+    in vec2 uv;
+    out vec3 vColor;
+    out vec2 vUv;
+    out float vDiff;
+    void main() {
+      vec3 eye = rotation * position + vec3(0.0, 0.0, -8.0);
+      // Kmscube's 6..10 frustum, +/-2.8 horizontally.
+      gl_Position = vec4(scale * eye.xy, -4.0 * eye.z - 30.0, -eye.z);
+      vDiff = max(0.0, dot(rotation * normal, normalize(vec3(2.0, 2.0, 20.0) - eye)));
+      vColor = color;
+      vUv = uv;
+    }
+  `;
+  const fragment = `#version 300 es
+    precision mediump float;
+    uniform sampler2D map;
+    in vec3 vColor;
+    in vec2 vUv;
+    in float vDiff;
+    out vec4 outColor;
+    void main() {
+      vec4 tex = texture(map, vUv);
+      outColor = vec4(vDiff * mix(vColor, tex.rgb, tex.a), 1.0);
+    }
+  `;
+
+  function compile(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(shader));
+    }
+    return shader;
+  }
+
+  function multiply(a, b) {
+    // Column-major, matching the original Rx * Ry * Rz rotations.
+    const out = new Float32Array(9);
+    for (let col = 0; col < 3; col++)
+      for (let row = 0; row < 3; row++)
+        out[col * 3 + row] = a[row] * b[col * 3] + a[3 + row] * b[col * 3 + 1] + a[6 + row] * b[col * 3 + 2];
+    return out;
+  }
+
+  function pose(i) {
+    const r = Math.PI / 180;
+    const x = (45 + .25 * i) * r, y = (45 - .5 * i) * r, z = (10 + .15 * i) * r;
+    const cx = Math.cos(x), sx = Math.sin(x), cy = Math.cos(y), sy = Math.sin(y), cz = Math.cos(z), sz = Math.sin(z);
+    return multiply(multiply([1,0,0,0,cx,sx,0,-sx,cx], [cy,0,-sy,0,1,0,sy,0,cy]), [cz,sz,0,-sz,cz,0,0,0,1]);
+  }
+
+  function decodeTexture() {
+    // Decode a source-derived 512px texture synchronously, not a cube frame.
+    const data = atob("{{ texture.base64 | safe }}");
+    const pixels = new Uint8Array(512 * 512 * 4);
+    let pos = 0;
+    for (let i = 128 * 4; i < data.length; i += 2) {
+      const count = data.charCodeAt(i), index = data.charCodeAt(i + 1) * 4;
+      for (let j = 0; j < count; j++) {
+        for (let k = 0; k < 4; k++) pixels[pos++] = data.charCodeAt(index + k);
+      }
+    }
+    if (pos !== pixels.length) throw new Error("Invalid 404 texture");
+    return pixels;
+  }
+
+  // Both paths show the actual animated scene on their first painted frame.
+  // The software renderer bounds pixel work on devices without a working GL
+  // context rather than substituting a frozen image or a broken placeholder.
+  function animate(fit, draw, dispose, maxFps=60) {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0, current = 0, last = -Infinity;
+    let start = performance.now();
+    function tick(now) {
+      if (now - last >= 1000 / maxFps - 1) {
+        current = (now - start) * .06;
+        draw(current);
+        last = now;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function resize() {
+      fit();
+      draw(current);
+    }
+    function updateMotion() {
+      cancelAnimationFrame(frame);
+      current = 0;
+      start = performance.now();
+      draw(current);
+      if (!motion.matches) frame = requestAnimationFrame(tick);
+    }
+    resize();
+    start = performance.now();
+    if (!performance.getEntriesByName("wawona-404-cube-first-frame").length)
+      performance.mark("wawona-404-cube-first-frame");
+    if (!motion.matches) frame = requestAnimationFrame(tick);
+    window.addEventListener("resize", resize);
+    motion.addEventListener("change", updateMotion);
+    root._notFoundTeardown = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", resize);
+      motion.removeEventListener("change", updateMotion);
+      dispose();
+    };
+  }
+
+  function software(pixels) {
+    const replacement = document.createElement("canvas");
+    replacement.className = canvas.className;
+    replacement.setAttribute("aria-hidden", "true");
+    canvas.replaceWith(replacement);
+    canvas = replacement;
+    const ctx = canvas.getContext("2d", {alpha:false});
+    if (!ctx) { fallback(); return; }
+    const srgb = Array.from({length:256}, (_, i) => {
+      const x = i / 255;
+      return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4;
+    });
+    let image;
+    const transform = (m, x, y, z) => [
+      m[0]*x + m[3]*y + m[6]*z,
+      m[1]*x + m[4]*y + m[7]*z,
+      m[2]*x + m[5]*y + m[8]*z,
+    ];
+    const edge = (a,b,x,y) => (b.x-a.x)*(y-a.y) - (b.y-a.y)*(x-a.x);
+    function fit() {
+      const w = Math.max(canvas.clientWidth,1), h = Math.max(canvas.clientHeight,1);
+      const ratio = Math.min(window.devicePixelRatio || 1, 2, 512/w, 512/h);
+      canvas.width = Math.max(1,Math.round(w*ratio));
+      canvas.height = Math.max(1,Math.round(h*ratio));
+      image = ctx.createImageData(canvas.width,canvas.height);
+    }
+    function draw(i) {
+      const w = canvas.width, h = canvas.height, m = pose(i), rgba = image.data;
+      // Write the same gray clear colour in native-endian packed pixels.
+      const littleEndian = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+      new Uint32Array(rgba.buffer).fill(littleEndian ? 0xff808080 : 0x808080ff);
+      for (let face=0; face<6; face++) {
+        const vertices=[];
+        for (let t=0; t<4; t++) {
+          const j=(face*4+t)*3;
+          const eye=transform(m,V[j],V[j+1],V[j+2]);
+          eye[2]-=8;
+          const normal=transform(m,N[j],N[j+1],N[j+2]);
+          const lx=2-eye[0],ly=2-eye[1],lz=20-eye[2];
+          const light=Math.max(0,(lx*normal[0]+ly*normal[1]+lz*normal[2])/Math.hypot(lx,ly,lz));
+          const inv=-1/eye[2];
+          vertices.push({x:w/2+eye[0]*inv*6/2.8*w/2,
+            y:h/2-eye[1]*inv*6/2.8*w/2,inv,light,u:UV4[t*2],v:UV4[t*2+1],c:C.slice(j,j+3)});
+        }
+        for (const [a,b,c] of [[vertices[0],vertices[1],vertices[2]],[vertices[2],vertices[1],vertices[3]]]) {
+          const area=edge(a,b,c.x,c.y);
+          if (area>=0) continue;
+          const minX=Math.max(0,Math.floor(Math.min(a.x,b.x,c.x))), maxX=Math.min(w-1,Math.ceil(Math.max(a.x,b.x,c.x)));
+          const minY=Math.max(0,Math.floor(Math.min(a.y,b.y,c.y))), maxY=Math.min(h-1,Math.ceil(Math.max(a.y,b.y,c.y)));
+          for (let y=minY;y<=maxY;y++) for (let x=minX;x<=maxX;x++) {
+            const l0=edge(b,c,x+.5,y+.5)/area,l1=edge(c,a,x+.5,y+.5)/area,l2=1-l0-l1;
+            if (l0<0||l1<0||l2<0) continue;
+            const p0=l0*a.inv,p1=l1*b.inv,p2=l2*c.inv, sum=p0+p1+p2;
+            const t0=p0/sum,t1=p1/sum,t2=p2/sum;
+            const u=Math.min(511,Math.max(0,(t0*a.u+t1*b.u+t2*c.u)*511));
+            const v=Math.min(511,Math.max(0,(1-t0*a.v-t1*b.v-t2*c.v)*511));
+            const u0=Math.floor(u), v0=Math.floor(v), du=u-u0, dv=v-v0;
+            const u1=Math.min(511,u0+1), v1=Math.min(511,v0+1);
+            const p00=(v0*512+u0)*4, p10=(v0*512+u1)*4, p01=(v1*512+u0)*4, p11=(v1*512+u1)*4;
+            const w00=(1-du)*(1-dv), w10=du*(1-dv), w01=(1-du)*dv, w11=du*dv;
+            const alpha=(w00*pixels[p00+3]+w10*pixels[p10+3]+w01*pixels[p01+3]+w11*pixels[p11+3])/255;
+            const diffuse=t0*a.light+t1*b.light+t2*c.light, out=(y*w+x)*4;
+            for(let k=0;k<3;k++) {
+              const color=t0*a.c[k]+t1*b.c[k]+t2*c.c[k];
+              const sample=w00*srgb[pixels[p00+k]]+w10*srgb[pixels[p10+k]]+
+                w01*srgb[pixels[p01+k]]+w11*srgb[pixels[p11+k]];
+              rgba[out+k]=255*diffuse*(color*(1-alpha)+sample*alpha);
+            }
+          }
+        }
+      }
+      ctx.putImageData(image,0,0);
+    }
+    animate(fit,draw,()=>{},30);
+  }
+
+  let pixels;
+  try { pixels = decodeTexture(); }
+  catch (error) { console.error("Invalid 404 texture", error); fallback(); return; }
+  let gl;
+  try { gl = canvas.getContext("webgl2", {alpha: false, antialias: true}); }
+  catch (error) { /* A blocked graphics context is equivalent to unavailable. */ }
+  if (!gl) { software(pixels); return; }
+
+  try {
+    const program = gl.createProgram();
+    const vs = compile(gl.VERTEX_SHADER, vertex), fs = compile(gl.FRAGMENT_SHADER, fragment);
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    gl.useProgram(program);
+
+    const vertices = [];
+    for (let face = 0; face < 6; face++) {
+      for (const t of [0, 1, 2, 2, 1, 3]) {
+        const i = (face * 4 + t) * 3;
+        vertices.push(...V.slice(i, i + 3), ...C.slice(i, i + 3), ...N.slice(i, i + 3), ...UV4.slice(t * 2, t * 2 + 2));
+      }
+    }
+    const buffer = gl.createBuffer(), vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+    for (const [name, size, offset] of [["position",3,0], ["color",3,3], ["normal",3,6], ["uv",2,9]]) {
+      const attr = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(attr);
+      gl.vertexAttribPointer(attr, size, gl.FLOAT, false, 11 * 4, offset * 4);
+    }
+
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    // CanvasTexture in the old renderer used flipY, sRGB and trilinear filtering.
+    const row = 512 * 4;
+    const flipped = new Uint8Array(pixels.length);
+    for (let y = 0; y < 512; y++) flipped.set(pixels.subarray(y * row, (y + 1) * row), (511 - y) * row);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, 512, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, flipped);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.uniform1i(gl.getUniformLocation(program, "map"), 0);
+    const rotation = gl.getUniformLocation(program, "rotation"), scale = gl.getUniformLocation(program, "scale");
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.clearColor(128/255, 128/255, 128/255, 1);
+
+    function draw(i) {
+      gl.uniformMatrix3fv(rotation, false, pose(i));
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 36);
+    }
+    function fit() {
+      const width = Math.max(canvas.clientWidth, 1), height = Math.max(canvas.clientHeight, 1);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(scale, 6 / 2.8, 6 * width / (2.8 * height));
+    }
+    animate(fit, draw, () => {
+      gl.deleteTexture(tex);
+      gl.deleteVertexArray(vao);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+    });
+    canvas.addEventListener("webglcontextlost", () => {
+      root._notFoundTeardown();
+      software(pixels);
+    }, {once: true});
+  } catch (error) {
+    console.error("404 cube failed", error);
+    software(pixels);
+  }
+})();
+</script>

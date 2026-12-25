@@ -1,0 +1,46 @@
+name: First-frame 404 cube
+on:
+  pull_request:
+    paths:
+      - 'themes/apollo/templates/404.html'
+      - 'templates/partials/not_found_cube.html'
+      - 'data/not-found-texture.json'
+      - 'static/images/404/**'
+      - 'static/fonts/vendor/**'
+      - 'static/css/custom.css'
+      - 'scripts/generate-not-found-texture.py'
+      - 'scripts/test-not-found-first-frame.py'
+      - '.github/workflows/not-found-first-frame.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Verify texture provenance and build actual pages
+        run: |
+          python3 scripts/generate-not-found-texture.py --check
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./zola build
+          python3 scripts/compact-search-index.py public
+      - name: Install pinned browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cube-venv"
+          "$RUNNER_TEMP/cube-venv/bin/pip" install playwright==1.62.0
+          "$RUNNER_TEMP/cube-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Verify actual first frame and animation before response completes
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 "$RUNNER_TEMP/cube-venv/bin/python" scripts/test-not-found-first-frame.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/cube-proof"
+      - name: Upload streamed first-frame receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: cube-first-frame-${{ matrix.engine }}
+          path: ${{ runner.temp }}/cube-proof
+          retention-days: 14
+          if-no-files-found: ignore
