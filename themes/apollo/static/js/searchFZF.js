@@ -3,7 +3,7 @@
  * Uses fzf.js for fuzzy matching with content awareness and highlighting.
  */
 
-window.onload = function () {
+function initSearch() {
     const searchModal = document.getElementById('searchModal');
     if (!searchModal) return;
 
@@ -37,46 +37,55 @@ window.onload = function () {
         });
     }
 
-    function loadSearchIndex() {
-        if (searchIndexPromise) return searchIndexPromise;
+    const loader = document.getElementById('site-search-loader');
 
-        searchIndexPromise = new Promise((resolve) => {
-            const checkIndex = () => {
-                if (window.searchIndex) {
-                    allDocuments = Object.keys(window.searchIndex.documentStore.docs).map(id => {
-                        const doc = window.searchIndex.documentStore.docs[id];
-                        let normalizedId = id;
-                        try {
-                            const url = new URL(id, window.location.origin);
-                            normalizedId = url.pathname + url.search + url.hash;
-                        } catch (e) { }
-
-                        return {
-                            id: normalizedId,
-                            title: doc.title || '',
-                            description: doc.description || '',
-                            body: (doc.body || '').replace(/\s+/g, ' ').trim(),
-                            path: doc.path || id
-                        };
-                    });
-
-                    // FZF configuration: prioritize Title by repeating it in the search string
-                    fzfInstance = new fzf.Fzf(allDocuments, {
-                        selector: (d) => `${d.title} ${d.title} ${d.title} ${d.description} ${d.path} ${d.body}`
-                    });
-                    resolve();
-                } else {
-                    setTimeout(checkIndex, 50);
-                }
+    function loadScript(url) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = url;
+            script.onload = resolve;
+            script.onerror = () => {
+                script.remove();
+                reject(new Error('Search resource failed to load'));
             };
-            checkIndex();
+            document.head.appendChild(script);
         });
-        return searchIndexPromise;
+    }
+
+    function loadSearchIndex() {
+        return searchIndexPromise ||= Promise.all([
+            window.searchIndex ? null : loadScript(loader.dataset.index),
+            window.fzf ? null : loadScript(loader.dataset.fzf)
+        ]).then(() => {
+            allDocuments = Object.entries(window.searchIndex.documentStore.docs).map(([id, doc]) => {
+                const url = new URL(id, window.location.origin);
+                return {
+                    id: url.pathname + url.search + url.hash,
+                    title: doc.title || '',
+                    description: doc.description || '',
+                    body: (doc.body || '').replace(/\s+/g, ' ').trim(),
+                    path: doc.path || id
+                };
+            });
+
+            fzfInstance = new fzf.Fzf(allDocuments, {
+                selector: (d) => `${d.title} ${d.title} ${d.title} ${d.description} ${d.path} ${d.body}`
+            });
+        }).catch(error => {
+            searchIndexPromise = null;
+            console.warn(error);
+            return false;
+        });
     }
 
     async function performSearch() {
         const query = searchInput.value.trim();
-        await loadSearchIndex();
+        if (await loadSearchIndex() === false) {
+            results.textContent = 'Search is temporarily unavailable. Try again.';
+            resultsContainer.style.display = 'block';
+            return;
+        }
+        if (query !== searchInput.value.trim() || searchModal.style.display !== 'block') return;
 
         results.innerHTML = '';
         const hasInput = searchInput.value.length > 0;
@@ -198,7 +207,8 @@ window.onload = function () {
 
     if (searchButton) {
         searchButton.addEventListener('click', openSearchModal);
-        searchButton.addEventListener('mouseover', loadSearchIndex);
+        searchButton.addEventListener('pointerenter', loadSearchIndex);
+        searchButton.addEventListener('focus', loadSearchIndex);
     }
 
     if (clearSearchButton) {
@@ -236,4 +246,6 @@ window.onload = function () {
             }
         }
     });
-};
+}
+
+initSearch();
