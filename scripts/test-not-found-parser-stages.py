@@ -167,9 +167,19 @@ def main():
                                     if not args.expect_broken:
                                         assert colored_fraction(scene(im,box)) > .08, (stage,box)
                                 release[stage].set()
-                            page.wait_for_load_state("domcontentloaded")
+                            page.wait_for_load_state("load")
+                            page.evaluate("document.fonts.ready")
+                            page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
                             final = card.bounding_box()
                             assert final
+                            footer=page.evaluate("""()=>{
+                              const f=document.querySelector('.site-footer').getBoundingClientRect();
+                              const m=document.querySelector('#spa-main').getBoundingClientRect();
+                              return {y:f.y,h:f.height,bottom:f.bottom,mainBottom:m.bottom,
+                                scrollHeight:document.documentElement.scrollHeight};
+                            }""")
+                            if width in (390,430,1440) and theme=="dark" and motion=="reduce" and run==0:
+                                page.screenshot(path=str(args.screenshots/f"{args.engine}-{width}-stage5-viewport.png"),timeout=6000)
                             expected=vals[-1]
                             shift=max(abs(v[k]-expected[k]) for v in vals for k in ("x","y","w","h"))
                             settled_shift=max(abs(final[k if k in ("x","y") else {"w":"width","h":"height"}[k]]-expected[k]) for k in ("x","y","w","h"))
@@ -177,6 +187,7 @@ def main():
                                 assert shift>100,(vals,shift)
                             else:
                                 assert shift<=1 and settled_shift<=1,(vals,final,shift,settled_shift)
+                                assert abs(footer["y"]-footer["mainBottom"])<=1 and footer["h"]>0 and footer["bottom"]<=footer["scrollHeight"]+1,footer
                                 if motion=="reduce":
                                     a=scene(images[1],vals[1]); b=scene(images[4],vals[4]).resize(a.size)
                                     mae=sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3
@@ -187,7 +198,7 @@ def main():
                                     assert any(x["samples"]!=f[0]["samples"] for x in f[1:])
                                 assert not errors,errors
                             rec={"width":width,"theme":theme,"motion":motion,"run":run,
-                                 "stages":vals,"shift":shift,"settledShift":settled_shift,
+                                 "stages":vals,"shift":shift,"settledShift":settled_shift,"footer":footer,
                                  "reducedSceneRgbMae":mae if motion=="reduce" and not args.expect_broken else None}
                             records.append(rec); print(json.dumps(rec),flush=True)
                         ctx.close()

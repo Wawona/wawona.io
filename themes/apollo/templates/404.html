@@ -10,20 +10,24 @@
            Use the actual in-flow top chrome, not the JS-updated sticky offset.
            A larger footer can scroll beneath this fixed reservation. */
         body:has(> .content .not-found-header) {
-            display: flex; flex-flow: column nowrap; min-height: 100dvh;
+            --404-footer-height: calc(5.748rem + 3px);
+            display: flex; flex-flow: column nowrap;
+            min-height: calc(100dvh + max(0px, var(--404-footer-height) - 8rem));
             align-items: stretch; justify-content: flex-start;
         }
         body:has(> .content .not-found-header) > .site-top { flex: 0 0 auto; align-self: stretch; }
         body > .content:has(.not-found-header) {
-            --404-footer-height: calc(5.748rem + 3px);
             flex: 1 0 auto; min-height: 0;
             display: grid; grid-template-rows: minmax(auto, 1fr) var(--404-footer-height);
         }
-        @media (max-width: 440px) {
-            body > .content:has(.not-found-header) { --404-footer-height: calc(7.108rem + 3px); }
+        /* These wrap points preserve the existing footer's measured 1/2/3
+           line text layout; reserve its 0.85rem × 1.6 and 0.75rem × 1.6
+           line heights rather than shifting the centered card later. */
+        @media (max-width: 422px) {
+            body:has(> .content .not-found-header) { --404-footer-height: calc(7.108rem + 3px); }
         }
-        @media (max-width: 350px) {
-            body > .content:has(.not-found-header) { --404-footer-height: calc(8.308rem + 3px); }
+        @media (max-width: 365px) {
+            body:has(> .content .not-found-header) { --404-footer-height: calc(8.308rem + 3px); }
         }
         body > .content:has(.not-found-header) > #spa-main { grid-row: 1; }
         #spa-main:has(.not-found-header) .not-found-header { min-height: 0; }
