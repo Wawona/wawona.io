@@ -5,13 +5,16 @@ from playwright.async_api import async_playwright
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
  def end_headers(self):self.send_header('Cache-Control','public, max-age=300');super().end_headers()
-parser=argparse.ArgumentParser(description="Matched homepage route activations, Chromium at 2x CPU, 40ms RTT, 2MB/s")
+parser=argparse.ArgumentParser(description="Matched homepage route activations, Chromium at 2x CPU, 40ms emulated request latency, 2MB/s")
 parser.add_argument('--before', type=pathlib.Path, required=True, help="Build with --base-url http://127.0.0.1:8785")
 parser.add_argument('--after', type=pathlib.Path, required=True, help="Build with --base-url http://127.0.0.1:8786")
 parser.add_argument('--browser')
 parser.add_argument('--runs', type=int, default=5)
 parser.add_argument('--output', type=pathlib.Path, required=True)
 parser.add_argument('--skip-cold', action='store_true')
+parser.add_argument('--skip-warm', action='store_true')
+parser.add_argument('--cold-modes', choices=('touch','hover','keyboard'), nargs='+', default=['touch','hover','keyboard'])
+parser.add_argument('--cold-paths', choices=('/docs/','/faq/'), nargs='+', default=['/docs/','/faq/'])
 parser.add_argument('--warm-widths', type=int, nargs='+', default=[390,1280])
 args=parser.parse_args()
 for port,root in [(8785,args.before),(8786,args.after)]:
@@ -21,8 +24,8 @@ async def main():
  async with async_playwright() as p:
   b=await p.chromium.launch(executable_path=args.browser,args=['--no-sandbox','--disable-dev-shm-usage'],ignore_default_args=['--disable-back-forward-cache'])
   results=[]
-  for mode in (() if args.skip_cold else ('touch','hover','keyboard')):
-   for path in ('/docs/','/faq/'):
+  for mode in (() if args.skip_cold else args.cold_modes):
+   for path in args.cold_paths:
     for i in range(args.runs):
      for variant in (('base','after') if i%2==0 else ('after','base')):
       port=8785 if variant=='base' else 8786; width=390 if mode=='touch' else 1280
@@ -32,7 +35,7 @@ async def main():
       ses=await c.new_cdp_session(page);await ses.send('Network.enable')
       await ses.send('Network.setBlockedURLs',{'urls':['https://api.github.com/*','https://github.com/*']});await ses.send('Network.emulateNetworkConditions',{'offline':False,'latency':40,'downloadThroughput':2000000,'uploadThroughput':1000000});await ses.send('Emulation.setCPUThrottlingRate',{'rate':2})
       try:
-       await page.goto(f'http://127.0.0.1:{port}/',wait_until='domcontentloaded');await page.evaluate('document.fonts.ready');await page.evaluate('__ready()')
+       await page.goto(f'http://127.0.0.1:{port}/',wait_until='domcontentloaded',timeout=60000);await page.evaluate('document.fonts.ready');await page.evaluate('__ready()')
        if mode=='touch':
         await page.locator('.mobile-menu-btn').tap();await page.wait_for_timeout(500)
        link=page.locator(f'.site-nav a[href="{path}"]').first;before=await page.evaluate('__key')
@@ -50,7 +53,7 @@ async def main():
       finally:await c.close()
   # Retain the same document for the repeated route loop, allow Chromium
   # back/forward cache, and record real DOM/listener and heap counts after GC.
-  for width in args.warm_widths:
+  for width in (() if args.skip_warm else args.warm_widths):
    for variant in ('base','after'):
     port=8785 if variant=='base' else 8786
     c=await b.new_context(viewport={'width':width,'height':844},device_scale_factor=1,reduced_motion='reduce',service_workers='block')
@@ -64,7 +67,7 @@ async def main():
      await ses.send('HeapProfiler.collectGarbage')
      return {**await ses.send('Memory.getDOMCounters'),**await ses.send('Runtime.getHeapUsage')}
     try:
-     await page.goto(f'http://127.0.0.1:{port}/',wait_until='domcontentloaded')
+     await page.goto(f'http://127.0.0.1:{port}/',wait_until='domcontentloaded',timeout=60000)
      await page.evaluate('document.fonts.ready'); await page.evaluate('__ready()')
      initial=await count()
      for i in range(args.runs*4):

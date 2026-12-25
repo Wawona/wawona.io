@@ -1067,11 +1067,11 @@
                 readFaqShareWidths(btn, force)).forEach(applyFaqShareWidths);
         }
 
-        function initFaqShares() {
+        function initFaqShares(event) {
             if (!document.querySelector('.faq-content')) return;
             measureAllFaqShares(false);
             const generation = _spaNavigation;
-            if (document.fonts?.status === 'loading') {
+            if (document.fonts && (event?.type === 'DOMContentLoaded' || document.fonts.status === 'loading')) {
                 document.fonts.ready.then(function () {
                     if (generation === _spaNavigation) measureAllFaqShares(true);
                 });

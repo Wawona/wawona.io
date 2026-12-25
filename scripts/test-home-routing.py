@@ -65,6 +65,17 @@ def state(page, path):
     page.evaluate("() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
 
 
+def settled_faq(page):
+    page.evaluate('document.fonts.ready')
+    page.evaluate('() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+    # Canonical FAQ load may animate from the font fallback measurement to the
+    # loaded-font width. Compare the actual settled geometry, not a random
+    # sample halfway through a native CSS width transition.
+    page.evaluate("() => Promise.all([...document.querySelectorAll('.faq-share-labels')].flatMap(e => e.getAnimations()).map(animation => animation.finished.catch(() => {})))")
+    page.evaluate('() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+    return page.evaluate(FAQ_GEOMETRY)
+
+
 def visit(page, path):
     # Use the actual shared anchor. A programmatic click tests the router,
     # including hard boundary fallback without mobile-menu animation timing.
@@ -114,7 +125,7 @@ def scenario(browser, args, origin, width, theme, reduced):
     fixture(context,args.build,requests,held)
     try:
         begin(page, origin, '/faq/')
-        direct_faq = page.evaluate(FAQ_GEOMETRY)
+        direct_faq = settled_faq(page)
         assert direct_faq and all(g[-1] == 1 for g in direct_faq)
         if args.screenshots and reduced=='reduce':
             page.screenshot(path=args.screenshots/f'{args.engine}-{width}-{theme}-faq-direct.png', animations='disabled')
@@ -139,10 +150,12 @@ def scenario(browser, args, origin, width, theme, reduced):
             assert page.evaluate('homeDocumentKey') == key
             if dest == '/faq/':
                 page.evaluate('document.fonts.ready')
-                routed_faq = page.evaluate(FAQ_GEOMETRY)
-                assert len(routed_faq) == len(direct_faq)
-                assert all(abs(a-b) <= 1 for row,expected in zip(routed_faq,direct_faq)
-                           for a,b in zip(row,expected)), (routed_faq,direct_faq)
+                first_routed = page.evaluate(FAQ_GEOMETRY)
+                routed_faq = settled_faq(page)
+                for geometry in (first_routed,routed_faq):
+                    assert len(geometry) == len(direct_faq)
+                    assert all(abs(a-b) <= 1 for row,expected in zip(geometry,direct_faq)
+                               for a,b in zip(row,expected)), (geometry,direct_faq)
                 if args.screenshots and reduced=='reduce' and i==1:
                     page.screenshot(path=args.screenshots/f'{args.engine}-{width}-{theme}-faq-routed.png', animations='disabled')
             off = page.evaluate(RESOURCES)
