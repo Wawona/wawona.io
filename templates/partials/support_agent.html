@@ -1,16 +1,43 @@
 <section class="support-agent" id="agent-work" aria-labelledby="agent-work-title">
     <h2 id="agent-work-title">Agent handoff</h2>
-    <p>Select a task, platform tile, or matrix cell to scope the next action. The same versioned JSON is available to agents directly.</p>
-    <a href="/data/platform-support-v1.json" download>Download machine-readable matrix and tree</a>
-    <div class="support-agent-panel" hidden>
-        <label for="support-agent-payload">Selected task and immutable evidence</label>
-        <textarea id="support-agent-payload" readonly rows="6" spellcheck="false"></textarea>
-        <div class="support-agent-actions">
-            <button type="button" data-agent-copy>Copy task + deep link</button>
-            <button type="button" data-agent-close>Close</button>
-            <span data-agent-status role="status" aria-live="polite"></span>
+    <p>Select a task, platform tile, or matrix cell to see the evidence and next action.</p>
+    <div class="support-agent-panel" role="dialog" aria-modal="false" aria-labelledby="support-task-title" hidden>
+        <header class="support-agent-header">
+            <div>
+                <small data-agent-breadcrumb>Selected engineering task</small>
+                <h3 id="support-task-title" tabindex="-1">Task details</h3>
+            </div>
+            <button type="button" data-agent-close aria-label="Close task details">Close</button>
+        </header>
+        <div class="support-agent-body">
+            <div class="support-agent-chips">
+                <span class="support-badge is-unknown" data-agent-proof>North Star proof: Not yet recorded</span>
+                <span class="support-badge is-unknown" data-agent-reviewed>Reviewed PR evidence: Unknown</span>
+            </div>
+            <section class="support-agent-card">
+                <h4>Evidence</h4>
+                <p data-agent-summary>Loading selected task…</p>
+                <div class="support-agent-links"><a data-agent-evidence href="#support-evidence">Open source</a> · <a data-agent-pr href="#support-evidence">Related PR</a> · <a data-agent-target-link href="/support/">Target work</a></div>
+            </section>
+            <section class="support-agent-card">
+                <h4>Next action <span data-agent-priority></span></h4>
+                <p data-agent-next></p>
+            </section>
+            <section class="support-agent-card">
+                <h4>How to verify</h4>
+                <p data-agent-checks></p>
+                <details data-agent-profiles hidden><summary>Compare host display capabilities</summary><ul data-agent-profile-list></ul></details>
+            </section>
+            <details data-agent-raw>
+                <summary>Full agent prompt (selectable text)</summary>
+                <label for="support-agent-payload" class="support-agent-sr">Full agent task and immutable deep link</label>
+                <textarea id="support-agent-payload" readonly rows="8" spellcheck="false"></textarea>
+            </details>
         </div>
-        <a data-agent-evidence href="#support-evidence">Inspect evidence</a> · <a data-agent-target-link href="/support/">Target work</a>
+        <footer class="support-agent-actions">
+            <button type="button" data-agent-copy disabled>Copy task + deep link</button>
+            <span data-agent-status role="status" aria-live="polite"></span>
+        </footer>
     </div>
-    <noscript>Copy the cell link, then use the visible target work and versioned JSON above. The atlas and evidence links work without JavaScript.</noscript>
+    <noscript>Copy the cell link, then use the visible target work and versioned Agent JSON in the page heading. The atlas and evidence links work without JavaScript.</noscript>
 </section>

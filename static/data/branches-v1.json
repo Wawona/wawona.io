@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "observed_at": "2026-12-25T04:36:45Z",
+  "observed_at": "2026-12-25T05:04:31Z",
   "status": "current",
   "repositories": {
     "Wawona/Wawona": {
       "status": "current",
-      "observed_at": "2026-12-25T04:36:45Z",
+      "observed_at": "2026-12-25T05:04:31Z",
       "method": "public REST API",
       "branches": {
         "ben/linux-exact3-product": {
@@ -13,8 +13,8 @@
           "change": "unchanged"
         },
         "ben/north-star": {
-          "head": "8811c2d61dd489708e7a2397b0780ac883ccea07",
-          "change": "unchanged"
+          "head": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+          "change": "changed"
         },
         "checkpoint/006-round": {
           "head": "9c5350d8310f2d76c2706b540edb33b6e7f431dd",
@@ -37,8 +37,8 @@
           "change": "unchanged"
         },
         "feat/exact3-bridge-matrix-guide": {
-          "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
-          "change": "unchanged"
+          "head": "97a84d6c17c1ccd298e87fcbb36acb5b1ce9667b",
+          "change": "changed"
         },
         "master": {
           "head": "dd745564ffe4e28628c9cf2525c620bcfd4ebed5",
@@ -48,7 +48,7 @@
     },
     "Wawona/exact": {
       "status": "current",
-      "observed_at": "2026-12-25T04:36:45Z",
+      "observed_at": "2026-12-25T05:04:31Z",
       "method": "public REST API",
       "branches": {
         "ben/linux-exact3-native": {
@@ -89,31 +89,31 @@
   "evidence_refs": {
     "scope": {
       "repo": "Wawona/Wawona",
-      "ref": "feat/exact3-bridge-matrix-guide",
-      "pin": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
-      "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
-      "status": "ahead (proof stale)"
+      "ref": "ben/north-star",
+      "pin": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+      "head": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+      "status": "matches"
     },
     "registry": {
       "repo": "Wawona/Wawona",
-      "ref": "feat/exact3-bridge-matrix-guide",
-      "pin": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
-      "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
-      "status": "ahead (proof stale)"
+      "ref": "ben/north-star",
+      "pin": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+      "head": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+      "status": "matches"
     },
     "integration": {
       "repo": "Wawona/Wawona",
       "ref": "feat/exact3-bridge-matrix-guide",
       "pin": "11fc677a884587be6b6ab62f08362b203d3970e8",
-      "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
-      "status": "stale"
+      "head": "97a84d6c17c1ccd298e87fcbb36acb5b1ce9667b",
+      "status": "ahead (proof stale)"
     },
     "mac": {
       "repo": "Wawona/Wawona",
       "ref": "feat/exact3-bridge-matrix-guide",
       "pin": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
-      "head": "e2be6030545bfd7ea7b187c2a5dd7023f86ce1d6",
-      "status": "ahead (proof stale)"
+      "head": "97a84d6c17c1ccd298e87fcbb36acb5b1ce9667b",
+      "status": "stale"
     },
     "exact": {
       "repo": "Wawona/exact",
@@ -181,9 +181,9 @@
     "north-star": {
       "repo": "Wawona/Wawona",
       "ref": "ben/north-star",
-      "pin": "dd2cd11aa0ee307834e53846bd8867b43064f72f",
-      "head": "8811c2d61dd489708e7a2397b0780ac883ccea07",
-      "status": "diverged (proof stale)"
+      "pin": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+      "head": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+      "status": "matches"
     }
   }
 }
