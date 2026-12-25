@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "commit": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
+  "commit": "55c7a92025b26a741cfb41588fba9160cc2819c8",
   "source_sha256": {
-    "policy": "30809114c17b2ebd163f570bf46d729d7f5d01adeb41ba6ed903323cf9425d98",
+    "policy": "aed1aa968e999c0176fc2e0ed76c0cead01b2d9c47b6764febef173f55dae81c",
     "ledger": "73c5647966f6266af4396b7b429a48cdf760d5f3026ce7b8aa3c92f9b629d30f",
     "scope": "ac63e4d42f2e6a0e407505f1d46edc310530b302fa3ca616bb946f74df3fb8b9",
     "registry": "ba8ce03e7b943c216f7daa5604f8b73acd38c0160677d0650e7052981b2c7b1a",
-    "north_star": "2db70b53a81f4616538ecd6e677ca1cf688db374c6c7bf83105f8725e526821d"
+    "north_star": "f17a78e3efd77c7c04695b8520c6c2446b80772b2d1b1022c2439bf9aedc3676"
   },
   "artifact_sha256": {},
   "policy": {
@@ -19,6 +19,10 @@
       "launch",
       "native_interaction",
       "native_visual_review",
+      "platform_conventions",
+      "native_ui_components",
+      "native_ux_workflows",
+      "exact_demo_matrix",
       "real_client_pixels",
       "native_window_lifecycle",
       "input_and_accessibility",
@@ -44,6 +48,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -59,6 +67,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals"
         ]
       },
       "ipados": {
@@ -73,6 +85,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -88,6 +104,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals"
         ]
       },
       "macos": {
@@ -102,6 +122,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -117,6 +141,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals"
         ]
       },
       "android": {
@@ -131,6 +159,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -146,6 +178,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.android.com/design/ui",
+          "https://m3.material.io/"
         ]
       },
       "web": {
@@ -160,6 +196,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -175,6 +215,11 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://html.spec.whatwg.org/",
+          "https://www.w3.org/TR/WCAG22/",
+          "https://www.w3.org/WAI/ARIA/apg/"
         ]
       },
       "windows": {
@@ -189,6 +234,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -204,6 +253,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://learn.microsoft.com/en-us/windows/apps/design/",
+          "https://learn.microsoft.com/en-us/windows/apps/design/basics/navigation-basics"
         ]
       },
       "visionos": {
@@ -218,6 +271,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -233,6 +290,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals"
         ]
       },
       "tvos": {
@@ -247,6 +308,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -262,6 +327,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals"
         ]
       },
       "watchos": {
@@ -276,6 +345,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -291,6 +364,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals"
         ]
       },
       "wearos": {
@@ -305,6 +382,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -320,6 +401,9 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.android.com/design/ui/wear"
         ]
       },
       "asteroidos": {
@@ -334,6 +418,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -349,6 +437,11 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://wiki.asteroidos.org/index.php/Applications",
+          "https://wiki.asteroidos.org/index.php/Quick_Start_Guide",
+          "https://github.com/AsteroidOS/qml-asteroid"
         ]
       },
       "linux": {
@@ -363,6 +456,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -378,6 +475,10 @@
         "release_kind": "rootless",
         "conditional_gates": [
           "graphics_gpu"
+        ],
+        "design_references": [
+          "https://developer.gnome.org/hig/",
+          "https://develop.kde.org/hig/"
         ]
       },
       "carplay": {
@@ -392,6 +493,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -410,6 +515,12 @@
           "real_client_pixels",
           "graphics_cpu",
           "protocol_behavior"
+        ],
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals",
+          "https://developer.apple.com/design/human-interface-guidelines/carplay",
+          "https://developer.apple.com/documentation/carplay/"
         ]
       },
       "android_auto": {
@@ -424,6 +535,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -442,6 +557,9 @@
           "real_client_pixels",
           "graphics_cpu",
           "protocol_behavior"
+        ],
+        "design_references": [
+          "https://developers.google.com/cars/design/android-auto"
         ]
       },
       "external_display": {
@@ -456,6 +574,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -511,6 +633,15 @@
             "mode": "browser-permitted screen/window APIs",
             "constraints": "Do not assume arbitrary external window placement or screen permissions."
           }
+        ],
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals",
+          "https://developer.android.com/develop/adaptive-apps/guides/support-connected-displays",
+          "https://learn.microsoft.com/en-us/windows/apps/design/",
+          "https://developer.gnome.org/hig/",
+          "https://develop.kde.org/hig/",
+          "https://html.spec.whatwg.org/"
         ]
       },
       "iphone_duo": {
@@ -529,6 +660,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -544,7 +679,12 @@
         "conditional_gates": [
           "graphics_gpu"
         ],
-        "release_kind": "rootless"
+        "release_kind": "rootless",
+        "design_references": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://developer.apple.com/documentation/technologyoverviews/interface-fundamentals",
+          "https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo"
+        ]
       },
       "android_foldables": {
         "native_ui": "Native Android adaptive foldable and dual-screen UI",
@@ -562,6 +702,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -577,7 +721,12 @@
         "conditional_gates": [
           "graphics_gpu"
         ],
-        "release_kind": "rootless"
+        "release_kind": "rootless",
+        "design_references": [
+          "https://developer.android.com/design/ui",
+          "https://m3.material.io/",
+          "https://developer.android.com/develop/adaptive-apps/guides/foldables/make-your-app-fold-aware"
+        ]
       },
       "android_xr": {
         "native_ui": "Native adaptive Android XR 2D panel first, spatial primitives when proven",
@@ -595,6 +744,10 @@
           "launch",
           "native_interaction",
           "native_visual_review",
+          "platform_conventions",
+          "native_ui_components",
+          "native_ux_workflows",
+          "exact_demo_matrix",
           "real_client_pixels",
           "native_window_lifecycle",
           "input_and_accessibility",
@@ -610,12 +763,15 @@
         "conditional_gates": [
           "graphics_gpu"
         ],
-        "release_kind": "rootless"
+        "release_kind": "rootless",
+        "design_references": [
+          "https://developer.android.com/design/ui/xr"
+        ]
       }
     }
   },
   "claims": {},
   "release_targets": [],
   "registry_receipts": {},
-  "payload_sha256": "dfa64d53777fa3f7be02d1296f29f63e0ffe9d1e6812e972eb5839d3b3c76258"
+  "payload_sha256": "b137297e1c9c4709f25d1182522c34615c07ac2c9282dd192215e96fa9ec3def"
 }

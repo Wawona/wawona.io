@@ -78,13 +78,22 @@ alt = "XFCE nested in Wawona on macOS"
 permalink = "/gallery/nested-xfce/"
 
 [entries."support-exact3-macos"]
-title = "macOS Exact 3 v38 Machines"
-description = "Machines in the signed macOS v38 artifact, captured at 600pt width. Shows native UI rendering, not protocol conformance or full interaction proof."
+title = "macOS Exact 3 v42 Machines (dark)"
+description = "Machines in the signed macOS v42 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
 local_image = "/images/wawona-screenshots/support-exact3-macos.jpg"
-alt = "macOS Exact 3 v38 Machines"
+alt = "macOS Exact 3 v42 Machines (dark)"
 permalink = "/gallery/support-exact3-macos/"
-width = 709
-height = 960
+width = 960
+height = 709
+
+[entries."support-exact3-macos-light"]
+title = "macOS Exact 3 v42 Machines (light)"
+description = "Machines in the signed macOS v42 artifact, light theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
+local_image = "/images/wawona-screenshots/support-exact3-macos-light.jpg"
+alt = "macOS Exact 3 v42 Machines (light)"
+permalink = "/gallery/support-exact3-macos-light/"
+width = 960
+height = 709
 
 [entries."support-wayland-windows"]
 title = "Windows GTK Wayland CSD"
