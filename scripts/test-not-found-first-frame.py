@@ -200,10 +200,10 @@ def main():
                     release.clear(); prefix.clear(); complete.clear()
                     page.goto(origin + "/missing-cube-proof", wait_until="commit")
                     assert prefix.wait(5)
-                    page.wait_for_function("window.cubeDraws.length >= 3")
-                    software = page.evaluate("window.cubeDraws.slice(0,3)")
+                    page.wait_for_function("window.cubeDraws.length >= 8")
+                    software = page.evaluate("window.cubeDraws.slice(0,8)")
                     assert all(d["backend"]=="software" and d["ready"]=="loading" for d in software), software
-                    assert software[0]["samples"] != software[-1]["samples"], software
+                    assert len({tuple(tuple(s) for s in frame["samples"]) for frame in software}) >= 3, software
                     assert max(software[0]["w"],software[0]["h"]) == 512, software
                     assert any(max(abs(c-128) for c in rgb)>20 for rgb in software[0]["samples"]), software
                     if args.screenshots:
