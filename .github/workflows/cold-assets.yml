@@ -33,7 +33,8 @@ jobs:
         run: |
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-cold-assets.py --engine "${{ matrix.engine }}"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-site-consistency.py --engine "${{ matrix.engine }}"
-          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/landing-first-paint"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/landing-first-paint/normal"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --runs 1 --stall-inter --screenshots "$RUNNER_TEMP/landing-first-paint/stalled"
       - name: Upload first-paint captures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

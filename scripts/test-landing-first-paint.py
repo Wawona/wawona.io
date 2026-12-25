@@ -16,13 +16,19 @@ SAMPLE = """() => {
     const hero = document.querySelector('.lp-hero-inner');
     const title = document.querySelector('.lp-hero-title');
     const actions = document.querySelector('.lp-hero-actions');
+    const sub = document.querySelector('.lp-hero-sub');
     const button = document.querySelector('.lp-btn-primary');
     const slide = document.querySelector('.lp-showcase-slide:not(.active)');
-    if (!hero || !title || !actions || !button || !slide) return null;
+    if (!hero || !title || !actions || !sub || !button || !slide) return null;
     const rect = hero.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
     return {
         time: performance.now(),
+        homeClass: document.documentElement.classList.contains('layout-home'),
+        titleWidth: title.offsetWidth,
+        titleHeight: title.offsetHeight,
+        subHeight: sub.offsetHeight,
+        ctaTop: actions.offsetTop,
         align: getComputedStyle(title).textAlign,
         actions: getComputedStyle(actions).display,
         accent: getComputedStyle(title.querySelector('.lp-hero-accent')).color,
@@ -54,10 +60,11 @@ def metrics_ok(m):
             and m["centerError"] <= 1 and m["scrollWidth"] <= m["width"] + 1)
 
 
-def serve(root):
+def serve(root, stall_inter):
     release = threading.Event()
     waiting = threading.Event()
     completed = threading.Event()
+    font_waiting = threading.Event()
 
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
@@ -66,7 +73,15 @@ def serve(root):
         def log_message(self, *_):
             pass
 
+        def end_headers(self):
+            if stall_inter and self.path.split("?", 1)[0].endswith("/UcCo3FwrK3iLTcviYwY.woff2"):
+                self.send_header("Cache-Control", "no-store")
+            super().end_headers()
+
         def do_GET(self):
+            if stall_inter and self.path.split("?", 1)[0].endswith("/UcCo3FwrK3iLTcviYwY.woff2"):
+                font_waiting.set()
+                release.wait(20)
             if self.path.split("?", 1)[0] != "/":
                 return super().do_GET()
             html = (root / "index.html").read_bytes()
@@ -98,7 +113,7 @@ def serve(root):
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     origin = f"http://127.0.0.1:{server.server_port}"
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    return server, origin, release, waiting, completed
+    return server, origin, release, waiting, completed, font_waiting
 
 
 def main():
@@ -109,6 +124,8 @@ def main():
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--screenshots", type=pathlib.Path)
     parser.add_argument("--expect-broken", action="store_true", help="Confirm the baseline reproduces the recorded flash")
+    parser.add_argument("--expect-late-home", action="store_true", help="Reproduce the earlier late layout-home class")
+    parser.add_argument("--stall-inter", action="store_true", help="Hold the actual local Latin Inter font until the first-paint sample")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least one")
@@ -119,7 +136,7 @@ def main():
     style = re.search(rb"\.lp-hero-inner\s*\{", source)
     assert hero and style, "landing markup or stylesheet missing"
     assert (style.start() > hero.start()) == args.expect_broken, "unexpected stylesheet / hero parser order"
-    server, origin, release, waiting, completed = serve(args.built_dir.resolve())
+    server, origin, release, waiting, completed, font_waiting = serve(args.built_dir.resolve(), args.stall_inter)
     records = []
     # The pinned Playwright screenshot helper normally waits for
     # document.fonts.ready; Firefox and WebKit cannot resolve that promise
@@ -135,7 +152,7 @@ def main():
                 options["args"] = ["--no-sandbox", "--disable-dev-shm-usage"]
             browser = engine.launch(**options)
             try:
-                for width, height in ((320, 693), (390, 844), (1440, 900)):
+                for width, height in ((320, 693), (344, 745), (360, 780), (375, 812), (390, 844), (414, 896), (430, 932), (768, 1024), (1440, 900)):
                     for theme in ("light", "dark"):
                         context = browser.new_context(
                             viewport={"width": width, "height": height},
@@ -151,6 +168,7 @@ def main():
                             release.clear()
                             waiting.clear()
                             completed.clear()
+                            font_waiting.clear()
                             try:
                                 if run:
                                     page.reload(wait_until="commit")
@@ -158,11 +176,13 @@ def main():
                                     page.goto(origin, wait_until="commit")
                                 assert waiting.wait(5), "HTTP prefix not sent"
                                 page.wait_for_function("window.landingFrames?.length >= 2")
-                                if run == 0 and width == 390 and args.screenshots:
+                                if args.stall_inter:
+                                    assert font_waiting.wait(5), "Inter font was not actually requested"
+                                if run == 0 and width in (320, 390) and args.screenshots:
                                     # Allow the intentional hero entrance animation to
                                     # progress, while the HTML tail is still withheld.
                                     page.wait_for_timeout(280)
-                                    page.screenshot(path=str(args.screenshots / f"{args.engine}-{theme}-prefix.png"),
+                                    page.screenshot(path=str(args.screenshots / f"{args.engine}-{theme}-{width}-prefix.png"),
                                                     animations="allow", timeout=5000)
                                 initial = page.evaluate("window.landingFrames.slice()")
                                 assert page.evaluate("document.readyState") == "loading", "tail already parsed"
@@ -186,13 +206,28 @@ def main():
                                     assert first["accent"] == final["accent"], (first, final)
                                     assert abs(first["buttonHeight"] - final["buttonHeight"]) <= 1, (first, final)
                                     assert abs(first["centerError"] - final["centerError"]) <= 1, (first, final)
+                                if args.expect_broken:
+                                    pass  # The legacy baseline predates both first-paint fixes.
+                                elif args.expect_late_home:
+                                    assert not first["homeClass"] and final["homeClass"], (first, final)
+                                    if width <= 430:
+                                        assert abs(first["titleWidth"] - final["titleWidth"]) > 1, (first, final)
+                                else:
+                                    assert final["homeClass"] and all(m["homeClass"] for m in initial), (initial, final)
+                                    assert all(abs(m["titleWidth"] - final["titleWidth"]) <= 1 for m in initial), (initial, final)
+                                # Font swap may independently change line wrapping. Record it
+                                # rather than misrepresent this layout-class fix as font parity.
+                                font_shifts = sum(m["titleHeight"] != final["titleHeight"]
+                                                  or m["subHeight"] != final["subHeight"]
+                                                  or abs(m["ctaTop"] - final["ctaTop"]) > 1
+                                                  for m in initial)
                                 records.append({"engine": args.engine, "width": width, "theme": theme,
-                                                "refresh": run, "prefixFrames": len(initial),
+                                                "refresh": run, "prefixFrames": len(initial), "fontShiftFrames": font_shifts,
                                                 "prefix": first, "final": final, "pass": prefix_ok})
                                 print(json.dumps(records[-1], separators=(",", ":")))
-                                if run == 0 and width == 390 and args.screenshots:
+                                if run == 0 and width in (320, 390) and args.screenshots:
                                     page.wait_for_timeout(950)
-                                    page.screenshot(path=str(args.screenshots / f"{args.engine}-{theme}-settled.png"))
+                                    page.screenshot(path=str(args.screenshots / f"{args.engine}-{theme}-{width}-settled.png"))
                             finally:
                                 release.set()
                                 completed.wait(5)
@@ -203,6 +238,7 @@ def main():
                         destination = urljoin(origin, link.get_attribute("href"))
                         link.click()
                         page.wait_for_url(destination)
+                        page.wait_for_function("document.documentElement.classList.contains('layout-docs') && !document.documentElement.classList.contains('layout-home')")
                         page.locator("nav a[href='/']").first.click()
                         page.wait_for_url(origin + "/")
                         page.locator(".lp-hero-title").wait_for()
@@ -212,6 +248,7 @@ def main():
                             return slide && getComputedStyle(slide).visibility === 'hidden';
                         }""")
                         assert metrics_ok(page.evaluate(SAMPLE))
+                        assert page.evaluate("document.documentElement.classList.contains('layout-home') && !document.documentElement.classList.contains('layout-docs')")
                         context.close()
             finally:
                 browser.close()

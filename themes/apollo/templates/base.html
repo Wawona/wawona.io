@@ -19,16 +19,18 @@
 {% set_global donation_progress_pct = (donation_raised_usd * 100 / donation_goal_usd) | round(precision=1) %}
 {% endif %}
 
-{# First-paint docs layout so Apollo --page-width remaps before JS. #}
-{% set docs_layout_class = "" %}
-{% if current_path == "/docs" or current_path == "/docs/" %}
-{% set docs_layout_class = " layout-docs-hub" %}
+{# First-paint route layout before any visible content or JS. #}
+{% set initial_layout_class = "" %}
+{% if current_path == "/" %}
+{% set initial_layout_class = " layout-home" %}
+{% elif current_path == "/docs" or current_path == "/docs/" %}
+{% set initial_layout_class = " layout-docs-hub" %}
 {% elif current_path is starting_with("/docs/") %}
-{% set docs_layout_class = " layout-docs" %}
+{% set initial_layout_class = " layout-docs" %}
 {% endif %}
 
 <!DOCTYPE html>
-<html lang="en" class="dark{% if current_path is starting_with("/donate") %} on-donate{% endif %}{{ docs_layout_class }}">
+<html lang="en" class="dark{% if current_path is starting_with("/donate") %} on-donate{% endif %}{{ initial_layout_class }}">
 
 {% include "partials/header.html" %}
 
