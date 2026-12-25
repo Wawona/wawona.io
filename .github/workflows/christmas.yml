@@ -1,0 +1,45 @@
+name: Christmas preview verification
+on:
+  pull_request:
+    paths:
+      - 'templates/partials/christmas.html'
+      - 'themes/apollo/templates/base.html'
+      - 'static/css/christmas.css'
+      - 'static/js/christmas.js'
+      - 'scripts/test-christmas.py'
+      - '.github/workflows/christmas.yml'
+permissions:
+  contents: read
+jobs:
+  seasonal:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Build production pages
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./zola build
+          python3 scripts/compact-search-index.py public
+          python3 scripts/export-doc-routes.py public
+          python3 scripts/export-doc-routes.py public --check
+      - name: Install pinned browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/christmas-venv"
+          "$RUNNER_TEMP/christmas-venv/bin/pip" install playwright==1.62.0
+          "$RUNNER_TEMP/christmas-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Verify local civil date, geometry, interaction, and accessibility
+        run: |
+          "$RUNNER_TEMP/christmas-venv/bin/python" scripts/test-christmas.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/christmas"
+      - name: Upload actual seasonal screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: christmas-${{ matrix.engine }}
+          path: ${{ runner.temp }}/christmas
+          retention-days: 14
+          if-no-files-found: warn
