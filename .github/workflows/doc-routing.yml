@@ -1,0 +1,86 @@
+name: Documentation route verification
+on:
+  pull_request:
+    paths:
+      - 'templates/**'
+      - 'themes/**'
+      - 'static/**'
+      - 'content/docs/**'
+      - 'scripts/*doc-rout*.py'
+      - '.github/workflows/doc-routing.yml'
+      - '.github/workflows/deploy.yml'
+permissions:
+  contents: read
+jobs:
+  route:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Build exact deploy assets
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./zola build
+          python3 scripts/compact-search-index.py public
+          python3 scripts/export-doc-routes.py public
+          python3 scripts/export-doc-routes.py public --check
+      - name: Install browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/route-venv"
+          "$RUNNER_TEMP/route-venv/bin/pip" install playwright==1.62.0
+          "$RUNNER_TEMP/route-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Verify route and native scrolling
+        run: |
+          "$RUNNER_TEMP/route-venv/bin/python" scripts/test-doc-routing.py public --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/route-shots"
+          if [ "${{ matrix.engine }}" != firefox ]; then
+            "$RUNNER_TEMP/route-venv/bin/python" scripts/test-docs-scroll.py public --browser "${{ matrix.engine }}"
+          fi
+      - name: Upload actual browser captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: doc-route-${{ matrix.engine }}
+          path: ${{ runner.temp }}/route-shots/
+          if-no-files-found: warn
+          retention-days: 14
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Construct comparable base and branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          # Theme test snapshots are not site build inputs.
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          zola="$PWD/zola"
+          git worktree add --detach "$RUNNER_TEMP/route-before" "$BASE_SHA"
+          (cd "$RUNNER_TEMP/route-before"; "$zola" build --output-dir "$RUNNER_TEMP/route-base"; python3 scripts/compact-search-index.py "$RUNNER_TEMP/route-base")
+          "$zola" build --output-dir "$RUNNER_TEMP/route-after"
+          python3 scripts/compact-search-index.py "$RUNNER_TEMP/route-after"
+          python3 scripts/export-doc-routes.py "$RUNNER_TEMP/route-after"
+          python3 scripts/export-doc-routes.py "$RUNNER_TEMP/route-after" --check
+      - name: Install benchmark browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/route-venv"
+          "$RUNNER_TEMP/route-venv/bin/pip" install playwright==1.62.0
+          "$RUNNER_TEMP/route-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Measure matched route activation
+        run: |
+          "$RUNNER_TEMP/route-venv/bin/python" scripts/benchmark-doc-routing.py --before "$RUNNER_TEMP/route-base" --after "$RUNNER_TEMP/route-after" --output "$RUNNER_TEMP/doc-routing.json"
+      - name: Publish raw measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: doc-route-benchmark
+          path: ${{ runner.temp }}/doc-routing.json
+          if-no-files-found: warn
+          retention-days: 14

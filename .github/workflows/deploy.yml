@@ -82,6 +82,8 @@ jobs:
         run: |
           zola build --output-dir ./public
           python3 scripts/compact-search-index.py ./public
+          python3 scripts/export-doc-routes.py ./public
+          python3 scripts/export-doc-routes.py ./public --check
 
       - name: Setup Pages
         if: steps.branch-plan.outputs.publish == 'true'
