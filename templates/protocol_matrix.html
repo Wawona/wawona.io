@@ -37,7 +37,8 @@
                             {% set records = target_claims | get(key="protocol:" ~ protocol.id, default=[]) %}
                             <td id="p-{{ target.id }}-{{ protocol.id }}">
                                 <a href="#p-{{ target.id }}-{{ protocol.id }}" data-agent-select data-agent-target="{{ target.id }}" data-agent-subject="protocol:{{ protocol.id }}" class="support-protocol-cell" aria-label="{{ target.label }} {{ protocol.id }}: select engineering task">
-                                    {% if records | length == 0 %}<span class="support-protocol-map">Map ?</span><span class="support-protocol-map">Proof ?</span>{% else %}{% for record in records %}<small>{{ record.profile }}: {{ record.mapping }} / {{ record.status }}</small>{% endfor %}{% endif %}
+                                    {% if records | length == 0 %}<pre class="support-protocol-map">Map ?
+Proof ?</pre>{% else %}{% for record in records %}<small>{{ record.profile }}: {{ record.mapping }} / {{ record.status }}</small>{% endfor %}{% endif %}
                                     {% for status in matrix.statuses %}{% if status.id == claim.status %}<span class="support-dot is-{{ status.id }}" title="Reviewed PR evidence: {{ status.label }}" aria-label="Reviewed PR evidence: {{ status.label }}">{{ status.symbol }}</span>{% endif %}{% endfor %}
                                 </a>
                                 {% if claim.source and claim.status != "not-applicable" %}<a class="support-source-link" href="/compatibility/#evidence-{{ claim.source }}">Evidence</a>{% endif %}

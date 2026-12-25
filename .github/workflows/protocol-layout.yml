@@ -1,0 +1,101 @@
+name: Protocol matrix rendering
+on:
+  pull_request:
+    paths:
+      - 'templates/protocol_matrix.html'
+      - 'static/css/custom.css'
+      - 'static/js/support-agent.js'
+      - 'scripts/*protocol-layout.py'
+      - '.github/workflows/protocol-layout.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Build matched base and candidate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          zola="$PWD/zola"
+          git worktree add --detach "$RUNNER_TEMP/protocol-before" "$BASE_SHA"
+          (
+            cd "$RUNNER_TEMP/protocol-before"
+            "$zola" build --output-dir "$RUNNER_TEMP/protocol-base"
+            python3 scripts/compact-search-index.py "$RUNNER_TEMP/protocol-base"
+            python3 scripts/export-doc-routes.py "$RUNNER_TEMP/protocol-base"
+          )
+          "$zola" build --output-dir "$RUNNER_TEMP/protocol-after"
+          python3 scripts/compact-search-index.py "$RUNNER_TEMP/protocol-after"
+          python3 scripts/export-doc-routes.py "$RUNNER_TEMP/protocol-after"
+          python3 scripts/test-platform-support.py "$RUNNER_TEMP/protocol-after"
+      - name: Install verification browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/protocol-venv"
+          "$RUNNER_TEMP/protocol-venv/bin/pip" install playwright==1.62.0 Pillow==13.0.0
+          "$RUNNER_TEMP/protocol-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Verify native table, evidence and matched rendering
+        run: |
+          "$RUNNER_TEMP/protocol-venv/bin/python" scripts/test-protocol-layout.py --before "$RUNNER_TEMP/protocol-base" --after "$RUNNER_TEMP/protocol-after" --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/protocol-shots"
+          "$RUNNER_TEMP/protocol-venv/bin/python" scripts/test-support-layout.py --built-dir "$RUNNER_TEMP/protocol-after" --engine "${{ matrix.engine }}"
+          if [ "${{ matrix.engine }}" = chromium ]; then
+            "$RUNNER_TEMP/protocol-venv/bin/python" scripts/test-support-inspector.py --built-dir "$RUNNER_TEMP/protocol-after"
+          fi
+      - name: Upload paired actual rendered screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: protocol-render-${{ matrix.engine }}
+          path: ${{ runner.temp }}/protocol-shots/
+          if-no-files-found: warn
+          retention-days: 14
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Build matched base and candidate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          zola="$PWD/zola"
+          git worktree add --detach "$RUNNER_TEMP/protocol-before" "$BASE_SHA"
+          (
+            cd "$RUNNER_TEMP/protocol-before"
+            "$zola" build --output-dir "$RUNNER_TEMP/protocol-base"
+            python3 scripts/compact-search-index.py "$RUNNER_TEMP/protocol-base"
+            python3 scripts/export-doc-routes.py "$RUNNER_TEMP/protocol-base"
+          )
+          "$zola" build --output-dir "$RUNNER_TEMP/protocol-after"
+          python3 scripts/compact-search-index.py "$RUNNER_TEMP/protocol-after"
+          python3 scripts/export-doc-routes.py "$RUNNER_TEMP/protocol-after"
+      - name: Install pinned benchmark browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/protocol-venv"
+          "$RUNNER_TEMP/protocol-venv/bin/pip" install playwright==1.62.0
+          "$RUNNER_TEMP/protocol-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Measure first and second frame plus real rendering work
+        run: |
+          "$RUNNER_TEMP/protocol-venv/bin/python" scripts/benchmark-protocol-layout.py --before "$RUNNER_TEMP/protocol-base" --after "$RUNNER_TEMP/protocol-after" --output "$RUNNER_TEMP/protocol-layout.json"
+      - name: Upload raw paired measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: protocol-render-benchmark
+          path: ${{ runner.temp }}/protocol-layout.json
+          if-no-files-found: warn
+          retention-days: 14
