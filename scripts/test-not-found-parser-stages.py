@@ -117,6 +117,25 @@ def main():
                                                   reduced_motion=motion,has_touch=width<769)
                         page = ctx.new_page()
                         page.add_init_script(f"({cube.OBSERVE})()")
+                        page.add_init_script("""(() => {
+                          window.notFoundPaints = [];
+                          function sample() {
+                            const card=document.querySelector('.not-found-window');
+                            if(card && document.body && window.notFoundPaints.length<512) {
+                              const r=card.getBoundingClientRect();
+                              const b=getComputedStyle(document.body);
+                              if(r.width>1 && r.height>1) window.notFoundPaints.push({
+                                x:r.x,y:r.y,w:r.width,h:r.height,innerHeight,innerWidth,
+                                viewportHeight:visualViewport?.height ?? innerHeight,
+                                clientHeight:document.documentElement.clientHeight,
+                                minHeight:parseFloat(b.minHeight),ready:document.readyState,
+                                marker:document.documentElement.classList.contains('layout-not-found')
+                              });
+                            }
+                            requestAnimationFrame(sample);
+                          }
+                          requestAnimationFrame(sample);
+                        })()""")
                         page.route(re.compile(r"^https?://(?!127\.0\.0\.1:)"), lambda r:r.abort())
                         errors=[]
                         page.on("pageerror",lambda err:errors.append(str(err)))
@@ -148,12 +167,22 @@ def main():
                                   return {x:r.x,y:r.y,w:r.width,h:r.height,
                                     chromeX:top.x,chromeWidth:top.width,navX:nav.x,navWidth:nav.width,bannerHeight:banner.height,
                                     body:b?b.getBoundingClientRect().height:Math.max(200,bw*9/16),
+                                    innerHeight:innerHeight,innerWidth:innerWidth,visualHeight:visualViewport?.height??innerHeight,
+                                    clientHeight:document.documentElement.clientHeight,bodyMin:parseFloat(getComputedStyle(document.body).minHeight),
+                                    routeClass:document.documentElement.classList.contains("layout-not-found"),headStyle:!!document.head.querySelector("#not-found-early-style"),
                                     chrome:document.querySelector(".site-top").getBoundingClientRect().height,bodyHeight:document.body.getBoundingClientRect().height,mainHeight:document.querySelector("#spa-main").getBoundingClientRect().height,draws:window.cubeDraws.length,ready:document.readyState};
                                 }""")
                                 vals.append(box)
                                 assert box["ready"]=="loading",box
                                 if not args.expect_broken:
-                                    assert abs(box["chromeX"])<=1 and abs(box["chromeWidth"]-width)<=1,box
+                                    try:
+                                        assert box["routeClass"] and box["headStyle"] and box["bodyMin"]>=height-1,box
+                                        assert abs(box["innerHeight"]-height)<=1 and abs(box["visualHeight"]-height)<=1 and abs(box["clientHeight"]-height)<=1 and abs(box["innerWidth"]-width)<=1,box
+                                        assert abs(box["chromeX"])<=1 and abs(box["chromeWidth"]-width)<=1,box
+                                    except AssertionError:
+                                        page.screenshot(path=str(args.screenshots/f"{args.engine}-{width}-{theme}-{motion}-{run}-stage{stage}-failure.png"),timeout=6000)
+                                        print(json.dumps({"failedStage":stage,"geometry":box,"paints":page.evaluate("window.notFoundPaints")}),flush=True)
+                                        raise
                                     assert abs(box["navX"]-box["x"])<=1 and abs(box["navWidth"]-box["w"])<=1 and box["bannerHeight"]>0,box
                                 if stage<4:
                                     assert box["draws"]==0,box
@@ -181,12 +210,15 @@ def main():
                             if width in (390,430,1440) and theme=="dark" and motion=="reduce" and run==0:
                                 page.screenshot(path=str(args.screenshots/f"{args.engine}-{width}-stage5-viewport.png"),timeout=6000)
                             expected=vals[-1]
+                            paints=page.evaluate("window.notFoundPaints")
+                            frame_shift=max((abs(v[k]-expected[k]) for v in paints for k in ("x","y","w","h")),default=0)
                             shift=max(abs(v[k]-expected[k]) for v in vals for k in ("x","y","w","h"))
                             settled_shift=max(abs(final[k if k in ("x","y") else {"w":"width","h":"height"}[k]]-expected[k]) for k in ("x","y","w","h"))
                             if args.expect_broken:
                                 assert shift>100,(vals,shift)
                             else:
-                                assert shift<=1 and settled_shift<=1,(vals,final,shift,settled_shift)
+                                assert shift<=1 and settled_shift<=1 and paints and frame_shift<=1,(vals,final,shift,settled_shift,frame_shift,paints)
+                                assert all(v["marker"] and v["minHeight"]>=height-1 and abs(v["innerHeight"]-height)<=1 and abs(v["viewportHeight"]-height)<=1 and abs(v["clientHeight"]-height)<=1 for v in paints),paints
                                 assert abs(footer["y"]-footer["mainBottom"])<=1 and footer["h"]>0 and footer["bottom"]<=footer["scrollHeight"]+1,footer
                                 if motion=="reduce":
                                     a=scene(images[1],vals[1]); b=scene(images[4],vals[4]).resize(a.size)
@@ -198,10 +230,30 @@ def main():
                                     assert any(x["samples"]!=f[0]["samples"] for x in f[1:])
                                 assert not errors,errors
                             rec={"width":width,"theme":theme,"motion":motion,"run":run,
-                                 "stages":vals,"shift":shift,"settledShift":settled_shift,"footer":footer,
+                                 "stages":vals,"shift":shift,"settledShift":settled_shift,"frameShift":frame_shift,"paintSamples":len(paints),"footer":footer,
                                  "reducedSceneRgbMae":mae if motion=="reduce" and not args.expect_broken else None}
                             records.append(rec); print(json.dumps(rec),flush=True)
                         ctx.close()
+            if not args.expect_broken:
+                # Leave a 404 with actual document navigation, then return via history.
+                # The early layout class/style must never survive a normal page.
+                for event in release: event.set()
+                ctx=browser.new_context(viewport={"width":390,"height":844}, reduced_motion="reduce")
+                page=ctx.new_page()
+                page.add_init_script(f"({cube.OBSERVE})()")
+                page.route(re.compile(r"^https?://(?!127\.0\.0\.1:)"), lambda r:r.abort())
+                page.goto(origin+"/missing-cube-stages",wait_until="load")
+                page.wait_for_function("window.cubeDraws.length >= 1")
+                link=page.locator('.site-top a[href="/"]').first
+                with page.expect_navigation(wait_until="load"):
+                    link.click()
+                assert page.url.rstrip("/")==origin and not page.locator("html").evaluate("e=>e.classList.contains('layout-not-found')")
+                assert page.locator("#not-found-early-style").count()==0
+                page.go_back(wait_until="load")
+                assert page.locator("html.layout-not-found").count()==1
+                page.wait_for_function("window.cubeDraws.length >= 1")
+                ctx.close()
+                print("404 native exit and back: PASS",flush=True)
         finally:
             for event in release: event.set()
             browser.close();server.shutdown()

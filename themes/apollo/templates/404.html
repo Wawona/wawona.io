@@ -1,22 +1,24 @@
 {% extends "page.html" %}
 
-{% block main_content %}
+{% block route_layout_class %} layout-not-found{% endblock route_layout_class %}
+
+{% block route_head %}
     {% set poster = load_data(path="data/not-found-poster.json") %}
-    <style>
+    <style id="not-found-early-style">
         /* Reserve both rows at the opening card tag, before even its title
            or the inline renderer has arrived over the network. The backing
            image is the same scene at rotation phase zero, not a loading UI. */
         /* Reserve the site-footer row before its later HTML arrives too.
            Use the actual in-flow top chrome, not the JS-updated sticky offset.
            A larger footer can scroll beneath this fixed reservation. */
-        body:has(> .content .not-found-header) {
+        html.layout-not-found body {
             --404-footer-height: calc(5.748rem + 3px);
             display: flex; flex-flow: column nowrap;
             min-height: calc(100dvh + max(0px, var(--404-footer-height) - 8rem));
             align-items: stretch; justify-content: flex-start;
         }
-        body:has(> .content .not-found-header) > .site-top { flex: 0 0 auto; align-self: stretch; }
-        body > .content:has(.not-found-header) {
+        html.layout-not-found body > .site-top { flex: 0 0 auto; align-self: stretch; }
+        html.layout-not-found body > .content {
             flex: 1 0 auto; min-height: 0;
             display: grid; grid-template-rows: minmax(auto, 1fr) var(--404-footer-height);
         }
@@ -24,14 +26,19 @@
            line text layout; reserve its 0.85rem × 1.6 and 0.75rem × 1.6
            line heights rather than shifting the centered card later. */
         @media (max-width: 422px) {
-            body:has(> .content .not-found-header) { --404-footer-height: calc(7.108rem + 3px); }
+            html.layout-not-found body { --404-footer-height: calc(7.108rem + 3px); }
         }
         @media (max-width: 365px) {
-            body:has(> .content .not-found-header) { --404-footer-height: calc(8.308rem + 3px); }
+            html.layout-not-found body { --404-footer-height: calc(8.308rem + 3px); }
         }
-        body > .content:has(.not-found-header) > #spa-main { grid-row: 1; }
-        #spa-main:has(.not-found-header) .not-found-header { min-height: 0; }
-        body > .content:has(.not-found-header) > .site-footer { grid-row: 2; align-self: start; }
+        html.layout-not-found #spa-main {
+            grid-row: 1; flex: 1 1 auto; display: flex; flex-direction: column;
+        }
+        html.layout-not-found #spa-main .not-found-header {
+            flex: 1 1 auto; width: 100%; box-sizing: border-box;
+            padding: 2rem 0 1.5rem; min-height: 0;
+        }
+        html.layout-not-found body > .content > .site-footer { grid-row: 2; align-self: start; }
         .not-found-window {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
@@ -52,6 +59,24 @@
             grid-area: 2 / 1; align-self: end; z-index: 2; padding-bottom: 0.5rem;
         }
     </style>
+    <script>
+        // A missing URL is a real document, not an SPA view. In-page controls
+        // and same-page anchors retain their normal behavior; ordinary route
+        // links exit via native navigation so the 404 head cannot leak into a
+        // cached document. The default anchor action is deliberately not canceled.
+        document.addEventListener("click", event => {
+            const link = event.target.closest?.("a[href]");
+            if (!link || event.defaultPrevented || event.button !== 0 ||
+                event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                (link.target && link.target !== "_self") || link.hasAttribute("download") ||
+                link.origin !== location.origin ||
+                (link.pathname === location.pathname && link.search === location.search && link.hash)) return;
+            event.stopImmediatePropagation();
+        });
+    </script>
+{% endblock route_head %}
+
+{% block main_content %}
     <main class="not-found-header">
         <h1 class="not-found-sr">404 Page not found</h1>
         <div class="lp-showcase-frame not-found-window">
