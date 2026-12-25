@@ -3,7 +3,9 @@ name: Platform support atlas
 on:
   pull_request:
     paths:
-      - 'content/support/**'
+      - 'content/compatibility/**'
+      - 'static/support/**'
+      - 'content/docs/_index.md'
       - 'content/gallery/**'
       - 'data/platform-support.json'
       - 'data/north-star.json'

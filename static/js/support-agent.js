@@ -23,7 +23,7 @@
         if (!panel) return;
         const $ = selector => panel.querySelector(selector);
         const target = node.dataset.agentTarget, subject = node.dataset.agentSubject;
-        const link = new URL(subject.startsWith('protocol:') ? '/support/protocols/' : '/support/', location.origin);
+        const link = new URL(subject.startsWith('protocol:') ? '/compatibility/protocols/' : '/compatibility/', location.origin);
         link.hash = anchor(target, subject);
         if (updateUrl && link.pathname === location.pathname) history.replaceState(history.state, '', link);
         const seq = ++serial;
@@ -117,7 +117,7 @@
             $('[data-agent-checks]').textContent = check;
             $('[data-agent-evidence]').href = canonical(source);
             $('[data-agent-pr]').href = `https://github.com/${source.repo}/pull/${source.pr}`;
-            $('[data-agent-target-link]').href = `/support/#target-${target}`;
+            $('[data-agent-target-link]').href = `/compatibility/#target-${target}`;
             if (hostProfiles.length || profile.sources?.length) {
                 $('[data-agent-profiles]').hidden = false;
                 $('[data-agent-profiles] summary').textContent = hostProfiles.length ? 'Compare host display capabilities' : 'Platform design guidance';

@@ -13,8 +13,8 @@ data = {
     "historical": json.loads((ROOT / "data/platform-support.json").read_text()),
     "north_star": json.loads((ROOT / "data/north-star.json").read_text()),
     "branch_observation": "/data/branches-v1.json",
-    "anchor_schema": {"platform": "/support/#target-{target}", "capability": "/support/#c-{target}-{gate}",
-                      "north_star_gate": "/support/#n-{target}-{gate}", "protocol": "/support/protocols/#p-{target}-{interface}"},
+    "anchor_schema": {"platform": "/compatibility/#target-{target}", "capability": "/compatibility/#c-{target}-{gate}",
+                      "north_star_gate": "/compatibility/#n-{target}-{gate}", "protocol": "/compatibility/protocols/#p-{target}-{interface}"},
 }
 out = ROOT / "static/data/platform-support-v1.json"
 out.parent.mkdir(parents=True, exist_ok=True)

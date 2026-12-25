@@ -39,8 +39,7 @@ menu = [
     { name = "/docs", url = "docs", weight = 2 },
     { name = "/faq", url = "faq", weight = 3 },
     { name = "/gallery", url = "gallery", weight = 4 },
-    { name = "/support", url = "support", weight = 5 },
-    { name = "/download", url = "download", weight = 6 },
+    { name = "/download", url = "download", weight = 5 },
 ]
 
 socials = [
