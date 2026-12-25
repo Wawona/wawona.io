@@ -45,7 +45,9 @@ jobs:
             echo "No shared-head relocation in this PR; ordinary HTML parity is out of scope."
             exit 0
           fi
-          git worktree add --detach "$RUNNER_TEMP/404-baseline-source" "$BASE"
+          # The normal checkout does not download LFS theme visual-test snapshots;
+          # compare the same source treatment for the independent baseline build.
+          GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$RUNNER_TEMP/404-baseline-source" "$BASE"
           (cd "$RUNNER_TEMP/404-baseline-source" && "$GITHUB_WORKSPACE/zola" build)
           python3 - "$RUNNER_TEMP/404-baseline-source/public" public <<'PY'
           from pathlib import Path
