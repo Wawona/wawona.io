@@ -322,6 +322,14 @@
       "counts": {},
       "excess": {}
     },
+    "content/gallery/support-asteroid-exact-calculator.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/support-asteroid-stock-calculator.md": {
+      "counts": {},
+      "excess": {}
+    },
     "content/gallery/support-exact3-macos-light.md": {
       "counts": {},
       "excess": {}
@@ -335,6 +343,14 @@
         "acronym-first-use|GPU": 1,
         "acronym-first-use|SHM": 1
       },
+      "excess": {}
+    },
+    "content/gallery/support-web-chromium-desktop.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/support-web-webkit-phone.md": {
+      "counts": {},
       "excess": {}
     },
     "content/gallery/tv-os.md": {

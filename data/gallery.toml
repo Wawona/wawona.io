@@ -77,20 +77,38 @@ local_image = "/images/wawona-screenshots/wawona_nested_xfce.jpg"
 alt = "XFCE nested in Wawona on macOS"
 permalink = "/gallery/nested-xfce/"
 
+[entries."support-asteroid-exact-calculator"]
+title = "Exact 3 AsteroidOS Calculator lab"
+description = "Native Qt and shared Contract state produce 2 + 3 = 5 after pointer clicks. The grid and controls still differ from stock; this is desktop lab evidence, not a physical watch or full product."
+local_image = "/images/wawona-screenshots/support-asteroid-exact-calculator.jpg"
+alt = "Exact 3 AsteroidOS Calculator lab"
+permalink = "/gallery/support-asteroid-exact-calculator/"
+width = 240
+height = 240
+
+[entries."support-asteroid-stock-calculator"]
+title = "AsteroidOS stock Calculator reference"
+description = "The original Calculator evaluates 2 + 3 = 5 in a 240px desktop Qt lab. This is a stock toolkit reference, not a Wawona or physical-watch result."
+local_image = "/images/wawona-screenshots/support-asteroid-stock-calculator.jpg"
+alt = "AsteroidOS stock Calculator reference"
+permalink = "/gallery/support-asteroid-stock-calculator/"
+width = 240
+height = 240
+
 [entries."support-exact3-macos"]
-title = "macOS Exact 3 v42 Machines (dark)"
-description = "Machines in the signed macOS v42 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
+title = "macOS Exact 3 v45 Machines (dark)"
+description = "Machines in the signed macOS v45 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
 local_image = "/images/wawona-screenshots/support-exact3-macos.jpg"
-alt = "macOS Exact 3 v42 Machines (dark)"
+alt = "macOS Exact 3 v45 Machines (dark)"
 permalink = "/gallery/support-exact3-macos/"
 width = 960
 height = 709
 
 [entries."support-exact3-macos-light"]
-title = "macOS Exact 3 v42 Machines (light)"
-description = "Machines in the signed macOS v42 artifact, light theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
+title = "macOS Exact 3 v45 Machines (light)"
+description = "Machines in the signed macOS v45 artifact, light theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
 local_image = "/images/wawona-screenshots/support-exact3-macos-light.jpg"
-alt = "macOS Exact 3 v42 Machines (light)"
+alt = "macOS Exact 3 v45 Machines (light)"
 permalink = "/gallery/support-exact3-macos-light/"
 width = 960
 height = 709
@@ -103,6 +121,24 @@ alt = "Windows GTK Wayland CSD"
 permalink = "/gallery/support-wayland-windows/"
 width = 828
 height = 629
+
+[entries."support-web-chromium-desktop"]
+title = "Wawona Web desktop browser lab"
+description = "Actual Exact 3 product in Chromium at 1100 by 760 pixels. Desktop split and machine selection tested. Native Wayland client pixels and physical devices remain unverified."
+local_image = "/images/wawona-screenshots/support-web-chromium-desktop.jpg"
+alt = "Wawona Web desktop browser lab"
+permalink = "/gallery/support-web-chromium-desktop/"
+width = 960
+height = 663
+
+[entries."support-web-webkit-phone"]
+title = "Wawona Web phone browser lab"
+description = "Actual Exact 3 product in WebKit at a 390 by 844 viewport. Phone navigation and basic touch interaction tested in a virtual browser, not on physical iPhone hardware."
+local_image = "/images/wawona-screenshots/support-web-webkit-phone.jpg"
+alt = "Wawona Web phone browser lab"
+permalink = "/gallery/support-web-webkit-phone/"
+width = 390
+height = 844
 
 [entries."tv-os"]
 title = "tvOS"
