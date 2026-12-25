@@ -309,6 +309,7 @@
         "acronym-first-use|SSH": 1,
         "acronym-first-use|VM": 1,
         "heading-skip|1:3": 1,
+        "owner-fact-blocker|faq-shipping-context": 1,
         "paragraph-long|long": 1,
         "sentence-long|long": 3
       },

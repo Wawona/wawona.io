@@ -110,6 +110,14 @@ Read [Wayland notes](https://example.org/GPU/robust).
         self.assertIn("owner-fact-blocker", self.rules(self.fixture("Wawona ships with Niri.\n")))
         self.assertIn("review-compositor-delivery", self.rules(self.fixture("Wawona can run Weston from Machines.\n")))
 
+    def test_faq_shipping_question_implied_claim(self):
+        question = "<details>\n<summary>\n    What compositors ship?\n</summary>\n<div class=faq-answer>\n\n"
+        original = "Wawona can run Weston and Niri as real desktop environments you start from Machines."
+        page = self.fixture(question + original + "\n</div>\n</details>\n")
+        self.assertIn("owner-fact-blocker", self.rules(page))
+        clarified = self.fixture(question + "Wawona can run Weston and Niri remotely via SSH. Neither is bundled.\n</div>\n</details>\n")
+        self.assertNotIn("owner-fact-blocker", self.rules(clarified))
+
     def test_length_headings_and_generated_scope(self):
         text = "### Skipped heading\n\n" + "word " * 42 + ".\n"
         page = self.fixture(text)

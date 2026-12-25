@@ -2,7 +2,7 @@
 
 Machine editorial hygiene, not human comprehension, factual accuracy, or AI authorship. Scores range from 0 to 100. See the rubric and source links in [Documentation quality grader](doc-quality.md).
 
-Markdown source inventory: **57** pages (55 render-enabled; 49 with scored prose). Mean machine score (scored pages only): **89.1/100**. Objective findings across source pages: **157**.
+Markdown source inventory: **57** pages (55 render-enabled; 49 with scored prose). Mean machine score (scored pages only): **89.1/100**. Objective findings across source pages: **158**.
 Built sitemap: **57** URLs (includes generated routes where applicable).
 
 | Rule | Findings |
@@ -10,13 +10,18 @@ Built sitemap: **57** URLs (includes generated routes where applicable).
 | acronym-first-use | 150 |
 | sentence-long | 5 |
 | heading-skip | 1 |
+| owner-fact-blocker | 1 |
 | paragraph-long | 1 |
+
+Docs-only scored pages: **28**, mean **85.9/100**. Objective findings: **122**.
+- User docs: 17 scored pages, 84.5/100.
+- Contributor docs: 10 scored pages, 87.0/100.
 
 ## Every Markdown source page
 
 | Page | Audience | Score / scope | Prose words | Objective | Review cues |
 | --- | --- | --- | ---: | ---: | ---: |
-| [content/faq/_index.md](../content/faq/_index.md) | public | 62 | 1429 | 14 | 5 |
+| [content/faq/_index.md](../content/faq/_index.md) | public | 62 | 1429 | 15 | 4 |
 | [content/docs/user/settings.md](../content/docs/user/settings.md) | user | 73 | 378 | 11 | 1 |
 | [content/docs/user/swinging-bridge.md](../content/docs/user/swinging-bridge.md) | user | 73 | 167 | 7 | 1 |
 | [content/docs/contributor/linux-dmabuf.md](../content/docs/contributor/linux-dmabuf.md) | contributor | 75 | 205 | 14 | 0 |
@@ -86,7 +91,7 @@ Lowest machine scores first; path and physical line identify the copy. Run the g
 - Line 391: acronym-first-use. Define 'IPA' on first use: iOS application archive (IPA).
 - Line 424: acronym-first-use. Define 'OS' on first use: operating system (OS).
 - Line 426: acronym-first-use. Define 'SIP' on first use: System Integrity Protection (SIP).
-- Line 466: acronym-first-use. Define 'CI' on first use: continuous integration (CI).
+- Line 446: owner-fact-blocker. The FAQ asks what compositors ship, then names Weston/Niri as an unqualified Wawona capability. Owner confirms neither is bundled; clarify the remote SSH/Wawona Bridge or actual native path.
 
 ### content/docs/user/settings.md
 - Line 30: sentence-long. Sentence has 32 words; threshold 28. Split or shorten without losing detail.

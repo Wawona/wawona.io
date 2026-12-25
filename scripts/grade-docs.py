@@ -350,6 +350,7 @@ def grade(page, policy, inventory, routes, root, built_anchors=None):
     seen = set()
     prev_heading = 1
     raw_paragraphs = []
+    shipping_question = False
     block = []
     def flush():
         nonlocal block
@@ -384,7 +385,22 @@ def grade(page, policy, inventory, routes, root, built_anchors=None):
             for term in patterns:
                 if re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", s.text, re.I):
                     add(s, "review-" + kind.replace("_", "-"), "review", term.casefold(), "Human review cue: check context, audience, date and evidence; this is not a factual or authorship verdict.", False)
-        if current_bundling_claim(s.text):
+        if s.kind == "question" and s.text:
+            shipping_question = bool(re.search(r"\bwhat\b[^?]{0,50}\bcompositors?\b[^?]{0,30}\bship\b", s.text, re.I))
+        context_blocker = False
+        if shipping_question and s.kind in {"prose", "list"} and s.text:
+            end = index + 1
+            while end < len(segments) and segments[end].kind == "prose" and segments[end].text:
+                end += 1
+            answer = " ".join(x.text for x in segments[index:end])
+            context_blocker = bool(re.search(r"\b(?:Weston|Niri)\b", answer, re.I)
+                and re.search(r"\bWawona can run\b[^.!?]{0,120}\b(?:Weston|Niri)\b", answer, re.I)
+                and not re.search(r"\b(?:remote|SSH|not|never|external|optional|guest|not bundled)\b", answer, re.I))
+            shipping_question = False
+        if context_blocker:
+            add(s, "owner-fact-blocker", "fact-review", "faq-shipping-context",
+                "The FAQ asks what compositors ship, then names Weston/Niri as an unqualified Wawona capability. Owner confirms neither is bundled; clarify the remote SSH/Wawona Bridge or actual native path.")
+        elif current_bundling_claim(s.text):
             add(s, "owner-fact-blocker", "fact-review", "bundled-weston-niri", "Owner confirms Wawona does not ship Weston/Niri in the app. Distinguish remote SSH/Wawona Bridge and native clients where supported.")
         elif re.search(r"\b(?:Weston|Niri)\b", s.text, re.I) and re.search(r"\b(?:Wawona (?:can run|can host)|start from Machines|bundled|ships?)\b", s.text, re.I):
             add(s, "review-compositor-delivery", "review", "weston-niri", "Clarify where Weston/Niri runs and how it attaches. Owner confirms they are not bundled in Wawona; verify current remote/native path rather than assuming local availability.", False)
@@ -517,6 +533,15 @@ def report_markdown(report, sitemap_count=None):
             f"Built sitemap: **{sitemap_count}** URLs (includes generated routes where applicable)." if sitemap_count is not None else "Built sitemap not inspected in this run.", "",
             "| Rule | Findings |", "| --- | ---: |"]
     rows.extend(f"| {key} | {value} |" for key, value in counts.most_common())
+    docs = [p for p in report if p["path"].startswith("content/docs/") and p["score"] is not None]
+    if docs:
+        rows.extend(["", f"Docs-only scored pages: **{len(docs)}**, mean **{sum(p['score'] for p in docs)/len(docs):.1f}/100**. "
+                     f"Objective findings: **{sum(f['gate'] for p in docs for f in p['findings'])}**."])
+        for kind in ("user", "contributor"):
+            subset = [p for p in docs if p["audience"] == kind]
+            if subset:
+                rows.append(f"- {kind.capitalize()} docs: {len(subset)} scored pages, {sum(p['score'] for p in subset)/len(subset):.1f}/100.")
+
     rows.extend(["", "## Every Markdown source page", "", "| Page | Audience | Score / scope | Prose words | Objective | Review cues |", "| --- | --- | --- | ---: | ---: | ---: |"])
     for page in sorted(report, key=lambda p: (p["score"] is None, p["score"] or 0, -sum(f["gate"] for f in p["findings"]), p["path"])):
         objective = sum(f["gate"] for f in page["findings"])
