@@ -1,138 +1,46 @@
 +++
 aliases = ["docs/desktop"]
 title = "Desktop and LockScreen"
-description = "Desktop and lock screen replacement (where available)."
+description = "Experimental desktop and lock-screen research, separate from ordinary Wawona."
 weight = 10
 date = 2026-08-25
 
 +++
 
-
-**macOS Classic Desktop Replacement exists** on `wawona-macos-desktop-host`. For one login session Wawona unloads Apple WindowServer (after IOWatchdog coverage) and presents a native compositor or kmscube as a **fullscreen Metal** session. Wawona does not open `/dev/dri`. With WindowServer gone, this session does **not** composite Aqua (no Dock, menu bar, or Finder under the compositor). Logout returns Aqua. **LockScreen** (the greeter) and **Android** Default Home + LockScreen APIs are still in development.
-
-Mode B `libwayland-mac.dylib` and `iGetty` fit with Classic Take Over below. This is **not** [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md) (the app bridge). Do not confuse the two.
+Wawona's normal role is to bring Wayland applications into the host's own windows or scenes. Replacing the host desktop or lock screen is separate research, not a requirement for using Wawona.
 
 ## What this is
 
-Make Wawona the **host desktop environment** and, later, the **lock screen**, with a Wawona **machine picker**. Machine profiles for these roles are **native ports only**.
+Desktop replacement would give Wawona control of an entire desktop session rather than presenting individual client windows. This can require privileges that normal applications do not have.
 
 ## Platforms
 
-| Platform | Gate | What exists today |
-|----------|------|-------------------|
-| macOS | planned (LockScreen unfinished) | Classic Take Over on `wawona-macos-desktop-host`. SIP fully disabled. KEEP_WS probe. Path C planned. |
-| Android | planned | Default Home App + LockScreen APIs. **no root**, no fallback tier |
-| iOS / iPadOS | website only | **TrollStore** `.tipa`: IOMobileFramebuffer own-display Desktop/LockScreen in-app. **Sileo** ([repo.wawona.io](https://repo.wawona.io)): same engines plus SpringBoard / ElleKit tweaks. Still in development. Same story on iPhone and iPad. |
-| App Store iOS / iPadOS / tvOS / watchOS / visionOS | forbidden | Not offered in store builds |
-| Linux | forbidden | Not supported |
+<a id="ios-ipados-channels-desktop"></a>
+<a id="macos-mode-a-vs-mode-b"></a>
+<a id="windowserver-options"></a>
 
-## iOS / iPadOS channels (Desktop)
+Desktop and lock-screen replacement have been explored on macOS, iOS, iPadOS and Android. These are experimental paths, not verified product features. See the [platform evidence atlas](/support/) for current capabilities and [Mode A and Mode B](@/docs/user/mode-a-b.md) for distribution policy.
 
-| Channel | Desktop + LockScreen | Swinging Bridge |
-|---------|----------------------|-----------------|
-| App Store / TestFlight | No | No |
-| TrollStore (`.tipa` + `ldid`) | Yes (IOMobileFramebuffer in-app) | No |
-| Sileo (`repo.wawona.io`) | Yes (IOMFB and/or SpringBoard + ElleKit) | Yes (separate product; Sileo only) |
+## Experimental macOS research
 
-App Store / TestFlight materials must not discuss jailbreak, TrollStore, or framebuffer SPI. See [Mode A and Mode B](@/docs/user/mode-a-b.md).
+<a id="how-to-use-classic-friends-path"></a>
+<a id="after-take-over"></a>
+<a id="install-and-updates-helper-dylib"></a>
+<a id="safety-macos-26"></a>
 
-## macOS: Mode A vs Mode B
+Earlier development explored Classic Take Over, a mode that removes WindowServer and presents a fullscreen Metal session. The work involved the experimental desktop-host build, a watchdog helper and the iGetty session manager. The KEEP_WS experiment instead left WindowServer running; a parked WindowServer approach was planned.
 
-| Mode | Artifact | When |
-|------|----------|------|
-| A (default) | In-window Metal present | Always legal. In-window compositor. SIP may stay on. |
-| B | `libwayland-mac.dylib` in `wawona-macos-desktop-host` | SIP **fully disabled** (`csrutil disable` in Recovery) **and** Settings → Desktop **and** Replace now. `csrutil enable --without debug` is not enough. |
-
-Default `wawona-macos` never ships the Mode B dylib. Mode A must keep working while you test Mode B. macOS is **never** App Store feature-gated. See [macOS](@/docs/user/macos.md).
-
-### WindowServer options
-
-| Option | WindowServer | Status |
-|--------|--------------|--------|
-| Classic | Unloaded; Mode B owns the panel | Implemented (kmscube proof; weston DRM / niri tty) |
-| KEEP_WS | Left up; Aqua stays | Implemented (`Wawona --mode-b-probe`) |
-| Path C | Parked; Cocoa still has WS for Swinging Bridge | Planned after multi-TTY |
-
-## How to use Classic (friends path)
-
-Needs the **desktop-host** build, SIP fully disabled, and administrator once for Path B on first Enable or install.
-
-1. Settings → Desktop → **Enable Desktop Replacement**. That runs doctor, heal, Path B (`claim-install --path-b`), and syncs the helper + dylib for this build, then the native Restart sheet. It does **not** take over the screen.
-2. Reboot. Confirm `/var/db/iowatchdog-tools/claim-ok` shows `path=b sticky=1` **and** live Disable (marker or Path B sock `done=1`). `claim-ok` alone can be stale.
-3. Choose a Desktop machine: **weston** or **niri**. Demo clients (`kmscube`, `weston-terminal`, `foot`) are not eligible as the Desktop machine. F7 still overlays kmscube **inside** a Classic session.
-4. Settings or the menubar → **Replace now**. Classic unloads WindowServer only after IOWatchdog Disable ACK.
-5. Logout, or Ctrl+Option+Backspace (Fn+Ctrl+Option+Backspace on a MacBook), to return Aqua. Next login does not auto-engage.
-
-CLI equivalents:
-
-```bash
-Wawona --mode-b-prepare    # same as Enable
-Wawona --mode-b-ready
-Wawona --mode-b-engage     # Replace now
-Wawona --mode-b-probe      # KEEP_WS, WindowServer stays up
-```
-
-### After Take Over
-
-`iGetty` owns VTs. Ctrl+Option+F1-F6 switches. F7-F9 overlay kmscube, gbm-es2-demo, vkcube-kms. Type `weston` or `niri` in a text VT. Wrappers detect Classic because **WindowServer is down**. They prefix `DYLD_INSERT_LIBRARIES` on that exec only (never export it in the login shell; Apple `/bin/*` is `arm64e`).
-
-Session compositor uses Wawona present:
-
-- weston `--backend=drm`
-- niri `NIRI_BACKEND=tty`
-
-Inner weston/niri started **inside** that session stay nested Wayland clients. Do not `sudo niri` / `sudo weston`. Do not nest the **session** compositor on Wawona (there is no host Wayland after Classic).
-
-While Aqua is up, honour Display Backend: `auto` is nested Wayland. Leaked `WWN_MODEB_TTY` in Aqua is a bug.
-
-### Install and updates (helper + dylib)
-
-Classic Take Over runs `/Library/Application Support/Wawona/run-modeb.sh` and the copied `libwayland-mac.dylib`, not the app bundle alone. Wawona keeps these in sync automatically:
-
-- **`cargo xtask install`** copies the app, LaunchAgents, and the Mode B helper + dylib + sudoers for this build (administrator once).
-- **Opening Wawona** (desktop-host) syncs the helper when it is missing or points at an older build.
-- **Settings → Desktop → Enable** also syncs before arming Path B.
-
-After you change the helper, the Mode B dylib, or `igettyd` (`iGetty`), run `cargo xtask install` or open the new build once. Install does **not** Take Over, unload WindowServer, or touch `watchdogd` beyond re-enabling a job that a prior session left disabled.
-
-If the helper still points at an older install path, Classic Take Over can use stale pieces. Sync the helper first. Do not Take Over with a mixed install.
-
-Contributor compile notes: [Compilation](@/docs/contributor/compilation.md).
-
-### Safety (macOS 26)
-
-Never Take Over / unload `watchdogd` without sticky Path B ACK and live Disable. Never attach a debugger to `watchdogd` or WindowServer. Never `kickstart -k` watchdogd. Never `export DYLD_INSERT_LIBRARIES` in the login shell. Stage must never run `iowatchdog-tools disable`.
+These historical experiments are **not current installation instructions**. Do not disable System Integrity Protection (SIP), alter the watchdog or unload WindowServer to use ordinary Wawona.
 
 ## How it was implemented
 
-| Piece | Repo | Role |
-|-------|------|------|
-| Mode A present | [`Wawona`](https://github.com/Wawona/Wawona) | In-window Metal present |
-| Mode B dylib | [`Wawona`](https://github.com/Wawona/Wawona) | `libwayland-mac.dylib`, Mach IPC → `framebufferd` |
-| IOWatchdog Path B | [`iowatchdog-tools`](https://github.com/Wawona/iowatchdog-tools) | Sticky Disable ACK before unloading `watchdogd` |
-| VTs / getty | [`iGetty`](https://github.com/Wawona/iGetty) | `igettyd`, Doorman session, F1-F9 |
-| SIP + Settings + Take Over | [`Wawona`](https://github.com/Wawona/Wawona) | `WWNSipStatus`, `WWNDesktopReplacementController` |
-| Session weston DRM | [`repo.wawona.io` deb catalog](https://repo.wawona.io/deb) | `--backend=drm` on Classic. Weston ships as a deb. No separate fork repo. |
-| Session niri DRM | [`repo.wawona.io` deb catalog](https://repo.wawona.io/deb) | `NIRI_BACKEND=tty` after Classic. Niri ships as a deb. No separate fork repo. |
-
-Userspace only. Never a kernel module. Never open `/dev/dri`.
+Historical engineering context remains in [Wawona](https://github.com/Wawona/Wawona), [iowatchdog-tools](https://github.com/Wawona/iowatchdog-tools) and [iGetty](https://github.com/Wawona/iGetty). The earlier implementation notes are [preserved in the site history](https://github.com/Wawona/wawona.io/blob/4edabfaa0bc0cd178ef43cf9091679fd64a2e272/content/docs/user/desktop.md). They describe research at that revision, including old packaging assumptions, not supported instructions.
 
 ## Still planned
 
-- LockScreen greeter (Phase E)
-- Path C parked WindowServer (needed for Swinging Bridge + Desktop together)
-- Android Default Home + LockScreen APIs
-- iOS/iPadOS TrollStore IOMFB greeter and Sileo SpringBoard tweaks (`repo.wawona.io`)
+<a id="android"></a>
+<a id="ios-ipados-and-repo-wawona-io"></a>
 
-## Android
+Host desktop and lock-screen integration require separate platform-specific verification. No shipping date is established here. [Wawona Swinging Bridge](@/docs/user/swinging-bridge.md) is a different proposed feature for transferring host applications.
 
-Default Home App + LockScreen APIs. **No root required.** No MediaProjection "fallback" for Desktop.
-
-## iOS / iPadOS and repo.wawona.io
-
-- **TrollStore**: `Wawona-{calver}-iOS-arm64.tipa` with `ldid`. Desktop/LockScreen via **IOMobileFramebuffer** inside the Mode B app. No ElleKit. No Swinging Bridge.
-- **Sileo**: Mode B IPA / rootless and rootful `.deb` from **repo.wawona.io**, plus ElleKit SpringBoard tweaks. Full Mode B including Swinging Bridge and host APT.
-
-Neither path is part of the App Store Wawona app. Flavors: [Which build do I need?](@/docs/user/which-build.md).
-
-Present sinks (including IOMFB): [linux-dmabuf](@/docs/contributor/linux-dmabuf.md).
+For ordinary use, start with [Machines](@/docs/user/machines.md).
