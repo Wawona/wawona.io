@@ -4,6 +4,7 @@ on:
     paths:
       - 'themes/apollo/templates/404.html'
       - 'themes/apollo/templates/base.html'
+      - 'themes/apollo/templates/partials/header.html'
       - 'templates/partials/not_found_cube.html'
       - 'data/not-found-texture.json'
       - 'data/not-found-poster.json'
@@ -26,12 +27,40 @@ jobs:
         engine: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 2
       - name: Verify texture provenance and build actual pages
         run: |
           python3 scripts/generate-not-found-texture.py --check
           curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
           ./zola build
           python3 scripts/compact-search-index.py public
+      - name: Verify ordinary HTML unchanged when moving 404-only critical head
+        if: matrix.engine == 'chromium'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed="$(git diff --name-only "$BASE" HEAD)"
+          if ! grep -qx 'themes/apollo/templates/404.html' <<<"$changed" || ! grep -qx 'themes/apollo/templates/partials/header.html' <<<"$changed"; then
+            echo "No shared-head relocation in this PR; ordinary HTML parity is out of scope."
+            exit 0
+          fi
+          # The normal checkout does not download LFS theme visual-test snapshots;
+          # compare the same source treatment for the independent baseline build.
+          GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$RUNNER_TEMP/404-baseline-source" "$BASE"
+          (cd "$RUNNER_TEMP/404-baseline-source" && "$GITHUB_WORKSPACE/zola" build)
+          python3 - "$RUNNER_TEMP/404-baseline-source/public" public <<'PY'
+          from pathlib import Path
+          import sys
+          roots = [Path(x) for x in sys.argv[1:]]
+          def ordinary(root):
+              return {p.relative_to(root):p.read_bytes() for p in root.rglob("*.html") if p.name!="404.html"}
+          old,new=map(ordinary,roots)
+          differing=sorted(str(p) for p in old.keys()|new.keys() if old.get(p)!=new.get(p))
+          assert len(old)>=100 and not differing,differing
+          print(f"{len(old)} ordinary HTML paths byte-identical")
+          PY
+          git worktree remove --force "$RUNNER_TEMP/404-baseline-source"
       - name: Install pinned browser
         run: |
           python3 -m venv "$RUNNER_TEMP/cube-venv"
@@ -42,7 +71,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE=1 "$RUNNER_TEMP/cube-venv/bin/python" scripts/test-not-found-first-frame.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/cube-proof"
       - name: Verify every parser-stage paint before the cube script arrives
         run: |
-          LIBGL_ALWAYS_SOFTWARE=1 "$RUNNER_TEMP/cube-venv/bin/python" scripts/test-not-found-parser-stages.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/cube-proof/parser-stages"
+          LIBGL_ALWAYS_SOFTWARE=1 "$RUNNER_TEMP/cube-venv/bin/python" scripts/test-not-found-parser-stages.py --runs 4 --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/cube-proof/parser-stages"
       - name: Upload streamed first-frame receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
