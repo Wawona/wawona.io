@@ -1,23 +1,18 @@
 {% set texture = load_data(path="data/not-found-texture.json") %}
 <script>
 (() => {
-  // The parser creates and draws the actual scene in one task. No script,
-  // texture, font fetch or asynchronous GPU renderer setup precedes frame one.
+  // Render the already-reserved canvas in one parser task. Until the first
+  // actual frame completes, the phase-zero scene behind it remains visible.
   const root = document.currentScript.closest(".not-found-header");
-  const body = document.createElement("div");
-  body.className = "lp-showcase-track not-found-window-body";
-  let canvas = document.createElement("canvas");
-  canvas.className = "not-found-cube";
-  canvas.setAttribute("aria-hidden", "true");
-  body.append(canvas);
-  document.currentScript.before(body);
+  const body = root.querySelector(".not-found-window-body");
+  let canvas = body.querySelector(".not-found-cube");
 
   function fallback() {
-    body.remove();
+    canvas.remove();
     const p = document.createElement("p");
     p.className = "not-found-fallback";
     p.textContent = "Page not found";
-    root.append(p);
+    body.append(p);
   }
 
 /* kmscube.c vertices, colors, normals, and draw() rotation. */
@@ -149,6 +144,7 @@ const UV4 = [0, 0, 1, 0, 0, 1, 1, 1];
       if (!motion.matches) frame = requestAnimationFrame(tick);
     }
     resize();
+    canvas.setAttribute("data-frame-ready", "");
     start = performance.now();
     if (!performance.getEntriesByName("wawona-404-cube-first-frame").length)
       performance.mark("wawona-404-cube-first-frame");

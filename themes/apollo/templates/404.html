@@ -1,11 +1,51 @@
 {% extends "page.html" %}
 
 {% block main_content %}
+    {% set poster = load_data(path="data/not-found-poster.json") %}
     <style>
-        /* The frame owns the 16:9 geometry; canvas intrinsic size must not
-           participate in flex layout (especially Gecko's software path). */
-        .not-found-window-body { flex: 0 0 auto; width: 100%; }
-        .not-found-cube { position: absolute; inset: 0; }
+        /* Reserve both rows at the opening card tag, before even its title
+           or the inline renderer has arrived over the network. The backing
+           image is the same scene at rotation phase zero, not a loading UI. */
+        /* Reserve the site-footer row before its later HTML arrives too.
+           Use the actual in-flow top chrome, not the JS-updated sticky offset.
+           A larger footer can scroll beneath this fixed reservation. */
+        body:has(> .content .not-found-header) {
+            display: flex; flex-flow: column nowrap; min-height: 100dvh;
+        }
+        body:has(> .content .not-found-header) > .site-top { flex: 0 0 auto; }
+        body > .content:has(.not-found-header) {
+            --404-footer-height: calc(5.748rem + 3px);
+            flex: 1 0 auto; min-height: 0;
+            display: grid; grid-template-rows: minmax(auto, 1fr) var(--404-footer-height);
+        }
+        @media (max-width: 440px) {
+            body > .content:has(.not-found-header) { --404-footer-height: calc(7.108rem + 3px); }
+        }
+        @media (max-width: 350px) {
+            body > .content:has(.not-found-header) { --404-footer-height: calc(8.308rem + 3px); }
+        }
+        body > .content:has(.not-found-header) > #spa-main { grid-row: 1; }
+        #spa-main:has(.not-found-header) .not-found-header { min-height: 0; }
+        body > .content:has(.not-found-header) > .site-footer { grid-row: 2; align-self: start; }
+        .not-found-window {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: calc(2 * var(--traffic-inset) + 1.28em) auto;
+        }
+        .not-found-window .lp-showcase-bar { grid-area: 1 / 1; }
+        .not-found-window::before, .not-found-window-body {
+            grid-area: 2 / 1; width: 100%; aspect-ratio: 16 / 9; min-height: 200px;
+        }
+        .not-found-window::before {
+            content: "";
+            background: #808080 url("data:image/webp;base64,{{ poster.base64 | safe }}") center / 100% auto no-repeat;
+        }
+        .not-found-window-body { background: transparent; }
+        .not-found-cube { position: absolute; inset: 0; visibility: hidden; }
+        .not-found-cube[data-frame-ready] { visibility: visible; }
+        .not-found-window noscript, .not-found-window-body .not-found-fallback {
+            grid-area: 2 / 1; align-self: end; z-index: 2; padding-bottom: 0.5rem;
+        }
     </style>
     <main class="not-found-header">
         <h1 class="not-found-sr">404 Page not found</h1>
@@ -17,6 +57,9 @@
                     <span class="lp-dot-g"></span>
                 </div>
                 <span class="lp-showcase-bar-title">404 Page not found</span>
+            </div>
+            <div class="lp-showcase-track not-found-window-body">
+                <canvas class="not-found-cube" aria-hidden="true"></canvas>
             </div>
             {% include "partials/not_found_cube.html" %}
             <noscript><p class="not-found-fallback">Page not found</p></noscript>
