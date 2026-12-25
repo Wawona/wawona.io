@@ -17,8 +17,8 @@ PUBLIC = ROOT / "static/data/branches-v1.json"
 REPOS = ("Wawona/Wawona", "Wawona/exact")
 SHA = re.compile("[0-9a-f]{40}")
 REFS = {
-    "scope": ("Wawona/Wawona", "feat/exact3-bridge-matrix-guide"),
-    "registry": ("Wawona/Wawona", "feat/exact3-bridge-matrix-guide"),
+    "scope": ("Wawona/Wawona", "ben/north-star"),
+    "registry": ("Wawona/Wawona", "ben/north-star"),
     "integration": ("Wawona/Wawona", "feat/exact3-bridge-matrix-guide"),
     "mac": ("Wawona/Wawona", "feat/exact3-bridge-matrix-guide"),
     "exact": ("Wawona/exact", "feat/exact3-wawona-platforms-hermes"),
