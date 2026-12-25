@@ -22,13 +22,21 @@ SAMPLE = """() => {
     if (!hero || !title || !actions || !sub || !button || !slide) return null;
     const rect = hero.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
+    const transform = getComputedStyle(actions).transform;
+    const dy = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42;
+    const critical = [...document.fonts].filter(f => f.family.includes('Wawona Hero'));
+
     return {
         time: performance.now(),
         homeClass: document.documentElement.classList.contains('layout-home'),
         titleWidth: title.offsetWidth,
         titleHeight: title.offsetHeight,
+        titleHeightPx: title.getBoundingClientRect().height,
         subHeight: sub.offsetHeight,
+        subHeightPx: sub.getBoundingClientRect().height,
         ctaTop: actions.offsetTop,
+        ctaTopPx: actions.getBoundingClientRect().top - rect.top - dy,
+        criticalFaces: critical.map(f => ({family: f.family, status: f.status})),
         align: getComputedStyle(title).textAlign,
         actions: getComputedStyle(actions).display,
         accent: getComputedStyle(title.querySelector('.lp-hero-accent')).color,
@@ -126,6 +134,7 @@ def main():
     parser.add_argument("--expect-broken", action="store_true", help="Confirm the baseline reproduces the recorded flash")
     parser.add_argument("--expect-late-home", action="store_true", help="Reproduce the earlier late layout-home class")
     parser.add_argument("--stall-inter", action="store_true", help="Hold the actual local Latin Inter font until the first-paint sample")
+    parser.add_argument("--require-font-parity", action="store_true", help="Require stable fractional heading/subtitle/CTA geometry from every sampled frame")
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("--runs must be at least one")
@@ -217,10 +226,14 @@ def main():
                                     assert all(abs(m["titleWidth"] - final["titleWidth"]) <= 1 for m in initial), (initial, final)
                                 # Font swap may independently change line wrapping. Record it
                                 # rather than misrepresent this layout-class fix as font parity.
-                                font_shifts = sum(m["titleHeight"] != final["titleHeight"]
-                                                  or m["subHeight"] != final["subHeight"]
-                                                  or abs(m["ctaTop"] - final["ctaTop"]) > 1
+                                font_shifts = sum(abs(m["titleHeightPx"] - final["titleHeightPx"]) > 1
+                                                  or abs(m["subHeightPx"] - final["subHeightPx"]) > 1
+                                                  or abs(m["ctaTopPx"] - final["ctaTopPx"]) > 1
                                                   for m in initial)
+                                if args.require_font_parity:
+                                    assert font_shifts == 0, (initial, final)
+                                    if args.stall_inter and width <= 767:
+                                        assert len(first["criticalFaces"]) == 2 and all(f["status"] == "loaded" for f in first["criticalFaces"]), first
                                 records.append({"engine": args.engine, "width": width, "theme": theme,
                                                 "refresh": run, "prefixFrames": len(initial), "fontShiftFrames": font_shifts,
                                                 "prefix": first, "final": final, "pass": prefix_ok})
