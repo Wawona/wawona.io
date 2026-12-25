@@ -8,7 +8,7 @@
 <div class="support-atlas">
     <header class="support-heading">
         <p class="support-kicker">Engineering evidence · Development snapshots</p>
-        <h1>Platform support</h1>
+        <h1>Platform compatibility</h1>
         <p class="support-lede">One rootless Rust Wayland compositor and one Exact UI 3 Contract, with stock platform-native UI and native window-management and compositor adapters. Find the next engineering task, not an invented completion percentage.</p>
         <div class="support-meta"><span>{{ matrix.targets | length }} targets</span><span>{{ matrix.protocols | length }} protocol interfaces</span><span>Snapshot <time datetime="{{ matrix.as_of }}">{{ matrix.as_of | date(format="%d %b %Y, %H:%M UTC") }}</time></span></div>
         <p class="support-caution">Development evidence from open PRs, not a release or a certification claim. Native UI, compositor rendering, protocol behavior and GPU import are separate checks.</p>
@@ -173,7 +173,7 @@
     <section class="support-protocol-cta" aria-labelledby="protocol-title">
         <h2 id="protocol-title">Every Wayland interface</h2>
         <p>{{ matrix.protocols | length }} interfaces × {{ matrix.targets | length }} platforms. Compare all protocol versions and the shared registry classification with target-specific runtime evidence. The full matrix loads only when requested.</p>
-        <a class="support-action" href="/support/protocols/">Explore the full protocol matrix →</a>
+        <a class="support-action" href="/compatibility/protocols/">Explore the full protocol matrix →</a>
     </section>
     <section aria-labelledby="branch-title">
         <h2 id="branch-title">Live branch watch</h2>
