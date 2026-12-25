@@ -25,6 +25,17 @@ SAMPLE = """() => {
     const transform = getComputedStyle(actions).transform;
     const dy = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42;
     const critical = [...document.fonts].filter(f => f.family.includes('Wawona Hero'));
+    const textWidths = element => {
+        const widths = [];
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        for (let node; (node = walker.nextNode());) {
+            if (!node.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const r of range.getClientRects()) if (r.width > 0) widths.push(r.width);
+        }
+        return widths;
+    };
 
     return {
         time: performance.now(),
@@ -37,6 +48,8 @@ SAMPLE = """() => {
         ctaTop: actions.offsetTop,
         ctaTopPx: actions.getBoundingClientRect().top - rect.top - dy,
         criticalFaces: critical.map(f => ({family: f.family, status: f.status})),
+        titleLineWidths: textWidths(title),
+        subLineWidths: textWidths(sub),
         align: getComputedStyle(title).textAlign,
         actions: getComputedStyle(actions).display,
         accent: getComputedStyle(title.querySelector('.lp-hero-accent')).color,
@@ -232,8 +245,25 @@ def main():
                                                   for m in initial)
                                 if args.require_font_parity:
                                     assert font_shifts == 0, (initial, final)
-                                    if args.stall_inter and width <= 767:
+                                    if width <= 767:
                                         assert len(first["criticalFaces"]) == 2 and all(f["status"] == "loaded" for f in first["criticalFaces"]), first
+                                        # The critical face is primary only for these exact
+                                        # glyphs. Compare settled layout against full Inter
+                                        # on the same browser/device, then restore.
+                                        page.evaluate("""() => {
+                                            document.querySelector('.lp-hero-title').style.fontFamily = 'var(--header-font)';
+                                            document.querySelector('.lp-hero-sub').style.fontFamily = 'var(--text-font)';
+                                        }""")
+                                        oracle = page.evaluate(SAMPLE)
+                                        page.evaluate("""() => {
+                                            document.querySelector('.lp-hero-title').style.removeProperty('font-family');
+                                            document.querySelector('.lp-hero-sub').style.removeProperty('font-family');
+                                        }""")
+                                        for key in ("titleHeightPx", "subHeightPx", "ctaTopPx", "titleWidth"):
+                                            assert abs(oracle[key] - final[key]) <= 1, (key, oracle, final)
+                                        for key in ("titleLineWidths", "subLineWidths"):
+                                            assert len(oracle[key]) == len(final[key]), (key, oracle, final)
+                                            assert all(abs(a - b) <= 1 for a,b in zip(oracle[key], final[key])), (key, oracle, final)
                                 records.append({"engine": args.engine, "width": width, "theme": theme,
                                                 "refresh": run, "prefixFrames": len(initial), "fontShiftFrames": font_shifts,
                                                 "prefix": first, "final": final, "pass": prefix_ok})

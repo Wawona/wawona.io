@@ -19,7 +19,7 @@ SOURCE = ROOT / "static/fonts/vendor/UcCo3FwrK3iLTcviYwY.woff2"
 LICENSE = ROOT / "static/fonts/vendor/inter-OFL.txt"
 OUTPUT = ROOT / "data/landing-critical-fonts.json"
 HOME = ROOT / "templates/homepage.html"
-AXES = {"title": (620, 32), "subtitle": (400, 14)}
+AXES = {"title": (620, [14, 32]), "subtitle": (400, 14)}
 
 
 def digest(data):
@@ -53,13 +53,16 @@ def generate():
     for name, text in copy_text().items():
         weight, opsz = AXES[name]
         font = TTFont(SOURCE, recalcTimestamp=False)
-        font = instantiateVariableFont(font, {"wght": weight, "opsz": opsz}, inplace=True)
         options = Options()
         options.layout_features = ["*"]
         options.name_IDs = ["*"]  # retain upstream copyright and license information
         subset = Subsetter(options=options)
         subset.populate(text=text)
         subset.subset(font)
+        coords = {"wght": weight}
+        if isinstance(opsz, (int, float)):
+            coords["opsz"] = opsz
+        font = instantiateVariableFont(font, coords, inplace=True)
         suffix = name.capitalize()
         family = "Wawona Hero " + suffix
         names = {

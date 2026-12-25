@@ -1,21 +1,4 @@
-{% set hero_fonts = load_data(path="data/landing-critical-fonts.json") %}
-<link rel="preload" as="font" type="font/woff2" media="(max-width: 767px)" crossorigin href="data:font/woff2;base64,{{ hero_fonts.faces.title.base64 | safe }}">
-<link rel="preload" as="font" type="font/woff2" media="(max-width: 767px)" crossorigin href="data:font/woff2;base64,{{ hero_fonts.faces.subtitle.base64 | safe }}">
 <style>
-    @font-face {
-        font-family: "Wawona Hero Title";
-        font-style: normal;
-        font-weight: 620;
-        font-display: swap;
-        src: url("data:font/woff2;base64,{{ hero_fonts.faces.title.base64 | safe }}") format("woff2");
-    }
-    @font-face {
-        font-family: "Wawona Hero Subtitle";
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url("data:font/woff2;base64,{{ hero_fonts.faces.subtitle.base64 | safe }}") format("woff2");
-    }
     /* ===== FULLWIDTH LAYOUT OVERRIDES ===== */
     /* Scope to the landing page only. Unscoped body/.content rules
        leak through SPA swaps and shove docs off-center. */
@@ -254,10 +237,10 @@
 
     @media (max-width: 767px) {
         .lp-hero-title {
-            font-family: "Inter", "Wawona Hero Title", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: "Wawona Hero Title", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         .lp-hero-sub {
-            font-family: "Inter", "Wawona Hero Subtitle", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: "Wawona Hero Subtitle", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
     }
 
