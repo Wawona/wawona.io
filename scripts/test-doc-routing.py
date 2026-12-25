@@ -35,6 +35,8 @@ class Fixture:
         if not path.is_file():
             return await route.fulfill(status=404)
         data = path.read_bytes()
+        if self.mode == "delay-font" and route.request.resource_type == "font":
+            await asyncio.sleep(.5)
         self.requests.append((url.path, route.request.resource_type, url.query))
         if route.request.resource_type == "fetch" and url.path == NEXT + "route-v1.json":
             if self.mode == "missing":
@@ -212,6 +214,75 @@ async def run(browser, args):
     }"""), page.url
     await ctx.close()
     print(args.engine,"search highlight and sticky hash target: PASS")
+
+
+    # Persistent site chrome must still respond to real resizing, font loading,
+    # theme changes and menu closure. Measure calls after a settled initial load.
+    for light in (False, True):
+        f=Fixture(args.build); f.mode="delay-font"
+        ctx=await make_context(browser,f,args.engine,light=light)
+        page=await ctx.new_page()
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        await page.goto(ORIGIN+SOURCE,wait_until="domcontentloaded")
+        await page.evaluate("document.fonts.ready")
+        await page.wait_for_timeout(150)
+        menu=page.locator(".mobile-menu-btn")
+        docs=page.locator(".docs-nav-menu-btn")
+        await page.evaluate("""() => {
+          window.navSyncs=0;
+          const sync=window.syncNavCollapse;
+          window.syncNavCollapse=()=>{window.navSyncs++;sync();};
+        }""")
+        assert not await menu.is_visible()
+        for width in (320,390,768,1440):
+            await page.set_viewport_size({"width":width,"height":844})
+            await page.wait_for_function("innerWidth=="+str(width))
+            await page.wait_for_timeout(150)
+            assert await menu.is_visible() == (width<=768), width
+            assert await docs.is_visible() == (width<=768), width
+            await page.evaluate("window.navSyncs=0")
+            if width<=768:
+                # Real docs menu link must close its own panel, without measuring
+                # the unchanged global menu or re-opening either disclosure.
+                await docs.click()
+                assert await docs.get_attribute("aria-expanded")=="true"
+                dest=SOURCE if page.url==ORIGIN+NEXT else NEXT
+                await page.locator(f'.docs-nav-links a[href="{ORIGIN+dest}"]').click()
+            else:
+                dest=NEXT if page.url==ORIGIN+SOURCE else PREV
+                link=page.locator(".docs-prevnext-next" if dest==NEXT else ".docs-prevnext-prev")
+                dest=urlsplit(await link.get_attribute("href")).path
+                await link.click()
+            await assert_target(page,args.build,dest)
+            await page.wait_for_timeout(500)
+            assert await page.evaluate("window.navSyncs")==0, (width,dest)
+            assert await docs.get_attribute("aria-expanded")=="false"
+            assert await menu.get_attribute("aria-expanded")=="false"
+            assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+        # Theme changes do not alter navigation width; shrinking still collapses
+        # the chrome and opening the global panel still permits navigation.
+        await page.locator("#dark-mode-toggle").click()
+        await page.wait_for_timeout(1000)
+        assert not await menu.is_visible()
+        await page.set_viewport_size({"width":390,"height":844})
+        await menu.wait_for(state="visible")
+        await menu.click()
+        assert await menu.get_attribute("aria-expanded")=="true"
+        await page.locator('.site-nav .right-nav a[href="/faq/"]').click()
+        await page.wait_for_url(ORIGIN+"/faq/")
+        await page.wait_for_timeout(600)
+        assert await menu.get_attribute("aria-expanded")=="false"
+        assert not await page.locator(".site-nav .right-nav").evaluate("e=>e.classList.contains('active')")
+        assert not await page.locator("html").evaluate("e=>e.classList.contains('nav-menu-open')")
+        await page.go_back()
+        await assert_target(page,args.build,dest)
+        await page.set_viewport_size({"width":1440,"height":844})
+        await menu.wait_for(state="hidden")
+        assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+        assert not errors, errors
+        await ctx.close()
+    print(args.engine,"unchanged docs chrome, resize, delayed fonts, theme, both menus: PASS")
 
 
 async def main():

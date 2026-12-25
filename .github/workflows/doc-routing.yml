@@ -63,7 +63,15 @@ jobs:
           curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
           zola="$PWD/zola"
           git worktree add --detach "$RUNNER_TEMP/route-before" "$BASE_SHA"
-          (cd "$RUNNER_TEMP/route-before"; "$zola" build --output-dir "$RUNNER_TEMP/route-base"; python3 scripts/compact-search-index.py "$RUNNER_TEMP/route-base")
+          (
+            cd "$RUNNER_TEMP/route-before"
+            "$zola" build --output-dir "$RUNNER_TEMP/route-base"
+            python3 scripts/compact-search-index.py "$RUNNER_TEMP/route-base"
+            if [ -f scripts/export-doc-routes.py ]; then
+              python3 scripts/export-doc-routes.py "$RUNNER_TEMP/route-base"
+              python3 scripts/export-doc-routes.py "$RUNNER_TEMP/route-base" --check
+            fi
+          )
           "$zola" build --output-dir "$RUNNER_TEMP/route-after"
           python3 scripts/compact-search-index.py "$RUNNER_TEMP/route-after"
           python3 scripts/export-doc-routes.py "$RUNNER_TEMP/route-after"

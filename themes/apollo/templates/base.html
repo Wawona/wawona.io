@@ -517,6 +517,7 @@
 
         // Restore a cached page into #spa-main and the side columns.
         function _spaRestoreFromCache(spaMain, entry, url, pushState) {
+            const wasDocs = document.documentElement.classList.contains('layout-docs');
             spaMain.innerHTML = entry.html;
             _spaFillSlot('.left-content', entry.leftHtml);
             _spaFillSlot('.right-content', entry.rightHtml);
@@ -548,7 +549,11 @@
             if (window.initMermaid) window.initMermaid();
             if (window.runCinematicSetup) window.runCinematicSetup();
             if (window.syncDonateBanner) window.syncDonateBanner();
-            if (window.syncNavCollapse) window.syncNavCollapse();
+            // Docs articles share chrome dimensions and a fixed scrollbar lane.
+            // Avoid forcing layout of the new article to measure unchanged nav.
+            // Real resize/font changes and open-menu closure still run sync.
+            if (!(wasDocs && document.documentElement.classList.contains('layout-docs')) &&
+                window.syncNavCollapse) window.syncNavCollapse();
             closeMobileMenu();
             // Re-execute inline <script> blocks so gallery/lightbox JS re-binds
             spaMain.querySelectorAll('script').forEach(oldScript => {
@@ -586,6 +591,13 @@
             const siteNav = document.querySelector('.site-top .site-nav');
             const nav = document.querySelector('.site-nav .right-nav');
             const menuBtn = document.querySelector('.mobile-menu-btn');
+            // Closing an already closed menu must not enqueue another measurement.
+            // Preserve the existing close animation instead of restarting its timer.
+            if (!open && !nav?.classList.contains('active') &&
+                menuBtn?.getAttribute('aria-expanded') !== 'true' &&
+                ((!siteTop?.classList.contains('nav-menu-open') &&
+                  !document.documentElement.classList.contains('nav-menu-open')) ||
+                 _menuChromeTimer)) return;
             if (_menuChromeTimer) {
                 clearTimeout(_menuChromeTimer);
                 _menuChromeTimer = 0;
