@@ -145,6 +145,40 @@ def capture(browser, root, port, candidate, shots):
     return results, frames
 
 
+def stress(browser, port, candidate, cycles=50):
+    """Exercise repeated zoom/pan/reset with a worker result possibly in flight."""
+    context = browser.new_context(viewport={'width':1000,'height':700}, device_scale_factor=2,
+                                  color_scheme='light', reduced_motion='reduce')
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(f'http://127.0.0.1:{port}/gallery/')
+    page.locator('.gallery-item[data-src$="support-asteroid-stock-calculator.jpg"]').click()
+    page.wait_for_function('lightboxImg.complete && lightboxImg.naturalWidth > 0')
+    page.wait_for_timeout(500)
+    start = time.monotonic()
+    for cycle in range(cycles):
+        zoom(page, 500)
+        if candidate:
+            page.wait_for_function("document.querySelector('.lightbox-detail')?.dataset.mode === 'sharpened'")
+        else:
+            page.wait_for_timeout(300)
+        bounds = page.locator('#lightboxImgContainer').bounding_box()
+        x,y = bounds['x']+bounds['width']/2,bounds['y']+bounds['height']/2
+        page.mouse.move(x,y); page.mouse.down(); page.mouse.move(x+25,y+10,steps=4); page.mouse.up()
+        if candidate:
+            page.wait_for_function("document.querySelector('.lightbox-detail')?.isConnected")
+        else:
+            page.wait_for_timeout(150)
+        page.keyboard.press('0')
+        assert page.locator('#zoomLevel').inner_text() == '100%', cycle
+        assert not page.locator('.lightbox-detail').count(), cycle
+    assert not errors, errors
+    result = {'cycles':cycles,'elapsed_ms':round((time.monotonic()-start)*1000,2)}
+    context.close()
+    return result
+
+
 def compare(before, after):
     findings = []
     for key in before:
@@ -174,11 +208,14 @@ def main():
             browser=getattr(pw,args.engine).launch(executable_path=args.browser,args=['--no-sandbox'] if args.engine=='chromium' else [])
             base,bf=capture(browser,args.baseline_dir,18780,False,args.screenshots)
             final,ff=capture(browser,args.candidate_dir,18781,True,args.screenshots)
+            base_stress=stress(browser,18780,False)
+            candidate_stress=stress(browser,18781,True)
             browser.close()
-        report={'engine':args.engine,'baseline':base,'candidate':final,'comparison':compare(bf,ff)}
+        report={'engine':args.engine,'baseline':base,'candidate':final,'comparison':compare(bf,ff),'stress':{'baseline':base_stress,'candidate':candidate_stress}}
         for label,rows in [('baseline',base),('candidate',final)]:
             timing=[r['two_frame_ms'] for r in rows]
             print(label, len(rows), 'captures; two-frame median/p95',round(statistics.median(timing),2),percentile(timing,.95))
+        print('Repeated 500% pan/reset stress:',base_stress,candidate_stress)
         if args.report:
             args.report.parent.mkdir(parents=True,exist_ok=True)
             args.report.write_text(json.dumps(report,indent=2)+'\n')

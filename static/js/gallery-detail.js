@@ -6,29 +6,56 @@ export function createGalleryDetail({ lightbox, lbImg, lbImgContainer, canRefine
     detail.className = 'lightbox-detail';
     detail.setAttribute('aria-hidden', 'true');
     detail.hidden = true;
-    let detailTimer, detailWorker, detailRevision = 0;
+    let detailTimer, releaseTimer, workerIdleTimer, detailWorker;
+    let workerPending = false, detailRevision = 0;
     const maxDetailPixels = 4_000_000;
     const maxSharpenPixels = 2_000_000;
+
+    function releaseWhenIdle() {
+        clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(() => {
+            if (detail.hidden && !workerPending && (detail.width !== 1 || detail.height !== 1)) {
+                detail.width = detail.height = 1;
+            }
+        }, 500);
+    }
+
+    function retireWorkerWhenIdle() {
+        clearTimeout(workerIdleTimer);
+        workerIdleTimer = setTimeout(() => {
+            if (!workerPending && detailWorker) {
+                detailWorker.terminate();
+                detailWorker = null;
+            }
+        }, 2000);
+    }
 
     function discardDetail() {
         clearTimeout(detailTimer);
         detailRevision++;
-        if (detailWorker) detailWorker.terminate();
-        detailWorker = null;
         detail.hidden = true;
         detail.remove();
-        // Release the backing store when the lightbox closes or zoom resets.
-        if (detail.width !== 1 || detail.height !== 1) detail.width = detail.height = 1;
+        // Never terminate a worker during a transferred-buffer operation, or
+        // repeatedly resize a canvas while scrubbing. Ignore superseded results,
+        // reuse the bounded buffers, then release them once the viewer is idle.
+        releaseWhenIdle();
+        retireWorkerWhenIdle();
     }
 
     function scheduleDetail() {
         discardDetail();
         if (!canRefine()) return;
+        clearTimeout(releaseTimer);
         detailTimer = setTimeout(refineDetail, 120);
     }
 
     function refineDetail() {
         if (!lightbox.isConnected || !canRefine()) return;
+        // One outstanding operation at most; superseded results are discarded.
+        if (workerPending) {
+            detailTimer = setTimeout(refineDetail, 40);
+            return;
+        }
         // The entrance animation changes screen geometry. Sample its final frame.
         if (document.getElementById('lightboxWrapper').getAnimations?.().some(a => a.playState === 'running')) {
             detailTimer = setTimeout(refineDetail, 100);
@@ -48,13 +75,14 @@ export function createGalleryDetail({ lightbox, lbImg, lbImgContainer, canRefine
         if (!width || !height || pixels > maxDetailPixels || !lbImg.naturalWidth) return;
         const revision = detailRevision;
         try {
-            detail.width = width;
-            detail.height = height;
+            if (detail.width !== width) detail.width = width;
+            if (detail.height !== height) detail.height = height;
             const sx = width / cssWidth, sy = height / cssHeight;
             const magnification = Math.max(rect.width * sx / lbImg.naturalWidth, rect.height * sy / lbImg.naturalHeight);
             const sharpen = pixels <= maxSharpenPixels && magnification > 1.1 && typeof Worker === 'function';
             const ctx = detail.getContext('2d', { willReadFrequently: true });
             if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(lbImg, (rect.left - frame.left - lbImgContainer.clientLeft) * sx,
@@ -66,19 +94,33 @@ export function createGalleryDetail({ lightbox, lbImg, lbImgContainer, canRefine
             detail.dataset.mode = 'resampled';
             if (!sharpen) return;
             const data = ctx.getImageData(0, 0, width, height);
-            const worker = new Worker(new URL('./gallery-sharpen.js', import.meta.url));
+            const worker = detailWorker || new Worker(new URL('./gallery-sharpen.js', import.meta.url));
             detailWorker = worker;
+            workerPending = true;
+            clearTimeout(workerIdleTimer);
             const finish = () => {
-                worker.terminate();
-                if (detailWorker === worker) detailWorker = null;
+                workerPending = false;
+                retireWorkerWhenIdle();
+                if (detail.hidden) releaseWhenIdle();
             };
-            worker.onerror = finish;
-            worker.onmessage = event => {
-                if (revision === detailRevision && detail.isConnected && lightbox.isConnected) {
-                    ctx.putImageData(new ImageData(new Uint8ClampedArray(event.data), width, height), 0, 0);
-                    detail.dataset.mode = 'sharpened';
+            worker.onerror = () => {
+                if (detailWorker === worker) {
+                    worker.terminate();
+                    detailWorker = null;
                 }
                 finish();
+            };
+            worker.onmessage = event => {
+                try {
+                    if (revision === detailRevision && detail.isConnected && lightbox.isConnected) {
+                        ctx.putImageData(new ImageData(new Uint8ClampedArray(event.data), width, height), 0, 0);
+                        detail.dataset.mode = 'sharpened';
+                    }
+                } catch {
+                    // Preserve the already resampled image if pixel upload fails.
+                } finally {
+                    finish();
+                }
             };
             const radius = Math.min(3, Math.max(1, Math.round(magnification / 2)));
             worker.postMessage({ pixels: data.data.buffer, width, height, radius }, [data.data.buffer]);
@@ -87,6 +129,7 @@ export function createGalleryDetail({ lightbox, lbImg, lbImgContainer, canRefine
             // original image and the regular native interpolation path.
             if (detailWorker) detailWorker.terminate();
             detailWorker = null;
+            workerPending = false;
         }
     }
 
