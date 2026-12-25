@@ -1322,34 +1322,11 @@ main .docs-card,
 
 /* Sticky prev/next under site chrome. Link style, never card chrome.
    Always one row (nowrap); titles ellipsize on narrow viewports. */
-/* Docs: one scroll root, no rubber-band chain. Dual html/body scrolling plus
-   Safari URL-bar show/hide was a visible double-bounce on fast flings to the
-   top or bottom (sticky prev/next + chrome jumped twice). */
-html.layout-docs,
-html.layout-docs-hub,
-html:has(.docs-shell),
-html:has(.docs-layout-hub) {
-    height: 100%;
-    height: 100dvh;
-    overflow-x: clip;
-    overflow-y: auto;
-    overscroll-behavior: none;
-    /* Momentum scroll stays; rubber-band at edges is what we kill. */
-    -webkit-overflow-scrolling: touch;
-}
-
-html.layout-docs body,
-html.layout-docs-hub body,
-html:has(.docs-shell) body,
-html:has(.docs-layout-hub) body {
-    min-height: 100%;
-    min-height: 100dvh;
-    overflow-x: clip;
-    overflow-y: hidden;
-    overscroll-behavior: none;
-    /* Body must not participate in scroll chaining into the viewport. */
-    overscroll-behavior-y: none;
-}
+/* Docs share the site's viewport scroll root, including Safari's native
+   edge elasticity. Do not set a viewport-sized html/body or hide body Y:
+   the body stays a non-scrolling, naturally sized box (overflow-x: clip),
+   and sticky chrome tracks the document. Only bounded navigators contain
+   nested scroll chaining; chrome measurements already ignore bounce frames. */
 
 .docs-prevnext {
     position: sticky;
@@ -1545,6 +1522,7 @@ html:has(.docs-prevnext) {
         opacity: 1;
         visibility: visible;
         overflow-y: auto;
+        overscroll-behavior: contain;
         transform: none;
         padding-top: 0.5rem;
         padding-bottom: 0.85rem;
