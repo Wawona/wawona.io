@@ -22,6 +22,8 @@ REFS = {
     "integration": ("Wawona/Wawona", "feat/exact3-bridge-matrix-guide"),
     "mac": ("Wawona/Wawona", "feat/exact3-bridge-matrix-guide"),
     "exact": ("Wawona/exact", "feat/exact3-wawona-platforms-hermes"),
+    "asteroid": ("Wawona/exact", "ben/asteroidos-exact3-native"),
+    "asteroid_cpu": ("Wawona/exact", "ben/asteroidos-exact3-native"),
     "linux": ("Wawona/Wawona", "ben/linux-exact3-product"),
     "linux_exact": ("Wawona/exact", "ben/linux-exact3-native"),
     "windows": ("Wawona/Wawona", "cursor/windows-native-wayland-present"),
