@@ -41,6 +41,11 @@ class Fixture:
                 return await route.fulfill(status=404)
             if self.mode == "malformed":
                 return await route.fulfill(body="{", content_type="application/json")
+            if self.mode == "wrong-route":
+                payload = json.loads(data)
+                payload["path"] = PREV
+                payload["title"] = "wrong fragment, never display"
+                data = json.dumps(payload).encode()
             if self.mode in ("stale", "new-release"):
                 payload = json.loads(data)
                 payload["release"] = "0" * 64
@@ -77,6 +82,7 @@ async def make_context(browser, fixture, engine, mobile=False, light=False, save
 async def assert_target(page, build, path):
     await page.wait_for_url(ORIGIN + path)
     route = json.loads((build / path.lstrip("/") / "route-v1.json").read_text())
+    assert route["path"] == path
     assert await page.title() == route["title"], (await page.title(), route["title"])
     for key in KEYS:
         selector = f'meta[{"property" if key.startswith("og:") else "name"}="{key}"]'
@@ -141,7 +147,7 @@ async def run(browser, args):
     print(args.engine,"keyboard, touch, release, metadata, history and responsive widths: PASS")
 
     # Missing, malformed and wrong-release JSON must read canonical HTML.
-    for mode in ("missing","malformed","stale","new-release"):
+    for mode in ("missing","malformed","wrong-route","stale","new-release"):
         f=Fixture(args.build);f.mode=mode
         ctx=await make_context(browser,f,args.engine,save=True)
         page=await ctx.new_page()

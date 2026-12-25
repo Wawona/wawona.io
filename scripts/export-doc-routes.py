@@ -10,6 +10,7 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote
 
 
 class Route(HTMLParser):
@@ -116,8 +117,9 @@ def main():
             path.write_text(stamped, encoding="utf-8")
     for path, route in docs.items():
         # Docs use the in-main sidebar; Apollo side slots are intentionally empty.
-        payload = json.dumps({"version": 1, "release": release, "title": route.title,
-                              "html": route.html, "meta": route.meta}, ensure_ascii=False,
+        canonical = "/" + quote(path.parent.relative_to(args.build).as_posix(), safe="/") + "/"
+        payload = json.dumps({"version": 1, "release": release, "path": canonical,
+                              "title": route.title, "html": route.html, "meta": route.meta}, ensure_ascii=False,
                              separators=(",", ":")) + "\n"
         destination = path.with_name("route-v1.json")
         if args.check:

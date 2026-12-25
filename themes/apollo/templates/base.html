@@ -697,7 +697,8 @@
                     const response = await fetch(docs + 'route-v1.json?release=' + _spaDocsRelease, { priority });
                     if (response.ok) {
                         const route = await response.json();
-                        if (route.version === 1 && route.release === _spaDocsRelease && typeof route.html === 'string' &&
+                        if (route.version === 1 && route.release === _spaDocsRelease && route.path === docs &&
+                            typeof route.html === 'string' &&
                             typeof route.title === 'string' && route.html && route.title &&
                             route.meta && typeof route.meta === 'object') {
                             _spaCacheSet(key, route.html, route.title, '', '', route.meta);
