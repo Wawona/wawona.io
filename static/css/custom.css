@@ -927,28 +927,8 @@ html.layout-docs body > .content,
     box-sizing: border-box;
 }
 
-/* Soothe the site → docs measure change. */
-@keyframes docs-measure-ease {
-    from {
-        width: min(100%, var(--site-measure));
-        max-width: min(100%, var(--site-measure));
-    }
-
-    to {
-        width: min(100%, var(--docs-page-width, var(--docs-measure)));
-        max-width: min(100%, var(--docs-page-width, var(--docs-measure)));
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    html.layout-docs-hub body > .content,
-    html.layout-docs body > .content,
-    .content:has(.docs-layout-hub),
-    .content:has(.docs-shell) {
-        animation: docs-measure-ease 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-}
-
+/* Commit the final documentation width in the first frame. Animating
+   width reflows text and sticky panes during entry and can shift anchors. */
 .docs-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

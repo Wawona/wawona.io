@@ -254,16 +254,25 @@
     <script>
         // ── In-memory SPA page cache ──────────────────────────────────────────
         // Stores up to _spaCacheMax pages keyed by their canonical URL.
-        // Each entry: { html: string, title: string, scrollY: number }
-        // This means revisiting a page (e.g. Gallery) never re-fetches or
-        // re-renders images: the DOM is restored instantly from the cache.
+        // Cache bounded HTML strings, not detached DOMs. The browser builds
+        // only the displayed page; previously loaded images use its own cache.
         const _spaCache = new Map();
         const _spaCacheMax = 10;
         let _spaCurrentKey = null;
+        let _spaNavigation = 0;
+        const _spaDocsCacheMs = 5 * 60 * 1000;
+        const _spaDocsRelease = document.querySelector('meta[name="wawona-docs-release"]')?.content;
+
+        function _spaDocsPath(url) {
+            const path = new URL(url, location.origin).pathname;
+            return path.startsWith('/docs/') && path.endsWith('/') ? path : '';
+        }
 
         function _spaCanonical(url) {
             const next = new URL(url, window.location.origin);
             next.hash = '';
+            // The search highlight is an activation, not different static HTML.
+            if (_spaDocsPath(next.href)) next.searchParams.delete('h');
             return next.href;
         }
 
@@ -387,20 +396,65 @@
         }
         window.scrollToHash = scrollToHash;
 
-        function _spaCacheSet(url, html, title, leftHtml, rightHtml) {
+        const _spaMetaKeys = ['description', 'og:title', 'og:description', 'og:url',
+            'og:type', 'twitter:title', 'twitter:description', 'twitter:card'];
+        function _spaMetaSelector(key) {
+            return 'meta[' + (key.startsWith('og:') ? 'property' : 'name') + '="' + key + '"]';
+        }
+        function _spaReadMeta(doc) {
+            const meta = {};
+            for (const key of _spaMetaKeys) {
+                const node = doc.querySelector(_spaMetaSelector(key));
+                if (node) meta[key] = node.content;
+            }
+            return meta;
+        }
+        const _spaMetaNodes = new Map(_spaMetaKeys.map(key =>
+            [key, document.querySelector(_spaMetaSelector(key))]));
+        function _spaRestoreMeta(meta) {
+            for (const key of _spaMetaKeys) {
+                let node = _spaMetaNodes.get(key);
+                if (typeof meta[key] !== 'string') {
+                    node?.remove();
+                    _spaMetaNodes.delete(key);
+                    continue;
+                }
+                if (!node) {
+                    node = document.createElement('meta');
+                    node.setAttribute(key.startsWith('og:') ? 'property' : 'name', key);
+                    document.head.appendChild(node);
+                    _spaMetaNodes.set(key, node);
+                }
+                if (node.content !== meta[key]) node.content = meta[key];
+            }
+        }
+
+        function _spaCacheSet(url, html, title, leftHtml, rightHtml, meta) {
             const key = _spaCanonical(url);
             if (!_spaCache.has(key) && _spaCache.size >= _spaCacheMax) {
                 // LRU eviction: remove oldest entry
                 _spaCache.delete(_spaCache.keys().next().value);
             }
             const existing = _spaCache.get(key) || {};
+            _spaCache.delete(key);
             _spaCache.set(key, {
                 html,
                 title,
+                meta,
                 leftHtml: leftHtml || '',
                 rightHtml: rightHtml || '',
-                scrollY: existing.scrollY || 0
+                scrollY: existing.scrollY || 0,
+                fetchedAt: Date.now()
             });
+        }
+
+        function _spaCacheGet(url) {
+            const key = _spaCanonical(url);
+            const entry = _spaCache.get(key);
+            if (!entry || (_spaDocsPath(key) && Date.now() - entry.fetchedAt > _spaDocsCacheMs)) return;
+            _spaCache.delete(key);
+            _spaCache.set(key, entry);
+            return entry;
         }
 
         function _spaCacheSaveScroll(url) {
@@ -467,7 +521,9 @@
             _spaFillSlot('.left-content', entry.leftHtml);
             _spaFillSlot('.right-content', entry.rightHtml);
             document.title = entry.title;
+            if (entry.meta) _spaRestoreMeta(entry.meta);
             if (pushState) history.pushState({}, '', url);
+            spaMain.removeAttribute('aria-busy');
             spaMain.style.opacity = '1';
             // Clear stale overflow locks from previous route UI (e.g. lightboxes/modals).
             document.body.style.overflow = '';
@@ -478,7 +534,9 @@
             syncPageLayout();
 
             const dest = new URL(url, window.location.origin);
+            const navigation = _spaNavigation;
             requestAnimationFrame(() => {
+                if (navigation !== _spaNavigation || _spaCurrentKey !== _spaCanonical(url)) return;
                 if (dest.hash && scrollToHash(dest.hash)) return;
                 window.scrollTo(0, entry.scrollY || 0);
             });
@@ -501,6 +559,7 @@
                 newScript.textContent = '(function(){' + oldScript.textContent + '})();';
                 oldScript.parentNode.replaceChild(newScript, oldScript);
             });
+            _spaScheduleDocsPrefetch();
         }
 
         // ── Mobile hamburger menu (global: works on every page) ──────────────
@@ -628,19 +687,44 @@
 
         // ── SPA click handler ─────────────────────────────────────────────────
         const _spaPending = new Map();
-        function _spaFetch(url) {
+        async function _spaLoad(key, priority) {
+            const docs = _spaDocsPath(key);
+            if (docs && _spaDocsRelease) {
+                // Same-deployment static fragment avoids the repeated shared
+                // HTML and a full-document parse. Old sites and aliases fall
+                // back to the canonical page.
+                try {
+                    const response = await fetch(docs + 'route-v1.json?release=' + _spaDocsRelease, { priority });
+                    if (response.ok) {
+                        const route = await response.json();
+                        if (route.version === 1 && route.release === _spaDocsRelease && typeof route.html === 'string' &&
+                            typeof route.title === 'string' && route.html && route.title &&
+                            route.meta && typeof route.meta === 'object') {
+                            _spaCacheSet(key, route.html, route.title, '', '', route.meta);
+                            return _spaCache.get(key);
+                        }
+                    }
+                } catch (_) { /* canonical HTML fallback */ }
+            }
+            const response = await fetch(key, { priority });
+            if (!response.ok) throw new Error('Network response was not ok');
+            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const release = doc.querySelector('meta[name="wawona-docs-release"]')?.content;
+            if (_spaDocsRelease && release !== _spaDocsRelease) throw new Error('Site release changed');
+            const content = doc.getElementById('spa-main');
+            if (!content) throw new Error('Missing SPA content');
+            _spaCacheSet(key, content.innerHTML, doc.title,
+                doc.querySelector('.left-content')?.innerHTML, doc.querySelector('.right-content')?.innerHTML,
+                _spaReadMeta(doc));
+            return _spaCache.get(key);
+        }
+
+        function _spaFetch(url, priority = 'auto') {
             const key = _spaCanonical(url);
-            if (_spaCache.has(key)) return Promise.resolve(_spaCache.get(key));
+            const cached = _spaCacheGet(key);
+            if (cached) return Promise.resolve(cached);
             if (_spaPending.has(key)) return _spaPending.get(key);
-            const pending = fetch(key).then(async response => {
-                if (!response.ok) throw new Error('Network response was not ok');
-                const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-                const content = doc.getElementById('spa-main');
-                if (!content) throw new Error('Missing SPA content');
-                _spaCacheSet(key, content.innerHTML, doc.title,
-                    doc.querySelector('.left-content')?.innerHTML, doc.querySelector('.right-content')?.innerHTML);
-                return _spaCache.get(key);
-            }).finally(() => _spaPending.delete(key));
+            const pending = _spaLoad(key, priority).finally(() => _spaPending.delete(key));
             _spaPending.set(key, pending);
             return pending;
         }
@@ -652,21 +736,55 @@
                 !link.hasAttribute('data-open-feed');
         }
 
+        function _spaMayPrefetch() {
+            const connection = navigator.connection;
+            return !connection?.saveData && !/(^|-)2g$/.test(connection?.effectiveType || '') &&
+                document.visibilityState !== 'hidden';
+        }
+
         function _spaPrefetch(event) {
             const link = event.target.closest('a');
             if (!_spaLink(link) || isHomePath(location.pathname) || isHomePath(link.pathname) ||
                 _spaCanonical(link.href) === _spaCanonical(location.href) ||
-                navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || '') ||
-                _spaPending.size || !link.pathname.endsWith('/')) return;
-            _spaFetch(link.href).catch(() => {});
+                !_spaMayPrefetch() || !link.pathname.endsWith('/')) return;
+            // Speculation must not block the latest explicit touch/keyboard
+            // intent. Limit background guesses to two in flight.
+            if (event.type !== 'pointerdown' && _spaPending.size >= 2) return;
+            _spaFetch(link.href, event.type === 'pointerover' ? 'low' : 'auto').catch(() => {});
         }
+
+        let _spaPrefetchGeneration = 0;
+        function _spaScheduleDocsPrefetch() {
+            const generation = ++_spaPrefetchGeneration;
+            if (!_spaDocsRelease || !_spaDocsPath(location.href) || !_spaMayPrefetch()) return;
+            // Only the two adjacent articles; no whole-site crawl, no gallery
+            // images, no retained DOM. Wait for the direct entry load and idle.
+            const adjacent = [
+                document.querySelector('.docs-prevnext-next')?.href,
+                document.querySelector('.docs-prevnext-prev')?.href
+            ].filter(Boolean);
+            const warm = async () => {
+                for (const href of adjacent) {
+                    if (generation !== _spaPrefetchGeneration || !_spaMayPrefetch() ||
+                        _spaPending.size >= 2) return;
+                    await _spaFetch(href, 'low').catch(() => {});
+                }
+            };
+            const settle = () => setTimeout(() => {
+                if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 1000 });
+                else warm();
+            }, 350);
+            if (document.readyState === 'complete') settle();
+            else window.addEventListener('load', settle, { once: true });
+        }
+
         document.addEventListener('pointerover', _spaPrefetch);
         document.addEventListener('focusin', _spaPrefetch);
         document.addEventListener('pointerdown', _spaPrefetch, { passive: true });
 
         document.addEventListener('click', async (e) => {
             const link = e.target.closest('a');
-            if (!_spaLink(link) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            if (e.defaultPrevented || !_spaLink(link) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
             // Same-page heading links (docs TOC, FAQ ids, zola-anchor).
             // Native hash scroll ignores sticky chrome height when the donate
@@ -676,6 +794,8 @@
                 const there = (link.pathname.replace(/\/$/, '') || '/');
                 if (here === there) {
                     e.preventDefault();
+                    ++_spaNavigation;
+                    document.getElementById('spa-main')?.removeAttribute('aria-busy');
                     const next = link.pathname + link.search + link.hash;
                     if (window.location.hash !== link.hash) {
                         history.pushState({}, '', next);
@@ -689,6 +809,8 @@
             }
 
             e.preventDefault();
+            const navigation = ++_spaNavigation;
+            ++_spaPrefetchGeneration;
             const url = link.href;
             const targetPath = new URL(url).pathname;
 
@@ -707,18 +829,19 @@
             _spaCacheSaveScroll(window.location.href);
 
             // ── Cache hit: restore instantly ──────────────────────────────────
-            if (_spaCache.has(_spaCanonical(url))) {
-                _spaRestoreFromCache(spaMain, _spaCache.get(_spaCanonical(url)), url, true);
+            const cached = _spaCacheGet(url);
+            if (cached) {
+                _spaRestoreFromCache(spaMain, cached, url, true);
                 return;
             }
 
             // ── Cache miss: fetch, store, then render ─────────────────────────
             try {
-                spaMain.style.opacity = '0.5';
-
-                const entry = await _spaFetch(url);
-                _spaRestoreFromCache(spaMain, entry, url, true);
+                spaMain.setAttribute('aria-busy', 'true');
+                const entry = await _spaFetch(url, 'high');
+                if (navigation === _spaNavigation) _spaRestoreFromCache(spaMain, entry, url, true);
             } catch (error) {
+                if (navigation !== _spaNavigation) return;
                 console.error('SPA navigation failed:', error);
                 window.location.href = url;
             }
@@ -726,6 +849,8 @@
 
         // ── Popstate (browser back/forward) ───────────────────────────────────
         window.addEventListener('popstate', async () => {
+            const navigation = ++_spaNavigation;
+            ++_spaPrefetchGeneration;
             const url = window.location.href;
             const path = new URL(url).pathname;
             const dest = new URL(url, window.location.origin);
@@ -739,6 +864,7 @@
             // Same document, hash-only history: scroll without re-rendering.
             const key = _spaCanonical(url);
             if (_spaCurrentKey && key === _spaCurrentKey) {
+                document.getElementById('spa-main')?.removeAttribute('aria-busy');
                 if (dest.hash) scrollToHash(dest.hash);
                 else window.scrollTo(0, (_spaCache.get(key) || {}).scrollY || 0);
                 return;
@@ -747,17 +873,19 @@
             const spaMain = document.getElementById('spa-main');
 
             // Cache hit
-            if (_spaCache.has(key)) {
-                _spaRestoreFromCache(spaMain, _spaCache.get(key), url, false);
+            const cached = _spaCacheGet(key);
+            if (cached) {
+                _spaRestoreFromCache(spaMain, cached, url, false);
                 return;
             }
 
             // Cache miss: fetch
             try {
-                const entry = await _spaFetch(url);
-                _spaRestoreFromCache(spaMain, entry, url, false);
+                spaMain.setAttribute('aria-busy', 'true');
+                const entry = await _spaFetch(url, 'high');
+                if (navigation === _spaNavigation) _spaRestoreFromCache(spaMain, entry, url, false);
             } catch (e) {
-                window.location.reload();
+                if (navigation === _spaNavigation) window.location.reload();
             }
         });
 
@@ -772,13 +900,15 @@
                     spaMain.innerHTML,
                     document.title,
                     left && left.innerHTML,
-                    right && right.innerHTML
+                    right && right.innerHTML,
+                    _spaReadMeta(document)
                 );
                 _spaCurrentKey = _spaCanonical(window.location.href);
             }
             syncPageLayout();
             updateActiveNavLink();
             highlightOnPage();
+            _spaScheduleDocsPrefetch();
             if (window.location.hash) {
                 /* Layout (sticky chrome, fonts) may settle after first paint. */
                 requestAnimationFrame(() => {
