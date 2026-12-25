@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25T15:39:30Z",
+  "as_of": "2026-12-25T16:18:36Z",
   "scope_sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
   "sources": {
     "scope": {
@@ -27,12 +27,12 @@
       "note": "Earlier staged UI and platform evidence, build gaps and transport boundaries."
     },
     "mac": {
-      "sha": "af5c389c48e6fe420d61ecc03283fa153030cecc",
-      "path": "docs/evidence/exact3-014/manifest.json",
+      "sha": "c3ed576923a27b993c2b2560f8269002d3fdba78",
+      "path": "docs/evidence/exact3-016/manifest.json",
       "repo": "Wawona/Wawona",
       "pr": 257,
-      "label": "macOS v42 signed artifact",
-      "note": "AppKit product build and strict signature verification passed. Dark and light Machines, cold Edit and Display Settings screenshots at 1100 × 760 points. Ordinary product interface sites no longer use wayland-present; only two compositor surfaces remain. Live pointer drag and save/cancel are blocked by macOS accessibility permissions. Web static build passed, runtime not tested; iOS and Android checks only."
+      "label": "macOS v44 signed artifact",
+      "note": "AppKit build and strict signing passed; four matched-size light/dark screenshots. Single disclosure chevrons, native action buttons and Settings search restored. Web admission regressed by six raw SF symbol errors; pointer drag/Save/Cancel still blocked by TCC."
     },
     "exact": {
       "sha": "0be9b7aa70e4313a5b7e77402a4897b6b3cb431f",
@@ -40,23 +40,23 @@
       "repo": "Wawona/exact",
       "pr": 2,
       "label": "Exact 3 AppKit host",
-      "note": "Companion framework revision pinned by the macOS v42 product evidence."
+      "note": "Companion framework revision pinned by the macOS v44 product evidence."
     },
     "linux": {
-      "sha": "df9d2e41e20b5c7ab4faf91acb1f756386db583e",
-      "path": "docs/linux-exact3/control-size-product-check.json",
+      "sha": "b8df305bb690581c31154812e1209a784554490e",
+      "path": "docs/linux-exact3/v43-candidate-product-check.json",
       "repo": "Wawona/Wawona",
       "pr": 258,
       "label": "Linux product draft",
-      "note": "The latest product check advanced beyond ControlSize to AccessibilityCurrent; product launch, interaction and client presentation still unverified."
+      "note": "Actual v43 product check blocked by missing matching Linux store adapter; older product now advances past AccessibilityCurrent to ButtonStyle. No product launch."
     },
     "linux_exact": {
-      "sha": "92c22d2bab434852765c6ba9c2d3f196e26440c1",
-      "path": "host/linux/Cargo.toml",
+      "sha": "522ee2aa92ba4b4ef96654b0b7a4ff0ec66b5178",
+      "path": "host/linux/tests/desktop/current-item-receipt.md",
       "repo": "Wawona/exact",
       "pr": 3,
       "label": "Exact 3 GTK host",
-      "note": "119 desktop admission tests passed; stock GTK implicit control sizing preserved. Explicit unsupported values still refused."
+      "note": "121 hostless admission tests pass; genuine GTK 4.18.6/libadwaita 1.7.6 and direct AccessKit native host compile check passes. No native launch/assistive-client proof."
     },
     "windows": {
       "sha": "7bdc3b9dd6144b393382b850a171f5a2904d7d36",
@@ -108,12 +108,12 @@
       "note": "Local patched GTK/Wayland; publishing recipe to Ports was blocked."
     },
     "asteroid": {
-      "sha": "966f948d62d5680ca03f49d8e1d1ac77d0cd84e7",
-      "path": "host/asteroid/qt/pairs/native/evidence/evidence-006.json",
+      "sha": "7eb23e9e0249bc85e5ea7997f53cab964e19b301",
+      "path": "host/asteroid/qt/pairs/native/evidence/evidence-007.json",
       "repo": "Wawona/exact",
       "pr": 4,
-      "label": "AsteroidOS Qt 6.10 native desktop comparison",
-      "note": "Actual pinned qml-asteroid toolkit built in 110 steps; 240×240 square-screen original/Exact Hello captures byte-identical. Real QTest native action and switch events reached Rust; software FlatMesh and switch glyph not rendered. Original Calculator alone ran; Exact grid, ARM and physical watch not verified."
+      "label": "AsteroidOS native QML calculator checkpoint",
+      "note": "Actual native stock and independent Exact calculator ran 2+3=5 via QTest pointer clicks. 17 active Rust tests passed; native Hello image repeated. Exact 4×4 vs stock 5-column and readout/decimal/backspace gaps remain; no physical watch or GPU proof."
     },
     "asteroid_cpu": {
       "sha": "07e1fbd3d70215f4bda2a0a572959b2fafb31463",
@@ -122,6 +122,30 @@
       "pr": 4,
       "label": "AsteroidOS demo CPU-only reference overview",
       "note": "Actual reference-renderer frames, not native Qt/QML host screenshots or Wawona product proof. Uniform frames do not pass. The full archive and test matrix are linked by the host receipt."
+    },
+    "web_transport": {
+      "sha": "b21cf19d2862d6918a32c4e4d47d5fc2dcc45f9b",
+      "path": "docs/evidence/exact3-web-001/README.md",
+      "repo": "Wawona/Wawona",
+      "pr": 260,
+      "label": "Web authenticated read-only transport checkpoint",
+      "note": "Actual production Rust WsHub fixture and five Rust tests, Chromium synthetic PNG transport, token rejection, session isolation and 35s idle keepalive. No real Wayland client pixels or seat."
+    },
+    "android_core": {
+      "sha": "9ada7d6412c335fa80c4dbd0f8cece093740db2a",
+      "path": "docs/evidence/android-exact3-002/manifest.json",
+      "repo": "Wawona/Wawona",
+      "pr": 261,
+      "label": "Android real ARM64 compositor release core",
+      "note": "Canonical release cross-compile exit 0; 14.9 MB AArch64 libwawona.so exports actual WWNCore functions, 16 KiB LOAD alignment, byte-identical staging. No APK or runtime proof."
+    },
+    "android_apk": {
+      "sha": "811fb0eb288fd07a9e7acbd8cc5609e84f14d7c7",
+      "path": "docs/evidence/android-exact3-003/manifest.json",
+      "repo": "Wawona/Wawona",
+      "pr": 261,
+      "label": "Android pinned APK packaging attempt",
+      "note": "Real SDK/NDK/Kotlin, 3 xtask tests pass, byte-identical staged core. Packaging interrupted before APK due shared disk floor. Hosted build pending; no device proof."
     }
   },
   "statuses": [
@@ -443,34 +467,34 @@
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check macos v42 passed: 0 errors, 5 warnings."
+        "note": "Exact check macOS v44 passed: 0 errors, 15 warnings."
       },
       "host": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact 3 AppKit v42 artifact built; strict code signature verification passed."
+        "note": "Exact 3 AppKit v44 artifact built and strict signature verified."
       },
       "package": {
         "status": "verified",
         "source": "mac",
-        "note": "Wawona v42 build exited 0 and strict signature verification passed. Not a release."
+        "note": "Wawona v44 build exited 0, strict signature verification passed. Not a release."
       },
       "launch": {
         "status": "verified",
         "source": "mac",
-        "note": "Signed v42 launched and captured Machines dark/light, cold Edit and Display Settings at 1100 × 760 content points."
+        "note": "Signed v44 launched and captured dark/light Machines and Display Settings at 1100 × 760 content points."
       },
       "interaction": {
         "status": "partial",
         "source": "mac",
-        "note": "Native-style sidebar and toolbar, machine status and capsule action visible. Live pointer drags and Save/Cancel are blocked by macOS TCC accessibility permission (-1719). Capture is not interaction proof."
+        "note": "Native disclosure and compact action buttons plus Settings search visible. Live pointer drag and Save/Cancel blocked by TCC; capture is not interaction proof."
       }
     },
     "ios": {
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check ios v42 passed: 0 errors, 5 warnings. Simulator linked build and runtime remain planned."
+        "note": "Exact check ios v44 passed: 0 errors, 15 warnings. Simulator linked build and runtime remain planned."
       },
       "package": {
         "status": "blocked",
@@ -519,12 +543,12 @@
       "contract": {
         "status": "verified",
         "source": "mac",
-        "note": "Exact check android v42 passed: 0 errors, 5 warnings. Product build and runtime remain planned in this checkpoint."
+        "note": "Exact check android v44 passed: 0 errors, 15 warnings; current APK/runtime not verified."
       },
       "package": {
-        "status": "partial",
-        "source": "integration",
-        "note": "Staged Exact 3 v16 APK and simulator inspection. Native compositor library not packaged."
+        "status": "blocked",
+        "source": "android_apk",
+        "note": "Actual staged core byte-identical but local native APK attempt interrupted at disk floor, hosted package job pending."
       },
       "launch": {
         "status": "partial",
@@ -537,21 +561,26 @@
         "note": "Seven screens inspected for labels; tablet split and remaining product behavior unresolved."
       },
       "frame": {
-        "status": "blocked",
-        "source": "integration",
-        "note": "SurfaceView reports libwawona.so not packaged."
+        "status": "not-run",
+        "source": "android_apk",
+        "note": "Actual ARM64 core links; device/native client pixels not yet executed."
+      },
+      "host": {
+        "status": "partial",
+        "source": "android_core",
+        "note": "Canonical ARM64 release libwawona.so linked; 16 KiB LOAD alignment and actual exported WWNCore functions verified. Native runtime not run."
       }
     },
     "web": {
       "contract": {
-        "status": "verified",
+        "status": "blocked",
         "source": "mac",
-        "note": "Exact check web v42 passed: 0 errors, 5 warnings."
+        "note": "Latest v44 shared Contract check rejects six raw SF Symbol expressions. Earlier v43 check and static build passed; portable Exact symbol registry fix required."
       },
       "package": {
         "status": "partial",
-        "source": "mac",
-        "note": "Exact v42 static web build exited 0. Browser runtime and full product ship gate were not tested in this checkpoint."
+        "source": "integration",
+        "note": "Earlier v43 static Web build/HTTP smoke passed; isolated product branch tests are ongoing. Latest shared v44 admission blocked."
       },
       "launch": {
         "status": "partial",
@@ -560,35 +589,35 @@
       },
       "interaction": {
         "status": "partial",
-        "source": "integration",
-        "note": "UI screens audited; authenticated Wayland seat injection unsupported."
+        "source": "web_transport",
+        "note": "Read-only explicit capability and session switch tested. No real authenticated Wayland seat input."
       },
       "frame": {
         "status": "partial",
-        "source": "integration",
-        "note": "Rust WebSocket bridge frame compression tests exist, end-to-end client presentation not demonstrated."
+        "source": "web_transport",
+        "note": "Known red/blue synthetic frame transport demonstrated through real DOM module; actual Wayland client producer not demonstrated."
       },
       "transport": {
         "status": "partial",
-        "source": "integration",
-        "note": "WebSocket bridge four tests and PNG benchmark passed; actual authenticated seat injection unsupported."
+        "source": "web_transport",
+        "note": "Actual Rust WsHub authenticates scoped browser connection, rejects wrong token, preserves frame order and read-only state; synthetic PNG fixture only."
       }
     },
     "linux": {
       "contract": {
         "status": "blocked",
         "source": "linux",
-        "note": "Pinned product check advances beyond ControlSize to unsupported Linux AccessibilityCurrent."
+        "note": "Actual v43 product check needs matching Linux store adapter; older #258 advances beyond AccessibilityCurrent to unsupported ButtonStyle."
       },
       "host": {
         "status": "verified",
         "source": "linux_exact",
-        "note": "119 desktop admission tests passed; no display claim. Earlier GTK host build and split suite passed."
+        "note": "121/121 desktop admission tests; real GTK/AccessKit/Wayland native host check passes with stock GTK 4.18.6. Not launch proof."
       },
       "package": {
         "status": "blocked",
         "source": "linux",
-        "note": "Actual contract admission and mixed-provider SDK linking remain open."
+        "note": "Latest v43 store matching, native provider and full product link remain open."
       },
       "launch": {
         "status": "not-run",
@@ -719,22 +748,22 @@
       "host": {
         "status": "partial",
         "source": "asteroid",
-        "note": "Pinned Qt 6.10 and qml-asteroid compiled. Genuine desktop QML fixture; watch ARM native host, GPU and integrated product not verified."
+        "note": "Real Qt 6.10/qml-asteroid desktop toolkit and native Contract grid projection; 17 active tests passed. ARM/watch GPU unverified."
       },
       "launch": {
         "status": "partial",
         "source": "asteroid",
-        "note": "Real native square-screen Hello lab matches the original byte-for-byte. No Wawona product or physical watch launch."
+        "note": "Real native square-screen Hello matched, native stock and Exact Calculator launched. No Wawona product/watch launch."
       },
       "interaction": {
         "status": "partial",
         "source": "asteroid",
-        "note": "QTest clicked stock action and switch controls and Rust applied state changes. Switch glyph, full application workflows and round-watch inputs unverified."
+        "note": "Original and Exact Calculator both returned 5 for real QTest clicks 2+3. Visual parity, switch glyph, full examples and round-watch input unverified."
       },
       "package": {
         "status": "blocked",
         "source": "asteroid",
-        "note": "Desktop Qt SDK locked and built; ARM watch SDK/package and Wawona product integration remain unverified."
+        "note": "Desktop Qt built; ARM watch SDK/package and product integration unverified."
       }
     },
     "visionos": {
@@ -2147,9 +2176,9 @@
       "target": "macos",
       "source": "mac",
       "gallery_id": "support-exact3-macos",
-      "path": "docs/evidence/exact3-014/v42_machines_dark.png",
-      "sha256": "22939b3ac61f6dbb0bc5635d2337a0e400799e27b59c00f27ced3ef79582872c",
-      "local_sha256": "869bf17721bf583c4ca6923bdcc6dd1e3fc6d3dd2d518b0f1c29c320cb686769",
+      "path": "docs/evidence/exact3-016/v44_machines_dark.png",
+      "sha256": "a3cd2ecec6d2ce0eee18fcc4a817237683492af881c1b1eb78f7d534ec8293d3",
+      "local_sha256": "a2c7164882f0edb6c85184ede24de7d6a62c189f0935a5adc23d95e43adcf5a1",
       "original_width": 2200,
       "original_height": 1624
     },
@@ -2157,9 +2186,9 @@
       "target": "macos",
       "source": "mac",
       "gallery_id": "support-exact3-macos-light",
-      "path": "docs/evidence/exact3-014/v42_machines_light.png",
-      "sha256": "e94df78f357236073f66822cf101f49d5238122fb986a015c03d79c11b217806",
-      "local_sha256": "f26d3cf0e4b809b6fb3245680b3128a07c67588a90b8294621aa8035c2c360ef",
+      "path": "docs/evidence/exact3-016/v44_machines_light.png",
+      "sha256": "b13cee8faf40fbad2fad98ce80c1f980f651ae9ec77581638078f34fbecce54a",
+      "local_sha256": "f1d2c35aac09583e055fa37f2c7b38fc400ab5d994643c8fa1b9f1a92b0817d2",
       "original_width": 2200,
       "original_height": 1624
     },
@@ -2207,7 +2236,7 @@
     "linux": {
       "priority": "P0",
       "use_case": "Rootless clients on supported Linux Wayland/X11 desktops",
-      "next": "Implement native AccessibilityCurrent semantics without weakening admission. Complete product SDK link and launch with stock GTK/libadwaita, then prove native client surfaces, lifecycle and input.",
+      "next": "Add generic Exact Linux RootSettings persistence for authoritative Contract data and matching product config; clear ButtonStyle and full native provider/link. Then real stock GTK/libadwaita application, surfaces and input.",
       "source": "linux"
     },
     "ios": {
@@ -2225,13 +2254,13 @@
     "android": {
       "priority": "P0",
       "use_case": "Native touch and desktop-mode client experience where available",
-      "next": "Package libwawona.so and attach real Wayland client pixels; run on handset and tablet, checking resize, input/IME and hardware import independently.",
-      "source": "integration"
+      "next": "Hosted canonical signed/aligned APK with stage-verified ARM64 libwawona.so. Then real handset/tablet launch and client pixels, resume/resize/input/IME and hardware import independently.",
+      "source": "android_apk"
     },
     "web": {
-      "priority": "P1",
+      "priority": "P0",
       "use_case": "Access client surfaces in a real DOM interface under browser constraints",
-      "next": "Static web build v42 passed; prove interactive browser launch and authenticated Wayland seat. Demonstrate end-to-end client pixels and input, then audit accessibility and desktop split behavior.",
+      "next": "Restore portable Exact symbol roles to fix latest shared v44 admission; prove isolated v43 browser product tests, then actual Wayland pixels and authenticated scoped seat. No input until real proof.",
       "source": "mac"
     },
     "visionos": {
@@ -2261,7 +2290,7 @@
     "asteroidos": {
       "priority": "P1",
       "use_case": "Native wearable client workflow on supported device hardware",
-      "next": "Build actual paired native Calculator grid and watch-native controls, complete all QML example pairs, prove round/flat-tire geometry, ARM watch packaging, display, touch, focus, back navigation and power. Desktop-native fixture is partial evidence, not device proof.",
+      "next": "Match original native five-column Calculator, green display, decimals/backspace and remaining pairs; real round/flat-tire layout, ARM device packaging, touch, focus, back navigation and power.",
       "source": "asteroid"
     },
     "carplay": {

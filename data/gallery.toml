@@ -78,19 +78,19 @@ alt = "XFCE nested in Wawona on macOS"
 permalink = "/gallery/nested-xfce/"
 
 [entries."support-exact3-macos"]
-title = "macOS Exact 3 v42 Machines (dark)"
-description = "Machines in the signed macOS v42 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
+title = "macOS Exact 3 v44 Machines (dark)"
+description = "Machines in the signed macOS v44 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
 local_image = "/images/wawona-screenshots/support-exact3-macos.jpg"
-alt = "macOS Exact 3 v42 Machines (dark)"
+alt = "macOS Exact 3 v44 Machines (dark)"
 permalink = "/gallery/support-exact3-macos/"
 width = 960
 height = 709
 
 [entries."support-exact3-macos-light"]
-title = "macOS Exact 3 v42 Machines (light)"
-description = "Machines in the signed macOS v42 artifact, light theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
+title = "macOS Exact 3 v44 Machines (light)"
+description = "Machines in the signed macOS v44 artifact, light theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
 local_image = "/images/wawona-screenshots/support-exact3-macos-light.jpg"
-alt = "macOS Exact 3 v42 Machines (light)"
+alt = "macOS Exact 3 v44 Machines (light)"
 permalink = "/gallery/support-exact3-macos-light/"
 width = 960
 height = 709

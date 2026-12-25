@@ -1,17 +1,17 @@
 +++
-title = "macOS Exact 3 v42 Machines (dark)"
+title = "macOS Exact 3 v44 Machines (dark)"
 date = 2026-12-25
-description = "Machines in the signed macOS v42 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
+description = "Machines in the signed macOS v44 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof."
 
 [extra]
 local_image = "/images/wawona-screenshots/support-exact3-macos.jpg"
-alt = "macOS Exact 3 v42 Machines (dark)"
+alt = "macOS Exact 3 v44 Machines (dark)"
 width = 960
 height = 709
 +++
 
-Machines in the signed macOS v42 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof.
+Machines in the signed macOS v44 artifact, dark theme, at 1100 by 760 content points. Shows native interface rendering, not full interaction or protocol proof.
 
-[Original evidence](https://github.com/Wawona/Wawona/blob/af5c389c48e6fe420d61ecc03283fa153030cecc/docs/evidence/exact3-014/v42_machines_dark.png).
+[Original evidence](https://github.com/Wawona/Wawona/blob/c3ed576923a27b993c2b2560f8269002d3fdba78/docs/evidence/exact3-016/v44_machines_dark.png).
 
 {{ screenshot(id="support-exact3-macos") }}
