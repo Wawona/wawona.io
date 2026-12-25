@@ -11,7 +11,7 @@ Wawona Settings contains app-wide preferences. A machine can override applicable
 
 ## Where to find Settings
 
-Look for Settings in Wawona's toolbar or Machines interface. The exact controls and their availability depend on the app version and host. The [platform evidence atlas](/support/) records which interfaces have been verified.
+Look for Settings in Wawona's toolbar or Machines interface. The exact controls and their availability depend on the app version and host. The [platform evidence atlas](/compatibility/) records which interfaces have been verified.
 
 ## Display and windowing
 

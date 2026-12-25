@@ -2,7 +2,7 @@
 
 Internal engineering report, not public Zola content. Baseline: site master [4edabfaa](https://github.com/Wawona/wawona.io/tree/4edabfaa0bc0cd178ef43cf9091679fd64a2e272). Source snapshots: [Wawona development 353ce5a](https://github.com/Wawona/Wawona/tree/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1), [Wawona master dd74556](https://github.com/Wawona/Wawona/tree/dd745564ffe4e28628c9cf2525c620bcfd4ebed5), [North Star proposal at 52c1aac](https://github.com/Wawona/Wawona/blob/52c1aac476ed083049fb2110fd016da88915b2f0/NORTH_STAR.md). Exact UI 3 product work [#257](https://github.com/Wawona/Wawona/pull/257), Windows [#256](https://github.com/Wawona/Wawona/pull/256), Linux [#258](https://github.com/Wawona/Wawona/pull/258) and [Exact #3](https://github.com/Wawona/exact/pull/3) are ongoing at review, not established releases.
 
-Owner correction: neither Weston nor Niri is bundled; ordinarily a remote environment uses Secure Shell (SSH) and Wawona Bridge, or Wayland software runs natively where the platform supports it. [Host/bridge and graphics engineering policy](https://github.com/Wawona/Wawona/blob/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1/docs/agent-rules/wawona-host-wayland.md), [distribution policy](https://github.com/Wawona/Wawona/blob/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1/docs/agent-rules/wawona-ship-channels.md), [platform registry](https://github.com/Wawona/Wawona/blob/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1/platforms.json) are source policy rather than proof of every host's capabilities. Use the [platform atlas](https://wawona.io/support/) and [protocol atlas](https://wawona.io/support/protocols/) to distinguish proof types.
+Owner correction: neither Weston nor Niri is bundled; ordinarily a remote environment uses Secure Shell (SSH) and Wawona Bridge, or Wayland software runs natively where the platform supports it. [Host/bridge and graphics engineering policy](https://github.com/Wawona/Wawona/blob/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1/docs/agent-rules/wawona-host-wayland.md), [distribution policy](https://github.com/Wawona/Wawona/blob/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1/docs/agent-rules/wawona-ship-channels.md), [platform registry](https://github.com/Wawona/Wawona/blob/353ce5a0c8cf7f1fe40bcca2b94479058efd78d1/platforms.json) are source policy rather than proof of every host's capabilities. Use the [platform atlas](https://wawona.io/compatibility/) and [protocol atlas](https://wawona.io/compatibility/protocols/) to distinguish proof types.
 
 ## Inventory and criteria
 
@@ -85,7 +85,7 @@ Non-rendered user/_index.md and contributor/_index.md are intentional section de
 
 ## Staged remediation
 
-This PR addresses seven P0 articles and six P0 FAQ answers only; all existing slugs, aliases and anchors remain. Historic privileged technical notes remain accessible at the audited revision, explicitly labeled as unsafe to treat as current setup instructions. Current development version floor is not a binary receipt. All other corrections are staged, not silently claimed done.
+This PR addresses seven P0 articles, six P0 FAQ answers, and the owner-confirmed false bundled-Weston caption in the historical gallery; all existing slugs, aliases and anchors remain. Historic privileged technical notes remain accessible at the audited revision, explicitly labeled as unsafe to treat as current setup instructions. Current development version floor is not a binary receipt. All other corrections are staged, not silently claimed done.
 
 Next:
 1. Verify and document one end-to-end onboarding path per host, including confirmed guest-agent installation and pairing, errors, and actual UI. Avoid unsupported platform claims.
@@ -94,3 +94,7 @@ Next:
 4. Audit release manifests, package repository, distribution and signing from actual artifacts, not implied automation. Remove stale Nix/Waypipe references or explicitly label historic.
 5. Replace duplicated facts with canonical evidence and short links. Define reader-facing acronyms once per page; keep technical implementation detail in contributor docs. Preserve old URLs including FAQ and legacy article aliases.
 6. Use CI quality gates for stale links, broken anchors, outdated source references, unsupported claims and evidence freshness. Separate automated mechanical checks from human factual/UX review.
+
+## Combined acceptance check
+
+Rechecked against website master 596d9e9 (compatibility atlas route migration) and the merged documentation grader 1b1c7fc. All public evidence links now target /compatibility/ and /compatibility/protocols/. The grader's objective findings decreased from 158 to 111, and its mean machine lint score increased from 89.1 to 91.9. There are no new or worsened objective findings against the merged base, and 10 grader tests pass. Zola builds 47 pages and 9 sections. All 362 baseline IDs on the nine changed public pages are preserved; 446 local links/anchors were checked and the HTML file inventory is identical. The historical Nested Weston screenshot is retained, without implying bundled Weston.

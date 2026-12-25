@@ -8,17 +8,21 @@
 <div class="support-atlas">
     <header class="support-heading">
         <p class="support-kicker">Engineering evidence · Development snapshots</p>
-        <h1>Platform support</h1>
+        <h1>Platform compatibility</h1>
         <p class="support-lede">One rootless Rust Wayland compositor and one Exact UI 3 Contract, with stock platform-native UI and native window-management and compositor adapters. Find the next engineering task, not an invented completion percentage.</p>
         <div class="support-meta"><span>{{ matrix.targets | length }} targets</span><span>{{ matrix.protocols | length }} protocol interfaces</span><span>Snapshot <time datetime="{{ matrix.as_of }}">{{ matrix.as_of | date(format="%d %b %Y, %H:%M UTC") }}</time></span></div>
         <p class="support-caution">Development evidence from open PRs, not a release or a certification claim. Native UI, compositor rendering, protocol behavior and GPU import are separate checks.</p>
         <a href="#support-evidence">Sources and revision pins ↓</a> · <a href="#support-queue-title">Priority work ↓</a> · <a href="/data/platform-support-v1.json" download>Agent JSON v1</a>
         <div class="support-north">
             <strong>North Star · ALL_TARGETS</strong>
-            <p>{{ north.claims | length }} targets with ledger records · {{ north.release_targets | length }} certified device profiles. {% if north.claims | length == 0 %}The initial ledger is empty: no North Star proof or release claim.{% endif %} Historical development observations below are separate.</p>
+            <p>{{ north.claims | length }} targets with ledger records · {{ north.release_targets | length }} accepted release profiles. {% if north.claims | length == 0 %}Formal North Star proof has not yet been recorded. Reviewed PR evidence is still useful but does not prove a release.{% endif %}</p>
             <a href="https://github.com/Wawona/Wawona/blob/{{ north.commit }}/NORTH_STAR.md">Canonical policy</a> · <a href="https://github.com/Wawona/Wawona/blob/{{ north.commit }}/docs/compliance/north-star-evidence.json">Evidence ledger</a> · <code>{{ north.commit | truncate(length=12, end="") }}</code>
         </div>
     </header>
+    {% include "partials/support_agent.html" %}
+    <section aria-labelledby="support-map-title">
+        <h2 id="support-map-title">Platform map</h2>
+        <p>Each tile is a target. Dots show reviewed checks, not a completion percentage. Select a tile for evidence and the next task.</p>
     <ul class="support-legend" aria-label="Status legend">
     {% for status in matrix.statuses %}
         <li><span class="support-badge is-{{ status.id }}"><span aria-hidden="true">{{ status.symbol }}</span> {{ status.label }}</span></li>
@@ -27,10 +31,9 @@
     <details class="support-status-definitions"><summary>What each status means</summary>
         <dl>{% for status in matrix.statuses %}<dt>{{ status.label }}</dt><dd>{{ status.description }}</dd>{% endfor %}</dl>
     </details>
-    {% include "partials/support_agent.html" %}
-    <section aria-labelledby="support-map-title">
-        <h2 id="support-map-title">Platform map</h2>
-        <p>Every tile is one target, with equal weight. Color and symbols show recorded checks, not a percentage of completion. Dots follow capability matrix order within Exact UI and Wayland. Select any tile for an evidence summary.</p>
+        <details class="support-status-definitions support-dot-order"><summary>Which checks do the dots represent?</summary>
+            <div>{% for group_label in ["Exact UI", "Wayland"] %}<section><strong>{{ group_label }}</strong><ol>{% for gate in matrix.gates %}{% if gate.group == group_label %}<li>{{ gate.label }}</li>{% endif %}{% endfor %}</ol></section>{% endfor %}</div>
+        </details>
         <div class="support-map">
         {% for group in matrix.groups %}
             <section class="support-family" aria-label="{{ group.label }}">
@@ -41,9 +44,10 @@
                     {% set claims = matrix.claims | get(key=id, default=matrix.empty) %}
                     <a class="support-tile" id="tile-{{ id }}" href="#target-{{ id }}" data-agent-select data-agent-target="{{ id }}" data-agent-subject="platform">
                         <strong>{{ target.label }}</strong>
-                        <span class="support-host">{{ target.exact_host }}</span>
-                        <span class="support-tile-label">North Star: {% if north.claims | get(key=id, default=matrix.empty) | length == 0 %}Unknown{% else %}Profile records{% endif %}</span>
-                        <span class="support-tile-label">Historical development:</span>
+                        <span class="support-host">{% if target.id == "external_display" %}Cross-platform output capability{% else %}{{ target.exact_host }}{% endif %}</span>
+                        {% if target.product == "planned" and target.exact_ui == "planned" %}<span class="support-tile-label">Planned target</span>{% endif %}
+                        <span class="support-tile-label">North Star proof: {% if north.claims | get(key=id, default=matrix.empty) | length == 0 %}Not yet recorded{% else %}Profile records{% endif %}</span>
+                        <span class="support-tile-label">Reviewed PR evidence:</span>
                         {% for group_label in ["Exact UI", "Wayland"] %}
                         <span class="support-tile-label">{{ group_label }}</span>
                         <span class="support-tile-checks">
@@ -94,7 +98,7 @@
         </div>
     </section>
     <section aria-labelledby="matrix-title">
-        <h2 id="matrix-title">Historical development capability matrix</h2>
+        <h2 id="matrix-title">Reviewed PR capability matrix</h2>
         <p>Scroll horizontally inside the table on smaller screens. Every status is readable without color. Select a cell for a focused engineering task, evidence and a stable deep link.</p>
         <div class="support-scroll" tabindex="0" role="region" aria-labelledby="matrix-title">
             <table class="support-table">
@@ -123,18 +127,24 @@
         {% for target in matrix.targets %}
             {% set claims = matrix.claims | get(key=target.id, default=matrix.empty) %}
             <details id="target-{{ target.id }}" class="support-target">
-                <summary><strong>{{ target.label }}</strong><span>{{ target.exact_host }}</span></summary>
+                <summary><span class="support-target-heading"><strong>{{ target.label }}</strong><small>{% if target.id == "external_display" %}Cross-platform output capability{% else %}{{ target.exact_host }}{% endif %}</small></span></summary>
+                <div class="support-target-body">
                 {% set profile = north.policy.profiles | get(key=target.id) %}
                 {% set work = matrix.work | get(key=target.id) %}
                 {% set target_claims = north.claims | get(key=target.id, default=matrix.empty) %}
                 <p>Intended use: {{ work.use_case }}</p>
+                {% if target.id == "external_display" %}
+                <p><strong>Current adapter field:</strong> {{ target.exact_host }}. This identifies the manifest adapter, not exclusive host support. The comparisons below describe host capabilities, not verified Wawona support.</p>
+                <dl class="support-profile">{% for host in profile.host_profiles %}<dt>{% if host.host == "ios" %}iPhone{% elif host.host == "ipados" %}iPad{% elif host.host == "android" %}Android{% elif host.host == "macos" %}macOS{% elif host.host == "windows" %}Windows{% elif host.host == "linux" %}Linux{% else %}Browser{% endif %}</dt><dd>{{ host.mode }}. {{ host.constraints }}{% if host.host == "ipados" %} Use an external pointer and keyboard where supported.{% endif %} {% if host.source %}<a href="{{ host.source }}">Platform documentation</a>{% endif %}</dd>{% endfor %}</dl>
+                {% endif %}
+                {% if profile.sources %}<p>{% for url in profile.sources %}<a href="{{ url }}">Platform guidance {{ loop.index }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
                 <dl class="support-profile"><dt>Native UI</dt><dd>{{ profile.native_ui }}</dd><dt>Input</dt><dd>{{ profile.input }}</dd><dt>Window model</dt><dd>{{ profile.windows }}</dd><dt>Constraints</dt><dd>{{ profile.constraints }}</dd></dl>
-                <p><strong>North Star profile proof:</strong> {% if target_claims | length == 0 %}Unknown; no device records.{% else %}Records below apply only to their named device profiles.{% endif %}</p>
+                <p><strong>North Star profile proof:</strong> {% if target_claims | length == 0 %}Not yet recorded; no device profile has formal proof.{% else %}Records below apply only to their named device profiles.{% endif %}</p>
                 <p><strong>{{ work.priority }} next:</strong> {{ work.next }} <a href="#work-{{ target.id }}">Work item</a></p>
                 {% for subject, records in target_claims %}{% if subject in north.policy.gates %}
                 <div class="support-result"><strong>{{ subject }}</strong>{% for record in records %}<p>{{ record.profile }}: {{ record.status }}. {{ record.note }} {% if record.source_url %}<a href="{{ record.source_url }}">Proof source</a>{% endif %}</p>{% endfor %}</div>
                 {% endif %}{% endfor %}
-                <p><strong>Historical observations:</strong> Scope labels (Exact UI {{ target.exact_ui }}, product {{ target.product }}) and earlier checks below are not North Star evidence.</p>
+                <p><strong>Reviewed PR evidence:</strong> Scope labels (Exact UI {{ target.exact_ui }}, product {{ target.product }}) and earlier checks below are not North Star evidence.</p>
                 {% for gate in matrix.gates %}
                     {% set claim = claims | get(key=gate.id, default=unknown) %}
                     {% if claim.source %}
@@ -142,6 +152,7 @@
                     {% endif %}
                 {% endfor %}
                 <a href="#matrix-title">Return to matrix ↑</a>
+                </div>
             </details>
         {% endfor %}
         </div>
@@ -164,18 +175,32 @@
     <section class="support-protocol-cta" aria-labelledby="protocol-title">
         <h2 id="protocol-title">Every Wayland interface</h2>
         <p>{{ matrix.protocols | length }} interfaces × {{ matrix.targets | length }} platforms. Compare all protocol versions and the shared registry classification with target-specific runtime evidence. The full matrix loads only when requested.</p>
-        <a class="support-action" href="/support/protocols/">Explore the full protocol matrix →</a>
+        <a class="support-action" href="/compatibility/protocols/">Explore the full protocol matrix →</a>
     </section>
     <section aria-labelledby="branch-title">
         <h2 id="branch-title">Live branch watch</h2>
         <p>Latest published observation: {{ branches.observed_at }} ({{ branches.status }}). Public refs are checked every 30 minutes; a changed inventory triggers the next static site deployment, while the daily deployment refreshes the timestamp. This is not a real-time service. A changed branch never changes historical proof.</p>
         <a href="/data/branches-v1.json" download>Branch inventory JSON v1</a>
-        {% if branches.north_star_follow %}<p>Canonical ledger follow: {{ branches.north_star_follow.status }} · {{ branches.north_star_follow.note | default(value="Pinned public branch ledger verified.") }}</p>{% endif %}
+        {% if branches.north_star_follow %}
+        {% set follow = branches.north_star_follow %}
+        <div class="support-ledger-status">
+            <p><strong>Canonical ledger</strong> {% if follow.status == "retained" %}<span class="support-badge is-partial">Last known ledger retained</span>{% elif follow.status == "validated" or follow.status == "current" %}<span class="support-badge is-verified">{{ follow.status | capitalize }}</span>{% else %}<span class="support-badge is-unknown">{{ follow.status }}</span>{% endif %}</p>
+            {% if follow.status == "retained" %}<p>Refresh not completed. The existing validated revision remains pinned; branch observations may still be current.</p>{% endif %}
+            {% if follow.pin %}<p>Pinned revision <a href="https://github.com/Wawona/Wawona/blob/{{ follow.pin }}/NORTH_STAR.md"><code>{{ follow.pin | truncate(length=12, end="") }}</code></a></p>{% endif %}
+            {% if follow.note %}<details><summary>Refresh details</summary><p><code>{{ follow.note }}</code></p></details>{% endif %}
+        </div>
+        {% endif %}
+        <div class="support-branch-list">
         {% for repo, observation in branches.repositories %}
-        <details class="support-target"><summary>{{ repo }} · {{ observation.branches | length }} observed branches · {{ observation.status }}</summary>
-            {% if observation.error %}<p>{{ observation.error }}. Last known branches retained; no deletions inferred.</p>{% endif %}
-            {% for name, branch in observation.branches %}<p><a href="https://github.com/{{ repo }}/tree/{{ branch.head }}"><code>{{ name }}</code></a> · {{ branch.change }} · <code>{{ branch.head | truncate(length=12, end="") }}</code></p>{% endfor %}
+        <details class="support-target"><summary><span class="support-target-heading"><strong>{{ repo }}</strong><small>{{ observation.branches | length }} observed branches</small><span class="support-badge {% if observation.status == "current" %}is-verified{% else %}is-partial{% endif %}">{{ observation.status | capitalize }}</span></span></summary>
+            <div class="support-target-body">
+            {% if observation.error %}<p><strong>Last known branches retained.</strong> No deletions inferred.</p><details><summary>Observation error</summary><p><code>{{ observation.error }}</code></p></details>{% endif %}
+            <ul class="support-branch-rows">
+            {% for name, branch in observation.branches %}<li><a href="https://github.com/{{ repo }}/tree/{{ branch.head }}"><code>{{ name }}</code></a><span>{{ branch.change }}</span><code>{{ branch.head | truncate(length=12, end="") }}</code></li>{% endfor %}
+            </ul>
+            </div>
         </details>{% endfor %}
+        </div>
     </section>
     <section id="support-evidence" aria-labelledby="evidence-title">
         <h2 id="evidence-title">Evidence and revisions</h2>

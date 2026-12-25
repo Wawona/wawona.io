@@ -25,4 +25,4 @@ OpenGL is intended to run through Zink, which translates OpenGL commands to Vulk
 
 Some devices have limited graphics interfaces, memory or display capabilities. A host may support central processing unit (CPU) shared-memory rendering before graphics processing unit (GPU) buffer import or accelerated OpenGL/Vulkan is verified.
 
-Check [platform evidence](/support/) and [protocol evidence](/support/protocols/) for each host. Contributors can consult the [Linux direct memory access buffer (DMA-BUF) reference](@/docs/contributor/linux-dmabuf.md) for technical context.
+Check [platform evidence](/compatibility/) and [protocol evidence](/compatibility/protocols/) for each host. Contributors can consult the [Linux direct memory access buffer (DMA-BUF) reference](@/docs/contributor/linux-dmabuf.md) for technical context.

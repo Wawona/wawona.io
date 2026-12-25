@@ -44,16 +44,16 @@ class Document(HTMLParser):
             self.matrix_tbody = False
 
 
-overview = Document((build / "support/index.html").read_text())
-protocols = Document((build / "support/protocols/index.html").read_text())
+overview = Document((build / "compatibility/index.html").read_text())
+protocols = Document((build / "compatibility/protocols/index.html").read_text())
 assert overview.counts["support-tile"] == len(data["targets"])
 north = json.loads((ROOT / "data/north-star.json").read_text())
 assert len([i for i in overview.ids if i.startswith(("c-", "n-"))]) == (len(data["gates"]) + len(north["policy"]["gates"])) * len(data["targets"])
 assert overview.matrix_cells == (len(data["gates"]) + len(north["policy"]["gates"])) * len(data["targets"])
 assert protocols.matrix_rows == len(data["protocols"])
 assert protocols.matrix_cells == len(data["protocols"]) * (1 + len(data["targets"]))
-assert "/support/protocols/" in overview.links
-assert "/support/" in protocols.links
+assert "/compatibility/protocols/" in overview.links
+assert "/compatibility/" in protocols.links
 for target in data["targets"]:
     assert "target-" + target["id"] in overview.ids
     assert "work-" + target["id"] in overview.ids
@@ -69,7 +69,7 @@ for page in (overview, protocols):
     for link in page.links:
         if link.startswith("#target-") or link.startswith("#evidence-"):
             assert link[1:] in page.ids, link
-        if link.startswith("/support/#evidence-"):
+        if link.startswith("/compatibility/#evidence-"):
             assert link.split("#", 1)[1] in overview.ids, link
     assert page.counts["support-scroll"] == (2 if page is overview else 1)
 for shot in data["screenshots"]:
@@ -81,5 +81,21 @@ for shot in data["screenshots"]:
 assert "/data/platform-support-v1.json" in overview.links and "/data/platform-support-v1.json" in protocols.links
 assert json.loads((build / "data/platform-support-v1.json").read_text())["north_star"] == north
 assert (build / "data/branches-v1.json").is_file()
+export = json.loads((build / "data/platform-support-v1.json").read_text())
+assert all(path.startswith("/compatibility/") for path in export["anchor_schema"].values())
+sitemap = (build / "sitemap.xml").read_text()
+search = (build / "search_index.en.js").read_text()
+for old, new in (("support", "compatibility"), ("support/protocols", "compatibility/protocols")):
+    old_url, new_url = f"https://wawona.io/{old}/", f"https://wawona.io/{new}/"
+    redirect = (build / old / "index.html").read_text()
+    assert f'href="{new_url}"' in redirect
+    assert f'location.replace("/{new}/" + location.search + location.hash)' in redirect
+    assert "noindex, follow" in redirect
+    assert old_url not in sitemap and old_url not in search
+    assert new_url in sitemap and new_url in search
+for page in (overview, protocols):
+    assert not any(link.startswith("/support/") for link in page.links)
+assert "/compatibility/" in Document((build / "index.html").read_text()).links
+assert "/compatibility/" in Document((build / "docs/index.html").read_text()).links
 print(f"Static HTML verified: {overview.matrix_rows} capability rows, "
       f"{protocols.matrix_rows} protocol rows, complete target/evidence anchors, lazy screenshots")

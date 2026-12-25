@@ -7,7 +7,7 @@ date = 2026-12-07
 
 +++
 
-Start at [Download](/download/). Choose an artifact published for your operating system, device architecture and installation method. If none is listed, check the [platform evidence atlas](/support/) for work in progress rather than assuming a build is available.
+Start at [Download](/download/). Choose an artifact published for your operating system, device architecture and installation method. If none is listed, check the [platform evidence atlas](/compatibility/) for work in progress rather than assuming a build is available.
 
 | Installation method | Format to look for, when published |
 |---|---|

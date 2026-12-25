@@ -408,7 +408,7 @@ These targets are not a promise of a published or tested release. See [Mode A an
 </summary>
 <div class="faq-answer">
 
-See the [platform evidence atlas](/support/) for every target, current status and test evidence. It distinguishes planned work, builds, demonstrated capabilities and device restrictions. The [protocol atlas](/support/protocols/) shows individual Wayland interfaces by host.
+See the [platform evidence atlas](/compatibility/) for every target, current status and test evidence. It distinguishes planned work, builds, demonstrated capabilities and device restrictions. The [protocol atlas](/compatibility/protocols/) shows individual Wayland interfaces by host.
 
 </div>
 </details>
@@ -428,7 +428,7 @@ See the [platform evidence atlas](/support/) for every target, current status an
 </summary>
 <div class="faq-answer">
 
-Wawona itself is the compositor. It does **not** ship Weston or Niri. Software such as these can run on an external machine, typically connected using Secure Shell (SSH) and Wawona Bridge. Native Wayland software can also run on hosts where that support is verified. See [Machines](/docs/machines/) and the [platform evidence atlas](/support/).
+Wawona itself is the compositor. It does **not** ship Weston or Niri. Software such as these can run on an external machine, typically connected using Secure Shell (SSH) and Wawona Bridge. Native Wayland software can also run on hosts where that support is verified. See [Machines](/docs/machines/) and the [platform evidence atlas](/compatibility/).
 
 </div>
 </details>
@@ -471,7 +471,7 @@ The live matrix is on [Protocol Support](/docs/protocols/). The set of advertise
 </summary>
 <div class="faq-answer">
 
-Desktop and lock-screen replacement are separate experimental research paths, not ordinary Wawona features. There is no verified public release date here. See [Desktop and LockScreen](/docs/desktop/) and the [platform evidence atlas](/support/).
+Desktop and lock-screen replacement are separate experimental research paths, not ordinary Wawona features. There is no verified public release date here. See [Desktop and LockScreen](/docs/desktop/) and the [platform evidence atlas](/compatibility/).
 
 </div>
 </details>
@@ -637,7 +637,7 @@ Build from source on Apple Silicon Macs, and build Linux artifacts on Linux host
 </summary>
 <div class="faq-answer">
 
-Wawona aims to make Wayland applications feel like native applications on the device you already use, rather than showing a video of an entire remote desktop. It presents client windows or scenes through the host operating system. Check [platform evidence](/support/) for what has actually been demonstrated.
+Wawona aims to make Wayland applications feel like native applications on the device you already use, rather than showing a video of an entire remote desktop. It presents client windows or scenes through the host operating system. Check [platform evidence](/compatibility/) for what has actually been demonstrated.
 
 </div>
 </details>

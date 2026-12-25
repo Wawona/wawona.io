@@ -1,32 +1,59 @@
 (() => {
-    let dataPromise;
+    let dataPromise, serial = 0, selectedNode;
     const load = () => dataPromise ||= fetch('/data/platform-support-v1.json').then(r => {
         if (!r.ok) throw Error('Matrix unavailable');
         return r.json();
     }).catch(e => { dataPromise = undefined; throw e; });
-    const canonical = (matrix, source) => source ? `https://github.com/${source.repo}/blob/${source.sha}/${source.path}` : null;
+    const canonical = source => source ? `https://github.com/${source.repo}/blob/${source.sha}/${source.path}` : null;
     const anchor = (target, subject) => subject === 'platform' ? `target-${target}` :
         subject.startsWith('protocol:') ? `p-${target}-${subject.slice(9)}` :
         subject.startsWith('north:') ? `n-${target}-${subject.slice(6)}` : `c-${target}-${subject}`;
-    let serial = 0;
+    const label = (matrix, status) => matrix.statuses.find(s => s.id === status)?.label || 'Unknown';
+    const chip = (element, status, text) => {
+        element.className = `support-badge is-${status}`;
+        element.textContent = text;
+    };
+    const close = panel => {
+        ++serial;
+        panel.hidden = true;
+        if (selectedNode?.isConnected) selectedNode.focus({ preventScroll: true });
+    };
     async function select(node, updateUrl) {
         const panel = document.querySelector('.support-agent-panel');
         if (!panel) return;
+        const $ = selector => panel.querySelector(selector);
         const target = node.dataset.agentTarget, subject = node.dataset.agentSubject;
-        const link = new URL(subject.startsWith('protocol:') ? '/support/protocols/' : '/support/', location.origin);
+        const link = new URL(subject.startsWith('protocol:') ? '/compatibility/protocols/' : '/compatibility/', location.origin);
         link.hash = anchor(target, subject);
         if (updateUrl && link.pathname === location.pathname) history.replaceState(history.state, '', link);
         const seq = ++serial;
+        selectedNode = node;
         panel.hidden = false;
-        const output = panel.querySelector('textarea'), status = panel.querySelector('[data-agent-status]');
+        const output = $('textarea'), status = $('[data-agent-status]'), copy = $('[data-agent-copy]');
+        const raw = $('[data-agent-raw]'), heading = $('#support-task-title');
+        raw.open = false;
+        $('.support-agent-body').scrollTop = 0;
+        copy.disabled = true;
         output.value = link.href;
+        heading.textContent = 'Task details';
+        $('[data-agent-breadcrumb]').textContent = 'Selected engineering task';
+        $('[data-agent-summary]').textContent = 'Loading selected task…';
+        for (const key of ['next', 'checks', 'priority']) $(`[data-agent-${key}]`).textContent = '';
+        $('[data-agent-profiles]').hidden = true;
+        $('[data-agent-profile-list]').replaceChildren();
+        for (const selector of ['[data-agent-evidence]', '[data-agent-pr]', '[data-agent-target-link]']) $(selector).removeAttribute('href');
+        chip($('[data-agent-proof]'), 'unknown', 'North Star proof: Not yet recorded');
+        chip($('[data-agent-reviewed]'), 'unknown', 'Reviewed PR evidence: Unknown');
         status.textContent = 'Loading selected task…';
+        if (updateUrl) heading.focus({ preventScroll: true });
         try {
             const { historical: m, north_star: ns } = await load();
             if (seq !== serial || !panel.isConnected) return;
             const work = m.work[target], profile = ns.policy.profiles[target];
+            const displayName = m.targets.find(t => t.id === target)?.label || target;
             const protocol = subject.startsWith('protocol:') ? m.protocols.find(p => p.id === subject.slice(9)) : null;
             const gate = subject.startsWith('north:') ? subject.slice(6) : subject;
+            const gateTitle = m.gates.find(g => g.id === gate)?.label || gate.replaceAll('_', ' ');
             const ledgerSubject = protocol ? subject : subject.startsWith('north:') ? gate : ({
                 contract:'contract',host:'native_host_build',package:'product_build',launch:'launch',
                 interaction:'native_interaction',frame:'real_client_pixels',shm:'graphics_cpu',gpu:'graphics_gpu',
@@ -35,27 +62,83 @@
                 dnd:'protocol_behavior',transport:'protocol_behavior',gtk:'real_client_pixels'
             }[subject] || subject);
             const records = ns.claims[target]?.[ledgerSubject] || [];
-            const historical = protocol ? m.protocol_claims[target]?.[protocol.id] || m.protocol_defaults[target] :
-                m.claims[target]?.[gate];
+            const platformRecords = Object.values(ns.claims[target] || {}).flat();
+            const platformClaims = Object.entries(m.claims[target] || {});
+            const historical = protocol ? m.protocol_claims[target]?.[protocol.id] || m.protocol_defaults[target] : m.claims[target]?.[gate];
             const source = m.sources[historical?.source || work.source];
+            const reviewSummary = subject === 'platform' && platformClaims.length ? platformClaims.map(([id, claim]) =>
+                `${id}: ${claim.status}: ${claim.note}; ${canonical(m.sources[claim.source])}`).join('\n') :
+                historical ? historical.status + ': ' + historical.note : 'unknown';
+            const displayedRecords = subject === 'platform' ? platformRecords : records;
+            const check = protocol ?
+                `Prove ${protocol.id} v${protocol.version} on an actual device using native or adapted semantics; otherwise test correct unavailability. Record advertised version, behavior and artifact hash.` :
+                `Prove ${subject === 'platform' ? 'the next action' : ledgerSubject.replaceAll('_', ' ')} on an actual device. Record device profile, pinned commits, test command, expected and observed results, exit status, and artifact hash.`;
+            const hostProfiles = profile.host_profiles || [];
+            const hostLabel = host => ({ios:"iPhone",ipados:"iPad",android:"Android",macos:"macOS",windows:"Windows",linux:"Linux",web:"Browser"}[host] || host);
+            const hostDetails = host => `${hostLabel(host.host)}: ${host.mode}. ${host.constraints}${host.host === "ipados" ? " Use an external pointer and keyboard where supported." : ""}`;
+            const comparison = hostProfiles.length ? [
+                `Host comparison, capability guidance only (not Wawona proof): current manifest adapter field ${m.targets.find(t => t.id === target)?.exact_host || 'unknown'}, not a host support claim.`,
+                ...hostProfiles.map(h => `${hostDetails(h)} ${h.source || ''}`)
+            ] : [];
             const lines = [
                 `Wawona engineering task: ${target} / ${subject}`,
                 `Deep link: ${link.href}`,
                 `North Star: https://github.com/Wawona/Wawona/blob/${ns.commit}/NORTH_STAR.md`,
                 `Target profile design: ${profile.native_ui}; ${profile.windows}; ${profile.input}; ${profile.constraints}`,
                 protocol ? `Shared catalog: ${protocol.catalog} v${protocol.version}; implementation https://github.com/Wawona/Wawona/blob/${m.scope_sha}/${protocol.path}` : `Gate: ${ledgerSubject}`,
-                `North Star mapping/proof: ${records.length ? records.map(r => `${r.profile}: ${r.mapping || 'not a protocol mapping'} / ${r.status} (${r.note}) ${r.source_url || ''}`).join('; ') : 'unknown; no device-specific ledger record'}`,
-                `Historical observation (not North Star proof): ${historical ? historical.status + ': ' + historical.note : 'unknown'}`,
-                `Evidence: ${canonical(m, source)}; PR https://github.com/${source.repo}/pull/${source.pr}`,
+                `North Star mapping/proof: ${displayedRecords.length ? displayedRecords.map(r => `${r.subject}, ${r.profile}: ${r.mapping || 'not a protocol mapping'} / ${r.status} (${r.note}) ${r.source_url || ''}`).join('; ') : 'unknown; no device-specific ledger record'}`,
+                `Reviewed PR evidence (not North Star proof): ${reviewSummary}`,
+                `Evidence: ${canonical(source)}; PR https://github.com/${source.repo}/pull/${source.pr}`,
                 `${work.priority} target next action: ${work.next}`,
-                protocol ? `Scoped check: implement or prove ${protocol.id} v${protocol.version} on this device via native/adapted semantics; otherwise verify unavailable/negative test. Record advertisement, behavior, and artifact hash; do not infer from registry.` : `Scoped check: prove ${ledgerSubject} with actual target/profile, pinned commits, command, expected/observed result, exit status, and artifact hash. Avoid unsupported claims.`,
+                `Scoped check: ${check} Avoid unsupported claims.`,
+                ...comparison,
+                ...(profile.sources || []).map(url => `Platform guidance: ${url}`),
                 `Machine-readable evidence: ${location.origin}/data/platform-support-v1.json`
             ];
             output.value = lines.join('\n');
-            panel.querySelector('[data-agent-evidence]').href = canonical(m, source);
-            panel.querySelector('[data-agent-target-link]').href = `/support/#target-${target}`;
+            $('[data-agent-breadcrumb]').textContent = `${displayName} · ${protocol ? 'Wayland protocol' : subject.startsWith('north:') ? 'North Star gate' : 'Engineering task'}`;
+            heading.textContent = protocol ? protocol.id : subject === 'platform' ? `${displayName} next steps` : gateTitle;
+            chip($('[data-agent-proof]'), 'unknown', displayedRecords.length ?
+                `North Star proof: ${displayedRecords.length} scoped record(s)` : 'North Star proof: Not yet recorded');
+            if (subject === 'platform' && platformClaims.length) {
+                chip($('[data-agent-reviewed]'), 'unknown', `Reviewed PR evidence: ${platformClaims.length} checks`);
+                const priorityClaims = platformClaims.filter(([, c]) => ['partial', 'blocked'].includes(c.status));
+                const chosen = priorityClaims.length ? priorityClaims.slice(0, 2) : platformClaims.slice(0, 2);
+                $('[data-agent-summary]').textContent = chosen.map(([id, c]) =>
+                    `${m.gates.find(g => g.id === id)?.label || id} (${label(m, c.status)}): ${c.note}`).join(' ');
+            } else {
+                chip($('[data-agent-reviewed]'), historical?.status || 'unknown',
+                    `Reviewed PR evidence: ${label(m, historical?.status)}`);
+                $('[data-agent-summary]').textContent = historical?.note || 'No reviewed result for this check in the current snapshot.';
+            }
+            if (protocol) $('[data-agent-summary]').textContent += ` Shared catalog: ${protocol.catalog} v${protocol.version}. Registry classification is not device proof.`;
+            $('[data-agent-priority]').textContent = work.priority;
+            $('[data-agent-next]').textContent = work.next;
+            $('[data-agent-checks]').textContent = check;
+            $('[data-agent-evidence]').href = canonical(source);
+            $('[data-agent-pr]').href = `https://github.com/${source.repo}/pull/${source.pr}`;
+            $('[data-agent-target-link]').href = `/compatibility/#target-${target}`;
+            if (hostProfiles.length || profile.sources?.length) {
+                $('[data-agent-profiles]').hidden = false;
+                $('[data-agent-profiles] summary').textContent = hostProfiles.length ? 'Compare host display capabilities' : 'Platform design guidance';
+                const list = $('[data-agent-profile-list]');
+                for (const host of hostProfiles) {
+                    const item = document.createElement('li');
+                    item.textContent = hostDetails(host) + " ";
+                    if (host.source) {
+                        const a = document.createElement('a'); a.href = host.source; a.textContent = 'Platform docs'; item.append(a);
+                    }
+                    list.append(item);
+                }
+                for (const [i, url] of (profile.sources || []).entries()) {
+                    const item = document.createElement('li'), a = document.createElement('a');
+                    a.href = url; a.textContent = `Platform guide ${i + 1}`; item.append(a); list.append(item);
+                }
+            }
+            copy.disabled = false;
             status.textContent = 'Task ready.';
-        } catch (error) {
+        } catch {
+            raw.open = true;
             status.textContent = 'Matrix unavailable. Select and copy the deep link manually.';
         }
     }
@@ -71,18 +154,23 @@
         }
         const panel = node.closest('.support-agent-panel');
         if (!panel) return;
-        if (node.hasAttribute('data-agent-close')) { ++serial; panel.hidden = true; return; }
+        if (node.hasAttribute('data-agent-close')) { close(panel); return; }
         const output = panel.querySelector('textarea'), status = panel.querySelector('[data-agent-status]');
         try {
             await navigator.clipboard.writeText(output.value);
             status.textContent = 'Task copied.';
         } catch {
+            panel.querySelector('[data-agent-raw]').open = true;
             output.focus(); output.select();
             status.textContent = 'Select and copy the task.';
         }
     }, true);
+    document.addEventListener('keydown', event => {
+        const panel = document.querySelector('.support-agent-panel:not([hidden])');
+        if (event.key === 'Escape' && panel) { event.preventDefault(); close(panel); }
+    });
     function selectDeepLink() {
-        let target = document.getElementById(location.hash.slice(1));
+        const target = document.getElementById(location.hash.slice(1));
         if (!target) return;
         let node = target.matches('[data-agent-select]') ? target : target.querySelector('[data-agent-select]');
         if (!node && location.hash.startsWith('#target-')) node = document.getElementById('tile-' + location.hash.slice(8));

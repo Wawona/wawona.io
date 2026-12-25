@@ -23,7 +23,7 @@ These are [development distribution targets](https://github.com/Wawona/Wawona/bl
 
 ## Quick matrix
 
-Ordinary applications do not require privileged desktop or lock-screen replacement. Those experiments and the proposed Swinging Bridge have separate feature and device gates. Review the [platform evidence atlas](/support/) for what has been demonstrated.
+Ordinary applications do not require privileged desktop or lock-screen replacement. Those experiments and the proposed Swinging Bridge have separate feature and device gates. Review the [platform evidence atlas](/compatibility/) for what has been demonstrated.
 
 ## Related
 

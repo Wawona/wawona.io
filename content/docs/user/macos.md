@@ -11,7 +11,7 @@ Wawona's macOS goal is to present individual Wayland clients in native AppKit wi
 
 ## Two artifacts
 
-The normal macOS product and the older experimental desktop-host work have different purposes. Check [Download](/download/) for published artifacts and [platform evidence](/support/) for current verified capabilities.
+The normal macOS product and the older experimental desktop-host work have different purposes. Check [Download](/download/) for published artifacts and [platform evidence](/compatibility/) for current verified capabilities.
 
 ## Present path
 

@@ -1,22 +1,22 @@
 {
-  "as_of": "2026-12-25T04:31:00Z",
-  "scope_sha": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
+  "as_of": "2026-12-25T05:03:00Z",
+  "scope_sha": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
   "sources": {
     "scope": {
-      "sha": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
+      "sha": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
       "path": "platforms.json",
       "repo": "Wawona/Wawona",
-      "pr": 257,
+      "pr": 259,
       "label": "Platform scope",
-      "note": "All 15 product targets. Availability labels describe intended scope, not runtime tests."
+      "note": "Canonical ALL_TARGETS scope: 18 including planned iPhone Duo, Android foldables and Android XR. The existing adapter field does not establish runtime support."
     },
     "registry": {
-      "sha": "1b9256eef78bc8d7b917b115d112e4a79f9df877",
+      "sha": "e4e8580027069e77a4d47c0eaff655d4d320cd15",
       "path": "docs/protocol-status.md",
       "repo": "Wawona/Wawona",
-      "pr": 257,
+      "pr": 259,
       "label": "Shared protocol registry",
-      "note": "Desktop-host generated catalog. Interface registration or Functional classification is not a platform conformance test."
+      "note": "Canonical shared interface registry, unchanged at the 18-target North Star pin. Catalog labels are not device proof."
     },
     "integration": {
       "sha": "11fc677a884587be6b6ab62f08362b203d3970e8",
@@ -251,6 +251,27 @@
       "exact_host": "apple/ios",
       "product": "planned",
       "exact_ui": "planned"
+    },
+    {
+      "id": "iphone_duo",
+      "label": "iPhone Duo",
+      "exact_host": "apple/ios",
+      "product": "planned",
+      "exact_ui": "planned"
+    },
+    {
+      "id": "android_foldables",
+      "label": "Android foldables",
+      "exact_host": "android",
+      "product": "planned",
+      "exact_ui": "planned"
+    },
+    {
+      "id": "android_xr",
+      "label": "Android XR",
+      "exact_host": "android",
+      "product": "planned",
+      "exact_ui": "planned"
     }
   ],
   "gates": [
@@ -365,12 +386,21 @@
       ]
     },
     {
+      "id": "foldables",
+      "label": "Foldables",
+      "targets": [
+        "iphone_duo",
+        "android_foldables"
+      ]
+    },
+    {
       "id": "spatial",
       "label": "Spatial, TV & web",
       "targets": [
         "visionos",
         "tvos",
-        "web"
+        "web",
+        "android_xr"
       ]
     },
     {
@@ -2217,9 +2247,27 @@
     },
     "external_display": {
       "priority": "P2",
-      "use_case": "Additional output from a supported host, not a standalone desktop OS",
-      "next": "Test actual output attach/detach, scale, placement and permitted input routing; capture real frames and fallback behavior.",
-      "source": "integration"
+      "use_case": "Connected output capability across Apple, Android and desktop hosts, not a standalone operating system.",
+      "next": "Compare actual host display capabilities per device. Test attach/detach, changing modes, scale, refresh, window placement and allowed input routing; verify real client frames. Preserve host-native window management.",
+      "source": "scope"
+    },
+    "iphone_duo": {
+      "priority": "P1",
+      "use_case": "Planned native adaptive client workspace on inner and outer iPhone Duo displays. No build or device proof.",
+      "next": "Implement and test adaptive UIKit size classes, safe and reserved areas, Split View and inner/outer fold transitions. Preserve the running Wayland session, focus, input and render buffers across fold/unfold, rotation and resizing.",
+      "source": "scope"
+    },
+    "android_foldables": {
+      "priority": "P1",
+      "use_case": "Planned native foldable and dual-screen Android client UI, with runtime posture and hinge handling. No device proof.",
+      "next": "Use native WindowManager folding features, separating/occluding hinge bounds and window metrics. Preserve Wayland session, input/focus and render buffers across fold/unfold, orientation, continuity and multiwindow. Test actual supported devices.",
+      "source": "scope"
+    },
+    "android_xr": {
+      "priority": "P1",
+      "use_case": "Planned adaptive 2D client panel on Android XR, then native spatial presentation where supported. No build or device proof.",
+      "next": "Build the adaptive 2D panel first; verify actual XR hardware/runtime before adding spatial surfaces and device-provided gaze, gesture, controller or pointer input. Prove focus, window lifecycle, frame timing and permissions.",
+      "source": "scope"
     }
   }
 }

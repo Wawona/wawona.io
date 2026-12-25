@@ -11,7 +11,7 @@ Wawona aims to bring Wayland software into the native windows and scenes of many
 
 ## Matrix
 
-The [platform evidence atlas](/support/) lists every target, its current state, test receipts and open work. The [protocol atlas](/support/protocols/) shows support for individual Wayland interfaces by host.
+The [platform evidence atlas](/compatibility/) lists every target, its current state, test receipts and open work. The [protocol atlas](/compatibility/protocols/) shows support for individual Wayland interfaces by host.
 
 A planned target is not a released product. A successful build does not establish that native interface rendering, input, graphics acceleration or window integration works. Device capabilities and operating system restrictions vary, even within one platform. The [North Star engineering proposal](https://github.com/Wawona/Wawona/pull/259) explains these product standards; proposed standards are not themselves test evidence.
 

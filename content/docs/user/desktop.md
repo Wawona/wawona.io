@@ -19,7 +19,7 @@ Desktop replacement would give Wawona control of an entire desktop session rathe
 <a id="macos-mode-a-vs-mode-b"></a>
 <a id="windowserver-options"></a>
 
-Desktop and lock-screen replacement have been explored on macOS, iOS, iPadOS and Android. These are experimental paths, not verified product features. See the [platform evidence atlas](/support/) for current capabilities and [Mode A and Mode B](@/docs/user/mode-a-b.md) for distribution policy.
+Desktop and lock-screen replacement have been explored on macOS, iOS, iPadOS and Android. These are experimental paths, not verified product features. See the [platform evidence atlas](/compatibility/) for current capabilities and [Mode A and Mode B](@/docs/user/mode-a-b.md) for distribution policy.
 
 ## Experimental macOS research
 
