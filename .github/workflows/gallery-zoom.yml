@@ -52,14 +52,21 @@ jobs:
           base, candidate, report = map(Path, sys.argv[1:])
           original = {p.relative_to(base) for p in base.rglob('*.html')}
           final = {p.relative_to(candidate) for p in candidate.rglob('*.html')}
-          assert original == final, 'HTML route inventory changed'
-          changed = sorted(str(p) for p in original if (base / p).read_bytes() != (candidate / p).read_bytes())
-          assert changed == ['gallery/index.html'], f'Unrelated route changed: {changed}'
+          def archive_routes(root):
+              path = root / 'data/gallery-archive-v1.json'
+              if not path.exists(): return set()
+              return {Path('gallery') / e['slug'] / 'index.html' for e in json.loads(path.read_text())['entries']}
+          old_archive, new_archive = archive_routes(base), archive_routes(candidate)
+          assert final - original == new_archive - old_archive, 'Unexpected added HTML routes'
+          assert original - final == old_archive - new_archive, 'Unexpected removed HTML routes'
+          changed = sorted(str(p) for p in original & final if (base / p).read_bytes() != (candidate / p).read_bytes())
+          allowed = {'gallery/index.html'} | {str(p) for p in old_archive & new_archive}
+          assert set(changed) <= allowed, f'Unrelated route changed: {changed}'
           def size(root, path):
               data = (root / path).read_bytes()
               return {'raw': len(data), 'gzip': len(gzip.compress(data, mtime=0))}
           a, b = size(base, 'gallery/index.html'), size(candidate, 'gallery/index.html')
-          assert b['gzip'] - a['gzip'] <= 1024, 'Gallery cold HTML gzip growth exceeds 1 KiB'
+          assert b['gzip'] - a['gzip'] <= 1024 + 700 * len(new_archive), 'Gallery cold HTML gzip growth exceeds archive content budget'
           result = {'routes': len(original), 'changed': changed, 'gallery_before': a, 'gallery_after': b,
                     'lazy_detail': size(candidate, 'js/gallery-detail.js'),
                     'lazy_worker': size(candidate, 'js/gallery-sharpen.js')}

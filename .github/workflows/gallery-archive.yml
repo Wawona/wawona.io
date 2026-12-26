@@ -1,0 +1,57 @@
+name: Reviewed gallery archive
+on:
+  pull_request:
+    paths:
+      - 'data/gallery*.json'
+      - 'data/gallery.toml'
+      - 'content/gallery/**'
+      - 'static/data/gallery-archive-v1.json'
+      - 'static/images/wawona-screenshots/**'
+      - 'templates/gallery*.html'
+      - 'scripts/*gallery*.py'
+      - 'scripts/check-gallery-archive.sh'
+      - '.github/workflows/gallery-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Install pinned build and browser tools
+        run: |
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          sudo mv zola /usr/local/bin/
+          python3 -m venv "$RUNNER_TEMP/gallery-venv"
+          "$RUNNER_TEMP/gallery-venv/bin/pip" install Pillow==13.0.0 playwright==1.62.0
+          "$RUNNER_TEMP/gallery-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Verify production pin and ownership against base
+        env:
+          PYTHON_BIN: ${{ runner.temp }}/gallery-venv/bin/python
+          GALLERY_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash scripts/check-gallery-archive.sh
+      - name: Test offline gallery source, rendering and removal
+        run: |
+          "$RUNNER_TEMP/gallery-venv/bin/python" scripts/test-gallery-archive.py --zola zola --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/gallery-shots"
+      - name: Build and test the reviewed publication itself
+        run: |
+          zola build --output-dir "$RUNNER_TEMP/gallery-publication"
+          "$RUNNER_TEMP/gallery-venv/bin/python" scripts/test-gallery-publication.py --built-dir "$RUNNER_TEMP/gallery-publication" --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/gallery-publication-shots"
+      - name: Fixture and reviewed native screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: archive-fixture-${{ matrix.engine }}
+          path: |
+            ${{ runner.temp }}/gallery-shots
+            ${{ runner.temp }}/gallery-publication-shots
+          if-no-files-found: warn
+          retention-days: 7

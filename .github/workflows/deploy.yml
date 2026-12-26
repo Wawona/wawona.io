@@ -77,6 +77,16 @@ jobs:
         run: |
           python3 scripts/sync-north-star.py --follow-development
           python3 scripts/export-platform-support.py
+      - name: Verify reviewed gallery publication
+        if: steps.branch-plan.outputs.publish == 'true'
+        run: |
+          if [ -n "$(python3 scripts/sync-gallery-archive.py --print-pin)" ]; then
+            python3 -m venv "$RUNNER_TEMP/gallery-venv"
+            "$RUNNER_TEMP/gallery-venv/bin/pip" install Pillow==13.0.0
+            PYTHON_BIN="$RUNNER_TEMP/gallery-venv/bin/python" bash scripts/check-gallery-archive.sh
+          else
+            bash scripts/check-gallery-archive.sh
+          fi
       - name: Build
         if: steps.branch-plan.outputs.publish == 'true'
         run: |

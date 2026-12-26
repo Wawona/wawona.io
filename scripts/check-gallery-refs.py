@@ -2,8 +2,10 @@
 """Sync data/gallery.toml from content/gallery/*.md and check site refs."""
 from __future__ import annotations
 
+import argparse
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,40 +27,15 @@ def parse_front_matter(path: Path) -> dict:
     parts = text.split("+++")
     if len(parts) < 3:
         raise ValueError(f"{path}: missing +++ front matter")
-    fm: dict = {"extra": {}}
-    extra = False
-    for raw in parts[1].splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        if line == "[extra]":
-            extra = True
-            continue
-        if "=" not in line:
-            continue
-        key, val = line.split("=", 1)
-        key = key.strip()
-        val = val.strip()
-        if val.startswith('"') and val.endswith('"'):
-            parsed = val[1:-1]
-        else:
-            try:
-                parsed = int(val)
-            except ValueError:
-                parsed = val
-        if extra:
-            fm["extra"][key] = parsed
-        else:
-            fm[key] = parsed
-    return fm
+    return tomllib.loads(parts[1])
+
 
 
 def toml_escape(s: str) -> str:
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def write_catalog(entries: dict[str, dict]) -> None:
-    CATALOG.parent.mkdir(parents=True, exist_ok=True)
+def render_catalog(entries: dict[str, dict]) -> str:
     lines = [
         "# Generated from content/gallery/*.md by scripts/check-gallery-refs.py",
         "# Do not edit by hand. Gallery markdown is the source of truth.",
@@ -75,7 +52,7 @@ def write_catalog(entries: dict[str, dict]) -> None:
         if e.get("height"):
             lines.append(f"height = {int(e['height'])}")
         lines.append("")
-    CATALOG.write_text("\n".join(lines))
+    return "\n".join(lines)
 
 
 def load_gallery_entries() -> tuple[dict[str, dict], list[str]]:
@@ -105,7 +82,6 @@ def load_gallery_entries() -> tuple[dict[str, dict], list[str]]:
             "width": extra.get("width") or 0,
             "height": extra.get("height") or 0,
         }
-    write_catalog(entries)
     return entries, errors
 
 
@@ -123,6 +99,9 @@ def iter_site_files():
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify without writing")
+    args = parser.parse_args()
     slugs_map, errors = load_gallery_entries()
     slugs = set(slugs_map)
     for p in iter_site_files():
@@ -143,7 +122,15 @@ def main() -> int:
         for e in errors:
             print(f"  {e}", file=sys.stderr)
         return 1
-    print(f"gallery catalog ok ({len(slugs)} entries) wrote {CATALOG.relative_to(ROOT)}")
+    output = render_catalog(slugs_map)
+    if args.check:
+        if CATALOG.read_text() != output:
+            print("gallery catalog differs; regenerate with scripts/check-gallery-refs.py", file=sys.stderr)
+            return 1
+    else:
+        CATALOG.parent.mkdir(parents=True, exist_ok=True)
+        CATALOG.write_text(output)
+    print(f"gallery catalog ok ({len(slugs)} entries) {CATALOG.relative_to(ROOT)}")
     return 0
 
 

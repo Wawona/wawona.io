@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% import "macros/image.html" as img %}
+{% block main_content %}
+{% set archive = load_data(path="static/data/gallery-archive-v1.json") %}
+{% set entry = archive.entries | filter(attribute="id", value=page.extra.archive_id) | first %}
+<style>
+    .archive-photo { margin: 1.25rem 0; max-width: 100%; width: {{ entry.asset.width }}px; }
+    .archive-photo picture { display: block; width: 100%; border-radius: 12px; overflow: hidden; }
+    .archive-photo img { display: block; width: 100%; height: auto; }
+    .archive-metadata { display: grid; grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr); gap: .4rem 1.25rem; }
+    .archive-metadata dt { font-weight: 600; }
+    .archive-metadata dd { margin: 0; overflow-wrap: anywhere; }
+    @media (max-width: 540px) {
+        .archive-metadata { display: block; }
+        .archive-metadata dd { margin: .2rem 0 .75rem; }
+    }
+</style>
+<main>
+    <article>
+        {{ post_macros::page_header(title=page.title) }}
+        <section class="body">
+            <p><a href="/gallery/" id="archiveBack">Back to gallery</a></p>
+            <p>{{ entry.description }}</p>
+            {% set path = entry.asset.path | trim_start_matches(pat="/") %}
+            <figure class="archive-photo">
+                {{ img::reviewed_image(path=path, alt=entry.alt, width=entry.asset.width,
+                    height=entry.asset.height, priority=true, sizes="(max-width: 768px) 100vw, 900px") }}
+                <figcaption><a href="{{ get_url(path=entry.asset.path) }}">Open full web image</a> ({{ entry.asset.width }} × {{ entry.asset.height }} pixels)</figcaption>
+            </figure>
+            <dl class="archive-metadata">
+                <dt>First posted to the archive source</dt><dd><time datetime="{{ entry.posted_at }}">{{ entry.posted_at | date(format="%Y-%m-%d") }}</time></dd>
+                <dt>Original creation date</dt><dd>{% if entry.created_at %}<time datetime="{{ entry.created_at }}">{{ entry.created_at | date(format="%Y-%m-%d") }}</time>{% else %}Unknown{% endif %}</dd>
+                <dt>First imported</dt><dd><time datetime="{{ entry.imported_at }}">{{ entry.imported_at | date(format="%Y-%m-%d") }}</time></dd>
+                <dt>Last recorded source edit</dt><dd>{% if entry.source_modified_at %}<time datetime="{{ entry.source_modified_at }}">{{ entry.source_modified_at | date(format="%Y-%m-%d") }}</time>{% else %}Unknown{% endif %}</dd>
+                <dt>Metadata updated</dt><dd><time datetime="{{ entry.metadata_modified_at }}">{{ entry.metadata_modified_at | date(format="%Y-%m-%d") }}</time></dd>
+                <dt>Reviewed</dt><dd><time datetime="{{ entry.reviewed_at }}">{{ entry.reviewed_at | date(format="%Y-%m-%d") }}</time></dd>
+                <dt>Evidence status</dt><dd>{{ entry.status | capitalize }}. An image alone does not prove platform or protocol support.</dd>
+                {% if entry.platforms | length > 0 %}<dt>Platforms</dt><dd>{{ entry.platforms | join(sep=", ") }}</dd>{% endif %}
+                {% if entry.devices | length > 0 %}<dt>Devices</dt><dd>{{ entry.devices | join(sep=", ") }}</dd>{% endif %}
+                {% if entry.features | length > 0 %}<dt>Features</dt><dd>{{ entry.features | join(sep=", ") }}</dd>{% endif %}
+            </dl>
+            <p><a href="{{ entry.canonical_url }}">Reviewed archive manifest</a> at source revision <code>{{ entry.source_revision }}</code>.</p>
+            {% if entry.evidence | length > 0 %}
+            <ul>{% for link in entry.evidence %}<li><a href="{{ link }}">Related source evidence {{ loop.index }}</a></li>{% endfor %}</ul>
+            {% endif %}
+        </section>
+    </article>
+</main>
+<script>
+    document.getElementById('archiveBack')?.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        window.location.assign(e.currentTarget.href);
+    });
+</script>
+{% endblock main_content %}

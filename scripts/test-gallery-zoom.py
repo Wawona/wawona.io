@@ -42,7 +42,8 @@ def zoom(page, value):
     })''', value)
 
 
-def capture(browser, root, port, candidate, shots):
+def capture(browser, root, port, candidate, shots, label=None):
+    label = label or ('candidate' if candidate else 'baseline')
     results, frames = [], {}
     for dpr in (1, 2, 3):
         viewport = {"width": 1000 if dpr != 3 else 390, "height": 700 if dpr != 3 else 844}
@@ -91,7 +92,7 @@ def capture(browser, root, port, candidate, shots):
                 frames[(key, value)] = shot
                 if shots:
                     shots.mkdir(parents=True, exist_ok=True)
-                    (shots / f'{"candidate" if candidate else "baseline"}-{key}-{value}.png').write_bytes(shot)
+                    (shots / f'{label}-{key}-{value}.png').write_bytes(shot)
                 results.append({'image':image,'dpr':dpr,'zoom':value,'two_frame_ms':round(frame_ms,2),
                                 'capture_elapsed_ms':round((time.monotonic()-start)*1000,2),**state})
             # For the room photograph, move the visible crop off the dark
@@ -107,7 +108,7 @@ def capture(browser, root, port, candidate, shots):
                 page.wait_for_timeout(500)
                 room=page.locator('#lightboxImgContainer').screenshot()
                 frames[(key,'room-pan')]=room
-                if shots: (shots / f'{"candidate" if candidate else "baseline"}-{key}-room-pan.png').write_bytes(room)
+                if shots: (shots / f'{label}-{key}-room-pan.png').write_bytes(room)
             # Real mouse pan, keyboard reset, keyboard navigation and rapid switch.
             if dpr != 3:
                 bounds=page.locator('#lightboxImgContainer').bounding_box()
@@ -251,11 +252,12 @@ def main():
     try:
         with sync_playwright() as pw:
             browser=getattr(pw,args.engine).launch(executable_path=args.browser,args=['--no-sandbox'] if args.engine=='chromium' else [])
-            base,bf=capture(browser,args.baseline_dir,18780,False,args.screenshots)
+            base_has_refinement = (args.baseline_dir / "js/gallery-detail.js").is_file()
+            base,bf=capture(browser,args.baseline_dir,18780,base_has_refinement,args.screenshots,"baseline")
             final,ff=capture(browser,args.candidate_dir,18781,True,args.screenshots)
-            base_stress=stress(browser,18780,False)
+            base_stress=stress(browser,18780,base_has_refinement)
             candidate_stress=stress(browser,18781,True)
-            base_boundary=native_boundary(browser,18780,False)
+            base_boundary=native_boundary(browser,18780,base_has_refinement)
             candidate_boundary=native_boundary(browser,18781,True)
             browser.close()
         report={'engine':args.engine,'baseline':base,'candidate':final,'comparison':compare(bf,ff),'stress':{'baseline':base_stress,'candidate':candidate_stress},'native_boundary':{'baseline':base_boundary,'candidate':candidate_boundary}}
