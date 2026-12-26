@@ -37,3 +37,5 @@ python3 scripts/test-gallery-archive.py --zola "$(command -v zola)" --engine chr
 The test uses an isolated synthetic archive. The workflow runs Chromium, Firefox and WebKit, with matched mobile and desktop cases, keyboard navigation, no-JavaScript paths, duplicate and malformed records, pinned blob integrity, idempotence and deletion checks. Synthetic images and resulting pages never enter the production build.
 
 Large historical collections still need a measured pagination and decode/transfer checkpoint before bulk publication. The initial import is disabled. No Discord connection or live backfill is claimed by this change.
+
+The reviewed image derivative keeps the original approved dimensions, with metadata removed. The gallery uses native lazy responsive thumbnails (no per-card placeholder requests); zoom opens the full derivative and retains the bounded high-quality detail renderer. Image details and no-script links use stable archive URLs.

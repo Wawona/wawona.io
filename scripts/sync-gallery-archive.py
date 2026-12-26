@@ -194,7 +194,6 @@ def jpeg_derivative(blob, asset):
             rgba = im.convert("RGBA")
             rgb = Image.new("RGB", rgba.size, "white")
             rgb.paste(rgba, mask=rgba.getchannel("A"))
-            rgb.thumbnail((1920, 1920), Image.Resampling.LANCZOS)
             out = io.BytesIO()
             rgb.save(out, format="JPEG", quality=88, optimize=True, progressive=True)
             return out.getvalue(), rgb.size

@@ -7,6 +7,8 @@ on:
       - 'static/**'
       - 'content/docs/**'
       - 'scripts/*doc-rout*.py'
+      - 'scripts/*home-rout*.py'
+      - 'content/faq/**'
       - '.github/workflows/doc-routing.yml'
       - '.github/workflows/deploy.yml'
 permissions:
@@ -36,6 +38,7 @@ jobs:
       - name: Verify route and native scrolling
         run: |
           "$RUNNER_TEMP/route-venv/bin/python" scripts/test-doc-routing.py public --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/route-shots"
+          "$RUNNER_TEMP/route-venv/bin/python" scripts/test-home-routing.py public --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/route-shots/home"
           if [ "${{ matrix.engine }}" != firefox ]; then
             "$RUNNER_TEMP/route-venv/bin/python" scripts/test-docs-scroll.py public --browser "${{ matrix.engine }}"
           fi

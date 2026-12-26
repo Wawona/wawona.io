@@ -5,8 +5,8 @@
 {% set entry = archive.entries | filter(attribute="id", value=page.extra.archive_id) | first %}
 <style>
     .archive-photo { margin: 1.25rem 0; max-width: 100%; width: {{ entry.asset.width }}px; }
-    .archive-photo .next-image-wrapper { display: block; width: 100%; border-radius: 12px; overflow: hidden; }
-    .archive-photo .next-image-target { display: block; width: 100%; height: auto; }
+    .archive-photo picture { display: block; width: 100%; border-radius: 12px; overflow: hidden; }
+    .archive-photo img { display: block; width: 100%; height: auto; }
     .archive-metadata { display: grid; grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr); gap: .4rem 1.25rem; }
     .archive-metadata dt { font-weight: 600; }
     .archive-metadata dd { margin: 0; overflow-wrap: anywhere; }
@@ -19,16 +19,12 @@
     <article>
         {{ post_macros::page_header(title=page.title) }}
         <section class="body">
-            <p><a href="/gallery/">Back to gallery</a></p>
+            <p><a href="/gallery/" id="archiveBack">Back to gallery</a></p>
             <p>{{ entry.description }}</p>
             {% set path = entry.asset.path | trim_start_matches(pat="/") %}
-            {% set widths = [entry.asset.width] %}
-            {% if entry.asset.width > 800 %}{% set widths = [400, 800, entry.asset.width] %}
-            {% elif entry.asset.width > 400 %}{% set widths = [400, entry.asset.width] %}{% endif %}
             <figure class="archive-photo">
-                {{ img::optimized_image(path=path, alt=entry.alt, widths=widths,
-                    quality=85, priority=true, aspect_ratio=entry.asset.width ~ "/" ~ entry.asset.height,
-                    sizes="(max-width: 768px) 100vw, 900px") }}
+                {{ img::reviewed_image(path=path, alt=entry.alt, width=entry.asset.width,
+                    height=entry.asset.height, priority=true, sizes="(max-width: 768px) 100vw, 900px") }}
                 <figcaption><a href="{{ get_url(path=entry.asset.path) }}">Open full web image</a> ({{ entry.asset.width }} × {{ entry.asset.height }} pixels)</figcaption>
             </figure>
             <dl class="archive-metadata">
@@ -50,4 +46,11 @@
         </section>
     </article>
 </main>
+<script>
+    document.getElementById('archiveBack')?.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        window.location.assign(e.currentTarget.href);
+    });
+</script>
 {% endblock main_content %}

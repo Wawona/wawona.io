@@ -1,0 +1,24 @@
+<script>
+(() => {
+    let timer, seasonal, loading;
+    function checkChristmas() {
+        clearTimeout(timer);
+        const now = new Date();
+        const active = now.getMonth() === 11 && now.getDate() === 25;
+        if (active && !seasonal && !loading) {
+            loading = true;
+            import('/js/christmas.js').then(module => {
+                seasonal = module;
+                checkChristmas();
+            }).catch(() => { loading = false; });
+        }
+        seasonal?.syncChristmas(active, now.getFullYear());
+        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        timer = setTimeout(checkChristmas, Math.max(0, midnight - Date.now() + 25));
+    }
+    document.addEventListener('visibilitychange', checkChristmas);
+    window.addEventListener('pageshow', checkChristmas);
+    window.addEventListener('focus', checkChristmas);
+    checkChristmas();
+})();
+</script>

@@ -164,6 +164,15 @@ def fixture_tree():
     root = Path(tmp.name)
     site = root / "site"
     shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns(".git", "public", "__pycache__", ".local-tools"))
+    # Remove only generated archive inputs from the temporary fixture, never
+    # the production checkout or legacy gallery. The synthetic source starts empty.
+    for record in sync.prior_export(site)["entries"]:
+        for path in sync.paths(record["id"]):
+            (site / path).unlink()
+    lock(site, None)
+    (site / sync.EXPORT).write_bytes(sync.encode_json({"schema_version": 1, "source_revision": None, "entries": [], "facets": []}))
+    (site / sync.STATE).write_bytes(sync.encode_json({"schema_version": 1, "tombstones": []}))
+    subprocess.run([os.sys.executable, str(site / "scripts/check-gallery-refs.py")], check=True)
     src = root / "source"; src.mkdir()
     return tmp, site, src
 
@@ -200,6 +209,17 @@ def browser_verify(build, engine, exe=None, screenshots=None):
             page.wait_for_function("document.querySelector('a.archive-item img').naturalWidth > 0")
             card.focus()
             card.press("Enter")
+            if js:
+                page.locator("#galleryLightbox").wait_for(state="visible")
+                page.wait_for_function("lightboxImg.complete && lightboxImg.naturalWidth > 0")
+                assert page.locator("#lightboxImg").get_attribute("alt") == entry["alt"]
+                page.locator("#zoomIn").click()
+                assert page.locator("#zoomLevel").inner_text() == "125%"
+                page.keyboard.press("Escape")
+                assert card.evaluate("e=>document.activeElement===e")
+                card.press("Enter")
+                page.locator("#lightboxDetails").wait_for(state="visible")
+                page.locator("#lightboxDetails").click()
             page.wait_for_url("**/gallery/" + entry["slug"] + "/")
             assert page.locator("main article").inner_text().find('Fixture "quoted" & text') >= 0
             assert "Original creation date" in page.locator("main article").inner_text()

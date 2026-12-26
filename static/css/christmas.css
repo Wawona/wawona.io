@@ -1,0 +1,85 @@
+/* Seasonal styles are requested only on the visitor's local December 25. */
+#christmas-bow {
+    display: block;
+    top: 5px;
+    right: 3px;
+    transform: rotate(-15deg);
+    position: absolute;
+    width: 18px;
+    height: 11px;
+    pointer-events: none;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 22'%3E%3Cpath fill='%23972b3d' d='M17 9C11 3 4 1 2 4 0 7 2 17 5 18 8 19 14 14 17 13M19 9C25 3 32 1 34 4 36 7 34 17 31 18 28 19 22 14 19 13'/%3E%3Cpath fill='%23df4f59' d='M16 9C11 5 5 3 4 5L5 15C8 15 13 12 16 11M20 9C25 5 31 3 32 5L31 15C28 15 23 12 20 11'/%3E%3Cpath fill='%23b72f42' d='M14 8Q18 6 22 8L22 13Q18 15 14 13Z'/%3E%3Cpath fill='%23f5898b' d='M15 9Q18 8 21 9L21 10Q18 9 15 10Z'/%3E%3C/svg%3E");
+}
+@media (max-width: 400px) {
+    #christmas-bow { top: 3px; right: 3px; }
+}
+
+/* Two repeating vector tiles, two transform-only animations, no per-flake DOM. */
+#christmas-snow {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+    --flake-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 400'%3E%3Cg fill='%2396b9d0'%3E%3Ccircle cx='17' cy='24' r='1.8'/%3E%3Ccircle cx='133' cy='44' r='1.3'/%3E%3Ccircle cx='285' cy='18' r='2.4'/%3E%3Ccircle cx='359' cy='95' r='1.6'/%3E%3Ccircle cx='76' cy='139' r='1.5'/%3E%3Ccircle cx='183' cy='171' r='2.2'/%3E%3Ccircle cx='399' cy='190' r='1.4'/%3E%3Ccircle cx='34' cy='241' r='2.1'/%3E%3Ccircle cx='255' cy='272' r='1.5'/%3E%3Ccircle cx='324' cy='345' r='2'/%3E%3Ccircle cx='115' cy='371' r='1.1'/%3E%3C/g%3E%3Cg stroke='%2396b9d0' stroke-width='.8' stroke-linecap='round'%3E%3Cpath d='M225 86v10m-4.3-7.5 8.6 5m0-5-8.6 5M97 302v12m-5.2-9 10.4 6m0-6-10.4 6M405 307v9m-3.9-6.75 7.8 4.5m0-4.5-7.8 4.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+#christmas-snow::before,
+#christmas-snow::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--snow-fall)) 0 0;
+    background-image: var(--flake-tile);
+    background-repeat: repeat;
+    background-size: var(--snow-size);
+    animation: christmas-fall var(--snow-duration) linear infinite;
+    animation-delay: var(--snow-delay);
+}
+#christmas-snow::before {
+    --snow-fall: 400px;
+    --snow-size: 430px 400px;
+    --snow-duration: 19s;
+    --snow-delay: -7s;
+    opacity: .50;
+}
+#christmas-snow::after {
+    --snow-fall: 600px;
+    --snow-size: 645px 600px;
+    --snow-duration: 27s;
+    --snow-delay: -14s;
+    background-position: 180px 0;
+    opacity: .32;
+}
+:root.dark #christmas-snow::before { opacity: .78; }
+:root.dark #christmas-snow::after { opacity: .52; }
+@keyframes christmas-fall {
+    to { transform: translateY(var(--snow-fall)); }
+}
+#christmas-snow[hidden] { display: none; }
+
+#christmas-snow-toggle {
+    position: fixed;
+    z-index: 31;
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 100%;
+    background: var(--bg-1);
+    color: var(--text-0);
+    box-shadow: 0 2px 8px #0002;
+    cursor: pointer;
+}
+#christmas-snow-toggle svg { width: 18px; height: 18px; }
+#christmas-snow-toggle[aria-pressed="true"] { color: var(--text-1); }
+#christmas-snow-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    #christmas-snow, #christmas-snow-toggle { display: none; }
+}
