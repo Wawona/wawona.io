@@ -67,10 +67,16 @@
 #birthday-balloons[hidden] { display: none; }
 @media (max-width: 500px) {
     #birthday-balloons i:nth-child(3), #birthday-balloons i:nth-child(4) { display: none; }
-    #birthday-balloons i:nth-child(2) { --x: 9%; }
-    #birthday-balloons i:nth-child(5) { --x: 84%; }
-    #birthday-balloons i:nth-child(6) { --x: 91%; }
-    #birthday-balloons i { opacity: .48; }
+    #birthday-balloons i:nth-child(1) { --x: 1px; --size: 15px; }
+    #birthday-balloons i:nth-child(2) { --x: 3px; --size: 14px; }
+    #birthday-balloons i:nth-child(5) { --x: calc(100% - 17px); --size: 15px; }
+    #birthday-balloons i:nth-child(6) { --x: calc(100% - 16px); --size: 14px; }
+    #birthday-balloons i { opacity: .48; animation-name: birthday-rise-edge; }
+}
+@keyframes birthday-rise-edge {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(1px, calc(-50vh - 85px), 0); }
+    100% { transform: translate3d(0, calc(-100vh - 160px), 0); }
 }
 #birthday-toggle {
     position: fixed;
