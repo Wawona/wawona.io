@@ -104,11 +104,19 @@
         <a href="/{{ menu.url }}/">{{ menu.name }}</a>
         {% endfor %}
         <a class="nav-goal" href="/donate/"
-            aria-label="Donation goal: ${{ donation_raised_usd | num_format }} of ${{ donation_goal_usd | num_format }} raised, {{ donation_progress_pct }} percent">
+            aria-label="{% if donation_status == "fresh" %}Donation goal: ${{ donation_raised_usd | num_format }} of ${{ donation_goal_usd | num_format }} raised, {{ donation_progress_pct }} percent{% elif donation_available %}Last known donation total: ${{ donation_raised_usd | num_format }} as of {{ donation_date }}{% else %}Donation total unavailable; donate{% endif %}">
+            {% if donation_status == "fresh" %}
             <span class="nav-goal-text"><strong>${{ donation_raised_usd | num_format }}</strong> of ${{ donation_goal_usd | num_format }} goal</span>
+            {% elif donation_available %}
+            <span class="nav-goal-text"><strong>${{ donation_raised_usd | num_format }}</strong> last known</span>
+            {% else %}
+            <span class="nav-goal-text">Total unavailable</span>
+            {% endif %}
+            {% if donation_available %}
             <span class="nav-goal-track" aria-hidden="true">
                 <span class="nav-goal-fill" style="--donation-progress: {{ donation_progress_pct }}"></span>
             </span>
+            {% endif %}
         </a>
     </div>
 

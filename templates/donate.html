@@ -1,4 +1,5 @@
 {% extends "section.html" %}
 
 {% block post_list %}
+<p class="support-caution">{% if donation_available %}{% if donation_status == "stale" %}Last confirmed donation total: ${{ donation_raised_usd | num_format }} as of {{ donation_date }}. The latest refresh is unavailable.{% else %}Donation total last refreshed {{ donation_date }}.{% endif %}{% else %}Donation total currently unavailable. You can still donate using the options above.{% endif %}</p>
 {% endblock post_list %}

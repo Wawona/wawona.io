@@ -45,11 +45,12 @@ def banner_copy():
     pieces = []
     for cls in ("donate-banner-lead", "donate-banner-goal-raised", "donate-banner-goal-left",
                 "donate-banner-go", "donate-banner-dismiss"):
-        match = re.search(rf'<([a-z]+)\b[^>]*class="[^"]*\b{cls}\b[^"]*"[^>]*>(.*?)</\1>', source, re.S)
-        if not match:
+        matches = list(re.finditer(rf'<([a-z]+)\b[^>]*class="[^"]*\b{cls}\b[^"]*"[^>]*>(.*?)</\1>', source, re.S))
+        if not matches:
             raise ValueError(f"Cannot find banner copy: {cls}")
-        text = re.sub(r"\{\{.*?\}\}", "0123456789,.", match[2], flags=re.S)
-        pieces.append(" ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split()))
+        for match in matches:
+            text = re.sub(r"\{\{.*?\}\}", "0123456789,.", match[2], flags=re.S)
+            pieces.append(" ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split()))
     # Dynamic currency values can change without regenerating the glyphs.
     return " ".join(pieces) + " $0123456789,.-\u00a0\u202f"
 
