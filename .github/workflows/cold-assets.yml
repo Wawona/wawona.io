@@ -55,7 +55,7 @@ jobs:
           python3 scripts/test-donation-render.py "$RUNNER_TEMP/donation-fresh" public "$RUNNER_TEMP/donation-unavailable"
           # Exact matched pre-change desktop baseline; existing critical font
           # policy is mobile-only, so compare actual desktop reflow/CLS.
-          git worktree add --detach "$RUNNER_TEMP/donation-baseline-source" "$BASE_SHA"
+          GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$RUNNER_TEMP/donation-baseline-source" "$BASE_SHA"
           zola="$PWD/zola"
           (cd "$RUNNER_TEMP/donation-baseline-source" && "$zola" build --output-dir "$RUNNER_TEMP/donation-baseline")
       - name: Install pinned browser
