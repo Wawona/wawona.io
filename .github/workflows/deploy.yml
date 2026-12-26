@@ -8,8 +8,8 @@ on:
   # Refresh Ko-fi + GitHub Sponsors totals without a content push.
   schedule:
     - cron: "17 15 * * *"
-    # Branch changes only: skip unchanged snapshots and donation refresh.
-    - cron: "*/30 * * * *"
+    # Off-peak branch checks; a successful old snapshot gets a bounded heartbeat.
+    - cron: "7,37 * * * *"
 
 permissions:
   contents: read
@@ -35,10 +35,10 @@ jobs:
       - name: Decide deployment
         id: branch-plan
         env:
-          CHECK_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule == '*/30 * * * *' }}
-          CHANGED: ${{ steps.branch-observation.outputs.changed }}
+          CHECK_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule == '7,37 * * * *' }}
+          OBSERVATION_PUBLISH: ${{ steps.branch-observation.outputs.publish }}
         run: |
-          if [ "$CHECK_ONLY" = "true" ] && [ "$CHANGED" != "true" ]; then
+          if [ "$CHECK_ONLY" = "true" ] && [ "$OBSERVATION_PUBLISH" != "true" ]; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
