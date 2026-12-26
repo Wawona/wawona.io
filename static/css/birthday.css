@@ -1,0 +1,100 @@
+/* November 15 only: six small, transform-only layers. */
+#birthday-hat {
+    position: absolute;
+    top: 0;
+    right: 3px;
+    width: 18px;
+    height: 18px;
+    transform: rotate(15deg);
+    pointer-events: none;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23dc8b60%22%20d%3D%22M12%203L22%2021Q12%2024%202%2021Z%22%2F%3E%3Cg%20fill%3D%22%23fff1bc%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2215%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2215%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2220%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%223%22%20r%3D%222.5%22%20fill%3D%22%23d7b76e%22%2F%3E%3C%2Fsvg%3E");
+}
+@media (max-width: 400px) { #birthday-hat { top: -2px; } }
+#birthday-balloons {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+#birthday-balloons i {
+    position: absolute;
+    left: var(--x);
+    bottom: -85px;
+    width: var(--size);
+    height: calc(var(--size) * 1.2);
+    border-radius: 51% 49% 52% 48% / 43% 45% 55% 57%;
+    background: radial-gradient(ellipse at 33% 26%, #fff9 0%, transparent 40%), var(--color);
+    box-shadow: inset -3px -5px 8px #0001;
+    opacity: .66;
+    animation: birthday-rise var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+#birthday-balloons i::before {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 4px;
+    background: var(--color);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+#birthday-balloons i::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 50%;
+    width: 6px;
+    height: 27px;
+    border-left: 1px solid #78818c;
+    border-radius: 50%;
+    transform: rotate(8deg);
+}
+#birthday-balloons i:nth-child(1) { --x: 4%; --size: 27px; --color: #e19a62; --duration: 18s; --delay: -6s; }
+#birthday-balloons i:nth-child(2) { --x: 13%; --size: 22px; --color: #9297c8; --duration: 24s; --delay: -16s; }
+#birthday-balloons i:nth-child(3) { --x: 31%; --size: 24px; --color: #70b1a8; --duration: 23s; --delay: -22s; }
+#birthday-balloons i:nth-child(4) { --x: 67%; --size: 24px; --color: #d58e9f; --duration: 26s; --delay: -12s; }
+#birthday-balloons i:nth-child(5) { --x: 85%; --size: 29px; --color: #d7b76e; --duration: 21s; --delay: -17s; }
+#birthday-balloons i:nth-child(6) { --x: 94%; --size: 25px; --color: #7cafd4; --duration: 25s; --delay: -4s; }
+:root.dark #birthday-balloons i { opacity: .78; }
+@keyframes birthday-rise {
+    0% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+    50% { transform: translate3d(8px, calc(-50vh - 85px), 0) rotate(5deg); }
+    100% { transform: translate3d(-4px, calc(-100vh - 160px), 0) rotate(-4deg); }
+}
+#birthday-balloons[hidden] { display: none; }
+@media (max-width: 500px) {
+    #birthday-balloons i:nth-child(3), #birthday-balloons i:nth-child(4) { display: none; }
+    #birthday-balloons i:nth-child(2) { --x: 9%; }
+    #birthday-balloons i:nth-child(5) { --x: 84%; }
+    #birthday-balloons i:nth-child(6) { --x: 91%; }
+    #birthday-balloons i { opacity: .48; }
+}
+#birthday-toggle {
+    position: fixed;
+    z-index: 31;
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 100%;
+    background: var(--bg-1);
+    color: var(--text-0);
+    box-shadow: 0 2px 8px #0002;
+    cursor: pointer;
+}
+#birthday-toggle svg { width: 18px; height: 18px; }
+#birthday-toggle[aria-pressed="true"] { color: var(--text-1); }
+#birthday-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    #birthday-balloons, #birthday-toggle { display: none; }
+}

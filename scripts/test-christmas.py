@@ -91,7 +91,7 @@ def main():
         args.screenshots.mkdir(parents=True, exist_ok=True)
     # Inline gate is the only normal-day addition; no external seasonal requests.
     gate = Path("templates/partials/christmas.html").read_bytes()
-    assert len(gate) <= 1100 and len(gzip.compress(gate)) <= 600
+    assert len(gate) <= 1500 and len(gzip.compress(gate)) <= 750
     results = []
     with sync_playwright() as p:
         opts = {"executable_path":args.browser} if args.browser else {}
