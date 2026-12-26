@@ -1,0 +1,100 @@
+/* November 15 only: six small, transform-only layers. */
+#birthday-hat {
+    position: absolute;
+    top: -5px;
+    right: -1px;
+    width: 24px;
+    height: 24px;
+    transform: rotate(12deg);
+    pointer-events: none;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20fill%3D%22%23d84b4e%22%20stroke%3D%22%238e3239%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22%20d%3D%22M14%204L25%2023Q14%2027%203%2023Z%22%2F%3E%3Cpath%20fill%3D%22%23ee7972%22%20d%3D%22M14%205L7%2022Q10%2024%2012%2024Z%22%2F%3E%3Cg%20fill%3D%22%23fff4dd%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2210%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2217%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2222%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23f5b36c%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20d%3D%22M4%2023Q14%2026%2024%2023%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%223.5%22%20r%3D%223%22%20fill%3D%22%23e5b353%22%20stroke%3D%22%23977242%22%20stroke-width%3D%22.45%22%2F%3E%3C%2Fsvg%3E");
+}
+@media (max-width: 400px) { #birthday-hat { top: -5px; right: -2px; width: 21px; height: 21px; } }
+#birthday-balloons {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+#birthday-balloons i {
+    position: absolute;
+    left: var(--x);
+    bottom: -85px;
+    width: var(--size);
+    height: calc(var(--size) * 1.2);
+    border-radius: 51% 49% 52% 48% / 43% 45% 55% 57%;
+    background: radial-gradient(ellipse at 33% 26%, #fff9 0%, transparent 40%), var(--color);
+    box-shadow: inset -3px -5px 8px #0001;
+    opacity: .46;
+    animation: birthday-rise var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+#birthday-balloons i::before {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 4px;
+    background: var(--color);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+#birthday-balloons i::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 2px);
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 34px;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2034%22%3E%3Cpath%20d%3D%22M6%200C6%208%202%2010%204%2017S10%2025%206%2034%22%20fill%3D%22none%22%20stroke%3D%22%23718093%22%20stroke-width%3D%22.85%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+#birthday-balloons i:nth-child(1) { --x: 6%; --size: 27px; --color: #e19a62; --duration: 18s; --delay: -6s; }
+#birthday-balloons i:nth-child(2) { --x: 23%; --size: 22px; --color: #9297c8; --duration: 24s; --delay: -16s; }
+#birthday-balloons i:nth-child(3) { --x: 40%; --size: 24px; --color: #70b1a8; --duration: 23s; --delay: -22s; }
+#birthday-balloons i:nth-child(4) { --x: 58%; --size: 24px; --color: #d58e9f; --duration: 26s; --delay: -12s; }
+#birthday-balloons i:nth-child(5) { --x: 75%; --size: 29px; --color: #d7b76e; --duration: 21s; --delay: -17s; }
+#birthday-balloons i:nth-child(6) { --x: 92%; --size: 25px; --color: #7cafd4; --duration: 25s; --delay: -4s; }
+:root.dark #birthday-balloons i { opacity: .58; }
+@keyframes birthday-rise {
+    0% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+    50% { transform: translate3d(8px, calc(-50vh - 85px), 0) rotate(5deg); }
+    100% { transform: translate3d(-4px, calc(-100vh - 160px), 0) rotate(-4deg); }
+}
+#birthday-balloons[hidden] { display: none; }
+@media (max-width: 500px) {
+    #birthday-balloons i:nth-child(3), #birthday-balloons i:nth-child(4) { display: none; }
+    #birthday-balloons i:nth-child(1) { --x: 7%; --size: 17px; }
+    #birthday-balloons i:nth-child(2) { --x: 32%; --size: 16px; }
+    #birthday-balloons i:nth-child(5) { --x: 61%; --size: 18px; }
+    #birthday-balloons i:nth-child(6) { --x: 87%; --size: 16px; }
+    #birthday-balloons i { opacity: .30; }
+    :root.dark #birthday-balloons i { opacity: .34; }
+}
+#birthday-toggle {
+    position: fixed;
+    z-index: 31;
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 100%;
+    background: var(--bg-1);
+    color: var(--text-0);
+    box-shadow: 0 2px 8px #0002;
+    cursor: pointer;
+}
+#birthday-toggle svg { width: 18px; height: 18px; }
+#birthday-toggle[aria-pressed="true"] { color: var(--text-1); }
+#birthday-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    #birthday-balloons, #birthday-toggle { display: none; }
+}

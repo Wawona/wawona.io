@@ -1,4 +1,4 @@
-name: Christmas preview verification
+name: Seasonal preview verification
 on:
   pull_request:
     paths:
@@ -7,6 +7,10 @@ on:
       - 'static/css/christmas.css'
       - 'static/js/christmas.js'
       - 'scripts/test-christmas.py'
+      - 'static/css/birthday.css'
+      - 'static/js/birthday.js'
+      - 'scripts/test-birthday.py'
+      - 'scripts/prepare-seasonal-preview.py'
       - '.github/workflows/christmas.yml'
 permissions:
   contents: read
@@ -35,11 +39,17 @@ jobs:
       - name: Verify local civil date, geometry, interaction, and accessibility
         run: |
           "$RUNNER_TEMP/christmas-venv/bin/python" scripts/test-christmas.py --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/christmas"
+      - name: Verify birthday and private preview
+        run: |
+          python3 scripts/prepare-seasonal-preview.py --build public --private-preview-output "$RUNNER_TEMP/birthday-preview"
+          "$RUNNER_TEMP/christmas-venv/bin/python" scripts/test-birthday.py --engine "${{ matrix.engine }}" --preview-build "$RUNNER_TEMP/birthday-preview" --screenshots "$RUNNER_TEMP/birthday"
       - name: Upload actual seasonal screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: christmas-${{ matrix.engine }}
-          path: ${{ runner.temp }}/christmas
+          path: |
+            ${{ runner.temp }}/christmas
+            ${{ runner.temp }}/birthday
           retention-days: 14
           if-no-files-found: warn
