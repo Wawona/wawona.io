@@ -19,6 +19,7 @@ SAMPLE = """() => {
     const goal = banner.querySelector('.donate-banner-goal');
     const actions = banner.querySelector('.donate-banner-actions');
     const rect = e => {
+        if (!e) return []; // unavailable donation progress has no numeric bar
         const r = e.getBoundingClientRect();
         return [r.x, r.y, r.width, r.height];
     };
@@ -50,6 +51,13 @@ SAMPLE = """() => {
 }"""
 OBSERVE = """() => {
     window.bannerFrames = [];
+    window.bannerCLS = null;
+    if (window.PerformanceObserver?.supportedEntryTypes?.includes('layout-shift')) {
+        window.bannerCLS = 0;
+        new PerformanceObserver(list => {
+            for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.bannerCLS += entry.value;
+        }).observe({type:'layout-shift', buffered:true});
+    }
     const sample = %s;
     function frame() {
         const result = sample();
@@ -189,6 +197,7 @@ def main():
     parser.add_argument("--routes", default="/")
     parser.add_argument("--all-routes", action="store_true")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--max-cls", type=float, help="Bound cumulative layout shift where the browser exposes it")
     parser.add_argument("--hidden", action="store_true")
     parser.add_argument("--dismiss-click", action="store_true", help="Click Not now and prove no banner flash on subsequent refresh")
     parser.add_argument("--oracle", action="store_true")
@@ -267,13 +276,16 @@ def main():
                                             assert frames[0]["critical"] and all(
                                                 status == "loaded" for _, status in frames[0]["critical"]
                                             ), frames[0]
+                                    cls = page.evaluate("window.bannerCLS")
+                                    if args.max_cls is not None and cls is not None:
+                                        assert cls <= args.max_cls, (path, width, cls)
                                     if args.oracle and not hidden:
                                         full_inter_oracle(page, final)
                                         if path == "/" and run == 0:
                                             dynamic_values_oracle(page)
                                     record = {
                                         "route": path, "width": width, "theme": theme, "refresh": run,
-                                        "hidden": hidden, "frames": len(frames), "shifts": shifts,
+                                        "hidden": hidden, "frames": len(frames), "shifts": shifts, "cls": cls,
                                         "first": frames[0], "final": final,
                                     }
                                     records.append(record)
