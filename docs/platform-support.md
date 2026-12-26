@@ -73,13 +73,16 @@ dataset on first paint, and the atlas remains readable without script.
 `/data/branches-v1.json` and the branch watch show observed refs (all public
 branches in Wawona/Wawona and Wawona/exact, including master/development).
 Run `scripts/sync-branches.py --refresh` to refresh, or `--test` for offline
-add/delete/change fixtures. The 30-minute scheduled check uses the public
-API, paginates, compares against the last deployed JSON, and rebuilds only if
-the branch inventory or observation status changes. The existing daily
-deployment and manual refresh republish the observation timestamp. GitHub
-Actions schedules can be delayed; this is not a push-event subscription or a
-real-time guarantee. API failures retain last-known heads and mark the
-observation stale rather than inventing deletes. A branch ahead of or
+add/delete/change fixtures. The 30-minute scheduled check runs at minutes
+7 and 37 to avoid peak scheduler load. It uses the public API (with a Git
+fallback), paginates, and compares against the last deployed JSON. It rebuilds
+on an inventory/status change or a successful observation at least 60 minutes
+after the last published timestamp; recent unchanged checks skip deployment.
+The daily and manual deployments also refresh the observation. GitHub
+Actions can delay or drop scheduled events, so this is best-effort, not a
+real-time guarantee. Both lookup methods failing retains last-known heads
+and their observation timestamps, marks the result stale, and does not
+trigger an unchanged heartbeat. A branch ahead of or
 different from a verified evidence pin leaves the evidence stale, not green.
 A deleted branch does not delete its immutable historical evidence.
 
