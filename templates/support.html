@@ -22,14 +22,14 @@
     </header>
     <section aria-labelledby="stage-map-title" class="support-stage-section">
         <h2 id="stage-map-title">North Star engineering stages</h2>
-        <p>Six workstreams map all {{ north.policy.gates | length }} required gates. These are parallel engineering goals, not progress percentages or release stages. Select a stage for the evidence, scope and next task.</p>
+        <p>Six workstreams map all {{ north.policy.gates | length }} required gates. Parallel workstreams, not completion percentages; readiness requires scoped verified evidence. Select a stage for the evidence and next task.</p>
         <div class="support-stage-grid">
         {% for stage in stages.north_star_stages.stages %}
             <details class="support-stage" id="stage-{{ stage.id }}" data-stage="{{ stage.id }}">
                 <summary data-stage-summary>
                     <span class="support-stage-number">0{{ loop.index }}</span>
                     <span class="support-stage-caption"><strong>{{ stage.title }}</strong><span>{{ stage.goal }}</span></span>
-                    <span class="support-stage-proof"><span class="support-badge is-unknown">{% if stage.records == 0 %}No formal proof yet{% else %}{{ stage.records }} scoped records{% endif %}</span><small>{{ stage.gates | length }} mapped gates</small></span>
+                    <span class="support-stage-proof"><span class="support-badge is-unknown">{% if stage.records == 0 %}No formal proof yet{% else %}{{ stage.records }} scoped records{% endif %}</span><small>{{ stage.gates | length }} mapped gate{% if stage.gates | length != 1 %}s{% endif %}</small></span>
                 </summary>
                 <div class="support-stage-body">
                     <div class="support-stage-evidence">
