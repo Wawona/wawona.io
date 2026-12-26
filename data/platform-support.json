@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-26T07:44:00Z",
+  "as_of": "2026-12-26T08:02:00Z",
   "scope_sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
   "sources": {
     "scope": {
@@ -211,6 +211,22 @@
       "pr": 265,
       "label": "Wear OS signed emulator boot and ABI refusal",
       "note": "Run 51914059172: three typed ABI verifier tests passed; actual Wear x86_64 large-round signed emulator reported boot completed in 40022ms, but ADB unauthorized. Other three profiles failed before boot on KVM permission. Paired job failed; no app launch, capture, input or physical device."
+    },
+    "linux_gtk_51914877836": {
+      "sha": "c69346bb7c076e3f30e92f48aaeca5c74f6da2c1",
+      "path": "docs/linux-exact3/evidence/gtk-51914877836/README.md",
+      "repo": "Wawona/Wawona",
+      "pr": 258,
+      "label": "Linux native GTK reference and Exact SDK",
+      "note": "Successful run 51914877836 on Weston virtual Wayland: stock GTK 4.14.5/libadwaita search and native button comparisons, accessibility, clear action, provider link/staging and SDK closure/reuse. Product admission refused; diagnostic copy passed only. Search and button differences remain. Artifact SHA-256 5b8aa227646702dff6b12b4a665090bd8c6f75b5cc7461ac6f17bf88b2630134."
+    },
+    "asteroid_native_026": {
+      "sha": "c9b6699ab4857f60b83701d0074546990ac09f35",
+      "path": "host/asteroid/qt/pairs/native/evidence/026/README.md",
+      "repo": "Wawona/exact",
+      "pr": 4,
+      "label": "AsteroidOS native Qt lap and shader checkpoint 026",
+      "note": "Run 51914423745: native swipe, stock/Exact lap, Calculator 112-case shape matrix, ten native scroll profiles and software OpenGL FlatMesh passed. Overall failed flat-tire-20 paused icon containment. Genuine screenshots do not establish visual parity. Product admission refuses tag-icon rotations, no ARM or physical watch. Artifact SHA-256 b6cb3175a07d4553fbd8f0687cb4c8ca41c0e7d816ad8405c982387ecd9ed94c."
     }
   },
   "statuses": [
@@ -673,26 +689,26 @@
         "note": "Real xdg-shell wl_shm client buffers and wl_buffer release proved in 24/24 virtual browser profiles."
       },
       "seat": {
-        "status": "verified",
+        "status": "partial",
         "source": "web_native_017",
-        "note": "Separately authenticated pointer, scroll and keyboard modes in all three engines, desktop and phone profiles; read-only mode denies input. Physical touch, IME and multitouch unverified."
+        "note": "Verified separately authenticated pointer, two scroll axes and keyboard press/release in all three engines, desktop and phone virtual profiles; read-only input denied. Physical touch, IME and multitouch unverified."
       }
     },
     "linux": {
       "contract": {
         "status": "blocked",
-        "source": "linux",
-        "note": "Actual v43 product check needs matching Linux store adapter; older #258 advances beyond AccessibilityCurrent to unsupported ButtonStyle."
+        "source": "linux_gtk_51914877836",
+        "note": "Original shared product Contract admission refused. Explicitly diagnostic copy passed only; no actual product admission claim."
       },
       "host": {
         "status": "verified",
-        "source": "linux_exact",
-        "note": "121/121 desktop admission tests; real GTK/AccessKit/Wayland native host check passes with stock GTK 4.18.6. Not launch proof."
+        "source": "linux_gtk_51914877836",
+        "note": "Actual native GTK/libadwaita reference controls and Exact SDK/provider link/staging passed on virtual Wayland with reproducible SDK closure. Not Wawona product launch or hardware proof."
       },
       "package": {
         "status": "blocked",
-        "source": "linux",
-        "note": "Latest v43 store matching, native provider and full product link remain open."
+        "source": "linux_gtk_51914877836",
+        "note": "Actual native provider and SDK linked. Original product admission refused; separate product build blocked at Exact CLI compile by missing wasm32 target. No product package."
       },
       "launch": {
         "status": "not-run",
@@ -700,9 +716,9 @@
         "note": "No actual product launch."
       },
       "interaction": {
-        "status": "not-run",
-        "source": "linux",
-        "note": "No live product interaction; local AF_UNIX permission denied."
+        "status": "partial",
+        "source": "linux_gtk_51914877836",
+        "note": "Native reference search geometry, accessibility and clear action and GTK button classes verified on virtual display; visual differences remain. No actual Wawona product interaction or live Wayland input."
       },
       "frame": {
         "status": "partial",
@@ -837,23 +853,23 @@
     "asteroidos": {
       "host": {
         "status": "partial",
-        "source": "asteroid_scroll_025",
-        "note": "Real native desktop Qt and stock toolkit, 29 hostless tests and native Flickable shape profiles. Software OpenGL FlatMesh diagnostic only; ARM and hardware GPU unverified."
+        "source": "asteroid_native_026",
+        "note": "Actual desktop Qt native toolkit, 30 hostless tests and real software OpenGL FlatMesh rerun passed. ARM and hardware GPU unverified."
       },
       "launch": {
         "status": "partial",
-        "source": "asteroid_scroll_025",
-        "note": "Actual native desktop Qt stock and Exact comparison applications launched, including calculator. Wawona product admission refused; no physical device."
+        "source": "asteroid_native_026",
+        "note": "Actual native stock and Exact comparison applications launched on desktop, including Calculator and Stopwatch. No actual Wawona product or physical watch launch."
       },
       "interaction": {
         "status": "partial",
-        "source": "asteroid_scroll_025",
-        "note": "Real QTest drag and shared offset/action in 10 native shape profiles. Original checkpoint CI failed; stopwatch/lap and product admission refused. No physical watch input claim."
+        "source": "asteroid_native_026",
+        "note": "Actual native swipe, lap flow, Calculator 112-case shape matrix and ten shape-scroll profiles passed. Overall CI failed flat-tire-20 paused icon containment; stock/Exact visual parity and physical watch input unverified."
       },
       "package": {
         "status": "blocked",
-        "source": "asteroid_scroll_025",
-        "note": "Wawona product adapter links pinned data but admission refuses four style.rotate and four style.rotate_axis constructs. ARM watch package and device launch remain unverified."
+        "source": "asteroid_native_026",
+        "note": "Actual product adapter built but admission refuses generic tag-icon rotations in all three modes. No product package, launch or ARM watch proof."
       }
     },
     "visionos": {
@@ -2366,8 +2382,8 @@
     "linux": {
       "priority": "P0",
       "use_case": "Rootless clients on supported Linux Wayland/X11 desktops",
-      "next": "Preserve verified Rust core and stock GTK shared-memory client transport; resolve matching Exact store/control/provider link and launch the actual native product. Prove real presenter pixels, independent windows, lifecycle and input.",
-      "source": "linux_core_51911779303"
+      "next": "Preserve actual core and stock GTK shared-memory client transport and native reference SDK. Resolve original product admission and CLI toolchain provisioning, then launch actual Wawona product; verify presenter pixels, independent windows, lifecycle and input.",
+      "source": "linux_gtk_51914877836"
     },
     "ios": {
       "priority": "P0",
@@ -2420,8 +2436,8 @@
     "asteroidos": {
       "priority": "P1",
       "use_case": "Native wearable client workflow on supported device hardware",
-      "next": "Resolve product style.rotate/rotate_axis admission, complete native comparison and watch ARM package, then prove actual device touch, focus, back navigation, power and hardware rendering. Desktop Qt diagnostics cannot substitute for device proof.",
-      "source": "asteroid_scroll_025"
+      "next": "Resolve flat-tire paused icon containment and product tag-icon rotation admission, then match native visual control geometry and remaining demos, build ARM watch product and prove physical touch, focus, back navigation, power and hardware rendering.",
+      "source": "asteroid_native_026"
     },
     "carplay": {
       "priority": "P2",
