@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "stages": [
+    {
+      "id": "convergence",
+      "title": "Convergence",
+      "goal": "One shared Contract and reusable host architecture across all targets.",
+      "gates": ["contract", "exact_demo_matrix", "cross_target_regression"],
+      "unmapped_metrics": ["Cross-repository convergence and dependency closure"],
+      "next": "Pin shared revisions, compile the same Contract and demo catalog on each applicable host, and run cross-target regressions.",
+      "check": "Record exact source revisions, target and demo coverage, actual build and regression outcomes, and artifact hashes. Do not treat matching branch names as convergence."
+    },
+    {
+      "id": "native-product",
+      "title": "Native product completeness",
+      "goal": "Stock platform controls, layouts, workflows and accessible interaction.",
+      "gates": ["native_host_build", "product_build", "launch", "native_interaction", "native_visual_review", "platform_conventions", "native_ui_components", "native_ux_workflows", "input_and_accessibility"],
+      "unmapped_metrics": [],
+      "next": "Build and launch the real product on the next unproved device profile, compare native references, and exercise the Machines and Settings workflows.",
+      "check": "Record actual package, launch, screenshots, native reference comparison, interaction, accessibility and device constraints. A compiled Contract does not prove a native product."
+    },
+    {
+      "id": "real-wayland",
+      "title": "Real Wayland",
+      "goal": "Real client pixels, input, native surface lifecycle and protocol behavior.",
+      "gates": ["real_client_pixels", "native_window_lifecycle", "graphics_cpu", "graphics_gpu", "protocol_advertisement", "protocol_behavior"],
+      "unmapped_metrics": [],
+      "next": "Render and interact with a real Wayland client on the next unproved profile, then prove protocol advertisement and native or adapted behavior.",
+      "check": "Capture client frames, resize/input results, CPU and GPU paths independently, advertised versions and negative tests for unsupported capabilities."
+    },
+    {
+      "id": "efficiency",
+      "title": "Extreme efficiency",
+      "goal": "Measured startup, frame pacing, memory, bandwidth and power cost.",
+      "gates": ["performance"],
+      "unmapped_metrics": ["Comparative startup, frame latency, memory, bandwidth and energy budgets"],
+      "next": "Establish repeatable baselines on named hardware and compare the next optimization against the same workload.",
+      "check": "Record raw timing distributions, resource usage, workload, device, revisions and before/after tests. Not measured is not fast."
+    },
+    {
+      "id": "hardening",
+      "title": "Production hardening",
+      "goal": "Safe distribution, permissions, recovery and failure behavior.",
+      "gates": ["security_and_distribution"],
+      "unmapped_metrics": ["Operational reliability and recovery history"],
+      "next": "Audit native permissions and distribution, then exercise connection loss, malformed input and clean recovery on a named profile.",
+      "check": "Record expected and observed failure behavior, security test results, distribution constraints and artifact hashes. Scope conclusions to tested configurations."
+    },
+    {
+      "id": "release-train",
+      "title": "Unified release train",
+      "goal": "Reproducible packages with independently verified release profiles.",
+      "gates": ["reproducible_release"],
+      "unmapped_metrics": ["Unified release cadence and release-train coordination"],
+      "next": "Pin a shared release candidate and reproduce its packages, then obtain every required gate receipt for each release profile.",
+      "check": "Verify reproducibility, signatures, artifact hashes and the complete profile gate ledger. Only canonical accepted release profiles count."
+    }
+  ]
+}
