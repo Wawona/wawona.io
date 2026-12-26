@@ -1,15 +1,17 @@
 /* November 15 only: six small, transform-only layers. */
 #birthday-hat {
     position: absolute;
-    top: -5px;
-    right: -1px;
-    width: 24px;
-    height: 24px;
+    top: 3px;
+    right: 3px;
+    width: 18px;
+    height: 18px;
     transform: rotate(12deg);
     pointer-events: none;
     background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20fill%3D%22%23d84b4e%22%20stroke%3D%22%238e3239%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22%20d%3D%22M14%204L25%2023Q14%2027%203%2023Z%22%2F%3E%3Cpath%20fill%3D%22%23ee7972%22%20d%3D%22M14%205L7%2022Q10%2024%2012%2024Z%22%2F%3E%3Cg%20fill%3D%22%23fff4dd%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2210%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2217%22%20r%3D%221.8%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2222%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23f5b36c%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20d%3D%22M4%2023Q14%2026%2024%2023%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%223.5%22%20r%3D%223%22%20fill%3D%22%23e5b353%22%20stroke%3D%22%23977242%22%20stroke-width%3D%22.45%22%2F%3E%3C%2Fsvg%3E");
 }
-@media (max-width: 400px) { #birthday-hat { top: -5px; right: -2px; width: 21px; height: 21px; } }
+/* The logo intentionally clips its hover glow. Keep the entire rotated hat
+   inside that existing rounded box, even when the donation banner is shown. */
+@media (max-width: 400px) { #birthday-hat { width: 16px; height: 16px; } }
 #birthday-balloons {
     position: fixed;
     inset: 0;
