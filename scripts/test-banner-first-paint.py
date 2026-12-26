@@ -244,7 +244,7 @@ def main():
                                 complete.clear()
                                 font_waiting.clear()
                                 hidden = args.hidden or path == "/donate/" or path.startswith("/donate/")
-                                capture = args.screenshots and path == "/" and width in (320, 390) and run == 0
+                                capture = args.screenshots and path == "/" and width in (320, 390, 1440) and run == 0
                                 try:
                                     if run:
                                         page.reload(wait_until="commit")
@@ -270,6 +270,10 @@ def main():
                                     assert (final["display"] == "none") == hidden, final
                                     assert all((m["display"] == "none") == hidden for m in frames), (frames, final)
                                     shifts = sum(not geometry_equal(m, final) for m in frames)
+                                    layout_keys = ("banner", "nav", "lead", "goal", "actions", "go", "dismiss", "progress")
+                                    layout_delta = max((abs(x-y) for frame in frames for key in layout_keys
+                                                        for x,y in zip(frame[key],final[key])), default=0)
+
                                     if args.strict:
                                         assert shifts == 0, (frames, final)
                                         if width <= 767 and not hidden:
@@ -285,7 +289,7 @@ def main():
                                             dynamic_values_oracle(page)
                                     record = {
                                         "route": path, "width": width, "theme": theme, "refresh": run,
-                                        "hidden": hidden, "frames": len(frames), "shifts": shifts, "cls": cls,
+                                        "hidden": hidden, "frames": len(frames), "shifts": shifts, "cls": cls, "layout_max_delta": layout_delta,
                                         "first": frames[0], "final": final,
                                     }
                                     records.append(record)
