@@ -5,6 +5,7 @@
 {% set north = load_data(path="data/north-star.json") %}
 {% set gallery = load_data(path="data/gallery.toml") %}
 {% set unknown = matrix.unknown %}
+{% set stages = load_data(path="static/data/platform-support-v1.json") %}
 <div class="support-atlas">
     <header class="support-heading">
         <p class="support-kicker">Engineering evidence · Development snapshots</p>
@@ -19,6 +20,39 @@
             <a href="https://github.com/Wawona/Wawona/blob/{{ north.commit }}/NORTH_STAR.md">Canonical policy</a> · <a href="https://github.com/Wawona/Wawona/blob/{{ north.commit }}/docs/compliance/north-star-evidence.json">Evidence ledger</a> · <code>{{ north.commit | truncate(length=12, end="") }}</code>
         </div>
     </header>
+    <section aria-labelledby="stage-map-title" class="support-stage-section">
+        <h2 id="stage-map-title">North Star engineering stages</h2>
+        <p>Six workstreams map all {{ north.policy.gates | length }} required gates. These are parallel engineering goals, not progress percentages or release stages. Select a stage for the evidence, scope and next task.</p>
+        <div class="support-stage-grid">
+        {% for stage in stages.north_star_stages.stages %}
+            <details class="support-stage" id="stage-{{ stage.id }}" data-stage="{{ stage.id }}">
+                <summary data-stage-summary>
+                    <span class="support-stage-number">0{{ loop.index }}</span>
+                    <span class="support-stage-caption"><strong>{{ stage.title }}</strong><span>{{ stage.goal }}</span></span>
+                    <span class="support-stage-proof"><span class="support-badge is-unknown">{% if stage.records == 0 %}No formal proof yet{% else %}{{ stage.records }} scoped records{% endif %}</span><small>{{ stage.gates | length }} mapped gates</small></span>
+                </summary>
+                <div class="support-stage-body">
+                    <p><strong>Formal ledger:</strong> {{ stage.verified_records }} verified records; {{ stage.unavailable_records }} proved unavailable records. Device/profile scope applies. <a href="#north-matrix-title">Open ledger</a>.</p>
+                    <ul class="support-stage-gates" aria-label="Mapped North Star gates">
+                    {% for gate in stage.gates %}<li><a href="#north-gate-{{ gate }}">{{ gate | replace(from="_", to=" ") | capitalize }}</a></li>{% endfor %}
+                    </ul>
+                    {% if stage.unmapped_metrics | length > 0 %}<p><strong>Not mapped or measured here:</strong> {{ stage.unmapped_metrics | join(sep="; ") }}.</p>{% endif %}
+                    <p><strong>Next task:</strong> {{ stage.next }}</p>
+                    <p><strong>Verify:</strong> {{ stage.check }}</p>
+                    <p class="support-stage-provenance">Historical snapshot {{ matrix.as_of | date(format="%d %b %Y, %H:%M UTC") }}; branch observation {{ branches.observed_at | date(format="%d %b %Y, %H:%M UTC") }} ({{ branches.status }}). {% if branches.north_star_follow and branches.north_star_follow.status == "retained" %}Last known validated ledger retained. {% endif %}Branch activity is not proof.</p>
+                    <div class="support-stage-actions">
+                        <button type="button" data-stage-copy="text">Copy task</button>
+                        <button type="button" data-stage-copy="json">Copy JSON</button>
+                        <a href="#stage-{{ stage.id }}">Deep link</a>
+                    </div>
+                    <p class="support-stage-feedback" role="status" data-stage-status></p>
+                    <textarea rows="5" readonly hidden aria-label="Copyable stage engineering task" data-stage-payload></textarea>
+                </div>
+            </details>
+        {% endfor %}
+        </div>
+        <p><a href="#support-map-title">Explore platform evidence ↓</a> · <a href="/compatibility/protocols/">Wayland protocol evidence →</a> · <a href="/data/platform-support-v1.json" download>Stage and gate JSON</a></p>
+    </section>
     {% include "partials/support_agent.html" %}
     <section aria-labelledby="support-map-title">
         <h2 id="support-map-title">Platform map</h2>
@@ -164,7 +198,7 @@
             <table class="support-table support-north-table">
                 <caption>Canonical North Star proof records only</caption>
                 <thead><tr><th scope="col">Required gate</th>{% for target in matrix.targets %}<th scope="col"><a href="#target-{{ target.id }}">{{ target.label }}</a></th>{% endfor %}</tr></thead>
-                <tbody>{% for gate in north.policy.gates %}<tr><th scope="row">{{ gate | replace(from="_", to=" ") }}</th>
+                <tbody>{% for gate in north.policy.gates %}<tr id="north-gate-{{ gate }}"><th scope="row">{{ gate | replace(from="_", to=" ") }}</th>
                     {% for target in matrix.targets %}{% set target_claims = north.claims | get(key=target.id, default=matrix.empty) %}{% set records = target_claims | get(key=gate, default=[]) %}
                     <td id="n-{{ target.id }}-{{ gate }}"><a href="#n-{{ target.id }}-{{ gate }}" data-agent-select data-agent-target="{{ target.id }}" data-agent-subject="north:{{ gate }}" class="support-badge is-unknown">{% if records | length == 0 %}? Unknown{% else %}{{ records | length }} record(s){% endif %}</a>
                     {% for record in records %}<small>{{ record.profile }}: {{ record.status }}</small>{% endfor %}</td>

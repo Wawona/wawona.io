@@ -142,6 +142,68 @@
             status.textContent = 'Matrix unavailable. Select and copy the deep link manually.';
         }
     }
+    function openStageLink() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target?.matches('.support-stage')) {
+            target.open = true;
+        }
+    }
+    document.addEventListener('click', async event => {
+        const summary = event.target.closest?.('[data-stage-summary]');
+        if (summary) {
+            const stage = summary.closest('.support-stage');
+            if (!stage.open && location.hash !== '#' + stage.id) {
+                history.pushState(history.state, '', '#' + stage.id);
+            }
+            return;
+        }
+        const button = event.target.closest?.('[data-stage-copy]');
+        if (!button) return;
+        const card = button.closest('.support-stage');
+        const status = card.querySelector('[data-stage-status]');
+        const output = card.querySelector('[data-stage-payload]');
+        button.disabled = true;
+        try {
+            const { north_star: ns, historical: historical, north_star_stages: mapping } = await load();
+            const stage = mapping.stages.find(row => row.id === card.dataset.stage);
+            if (!stage || !card.isConnected) return;
+            const evidence = stage.gates.map(gate => ({
+                gate,
+                link: location.origin + '/compatibility/#north-gate-' + gate,
+                profiles: Object.entries(ns.claims).flatMap(([target, claims]) =>
+                    (claims[gate] || []).map(record => ({target, ...record})))
+            }));
+            const task = {schema: 1, stage: stage.id, title: stage.title, next: stage.next,
+                verify: stage.check, policy_commit: ns.commit, historical_as_of: historical.as_of,
+                deep_link: location.origin + stage.anchor, gates: evidence,
+                unmapped_metrics: stage.unmapped_metrics,
+                proof: {records: stage.records, verified: stage.verified_records, unavailable: stage.unavailable_records},
+                release_profiles: ns.release_targets.length,
+                branch_observation: location.origin + '/data/branches-v1.json',
+                note: 'No completion or release claim. Historical PR evidence and branch observations are separate from canonical profile proof.'};
+            const text = [`Wawona engineering stage: ${stage.title}`,
+                `Deep link: ${task.deep_link}`, `North Star: https://github.com/Wawona/Wawona/blob/${ns.commit}/NORTH_STAR.md`,
+                `Next task: ${stage.next}`, `Verify: ${stage.check}`,
+                `Formal ledger: ${stage.records} scoped records; ${stage.verified_records} verified; ${stage.unavailable_records} proved unavailable.`,
+                ...evidence.map(g => `${g.gate}: ${g.profiles.length} scoped records; ${g.link}`),
+                `Not mapped/measured: ${stage.unmapped_metrics.join('; ') || 'None additionally specified'}`,
+                `Historical snapshot: ${historical.as_of}`, `Branch observation: ${task.branch_observation}`, task.note].join('\n');
+            output.value = button.dataset.stageCopy === 'json' ? JSON.stringify(task, null, 2) : text;
+            try {
+                await navigator.clipboard.writeText(output.value);
+                output.hidden = true;
+                status.textContent = 'Task copied.';
+            } catch {
+                output.hidden = false; output.focus(); output.select();
+                status.textContent = 'Select and copy the task.';
+            }
+        } catch {
+            status.textContent = 'Task data unavailable. Use the visible task or download Agent JSON.';
+        } finally { button.disabled = false; }
+    });
+    window.addEventListener('hashchange', openStageLink);
+    window.addEventListener('popstate', openStageLink);
+    document.addEventListener('DOMContentLoaded', openStageLink);
     document.addEventListener('click', async event => {
         const node = event.target.closest?.('[data-agent-select], [data-agent-copy], [data-agent-close]');
         if (!node) return;
