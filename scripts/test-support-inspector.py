@@ -46,7 +46,7 @@ with sync_playwright() as p:
   assert not panel.locator('[data-agent-raw]').get_attribute('open')
   assert panel.locator('textarea').is_hidden()
   assert panel.locator('[data-agent-summary]').inner_text()
-  assert panel.locator('[data-agent-next]').inner_text().find('AccessibilityCurrent')>=0
+  assert atlas['historical']['work']['linux']['next'] in panel.locator('[data-agent-next]').inner_text()
   payload=panel.locator('textarea').input_value()
   assert 'linux / platform' in payload and 'https://wawona.io/compatibility/#target-linux' in payload and 'unknown; no device-specific ledger record' in payload
   if w<560:

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25T16:34:00Z",
+  "as_of": "2026-12-26T07:44:00Z",
   "scope_sha": "55c7a92025b26a741cfb41588fba9160cc2819c8",
   "sources": {
     "scope": {
@@ -155,6 +155,62 @@
       "label": "Actual Exact 3 browser product checkpoint",
       "note": "Isolated actual product build and scoped desktop/phone interaction passed Chromium, Firefox and WebKit in hosted virtual browser profiles. Actual merge admission failed six raw SF Symbol errors. Native Wayland client frames/input, physical devices and full accessibility remain unverified.",
       "run": "https://github.com/Wawona/Wawona/actions/runs/51812879898"
+    },
+    "web_native_017": {
+      "sha": "b094a8ac5a309da2ad4e0b2f8bd2a83910f4d131",
+      "path": "docs/evidence/exact3-web-017/manifest.json",
+      "repo": "Wawona/Wawona",
+      "pr": 260,
+      "label": "Web authenticated real client checkpoint 017",
+      "note": "Hosted run 51914009867: 24/24 virtual browser profiles complete; all 156 screenshot hashes independently checked. Actual WawonaCore and xdg-shell shared-memory client, authenticated scoped input, release and revocation. Artifact SHA-256 20f3d7c425b0dc93fa574a61b13adb8535feb55dac2be13407cfb7950177c142. No physical phone, touch, IME, GPU import or production security claim."
+    },
+    "linux_core_51911779303": {
+      "sha": "4efca81254c076d901c32b068ca4a880dd0c79a5",
+      "path": "docs/linux-exact3/evidence/core-51911779303/README.md",
+      "repo": "Wawona/Wawona",
+      "pr": 258,
+      "label": "Linux native core and stock GTK client receipt",
+      "note": "Run 51911779303 builds native Rust core and verifies loader closure, real GTK4 shared-memory client, and stable no-op build. Actual 828×629 reconstructed client buffer; not a product presenter screenshot. Archive SHA-256 d4dba5c0d79ef61267e0ad27e41a722052c5d00c4dd37804f21921fa968cee38."
+    },
+    "android_signed_004": {
+      "sha": "9643c3d877b774364db761519a95b9fa0d1f0b01",
+      "path": "docs/android-exact3/evidence-004.json",
+      "repo": "Wawona/Wawona",
+      "pr": 261,
+      "label": "Android signed ARM64 product package",
+      "note": "Run 51903405545 core and APK jobs passed. Independently matched actual native ELF bytes, staged libwawona.so, APK signature v3 and 16 KiB alignment. APK SHA-256 0f7985d94794cf8a9dbdc58ce14b8892a9e415035dcb2c27bf46e4931db5cf54. No runtime, JNI load or physical client pixels."
+    },
+    "asteroid_scroll_025": {
+      "sha": "c9b6699ab4857f60b83701d0074546990ac09f35",
+      "path": "host/asteroid/qt/pairs/native/evidence/025/README.md",
+      "repo": "Wawona/exact",
+      "pr": 4,
+      "label": "AsteroidOS native desktop Qt checkpoint 025",
+      "note": "Run 51909807610 original CI failed overall; real native toolkit and 10 QTest Flickable shape-scroll profiles passed. Software OpenGL FlatMesh captures had original narrow-sample failure and corrected diagnostic analysis only. Wawona product admission still refused. Archive SHA-256 cded48fa788e5648ac8bff08f68bba54ff2513058f67bd0b94827493aff6d686; no physical watch or hardware GPU."
+    },
+    "wear_arm_003": {
+      "sha": "89582a795cc9b2ba7a2c0b177867febf74386c7e",
+      "path": "docs/wearos-exact3/evidence-003.json",
+      "repo": "Wawona/Wawona",
+      "pr": 265,
+      "label": "Wear OS ARM64 framework package",
+      "note": "Actual signed Exact Hello ARM64 watch-feature APK, not Wawona product. Run 51903496540 exact job passed; ARM64 paired runtime blocked by missing KVM. APK SHA-256 da0b8bec7344746a211dccd4e5981b4cb39ea545fe294be25e639b4c41308488."
+    },
+    "wear_x86_004": {
+      "sha": "89582a795cc9b2ba7a2c0b177867febf74386c7e",
+      "path": "docs/wearos-exact3/evidence-004.json",
+      "repo": "Wawona/Wawona",
+      "pr": 265,
+      "label": "Wear OS x86_64 framework package",
+      "note": "Run 51910771067 actual signed Exact Hello x86_64 watch-feature APK package step passed with verified ELF, signature v3 and 16 KiB alignment. Overall job failed on stale test fixture; stock Gradle resolution failed. APK SHA-256 c41a8ea2e4dfa5fd0c690e21071302d78043b5d5d6c709808d661fa35adf1adf. No app launch."
+    },
+    "wear_emulator_005": {
+      "sha": "89582a795cc9b2ba7a2c0b177867febf74386c7e",
+      "path": "docs/wearos-exact3/evidence-005.json",
+      "repo": "Wawona/Wawona",
+      "pr": 265,
+      "label": "Wear OS signed emulator boot and ABI refusal",
+      "note": "Run 51914059172: three typed ABI verifier tests passed; actual Wear x86_64 large-round signed emulator reported boot completed in 40022ms, but ADB unauthorized. Other three profiles failed before boot on KVM permission. Paired job failed; no app launch, capture, input or physical device."
     }
   },
   "statuses": [
@@ -555,9 +611,9 @@
         "note": "Exact check android v45 passed: 0 errors, 5 warnings; current APK/runtime not verified."
       },
       "package": {
-        "status": "blocked",
-        "source": "android_apk",
-        "note": "Actual staged core byte-identical but local native APK attempt interrupted at disk floor, hosted package job pending."
+        "status": "verified",
+        "source": "android_signed_004",
+        "note": "Canonical signed actual Wawona ARM64 APK with byte-identical staged libwawona.so, ELF ABI, signature v3 and 16 KiB alignment verified."
       },
       "launch": {
         "status": "partial",
@@ -571,13 +627,13 @@
       },
       "frame": {
         "status": "not-run",
-        "source": "android_apk",
-        "note": "Actual ARM64 core links; device/native client pixels not yet executed."
+        "source": "android_signed_004",
+        "note": "Package contains actual linked core; real device/native client pixels not executed."
       },
       "host": {
         "status": "partial",
-        "source": "android_core",
-        "note": "Canonical ARM64 release libwawona.so linked; 16 KiB LOAD alignment and actual exported WWNCore functions verified. Native runtime not run."
+        "source": "android_signed_004",
+        "note": "Actual ARM64 libexact_android.so and libwawona.so linked and packaged; native runtime load unverified."
       }
     },
     "web": {
@@ -587,29 +643,39 @@
         "note": "Shared v45 Contract restores portable role admission with 0 errors and 5 warnings. Actual latest PR260 branch integration remains a distinct check."
       },
       "package": {
-        "status": "partial",
-        "source": "mac",
-        "note": "v45 static Web build and HTTP smoke passed; isolated PR260 real product build also previously passed. Latest combined browser runtime not yet verified; not a release."
+        "status": "verified",
+        "source": "web_native_017",
+        "note": "Actual built Wawona product and linked core in run 51914009867, with no-op rebuild check. This is an isolated PR artifact, not a release."
       },
       "launch": {
         "status": "verified",
-        "source": "web_product",
-        "note": "Actual isolated Wawona product launched in Chromium, Firefox and WebKit desktop 1100×760 and phone 390×844 virtual profiles. No physical device or real client launch proved."
+        "source": "web_native_017",
+        "note": "Actual product and real xdg-shell shared-memory client launched in 24/24 Chromium, Firefox and WebKit desktop/phone virtual profiles."
       },
       "interaction": {
         "status": "partial",
-        "source": "web_product",
-        "note": "Machine search/filter, empty/clear, desktop split, phone navigation, keyboard/touch and viewer mount smoke passed in all three engines. Full accessibility and authenticated Wayland seat remain unverified."
+        "source": "web_native_017",
+        "note": "Authenticated pointer, two scroll axes and keyboard press/release reached the real client; browser zoom and input revocation isolation checked. Physical touch, accessibility, IME and broader lifecycle remain open."
       },
       "frame": {
-        "status": "partial",
-        "source": "web_transport",
-        "note": "Known red/blue synthetic frame transport demonstrated through real DOM module; actual Wayland client producer not demonstrated."
+        "status": "verified",
+        "source": "web_native_017",
+        "note": "Real client first frame, quadrant repaint, resize and buffer release in all 24 browser profiles. No GPU or physical phone claim."
       },
       "transport": {
-        "status": "partial",
-        "source": "web_transport",
-        "note": "Actual Rust WsHub authenticates scoped browser connection, rejects wrong token, preserves frame order and read-only state; synthetic PNG fixture only."
+        "status": "verified",
+        "source": "web_native_017",
+        "note": "Actual Unix control/pool, WawonaCore intermediary and authenticated browser transport, real frames and producer-end revocation. Not production security certification."
+      },
+      "shm": {
+        "status": "verified",
+        "source": "web_native_017",
+        "note": "Real xdg-shell wl_shm client buffers and wl_buffer release proved in 24/24 virtual browser profiles."
+      },
+      "seat": {
+        "status": "verified",
+        "source": "web_native_017",
+        "note": "Separately authenticated pointer, scroll and keyboard modes in all three engines, desktop and phone profiles; read-only mode denies input. Physical touch, IME and multitouch unverified."
       }
     },
     "linux": {
@@ -639,9 +705,19 @@
         "note": "No live product interaction; local AF_UNIX permission denied."
       },
       "frame": {
-        "status": "not-run",
-        "source": "linux",
-        "note": "No actual native Wayland renderer proof on this product revision."
+        "status": "partial",
+        "source": "linux_core_51911779303",
+        "note": "Actual GTK4 client 828×629 shared-memory pixels received by Wawona Rust core. Reconstructed buffer is not native product presentation; real product frame remains unverified."
+      },
+      "shm": {
+        "status": "verified",
+        "source": "linux_core_51911779303",
+        "note": "Real stock GTK4 shared-memory client connected to linked Wawona core; exact PNG/raw buffer receipt and native system XKB loader closure verified."
+      },
+      "gtk": {
+        "status": "partial",
+        "source": "linux_core_51911779303",
+        "note": "Stock GTK 4.14.5 client ran and connected to the actual core, but no Exact product presenter or independent native windows proved."
       }
     },
     "windows": {
@@ -739,40 +815,45 @@
     "wearos": {
       "package": {
         "status": "partial",
-        "source": "integration",
-        "note": "Staged Wear APK and 454x454 capture."
+        "source": "wear_arm_003",
+        "note": "Actual signed ARM64 Exact Hello watch-feature APK and stock reference packaged; separately verified x86_64 framework receipt. Product APK not proved."
       },
       "launch": {
-        "status": "partial",
-        "source": "integration",
-        "note": "Wear simulator screenshot recorded, not physical-device product."
+        "status": "blocked",
+        "source": "wear_emulator_005",
+        "note": "One signed large-round x86_64 Wear emulator booted, but ADB unauthorized; three other profiles blocked by KVM permission. No app launch."
       },
       "interaction": {
+        "status": "not-run",
+        "source": "wear_emulator_005",
+        "note": "No paired native app capture or runtime input. Three ABI verifier tests passed, not watch interaction."
+      },
+      "host": {
         "status": "partial",
-        "source": "integration",
-        "note": "Wear capture exists; crown scroll and tiles open."
+        "source": "wear_x86_004",
+        "note": "Signed native Exact framework Hello packaged for x86_64 and ARM64; no Wawona native product host runtime."
       }
     },
     "asteroidos": {
       "host": {
         "status": "partial",
-        "source": "asteroid",
-        "note": "Real Qt 6.10/qml-asteroid desktop toolkit and native Contract grid projection; 17 active tests passed. ARM/watch GPU unverified."
+        "source": "asteroid_scroll_025",
+        "note": "Real native desktop Qt and stock toolkit, 29 hostless tests and native Flickable shape profiles. Software OpenGL FlatMesh diagnostic only; ARM and hardware GPU unverified."
       },
       "launch": {
         "status": "partial",
-        "source": "asteroid",
-        "note": "Real native square-screen Hello matched, native stock and Exact Calculator launched. No Wawona product/watch launch."
+        "source": "asteroid_scroll_025",
+        "note": "Actual native desktop Qt stock and Exact comparison applications launched, including calculator. Wawona product admission refused; no physical device."
       },
       "interaction": {
         "status": "partial",
-        "source": "asteroid",
-        "note": "Original and Exact Calculator both returned 5 for real QTest clicks 2+3. Visual parity, switch glyph, full examples and round-watch input unverified."
+        "source": "asteroid_scroll_025",
+        "note": "Real QTest drag and shared offset/action in 10 native shape profiles. Original checkpoint CI failed; stopwatch/lap and product admission refused. No physical watch input claim."
       },
       "package": {
         "status": "blocked",
-        "source": "asteroid",
-        "note": "Desktop Qt built; ARM watch SDK/package and product integration unverified."
+        "source": "asteroid_scroll_025",
+        "note": "Wawona product adapter links pinned data but admission refuses four style.rotate and four style.rotate_axis constructs. ARM watch package and device launch remain unverified."
       }
     },
     "visionos": {
@@ -2285,8 +2366,8 @@
     "linux": {
       "priority": "P0",
       "use_case": "Rootless clients on supported Linux Wayland/X11 desktops",
-      "next": "Add generic Exact Linux RootSettings persistence for authoritative Contract data and matching product config; clear ButtonStyle and full native provider/link. Then real stock GTK/libadwaita application, surfaces and input.",
-      "source": "linux"
+      "next": "Preserve verified Rust core and stock GTK shared-memory client transport; resolve matching Exact store/control/provider link and launch the actual native product. Prove real presenter pixels, independent windows, lifecycle and input.",
+      "source": "linux_core_51911779303"
     },
     "ios": {
       "priority": "P0",
@@ -2303,14 +2384,14 @@
     "android": {
       "priority": "P0",
       "use_case": "Native touch and desktop-mode client experience where available",
-      "next": "Hosted canonical signed/aligned APK with stage-verified ARM64 libwawona.so. Then real handset/tablet launch and client pixels, resume/resize/input/IME and hardware import independently.",
-      "source": "android_apk"
+      "next": "Install signed ARM64 product on actual handset/tablet; verify JNI core load, real Wayland client pixels, resume/resize/input/IME and hardware import independently.",
+      "source": "android_signed_004"
     },
     "web": {
       "priority": "P0",
       "use_case": "Access client surfaces in a real DOM interface under browser constraints",
-      "next": "Verify latest v45 integrated product in three browsers; then demonstrate real end-to-end client pixels and authenticated Wayland seat, audit browser-native UI/accessibility and physical devices.",
-      "source": "web_product"
+      "next": "Retain 24 real browser profiles and scoped input in regression tests; next prove physical touch/IME, accessibility, GPU capability and production transport security boundaries independently.",
+      "source": "web_native_017"
     },
     "visionos": {
       "priority": "P1",
@@ -2333,14 +2414,14 @@
     "wearos": {
       "priority": "P1",
       "use_case": "Round or square native watch workflow with rotary support when present",
-      "next": "Complete native rotary and tile behavior, link the actual product and verify device-specific resource limits and client presentation.",
-      "source": "integration"
+      "next": "Repair signed emulator ADB authorization and KVM profile lifecycle; launch matched native stock/Exact apps, verify shape, touch and rotary behavior, then link actual Wawona product and verify resource limits/client presentation.",
+      "source": "wear_emulator_005"
     },
     "asteroidos": {
       "priority": "P1",
       "use_case": "Native wearable client workflow on supported device hardware",
-      "next": "Match original native five-column Calculator, green display, decimals/backspace and remaining pairs; real round/flat-tire layout, ARM device packaging, touch, focus, back navigation and power.",
-      "source": "asteroid"
+      "next": "Resolve product style.rotate/rotate_axis admission, complete native comparison and watch ARM package, then prove actual device touch, focus, back navigation, power and hardware rendering. Desktop Qt diagnostics cannot substitute for device proof.",
+      "source": "asteroid_scroll_025"
     },
     "carplay": {
       "priority": "P2",
