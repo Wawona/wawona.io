@@ -1989,7 +1989,12 @@ body > .content:has(#spa-main .support-atlas) #spa-main {
 .support-stage-proof { grid-column: 2/4; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; }
 .support-stage-proof small { font-size: .76rem; color: var(--support-muted); }
 .support-stage-body { padding: 0 .85rem .85rem; min-width: 0; font-size: .86rem; }
-.support-stage-body > p { margin: .8rem 0; }
+.support-stage-body p { margin: .65rem 0; }
+.support-stage[open] { grid-column: 1 / -1; }
+.support-atlas .support-stage[open] > summary { min-height: 0; }
+.support-stage-body { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem 1.5rem; }
+.support-stage-evidence,.support-stage-task,.support-stage-footer { min-width: 0; }
+.support-stage-footer { grid-column: 1 / -1; border-top: 1px solid var(--border-color); padding-top: .25rem; }
 .support-stage-body .support-stage-provenance { color: var(--support-muted); font-size: .78rem; }
 .support-stage-gates { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
 .support-stage-gates li { margin: 0; }
@@ -2003,4 +2008,5 @@ body > .content:has(#spa-main .support-atlas) #spa-main {
 @media (max-width: 560px) {
     .support-stage-grid { grid-template-columns: minmax(0,1fr); }
     .support-atlas .support-stage > summary { min-height: 0; }
+    .support-stage-body { grid-template-columns: minmax(0,1fr); gap: .35rem; }
 }

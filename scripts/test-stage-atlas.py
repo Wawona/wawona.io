@@ -85,7 +85,8 @@ with sync_playwright() as p:
          args=["--no-sandbox", "--disable-dev-shm-usage"] if args.engine == "chromium" else [])
     for width in (320, 390, 768, 1440):
         context = browser.new_context(viewport={"width": width, "height": 900},
-                                      color_scheme="dark" if width in (390, 1440) else "light")
+                                      color_scheme="dark" if width in (390, 1440) else "light",
+                                      permissions=["clipboard-read", "clipboard-write"] if args.engine == "chromium" else [])
         page = context.new_page()
         serve(page, root)
         errors = []
@@ -107,6 +108,18 @@ with sync_playwright() as p:
         assert first.get_attribute("open") is not None
         assert page.url.endswith("#stage-convergence")
         assert first.locator("a[href='#north-gate-contract']").count() == 1
+        if width == 1440:
+            assert first.bounding_box()["width"] >= page.locator(".support-stage-grid").bounding_box()["width"] - 2
+        if args.screenshots and width in (390, 1440):
+            page.locator("#stage-convergence").scroll_into_view_if_needed()
+            page.screenshot(path=args.screenshots / f"stage-expanded-{args.engine}-{width}.png")
+        if args.engine == "chromium":
+            first.locator("[data-stage-copy='text']").click()
+            page.wait_for_function("document.querySelector('#stage-convergence [data-stage-status]').textContent === 'Task copied.'")
+            assert "Wawona engineering stage: Convergence" in page.evaluate("navigator.clipboard.readText()")
+            first.locator("[data-stage-copy='json']").click()
+            page.wait_for_function("document.querySelector('#stage-convergence textarea').value.startsWith('{')")
+            page.wait_for_function("""async () => { try { return JSON.parse(await navigator.clipboard.readText()).stage === "convergence" } catch { return false } }""")
         # Force clipboard failure on each engine; fallback exposes complete selectable text/JSON.
         page.evaluate("""Object.defineProperty(navigator.clipboard, 'writeText', {
             value:()=>Promise.reject(new Error('fixture denied')), configurable:true})""")
@@ -126,7 +139,7 @@ with sync_playwright() as p:
         assert "release claim" in task["note"]
         if args.screenshots and width in (390, 1440):
             page.locator("#stage-convergence").scroll_into_view_if_needed()
-            page.screenshot(path=args.screenshots / f"stage-expanded-{args.engine}-{width}.png")
+            page.screenshot(path=args.screenshots / f"stage-copy-fallback-{args.engine}-{width}.png")
         second = page.locator("#stage-real-wayland")
         second.locator("summary").click()
         assert page.url.endswith("#stage-real-wayland")

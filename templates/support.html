@@ -32,13 +32,18 @@
                     <span class="support-stage-proof"><span class="support-badge is-unknown">{% if stage.records == 0 %}No formal proof yet{% else %}{{ stage.records }} scoped records{% endif %}</span><small>{{ stage.gates | length }} mapped gates</small></span>
                 </summary>
                 <div class="support-stage-body">
+                    <div class="support-stage-evidence">
                     <p><strong>Formal ledger:</strong> {{ stage.verified_records }} verified records; {{ stage.unavailable_records }} proved unavailable records. Device/profile scope applies. <a href="#north-matrix-title">Open ledger</a>.</p>
                     <ul class="support-stage-gates" aria-label="Mapped North Star gates">
                     {% for gate in stage.gates %}<li><a href="#north-gate-{{ gate }}">{{ gate | replace(from="_", to=" ") | capitalize }}</a></li>{% endfor %}
                     </ul>
                     {% if stage.unmapped_metrics | length > 0 %}<p><strong>Not mapped or measured here:</strong> {{ stage.unmapped_metrics | join(sep="; ") }}.</p>{% endif %}
+                    </div>
+                    <div class="support-stage-task">
                     <p><strong>Next task:</strong> {{ stage.next }}</p>
                     <p><strong>Verify:</strong> {{ stage.check }}</p>
+                    </div>
+                    <div class="support-stage-footer">
                     <p class="support-stage-provenance">Historical snapshot {{ matrix.as_of | date(format="%d %b %Y, %H:%M UTC") }}; branch observation {{ branches.observed_at | date(format="%d %b %Y, %H:%M UTC") }} ({{ branches.status }}). {% if branches.north_star_follow and branches.north_star_follow.status == "retained" %}Last known validated ledger retained. {% endif %}Branch activity is not proof.</p>
                     <div class="support-stage-actions">
                         <button type="button" data-stage-copy="text">Copy task</button>
@@ -47,6 +52,7 @@
                     </div>
                     <p class="support-stage-feedback" role="status" data-stage-status></p>
                     <textarea rows="5" readonly hidden aria-label="Copyable stage engineering task" data-stage-payload></textarea>
+                    </div>
                 </div>
             </details>
         {% endfor %}
