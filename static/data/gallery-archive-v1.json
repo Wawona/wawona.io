@@ -1,6 +1,1665 @@
 {
   "schema_version": 1,
-  "source_revision": null,
-  "entries": [],
-  "facets": []
+  "source_revision": {
+    "repo": "Wawona/Wawona",
+    "commit": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+    "manifest_sha256": "1c4070462c27f9d9a3c88d0715a328cd7745b4242b4a3e79446c58627deae79d"
+  },
+  "entries": [
+    {
+      "id": "sha256:89836e9a4571577c944b3afc79851a7c7dce2a42a439c3c15c0c5249aae39a86",
+      "slug": "archive-89836e9a4571577c944b3afc79851a7c7dce2a42a439c3c15c0c5249aae39a86",
+      "title": "macOS file manager in machine interface",
+      "description": "A file manager surface displayed alongside the machine interface on macOS. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A file manager surface displayed alongside the machine interface on macOS.",
+      "platforms": [
+        "macOS"
+      ],
+      "devices": [],
+      "features": [
+        "Windowing"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-11-03T15:06:23.656Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:45:14.407690274Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-89836e9a4571577c944b3afc79851a7c7dce2a42a439c3c15c0c5249aae39a86.jpg",
+        "sha256": "53162397ac24233d0cd0073368325e3a16196337cdb74e54fd92b74028c1736f",
+        "bytes": 195794,
+        "width": 2680,
+        "height": 2144,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:6da3d26cffdaf552cf59d30633894a44a6bc1e09f4c0c00be4efaf329c4ba8e2",
+      "slug": "archive-6da3d26cffdaf552cf59d30633894a44a6bc1e09f4c0c00be4efaf329c4ba8e2",
+      "title": "iOS graphics settings",
+      "description": "A dark graphics settings view with driver choices and a toggle. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A dark graphics settings view with driver choices and a toggle.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Settings"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-10-19T01:03:51.697Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T21:05:08.349574011Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-6da3d26cffdaf552cf59d30633894a44a6bc1e09f4c0c00be4efaf329c4ba8e2.jpg",
+        "sha256": "ee782047dd2f89b1056656fb29f5b00d10963f714edf41580a13549e1d3d9b0e",
+        "bytes": 97541,
+        "width": 1206,
+        "height": 2622,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:499c73602441227c6723799692428d417c1d53e70494650252f3479ba41a573a",
+      "slug": "archive-499c73602441227c6723799692428d417c1d53e70494650252f3479ba41a573a",
+      "title": "iOS machine search",
+      "description": "A dark-mode machine list and search field in an iOS interface. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A dark-mode machine list and search field in an iOS interface.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Machines"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-10-19T01:03:51.697Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:23:25.309685780Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-499c73602441227c6723799692428d417c1d53e70494650252f3479ba41a573a.jpg",
+        "sha256": "8f6f299b976ce4d8750d4047164e1743818ae6d609d1df36fcad403b81bc3f82",
+        "bytes": 156575,
+        "width": 1206,
+        "height": 2622,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:6357a3d3f60c4cf8eb3a7194c20659ee92b55eb1083a9e8afc6d59ee0ed5dabc",
+      "slug": "archive-6357a3d3f60c4cf8eb3a7194c20659ee92b55eb1083a9e8afc6d59ee0ed5dabc",
+      "title": "Compact machine search prototype",
+      "description": "A compact search interface with a filtered terminal item. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A compact search interface with a filtered terminal item.",
+      "platforms": [],
+      "devices": [],
+      "features": [
+        "Machines"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-10-19T00:02:07.087Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:45:00.505583094Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-6357a3d3f60c4cf8eb3a7194c20659ee92b55eb1083a9e8afc6d59ee0ed5dabc.jpg",
+        "sha256": "cb8e38ad9aeb13aaf53613cef91ef27c7bad877ae0815498fb0a687196193700",
+        "bytes": 15128,
+        "width": 416,
+        "height": 496,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:0fbe31890da702798a307d2b2a08b287ab1bcd2814f71532f2b024944952072d",
+      "slug": "archive-0fbe31890da702798a307d2b2a08b287ab1bcd2814f71532f2b024944952072d",
+      "title": "Historical iOS desktop settings",
+      "description": "A light-mode desktop settings screen from an earlier iOS prototype. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A light-mode desktop settings screen from an earlier iOS prototype.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Settings"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-09-10T00:06:20.318Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:59:18.816743058Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-0fbe31890da702798a307d2b2a08b287ab1bcd2814f71532f2b024944952072d.jpg",
+        "sha256": "dfb9ae33f6ccf0c0b2d4518dba1218757b84dc7b704bda57f1bc2ae8fcc25104",
+        "bytes": 197921,
+        "width": 1290,
+        "height": 2796,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:a26aa10a1c9847b7dfb090e25192a2cf2030d25e6b665d83b80b5176e79a45bb",
+      "slug": "archive-a26aa10a1c9847b7dfb090e25192a2cf2030d25e6b665d83b80b5176e79a45bb",
+      "title": "iOS Hello WASI prototype",
+      "description": "An early Hello WASI demonstration on a teal simulator surface. Historical development capture; not a current support or physical-device claim.",
+      "alt": "An early Hello WASI demonstration on a teal simulator surface.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "WASI"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-09-07T17:28:15.978Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:11:51.092957905Z",
+      "source_modified_at": "2026-09-07T17:32:57.224Z",
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-a26aa10a1c9847b7dfb090e25192a2cf2030d25e6b665d83b80b5176e79a45bb.jpg",
+        "sha256": "c5f6f66a994d02149332e631307188c7e34859fafaf117ce69b86a4539624482",
+        "bytes": 93627,
+        "width": 964,
+        "height": 1864,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:7d4af4e80413f42fe1f86a21b065d806304debd3dcffabc12c67025aae6c8488",
+      "slug": "archive-7d4af4e80413f42fe1f86a21b065d806304debd3dcffabc12c67025aae6c8488",
+      "title": "iOS WASI package prototype",
+      "description": "A terminal screen showing an early WebAssembly System Interface package experiment. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A terminal screen showing an early WebAssembly System Interface package experiment.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "WASI"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-09-07T17:28:15.978Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:34:55.268582359Z",
+      "source_modified_at": "2026-09-07T17:32:57.224Z",
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-7d4af4e80413f42fe1f86a21b065d806304debd3dcffabc12c67025aae6c8488.jpg",
+        "sha256": "0c8d102a456a0344da858269e6350fb74f562ac07ca8a5eff78c474d0657145e",
+        "bytes": 160473,
+        "width": 964,
+        "height": 1864,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:f59d5c02640ea344c429081133a4018f6cbd320834198ed3c150c8a2ca9dc1a2",
+      "slug": "archive-f59d5c02640ea344c429081133a4018f6cbd320834198ed3c150c8a2ca9dc1a2",
+      "title": "watchOS triangle demonstration",
+      "description": "A multicolor triangle inside a watch simulator client view. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A multicolor triangle inside a watch simulator client view.",
+      "platforms": [
+        "watchOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-28T07:30:32.364Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:12:07.306871236Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-f59d5c02640ea344c429081133a4018f6cbd320834198ed3c150c8a2ca9dc1a2.jpg",
+        "sha256": "07c683defe6124017585d7c0f373b9a7fcb7b95d43208aef81c1eccb673b61c3",
+        "bytes": 44419,
+        "width": 734,
+        "height": 930,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:4bf5a3899e12052c33d4878b18f613b8e68d7556ff2fcd14d6e367f787c110a7",
+      "slug": "archive-4bf5a3899e12052c33d4878b18f613b8e68d7556ff2fcd14d6e367f787c110a7",
+      "title": "watchOS cube demonstration",
+      "description": "A colored cube inside a watch simulator client view. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A colored cube inside a watch simulator client view.",
+      "platforms": [
+        "watchOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-28T06:27:46.949Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T19:53:28.340874424Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-4bf5a3899e12052c33d4878b18f613b8e68d7556ff2fcd14d6e367f787c110a7.jpg",
+        "sha256": "28637c805d8682c531c628eac065dcb9cde18b7c90b561e4a9fe8cab397fc978",
+        "bytes": 48356,
+        "width": 734,
+        "height": 930,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:6eda171806553d0e48afdf2f279f24e5ff22afcef6d6bbf69d6680eb6f566dd1",
+      "slug": "archive-6eda171806553d0e48afdf2f279f24e5ff22afcef6d6bbf69d6680eb6f566dd1",
+      "title": "tvOS cube rendering demonstration",
+      "description": "A colorful cube with a keyboard control in the TV simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A colorful cube with a keyboard control in the TV simulator.",
+      "platforms": [
+        "tvOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-25T16:48:15.669Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:17:25.240192704Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-6eda171806553d0e48afdf2f279f24e5ff22afcef6d6bbf69d6680eb6f566dd1.jpg",
+        "sha256": "f26ea933628faa82b331c30cb81d950a10a122455411aa825528347509358c50",
+        "bytes": 195200,
+        "width": 2944,
+        "height": 1924,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:a3f27b864d7794d0d69af697f86f7c649df3e7c4b170b649bed139cd95fe24bd",
+      "slug": "archive-a3f27b864d7794d0d69af697f86f7c649df3e7c4b170b649bed139cd95fe24bd",
+      "title": "tvOS keyboard-shortcut panel",
+      "description": "A keyboard-shortcut reference panel displayed in the TV simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A keyboard-shortcut reference panel displayed in the TV simulator.",
+      "platforms": [
+        "tvOS"
+      ],
+      "devices": [],
+      "features": [
+        "Input"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-25T16:32:46.344Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T19:14:32.008380638Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-a3f27b864d7794d0d69af697f86f7c649df3e7c4b170b649bed139cd95fe24bd.jpg",
+        "sha256": "b22aae780c51a15046803d0bdf6efebf174952769d767e52ed69aa3cefe3aad8",
+        "bytes": 215791,
+        "width": 2944,
+        "height": 1924,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:ab0faa07dee62aaf2b54be65447f12918db30525512ea259b42cdd348456c06d",
+      "slug": "archive-ab0faa07dee62aaf2b54be65447f12918db30525512ea259b42cdd348456c06d",
+      "title": "iOS terminal keyboard accessory",
+      "description": "A terminal with a keyboard accessory strip at the bottom of the iOS simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A terminal with a keyboard accessory strip at the bottom of the iOS simulator.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Input"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-23T15:20:30.461Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:39:27.484787637Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-ab0faa07dee62aaf2b54be65447f12918db30525512ea259b42cdd348456c06d.jpg",
+        "sha256": "8f8fac85a9e5cd11d10dd42a03cd727896c84b468c4b74ef2cf1d4990844503b",
+        "bytes": 125031,
+        "width": 1104,
+        "height": 2104,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:d7f44c81d799dafb9e61e61c3afc1baed5308ae9260397b4ed411be196bac751",
+      "slug": "archive-d7f44c81d799dafb9e61e61c3afc1baed5308ae9260397b4ed411be196bac751",
+      "title": "Desktop text-entry demonstration",
+      "description": "A desktop text editor window with two sample text fields. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A desktop text editor window with two sample text fields.",
+      "platforms": [],
+      "devices": [],
+      "features": [
+        "Text input"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-13T05:54:55.743Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:59:11.611610808Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-d7f44c81d799dafb9e61e61c3afc1baed5308ae9260397b4ed411be196bac751.jpg",
+        "sha256": "f35dd6d652bed6ec99bc886ff94c344efb0c0561fdab080079e7112ad27c5993",
+        "bytes": 48781,
+        "width": 1096,
+        "height": 960,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:ac3e3e4c2c2a649edd8612c52dff4e80142f6be8d7046bfeff3b6a7b8789ebc1",
+      "slug": "archive-ac3e3e4c2c2a649edd8612c52dff4e80142f6be8d7046bfeff3b6a7b8789ebc1",
+      "title": "iOS desktop unlock prototype",
+      "description": "An early desktop-style scene with a small unlock dialog in the simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "An early desktop-style scene with a small unlock dialog in the simulator.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Windowing"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-13T05:48:37.256Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:28:46.892233272Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-ac3e3e4c2c2a649edd8612c52dff4e80142f6be8d7046bfeff3b6a7b8789ebc1.jpg",
+        "sha256": "9d225843eac6767db9a1dbd8ebbe4d06499768c8399ca74d75640b98c54fd31e",
+        "bytes": 100854,
+        "width": 954,
+        "height": 1804,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:6e59b7dcc0f9c9443eee36c2519f0ecc112aa7c3a0a262e1a00bc7231dc7c3f2",
+      "slug": "archive-6e59b7dcc0f9c9443eee36c2519f0ecc112aa7c3a0a262e1a00bc7231dc7c3f2",
+      "title": "iOS color terminal surface",
+      "description": "A blue terminal surface beneath a sky-blue background in the iOS simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A blue terminal surface beneath a sky-blue background in the iOS simulator.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Terminal"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-13T02:38:48.104Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:34:39.338479819Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-6e59b7dcc0f9c9443eee36c2519f0ecc112aa7c3a0a262e1a00bc7231dc7c3f2.jpg",
+        "sha256": "ae22cb1cd76e4c8f231b6ea219fb4d363809cc056a4b3333a1287534a481a585",
+        "bytes": 172558,
+        "width": 954,
+        "height": 1804,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:23c5f39c3c3ddea8894429606b555823363ac49faa04d18150b93a983558c229",
+      "slug": "archive-23c5f39c3c3ddea8894429606b555823363ac49faa04d18150b93a983558c229",
+      "title": "iOS grayscale rendering demo",
+      "description": "An abstract grayscale graphics pattern on a dark simulator display. Historical development capture; not a current support or physical-device claim.",
+      "alt": "An abstract grayscale graphics pattern on a dark simulator display.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-12T22:43:00.970Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:39:52.533605566Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-23c5f39c3c3ddea8894429606b555823363ac49faa04d18150b93a983558c229.jpg",
+        "sha256": "309f18e41a82988dce27c52ff4503117d26e29929cbf67c1fa60050a70929ff1",
+        "bytes": 72366,
+        "width": 954,
+        "height": 1804,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:7bdd470687d5418f34b95ca90f2b1a9cbe72f5e32ee1bb4182ecaea9a4d92834",
+      "slug": "archive-7bdd470687d5418f34b95ca90f2b1a9cbe72f5e32ee1bb4182ecaea9a4d92834",
+      "title": "iOS text editor with sample text",
+      "description": "A small text editor window showing sample text in the iOS simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A small text editor window showing sample text in the iOS simulator.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Text input"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-12T22:42:12.196Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T21:04:58.115936888Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-7bdd470687d5418f34b95ca90f2b1a9cbe72f5e32ee1bb4182ecaea9a4d92834.jpg",
+        "sha256": "fc0ee55253b7791b6be7c86a4327dff362c375fe714e176de510e989d1bc2aa5",
+        "bytes": 79848,
+        "width": 954,
+        "height": 1804,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:f67b5074ee13d8c5e4f230886b2cf00dc1e17c5482be2af3e5ef706318707d9b",
+      "slug": "archive-f67b5074ee13d8c5e4f230886b2cf00dc1e17c5482be2af3e5ef706318707d9b",
+      "title": "iOS cube rendering demo",
+      "description": "A large colored cube visible within the iOS simulator display. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A large colored cube visible within the iOS simulator display.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-12T22:40:55.315Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:23:17.257714786Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-f67b5074ee13d8c5e4f230886b2cf00dc1e17c5482be2af3e5ef706318707d9b.jpg",
+        "sha256": "cbc32b258552ee4952fb5ef8a52af5bc7dd23ea00f8e3ce3a61df33a2826c416",
+        "bytes": 90457,
+        "width": 954,
+        "height": 1804,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:839dbcc3d228a423a9b3ff4f24948c8d9cae4fe738fa8aaaedfebec31ff0de0d",
+      "slug": "archive-839dbcc3d228a423a9b3ff4f24948c8d9cae4fe738fa8aaaedfebec31ff0de0d",
+      "title": "Android machine card and triangle",
+      "description": "A machine card above a multicolor triangle rendering demo. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A machine card above a multicolor triangle rendering demo.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-01T00:13:48.385Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:18:01.365961812Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-839dbcc3d228a423a9b3ff4f24948c8d9cae4fe738fa8aaaedfebec31ff0de0d.jpg",
+        "sha256": "df9d835a640a586318c821789013289acbe387d1b4c2b78823d6c0ede4510207",
+        "bytes": 102386,
+        "width": 1080,
+        "height": 2340,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:0c24e8cf7154bba1904ce5b6723f08f9f436ae607d9118213d86780f8379f7c7",
+      "slug": "archive-0c24e8cf7154bba1904ce5b6723f08f9f436ae607d9118213d86780f8379f7c7",
+      "title": "Android machine card and cube",
+      "description": "A machine card above a colorful cube rendering demo in the Android interface. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A machine card above a colorful cube rendering demo in the Android interface.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-08-01T00:13:48.385Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:28:36.586684643Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-0c24e8cf7154bba1904ce5b6723f08f9f436ae607d9118213d86780f8379f7c7.jpg",
+        "sha256": "9b3cfc3fce75d28892f8aaf28eac6bdc02b44b649f6dfeb18e3c670e043940e9",
+        "bytes": 106663,
+        "width": 1080,
+        "height": 2340,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:82c00b73385130c92ded11d46e585eafc8d2aeed179bf14e868ab9dd5960a66b",
+      "slug": "archive-82c00b73385130c92ded11d46e585eafc8d2aeed179bf14e868ab9dd5960a66b",
+      "title": "iPadOS cube surface",
+      "description": "A colored 3D cube in a floating simulator window on an iPad-style desktop. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A colored 3D cube in a floating simulator window on an iPad-style desktop.",
+      "platforms": [
+        "iPadOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-31T16:18:35.354Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:12:06.235985856Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-82c00b73385130c92ded11d46e585eafc8d2aeed179bf14e868ab9dd5960a66b.jpg",
+        "sha256": "fa02265dbc90c20b960259f850bf58b89c194440ccd46b3c128c3ba6136515f9",
+        "bytes": 178728,
+        "width": 1496,
+        "height": 2104,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:a241c9dfbc1cde974d49da2347d609de72383cbc1c4729869f9e4ef6786073dd",
+      "slug": "archive-a241c9dfbc1cde974d49da2347d609de72383cbc1c4729869f9e4ef6786073dd",
+      "title": "Desktop triangle rendering demo",
+      "description": "A red, green and blue triangle on a gray desktop-style window. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A red, green and blue triangle on a gray desktop-style window.",
+      "platforms": [],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-31T06:34:37.704Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:34:57.019600360Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-a241c9dfbc1cde974d49da2347d609de72383cbc1c4729869f9e4ef6786073dd.jpg",
+        "sha256": "567058cc5dab24209e630076a8a9568f76081e40865dbff1ca4c5805a4f7e4e6",
+        "bytes": 34025,
+        "width": 1136,
+        "height": 1200,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:afb046fa9b27af289860abfcecd81d7edcf105f9279d8aea74a6cbee89a975fc",
+      "slug": "archive-afb046fa9b27af289860abfcecd81d7edcf105f9279d8aea74a6cbee89a975fc",
+      "title": "macOS edit profile and cube",
+      "description": "An editing form and a colored cube demonstration in separate macOS windows. Historical development capture; not a current support or physical-device claim.",
+      "alt": "An editing form and a colored cube demonstration in separate macOS windows.",
+      "platforms": [
+        "macOS"
+      ],
+      "devices": [],
+      "features": [
+        "Machines"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-31T05:56:39.117Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:52:06.243743615Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-afb046fa9b27af289860abfcecd81d7edcf105f9279d8aea74a6cbee89a975fc.jpg",
+        "sha256": "5d773fa690ddafe40f424b7876460dd5e79f8137e61942e6614fa5615d53b3ff",
+        "bytes": 319833,
+        "width": 3360,
+        "height": 2100,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:c87696477118316997c8f85ea2daf20169ec974cd0204b6283b03d6d947e74ed",
+      "slug": "archive-c87696477118316997c8f85ea2daf20169ec974cd0204b6283b03d6d947e74ed",
+      "title": "macOS two graphics windows",
+      "description": "Two overlapping graphics demo windows on a macOS desktop. Historical development capture; not a current support or physical-device claim.",
+      "alt": "Two overlapping graphics demo windows on a macOS desktop.",
+      "platforms": [
+        "macOS"
+      ],
+      "devices": [],
+      "features": [
+        "Windowing"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-25T21:36:19.370Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:11:47.888927370Z",
+      "source_modified_at": "2026-07-25T21:39:35.892Z",
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-c87696477118316997c8f85ea2daf20169ec974cd0204b6283b03d6d947e74ed.jpg",
+        "sha256": "37974e102d72e83dca67a226af9144a4a21d6a675b3cf88938a750db9b96318a",
+        "bytes": 329000,
+        "width": 3360,
+        "height": 2100,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:ed055b68501b782096ae7e303b0c256e1f91a641def357aa80e48a6695e4e685",
+      "slug": "archive-ed055b68501b782096ae7e303b0c256e1f91a641def357aa80e48a6695e4e685",
+      "title": "Android terminal and machine configuration",
+      "description": "A terminal window appears below machine configuration cards in the Android interface. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A terminal window appears below machine configuration cards in the Android interface.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Machines"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-25T02:05:03.832Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:34:31.863242228Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-ed055b68501b782096ae7e303b0c256e1f91a641def357aa80e48a6695e4e685.jpg",
+        "sha256": "630a451ba9e362f9f77c84649677b05638a54c0e829b2701fb40eccfae6744cb",
+        "bytes": 141399,
+        "width": 1080,
+        "height": 2340,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:39ed1c093f5340f1b430e3587b0cb581437eeeff7221abd7935d3ba635ad721a",
+      "slug": "archive-39ed1c093f5340f1b430e3587b0cb581437eeeff7221abd7935d3ba635ad721a",
+      "title": "Android flower rendering demo",
+      "description": "Machine controls and a green flower-shaped graphic in the Android interface. Historical development capture; not a current support or physical-device claim.",
+      "alt": "Machine controls and a green flower-shaped graphic in the Android interface.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-25T02:05:03.832Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:59:27.396048450Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-39ed1c093f5340f1b430e3587b0cb581437eeeff7221abd7935d3ba635ad721a.jpg",
+        "sha256": "faa6f8f8497bd488866f632f48b401bb52fd344aef2dc3f9b44d41eb157367a8",
+        "bytes": 112159,
+        "width": 1080,
+        "height": 2340,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:27abf71900fdc36f26b06fe1322d2c3c7fdacee836f0bd02854e1e49e1fa2445",
+      "slug": "archive-27abf71900fdc36f26b06fe1322d2c3c7fdacee836f0bd02854e1e49e1fa2445",
+      "title": "Android multitask preview",
+      "description": "A historical Android task-switching preview of machine configuration and terminal. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A historical Android task-switching preview of machine configuration and terminal.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Windowing"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-25T02:05:03.832Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:59:25.788718580Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-27abf71900fdc36f26b06fe1322d2c3c7fdacee836f0bd02854e1e49e1fa2445.jpg",
+        "sha256": "cf1b6ca2fc308d8eaf4eeab5b3cc7e398607c7b29a3bc43919747c1690c843d6",
+        "bytes": 110158,
+        "width": 1080,
+        "height": 2340,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:da4feee6fbb80e7b8be5116b07922ce25e8227cb69e11ff8fa7faef51484fbd6",
+      "slug": "archive-da4feee6fbb80e7b8be5116b07922ce25e8227cb69e11ff8fa7faef51484fbd6",
+      "title": "iOS historical demo chooser",
+      "description": "An early graphical chooser overlays a desktop-style client surface in the simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "An early graphical chooser overlays a desktop-style client surface in the simulator.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Windowing"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-14T14:24:13.804Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T19:53:30.787743221Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-da4feee6fbb80e7b8be5116b07922ce25e8227cb69e11ff8fa7faef51484fbd6.jpg",
+        "sha256": "3337624c796cecee2596fb1bbfc8321fc7793d00df56d2542b2b2bdc347fcc37",
+        "bytes": 131905,
+        "width": 1016,
+        "height": 2016,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81",
+      "slug": "archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81",
+      "title": "Android historical demo selector",
+      "description": "The emulator shows a historical list of graphical demos above a software keyboard. Historical development capture; not a current support or physical-device claim.",
+      "alt": "The emulator shows a historical list of graphical demos above a software keyboard.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Input"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-14T06:03:35.930Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:45:11.475441633Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81.jpg",
+        "sha256": "da16e22ac4d9697165df4f49c90774562e3577a1b44f0145d72249d35d9da393",
+        "bytes": 136210,
+        "width": 982,
+        "height": 1960,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:9b232b88802cc20c80133cc3ad0097b27e10299df42b3867f81420e8c9dea3d4",
+      "slug": "archive-9b232b88802cc20c80133cc3ad0097b27e10299df42b3867f81420e8c9dea3d4",
+      "title": "Historical nested desktop launcher",
+      "description": "An early nested desktop experiment with overlapping client windows and a launch panel. Historical development capture; not a current support or physical-device claim.",
+      "alt": "An early nested desktop experiment with overlapping client windows and a launch panel.",
+      "platforms": [],
+      "devices": [],
+      "features": [
+        "Windowing"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-10T18:35:33.821Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:51:54.622772278Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-9b232b88802cc20c80133cc3ad0097b27e10299df42b3867f81420e8c9dea3d4.jpg",
+        "sha256": "f85293a62284d463ddeab338749257984fba4f260b2e5d439e37ad6b09914992",
+        "bytes": 218171,
+        "width": 2272,
+        "height": 1824,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:e1407c89c99c8cadf9d7caaa847d5d0cfc1317f78636bcca30f9713124b71b74",
+      "slug": "archive-e1407c89c99c8cadf9d7caaa847d5d0cfc1317f78636bcca30f9713124b71b74",
+      "title": "Android keyboard shortcuts prototype",
+      "description": "A keyboard-shortcut reference panel in an Android emulator window. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A keyboard-shortcut reference panel in an Android emulator window.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Input"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-08T23:04:47.127Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T21:15:11.164173043Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-e1407c89c99c8cadf9d7caaa847d5d0cfc1317f78636bcca30f9713124b71b74.jpg",
+        "sha256": "7272b67205c34ea299fdc8d9e1ccd56896bb6cf0db1c72324a7861e925197a8b",
+        "bytes": 151539,
+        "width": 938,
+        "height": 1872,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:e75c697447b70b2fd3c23b35d9bde6d3f2a953ab6601430932c1fddccae0b41c",
+      "slug": "archive-e75c697447b70b2fd3c23b35d9bde6d3f2a953ab6601430932c1fddccae0b41c",
+      "title": "Android landscape terminal",
+      "description": "A landscape emulator terminal displays sample system information and a keyboard strip. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A landscape emulator terminal displays sample system information and a keyboard strip.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Terminal"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-07T16:33:23.184Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T19:53:19.977137538Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-e75c697447b70b2fd3c23b35d9bde6d3f2a953ab6601430932c1fddccae0b41c.jpg",
+        "sha256": "da03533b72b1060f9d51c8bb16a4ec34743153e7fa8017f25d303c3996f63f38",
+        "bytes": 215213,
+        "width": 1912,
+        "height": 1162,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:f0e0f6eaab0f16c7e929e52d10d8cf8417d7489d7e59d15fe316d64c60a8537c",
+      "slug": "archive-f0e0f6eaab0f16c7e929e52d10d8cf8417d7489d7e59d15fe316d64c60a8537c",
+      "title": "iOS app-switcher and file test",
+      "description": "Two app previews present a terminal and file interface in the iOS simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "Two app previews present a terminal and file interface in the iOS simulator.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Windowing"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-06T19:19:21.813Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:23:23.232949879Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-f0e0f6eaab0f16c7e929e52d10d8cf8417d7489d7e59d15fe316d64c60a8537c.jpg",
+        "sha256": "e45440e11363361ed92792f1fd088c5c119c3e45131a9eae2a7fea6dd111c969",
+        "bytes": 135385,
+        "width": 1104,
+        "height": 2104,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:6a8365021455bc29bd3e4e6b42a64f020b0139c8a0034485431383ae17bdbe74",
+      "slug": "archive-6a8365021455bc29bd3e4e6b42a64f020b0139c8a0034485431383ae17bdbe74",
+      "title": "iOS color terminal information",
+      "description": "Colorful terminal system information in a desktop-style window; historical capture. Historical development capture; not a current support or physical-device claim.",
+      "alt": "Colorful terminal system information in a desktop-style window; historical capture.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Terminal"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-07-02T22:55:24.174Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:28:42.209497596Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-6a8365021455bc29bd3e4e6b42a64f020b0139c8a0034485431383ae17bdbe74.jpg",
+        "sha256": "28768b2abc5fdfd43b577f41dbde401d003dbe86e18d5733765531d4a29fbefb",
+        "bytes": 314924,
+        "width": 2736,
+        "height": 1260,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:e8404be4342fe3caa6720f0b796a6553d49a6f94386ffc607d79a73d1498fd6c",
+      "slug": "archive-e8404be4342fe3caa6720f0b796a6553d49a6f94386ffc607d79a73d1498fd6c",
+      "title": "tvOS machine configuration",
+      "description": "A historical machine configuration and client selector panel in the TV simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A historical machine configuration and client selector panel in the TV simulator.",
+      "platforms": [
+        "tvOS"
+      ],
+      "devices": [],
+      "features": [
+        "Machines"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-04-17T02:07:51.934Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:39:41.496466686Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-e8404be4342fe3caa6720f0b796a6553d49a6f94386ffc607d79a73d1498fd6c.jpg",
+        "sha256": "a5ed4d10fde29e8afa3706b8f8b352a2c89cb8be8ddbbf068c0bcf3431068b52",
+        "bytes": 251212,
+        "width": 3096,
+        "height": 2012,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:fa7a0b2063c3896332914dc3b0ca4c71fd795227f8d14eeb081d91fcfb73c057",
+      "slug": "archive-fa7a0b2063c3896332914dc3b0ca4c71fd795227f8d14eeb081d91fcfb73c057",
+      "title": "tvOS rendering test pattern",
+      "description": "A colorful geometric pattern displayed in the TV simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A colorful geometric pattern displayed in the TV simulator.",
+      "platforms": [
+        "tvOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-04-17T02:07:42.032Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:59:10.145042589Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-fa7a0b2063c3896332914dc3b0ca4c71fd795227f8d14eeb081d91fcfb73c057.jpg",
+        "sha256": "e8f632aeed5cd4ee65aea8081cab57a7f5e76d62d42b8b9b2cfb97edbfb32261",
+        "bytes": 1498675,
+        "width": 3096,
+        "height": 2012,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:966da2f75f655b65e23f523b530a38124b0796039a1478ae73f1016a0f8edc19",
+      "slug": "archive-966da2f75f655b65e23f523b530a38124b0796039a1478ae73f1016a0f8edc19",
+      "title": "visionOS graphics surface",
+      "description": "A multicolor pattern displayed in a floating simulator surface. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A multicolor pattern displayed in a floating simulator surface.",
+      "platforms": [
+        "visionOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-04-16T17:33:57.644Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:17:38.632943187Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-966da2f75f655b65e23f523b530a38124b0796039a1478ae73f1016a0f8edc19.jpg",
+        "sha256": "cbf6f111525cc81a7250791a3ffb66c0f163400ea6b83274c195fc55476c813d",
+        "bytes": 798297,
+        "width": 3182,
+        "height": 1992,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:4788865f6532c077c00ff0c7860b9c225473ae24238d22632090fcf44738f538",
+      "slug": "archive-4788865f6532c077c00ff0c7860b9c225473ae24238d22632090fcf44738f538",
+      "title": "visionOS machine configuration",
+      "description": "A translucent machine configuration panel in the visionOS simulator. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A translucent machine configuration panel in the visionOS simulator.",
+      "platforms": [
+        "visionOS"
+      ],
+      "devices": [],
+      "features": [
+        "Machines"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-04-16T17:27:52.713Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T19:14:27.732186379Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-4788865f6532c077c00ff0c7860b9c225473ae24238d22632090fcf44738f538.jpg",
+        "sha256": "fc4dc9b50db9f396b4710c75b4d6a60a8c1fce89370e40d214e6a307dd0d7107",
+        "bytes": 335756,
+        "width": 3182,
+        "height": 1992,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:2a473b4aea4cc10b6274752286d75881e09a1732a2ed6fe6d6a05841ef568211",
+      "slug": "archive-2a473b4aea4cc10b6274752286d75881e09a1732a2ed6fe6d6a05841ef568211",
+      "title": "watchOS rendering pattern",
+      "description": "A watch simulator displays a multicolor pattern and Stop control. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A watch simulator displays a multicolor pattern and Stop control.",
+      "platforms": [
+        "watchOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-04-09T14:44:34.302Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:11:57.208048748Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-2a473b4aea4cc10b6274752286d75881e09a1732a2ed6fe6d6a05841ef568211.jpg",
+        "sha256": "894ab4aded28a6a21c045265f4e7a79d5ca6ece2c78b5d94526238791577a63a",
+        "bytes": 76230,
+        "width": 776,
+        "height": 980,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:61c82037562798be85335dc033b9809bd002804b17f04e694a3da8ea08a2f90c",
+      "slug": "archive-61c82037562798be85335dc033b9809bd002804b17f04e694a3da8ea08a2f90c",
+      "title": "Android multicolor rendering test",
+      "description": "A multicolor test pattern fills the Android emulator display. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A multicolor test pattern fills the Android emulator display.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-02-25T18:11:12.241Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:34:48.583874410Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-61c82037562798be85335dc033b9809bd002804b17f04e694a3da8ea08a2f90c.jpg",
+        "sha256": "1dccaffbbf9cc90bfe44978854304687f5ea6181d169e61ab556780a2aac94d6",
+        "bytes": 202646,
+        "width": 860,
+        "height": 1686,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:c7f1497a74f15ceed1deff4343c805b4d11b2f1e60e52b2f17861c234ef11e5e",
+      "slug": "archive-c7f1497a74f15ceed1deff4343c805b4d11b2f1e60e52b2f17861c234ef11e5e",
+      "title": "iOS full-screen rendering test",
+      "description": "A multicolor geometric test pattern occupies the simulator display. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A multicolor geometric test pattern occupies the simulator display.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-02-20T22:46:35.691Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T19:53:14.973538964Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-c7f1497a74f15ceed1deff4343c805b4d11b2f1e60e52b2f17861c234ef11e5e.jpg",
+        "sha256": "f883899c41b206c7df6106ff4263783b256d9574f13644dc067f2f74dd7ac424",
+        "bytes": 287748,
+        "width": 1056,
+        "height": 2000,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:76f4e2eeb2b3fb9058462a77f5e5e3611bfa787c9bc32935c67efee9cbe58a63",
+      "slug": "archive-76f4e2eeb2b3fb9058462a77f5e5e3611bfa787c9bc32935c67efee9cbe58a63",
+      "title": "iOS rendering in app switcher",
+      "description": "A multicolor test pattern shown in an iOS simulator app preview. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A multicolor test pattern shown in an iOS simulator app preview.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-02-20T22:46:05.022Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:52:09.406924236Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-76f4e2eeb2b3fb9058462a77f5e5e3611bfa787c9bc32935c67efee9cbe58a63.jpg",
+        "sha256": "1d944e9860be7af2f4292b86669d4983f79dba9602cbf92ec329825dd3d7222d",
+        "bytes": 219961,
+        "width": 1056,
+        "height": 2000,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2f4a1876130d0ed",
+      "slug": "archive-ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2f4a1876130d0ed",
+      "title": "macOS text-editor demonstration",
+      "description": "A dark editor window with typed sample text. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A dark editor window with typed sample text.",
+      "platforms": [
+        "macOS"
+      ],
+      "devices": [],
+      "features": [
+        "Text input"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-01-20T03:21:05.411Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T21:04:50.297803840Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2f4a1876130d0ed.jpg",
+        "sha256": "7588c8046ddb816598cf3f144359588f8fe7367658bed26d81af9758cccd3a16",
+        "bytes": 96605,
+        "width": 2032,
+        "height": 1678,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:d897ff05150d3ac00f312717ab12b6491d4640ea57bf1f6a0f19e9959e17e55f",
+      "slug": "archive-d897ff05150d3ac00f312717ab12b6491d4640ea57bf1f6a0f19e9959e17e55f",
+      "title": "iOS gradient surface prototype",
+      "description": "A gradient-filled surface visible in the iOS simulator app switcher. Historical development capture; not a current support or physical-device claim.",
+      "alt": "A gradient-filled surface visible in the iOS simulator app switcher.",
+      "platforms": [
+        "iOS"
+      ],
+      "devices": [],
+      "features": [
+        "Rendering"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-01-14T04:11:31.307Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T20:23:15.239707375Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-d897ff05150d3ac00f312717ab12b6491d4640ea57bf1f6a0f19e9959e17e55f.jpg",
+        "sha256": "404854abaa1cd27f14d620134757edd3583f481cd9be7fb1239f2a5b29c31716",
+        "bytes": 105678,
+        "width": 908,
+        "height": 1762,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    },
+    {
+      "id": "sha256:a68fcfd22875f5a297f358dbd4f15b2c401f9719c200d13acc1f9bb3c2e2e74c",
+      "slug": "archive-a68fcfd22875f5a297f358dbd4f15b2c401f9719c200d13acc1f9bb3c2e2e74c",
+      "title": "Android settings prototype",
+      "description": "Early settings sheet with toggles and configuration options. Historical development capture; not a current support or physical-device claim.",
+      "alt": "Early settings sheet with toggles and configuration options.",
+      "platforms": [
+        "Android"
+      ],
+      "devices": [],
+      "features": [
+        "Settings"
+      ],
+      "status": "historical",
+      "revision": 1,
+      "metadata_modified_at": "2026-12-26T06:49:41.166027Z",
+      "reviewed_at": "2026-12-26T06:49:41.166027Z",
+      "posted_at": "2026-01-14T04:08:43.308Z",
+      "created_at": null,
+      "imported_at": "2026-12-25T19:53:32.565309750Z",
+      "source_modified_at": null,
+      "source_revision": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+      "canonical_url": "https://github.com/Wawona/Wawona/blob/557976c140e038c2cc1dcfc83e5ce50121384cc2/docs/gallery/manifest-v1.json",
+      "asset": {
+        "path": "/images/wawona-screenshots/archive-a68fcfd22875f5a297f358dbd4f15b2c401f9719c200d13acc1f9bb3c2e2e74c.jpg",
+        "sha256": "da59fc0b52fbc830395584333d5a6cda4c834432a9a33b372445b23777100548",
+        "bytes": 106636,
+        "width": 954,
+        "height": 1720,
+        "mime": "image/jpeg"
+      },
+      "evidence": []
+    }
+  ],
+  "facets": [
+    {
+      "kind": "platforms",
+      "label": "Android",
+      "slugs": [
+        "archive-839dbcc3d228a423a9b3ff4f24948c8d9cae4fe738fa8aaaedfebec31ff0de0d",
+        "archive-0c24e8cf7154bba1904ce5b6723f08f9f436ae607d9118213d86780f8379f7c7",
+        "archive-ed055b68501b782096ae7e303b0c256e1f91a641def357aa80e48a6695e4e685",
+        "archive-39ed1c093f5340f1b430e3587b0cb581437eeeff7221abd7935d3ba635ad721a",
+        "archive-27abf71900fdc36f26b06fe1322d2c3c7fdacee836f0bd02854e1e49e1fa2445",
+        "archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81",
+        "archive-e1407c89c99c8cadf9d7caaa847d5d0cfc1317f78636bcca30f9713124b71b74",
+        "archive-e75c697447b70b2fd3c23b35d9bde6d3f2a953ab6601430932c1fddccae0b41c",
+        "archive-61c82037562798be85335dc033b9809bd002804b17f04e694a3da8ea08a2f90c",
+        "archive-a68fcfd22875f5a297f358dbd4f15b2c401f9719c200d13acc1f9bb3c2e2e74c"
+      ]
+    },
+    {
+      "kind": "platforms",
+      "label": "iOS",
+      "slugs": [
+        "archive-6da3d26cffdaf552cf59d30633894a44a6bc1e09f4c0c00be4efaf329c4ba8e2",
+        "archive-499c73602441227c6723799692428d417c1d53e70494650252f3479ba41a573a",
+        "archive-0fbe31890da702798a307d2b2a08b287ab1bcd2814f71532f2b024944952072d",
+        "archive-a26aa10a1c9847b7dfb090e25192a2cf2030d25e6b665d83b80b5176e79a45bb",
+        "archive-7d4af4e80413f42fe1f86a21b065d806304debd3dcffabc12c67025aae6c8488",
+        "archive-ab0faa07dee62aaf2b54be65447f12918db30525512ea259b42cdd348456c06d",
+        "archive-ac3e3e4c2c2a649edd8612c52dff4e80142f6be8d7046bfeff3b6a7b8789ebc1",
+        "archive-6e59b7dcc0f9c9443eee36c2519f0ecc112aa7c3a0a262e1a00bc7231dc7c3f2",
+        "archive-23c5f39c3c3ddea8894429606b555823363ac49faa04d18150b93a983558c229",
+        "archive-7bdd470687d5418f34b95ca90f2b1a9cbe72f5e32ee1bb4182ecaea9a4d92834",
+        "archive-f67b5074ee13d8c5e4f230886b2cf00dc1e17c5482be2af3e5ef706318707d9b",
+        "archive-da4feee6fbb80e7b8be5116b07922ce25e8227cb69e11ff8fa7faef51484fbd6",
+        "archive-f0e0f6eaab0f16c7e929e52d10d8cf8417d7489d7e59d15fe316d64c60a8537c",
+        "archive-6a8365021455bc29bd3e4e6b42a64f020b0139c8a0034485431383ae17bdbe74",
+        "archive-c7f1497a74f15ceed1deff4343c805b4d11b2f1e60e52b2f17861c234ef11e5e",
+        "archive-76f4e2eeb2b3fb9058462a77f5e5e3611bfa787c9bc32935c67efee9cbe58a63",
+        "archive-d897ff05150d3ac00f312717ab12b6491d4640ea57bf1f6a0f19e9959e17e55f"
+      ]
+    },
+    {
+      "kind": "platforms",
+      "label": "iPadOS",
+      "slugs": [
+        "archive-82c00b73385130c92ded11d46e585eafc8d2aeed179bf14e868ab9dd5960a66b"
+      ]
+    },
+    {
+      "kind": "platforms",
+      "label": "macOS",
+      "slugs": [
+        "archive-89836e9a4571577c944b3afc79851a7c7dce2a42a439c3c15c0c5249aae39a86",
+        "archive-afb046fa9b27af289860abfcecd81d7edcf105f9279d8aea74a6cbee89a975fc",
+        "archive-c87696477118316997c8f85ea2daf20169ec974cd0204b6283b03d6d947e74ed",
+        "archive-ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2f4a1876130d0ed"
+      ]
+    },
+    {
+      "kind": "platforms",
+      "label": "tvOS",
+      "slugs": [
+        "archive-6eda171806553d0e48afdf2f279f24e5ff22afcef6d6bbf69d6680eb6f566dd1",
+        "archive-a3f27b864d7794d0d69af697f86f7c649df3e7c4b170b649bed139cd95fe24bd",
+        "archive-e8404be4342fe3caa6720f0b796a6553d49a6f94386ffc607d79a73d1498fd6c",
+        "archive-fa7a0b2063c3896332914dc3b0ca4c71fd795227f8d14eeb081d91fcfb73c057"
+      ]
+    },
+    {
+      "kind": "platforms",
+      "label": "visionOS",
+      "slugs": [
+        "archive-966da2f75f655b65e23f523b530a38124b0796039a1478ae73f1016a0f8edc19",
+        "archive-4788865f6532c077c00ff0c7860b9c225473ae24238d22632090fcf44738f538"
+      ]
+    },
+    {
+      "kind": "platforms",
+      "label": "watchOS",
+      "slugs": [
+        "archive-f59d5c02640ea344c429081133a4018f6cbd320834198ed3c150c8a2ca9dc1a2",
+        "archive-4bf5a3899e12052c33d4878b18f613b8e68d7556ff2fcd14d6e367f787c110a7",
+        "archive-2a473b4aea4cc10b6274752286d75881e09a1732a2ed6fe6d6a05841ef568211"
+      ]
+    },
+    {
+      "kind": "features",
+      "label": "Input",
+      "slugs": [
+        "archive-a3f27b864d7794d0d69af697f86f7c649df3e7c4b170b649bed139cd95fe24bd",
+        "archive-ab0faa07dee62aaf2b54be65447f12918db30525512ea259b42cdd348456c06d",
+        "archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81",
+        "archive-e1407c89c99c8cadf9d7caaa847d5d0cfc1317f78636bcca30f9713124b71b74"
+      ]
+    },
+    {
+      "kind": "features",
+      "label": "Machines",
+      "slugs": [
+        "archive-499c73602441227c6723799692428d417c1d53e70494650252f3479ba41a573a",
+        "archive-6357a3d3f60c4cf8eb3a7194c20659ee92b55eb1083a9e8afc6d59ee0ed5dabc",
+        "archive-afb046fa9b27af289860abfcecd81d7edcf105f9279d8aea74a6cbee89a975fc",
+        "archive-ed055b68501b782096ae7e303b0c256e1f91a641def357aa80e48a6695e4e685",
+        "archive-e8404be4342fe3caa6720f0b796a6553d49a6f94386ffc607d79a73d1498fd6c",
+        "archive-4788865f6532c077c00ff0c7860b9c225473ae24238d22632090fcf44738f538"
+      ]
+    },
+    {
+      "kind": "features",
+      "label": "Rendering",
+      "slugs": [
+        "archive-f59d5c02640ea344c429081133a4018f6cbd320834198ed3c150c8a2ca9dc1a2",
+        "archive-4bf5a3899e12052c33d4878b18f613b8e68d7556ff2fcd14d6e367f787c110a7",
+        "archive-6eda171806553d0e48afdf2f279f24e5ff22afcef6d6bbf69d6680eb6f566dd1",
+        "archive-23c5f39c3c3ddea8894429606b555823363ac49faa04d18150b93a983558c229",
+        "archive-f67b5074ee13d8c5e4f230886b2cf00dc1e17c5482be2af3e5ef706318707d9b",
+        "archive-839dbcc3d228a423a9b3ff4f24948c8d9cae4fe738fa8aaaedfebec31ff0de0d",
+        "archive-0c24e8cf7154bba1904ce5b6723f08f9f436ae607d9118213d86780f8379f7c7",
+        "archive-82c00b73385130c92ded11d46e585eafc8d2aeed179bf14e868ab9dd5960a66b",
+        "archive-a241c9dfbc1cde974d49da2347d609de72383cbc1c4729869f9e4ef6786073dd",
+        "archive-39ed1c093f5340f1b430e3587b0cb581437eeeff7221abd7935d3ba635ad721a",
+        "archive-fa7a0b2063c3896332914dc3b0ca4c71fd795227f8d14eeb081d91fcfb73c057",
+        "archive-966da2f75f655b65e23f523b530a38124b0796039a1478ae73f1016a0f8edc19",
+        "archive-2a473b4aea4cc10b6274752286d75881e09a1732a2ed6fe6d6a05841ef568211",
+        "archive-61c82037562798be85335dc033b9809bd002804b17f04e694a3da8ea08a2f90c",
+        "archive-c7f1497a74f15ceed1deff4343c805b4d11b2f1e60e52b2f17861c234ef11e5e",
+        "archive-76f4e2eeb2b3fb9058462a77f5e5e3611bfa787c9bc32935c67efee9cbe58a63",
+        "archive-d897ff05150d3ac00f312717ab12b6491d4640ea57bf1f6a0f19e9959e17e55f"
+      ]
+    },
+    {
+      "kind": "features",
+      "label": "Settings",
+      "slugs": [
+        "archive-6da3d26cffdaf552cf59d30633894a44a6bc1e09f4c0c00be4efaf329c4ba8e2",
+        "archive-0fbe31890da702798a307d2b2a08b287ab1bcd2814f71532f2b024944952072d",
+        "archive-a68fcfd22875f5a297f358dbd4f15b2c401f9719c200d13acc1f9bb3c2e2e74c"
+      ]
+    },
+    {
+      "kind": "features",
+      "label": "Terminal",
+      "slugs": [
+        "archive-6e59b7dcc0f9c9443eee36c2519f0ecc112aa7c3a0a262e1a00bc7231dc7c3f2",
+        "archive-e75c697447b70b2fd3c23b35d9bde6d3f2a953ab6601430932c1fddccae0b41c",
+        "archive-6a8365021455bc29bd3e4e6b42a64f020b0139c8a0034485431383ae17bdbe74"
+      ]
+    },
+    {
+      "kind": "features",
+      "label": "Text input",
+      "slugs": [
+        "archive-d7f44c81d799dafb9e61e61c3afc1baed5308ae9260397b4ed411be196bac751",
+        "archive-7bdd470687d5418f34b95ca90f2b1a9cbe72f5e32ee1bb4182ecaea9a4d92834",
+        "archive-ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2f4a1876130d0ed"
+      ]
+    },
+    {
+      "kind": "features",
+      "label": "WASI",
+      "slugs": [
+        "archive-a26aa10a1c9847b7dfb090e25192a2cf2030d25e6b665d83b80b5176e79a45bb",
+        "archive-7d4af4e80413f42fe1f86a21b065d806304debd3dcffabc12c67025aae6c8488"
+      ]
+    },
+    {
+      "kind": "features",
+      "label": "Windowing",
+      "slugs": [
+        "archive-89836e9a4571577c944b3afc79851a7c7dce2a42a439c3c15c0c5249aae39a86",
+        "archive-ac3e3e4c2c2a649edd8612c52dff4e80142f6be8d7046bfeff3b6a7b8789ebc1",
+        "archive-c87696477118316997c8f85ea2daf20169ec974cd0204b6283b03d6d947e74ed",
+        "archive-27abf71900fdc36f26b06fe1322d2c3c7fdacee836f0bd02854e1e49e1fa2445",
+        "archive-da4feee6fbb80e7b8be5116b07922ce25e8227cb69e11ff8fa7faef51484fbd6",
+        "archive-9b232b88802cc20c80133cc3ad0097b27e10299df42b3867f81420e8c9dea3d4",
+        "archive-f0e0f6eaab0f16c7e929e52d10d8cf8417d7489d7e59d15fe316d64c60a8537c"
+      ]
+    }
+  ]
 }

@@ -28,6 +28,8 @@ jobs:
           # The base tree contains unrelated LFS visual snapshots, some of which
           # no longer exist remotely. None of the source gallery JPEGs use LFS.
           GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$RUNNER_TEMP/gallery-base" "$BASE_SHA"
+          (cd "$RUNNER_TEMP/gallery-base"; if [[ -f scripts/check-gallery-archive.sh ]]; then bash scripts/check-gallery-archive.sh; fi)
+          bash scripts/check-gallery-archive.sh
           python3 - "$RUNNER_TEMP/gallery-base" "$PWD" <<'PYTHON'
           import sys
           from pathlib import Path

@@ -1,4 +1,8 @@
 {
   "schema_version": 1,
-  "source": null
+  "source": {
+    "repo": "Wawona/Wawona",
+    "commit": "557976c140e038c2cc1dcfc83e5ce50121384cc2",
+    "manifest_sha256": "1c4070462c27f9d9a3c88d0715a328cd7745b4242b4a3e79446c58627deae79d"
+  }
 }

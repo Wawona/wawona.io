@@ -33,7 +33,9 @@ jobs:
           curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
           sudo mv zola /usr/local/bin/
       - name: Build actual output
-        run: zola build --output-dir "$RUNNER_TEMP/doc-quality-site"
+        run: |
+          bash scripts/check-gallery-archive.sh
+          zola build --output-dir "$RUNNER_TEMP/doc-quality-site"
       - name: Grade and reject regressions
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

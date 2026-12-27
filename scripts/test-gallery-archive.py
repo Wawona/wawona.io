@@ -137,6 +137,32 @@ def cases(src, site):
     sync.run(site, src)
     sync.run(site, src, apply=True)
     assert first == [p.read_bytes() for p in files]
+    # Text-only checkout: regenerate exactly the missing approved derivative,
+    # never overwrite a present corrupt cache or unowned image.
+    derivative = site / generated_jpg
+    derivative.unlink()
+    reject(lambda: sync.run(site, src)); tests += 1
+    sync.run(site, src, materialize=True)
+    assert first == [p.read_bytes() for p in files]
+    before = derivative.stat().st_mtime_ns
+    sync.run(site, src, materialize=True)
+    assert derivative.stat().st_mtime_ns == before
+    derivative.write_bytes(b"corrupt")
+    reject(lambda: sync.run(site, src, materialize=True)); tests += 1
+    assert derivative.read_bytes() == b"corrupt"
+    derivative.unlink()
+    # A changed text receipt cannot silently generate anything.
+    (site / generated_md).write_bytes(first[0] + b"changed")
+    reject(lambda: sync.run(site, src, materialize=True)); tests += 1
+    assert not derivative.exists()
+    (site / generated_md).write_bytes(first[0])
+    stray = site / sync.paths("sha256:" + "c" * 64)[1]
+    stray.write_bytes(b"unowned")
+    reject(lambda: sync.run(site, src, materialize=True)); tests += 1
+    assert stray.read_bytes() == b"unowned" and not derivative.exists()
+    stray.unlink()
+    sync.run(site, src, materialize=True)
+    assert first == [p.read_bytes() for p in files]
     baseline = sync.prior_export(site)
     reject(lambda: sync.verify_transition(baseline, {**baseline, "entries": []})); tests += 1
     for path, old in legacy.items(): assert (site / path).read_bytes() == old
@@ -168,7 +194,9 @@ def fixture_tree():
     # the production checkout or legacy gallery. The synthetic source starts empty.
     for record in sync.prior_export(site)["entries"]:
         for path in sync.paths(record["id"]):
-            (site / path).unlink()
+            (site / path).unlink(missing_ok=path.endswith(".jpg"))
+    for target in sync.archive_resize_cache(site, sync.prior_export(site)):
+        target.unlink()
     lock(site, None)
     (site / sync.EXPORT).write_bytes(sync.encode_json({"schema_version": 1, "source_revision": None, "entries": [], "facets": []}))
     (site / sync.STATE).write_bytes(sync.encode_json({"schema_version": 1, "tombstones": []}))
@@ -254,6 +282,9 @@ def main():
             subprocess.run([args.zola, "build", "--output-dir", str(build)], cwd=site, check=True)
             assert (build / "gallery" / Path(md).stem / "index.html").is_file()
             assert "source_key" not in (build / "data/gallery-archive-v1.json").read_text()
+            active_search = (build / "search_index.en.js").read_bytes()
+            assert ("/gallery/" + Path(md).stem + "/") in (build / "sitemap.xml").read_text()
+            assert ("/gallery/" + Path(md).stem + "/").encode() not in active_search
             if args.engine:
                 browser_verify(build, args.engine, args.browser, args.screenshots)
         # Tombstone removes only owned derivatives; resurrection and revision
@@ -262,7 +293,15 @@ def main():
                      "revision": 2, "reason": "consent-withdrawn"}
         removed = {"schema_version": 1, "entries": [], "tombstones": [tombstone]}
         pin4 = commit_manifest(src, removed, "reviewed withdrawal")
+        saved_jpeg = (site / jpg).read_bytes()
         lock(site, pin4); sync.run(site, src, apply=True); sync.run(site, src)
+        # A checkout switched to a tombstone may retain its old ignored JPEG.
+        (site / jpg).write_bytes(saved_jpeg)
+        resize_cache = site / "static/processed_images" / (Path(jpg).stem + ".abcdef.jpg")
+        resize_cache.parent.mkdir(parents=True, exist_ok=True)
+        resize_cache.write_bytes(saved_jpeg)
+        sync.run(site, src, materialize=True)
+        assert not resize_cache.exists()
         assert not (site / md).exists() and not (site / jpg).exists()
         assert (site / "content/gallery/support-exact3-macos.md").exists()
         assert json.loads((site / sync.EXPORT).read_bytes())["entries"] == []
@@ -273,6 +312,7 @@ def main():
             subprocess.run([args.zola, "build", "--output-dir", str(build)], cwd=site, check=True)
             assert not (build / "gallery" / Path(md).stem / "index.html").exists()
             assert not (build / jpg.removeprefix("static/")).exists()
+            assert (build / "search_index.en.js").read_bytes() == active_search
         print("Tombstone removal, legacy preservation and resurrection refusal passed")
     finally:
         tmp.cleanup()

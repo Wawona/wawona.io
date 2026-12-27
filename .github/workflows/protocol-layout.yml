@@ -34,10 +34,12 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/protocol-before" "$BASE_SHA"
           (
             cd "$RUNNER_TEMP/protocol-before"
+            if [[ -f scripts/check-gallery-archive.sh ]]; then bash scripts/check-gallery-archive.sh; fi
             "$zola" build --output-dir "$RUNNER_TEMP/protocol-base"
             python3 scripts/compact-search-index.py "$RUNNER_TEMP/protocol-base"
             python3 scripts/export-doc-routes.py "$RUNNER_TEMP/protocol-base"
           )
+          bash scripts/check-gallery-archive.sh
           "$zola" build --output-dir "$RUNNER_TEMP/protocol-after"
           python3 scripts/compact-search-index.py "$RUNNER_TEMP/protocol-after"
           python3 scripts/export-doc-routes.py "$RUNNER_TEMP/protocol-after"
@@ -80,10 +82,12 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/protocol-before" "$BASE_SHA"
           (
             cd "$RUNNER_TEMP/protocol-before"
+            if [[ -f scripts/check-gallery-archive.sh ]]; then bash scripts/check-gallery-archive.sh; fi
             "$zola" build --output-dir "$RUNNER_TEMP/protocol-base"
             python3 scripts/compact-search-index.py "$RUNNER_TEMP/protocol-base"
             python3 scripts/export-doc-routes.py "$RUNNER_TEMP/protocol-base"
           )
+          bash scripts/check-gallery-archive.sh
           "$zola" build --output-dir "$RUNNER_TEMP/protocol-after"
           python3 scripts/compact-search-index.py "$RUNNER_TEMP/protocol-after"
           python3 scripts/export-doc-routes.py "$RUNNER_TEMP/protocol-after"

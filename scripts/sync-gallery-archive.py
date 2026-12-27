@@ -178,7 +178,8 @@ def git_blob(checkout, source, path):
 
 
 def jpeg_derivative(blob, asset):
-    from PIL import Image
+    from PIL import Image, __version__
+    require(__version__ == "13.0.0", "Pillow 13.0.0 is required")
     require(digest(blob) == asset["sha256"] and len(blob) == asset["bytes"], "asset digest/length mismatch")
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
@@ -276,7 +277,8 @@ def plan(site, source, raw, read_asset):
             f"description = {q(e['description'])}\n"
             f"date = {first['posted_at']}\n"
             'template = "gallery-archive-item.html"\n'
-            "\n[extra]\n"
+            + ("in_search_index = false\n" if e["status"] == "historical" else "")
+            + "\n[extra]\n"
             f"local_image = {q(row['asset']['path'])}\n"
             f"alt = {q(e['alt'])}\n"
             f"width = {width}\nheight = {height}\n"
@@ -310,18 +312,71 @@ def plan(site, source, raw, read_asset):
     return generated, stale
 
 
-def ownership_check(site, export):
+def safe_target(site, path):
+    target = site / path
+    require(not target.is_symlink() and not any(p.is_symlink() for p in target.parents if p != site.parent),
+            "symlink in output")
+    return target
+
+
+def ownership_check(site, export, allow_missing_jpg=False, allow_tombstoned_jpg=False):
     expected = {p for e in export["entries"] for p in paths(e["id"])}
     actual = {str(p.relative_to(site)) for pat in ("content/gallery/archive-*.md", "static/images/wawona-screenshots/archive-*.jpg")
               for p in site.glob(pat)}
-    require(expected == actual, "unowned or missing generated gallery files")
+    stale = {paths(t["id"])[1] for t in export["tombstones"]} & actual if allow_tombstoned_jpg else set()
+    require(actual - stale <= expected and all(p.endswith(".jpg") and allow_missing_jpg for p in expected - actual),
+            "unowned or missing generated gallery files")
+    for p in expected | stale:
+        safe_target(site, p)
     for e in export["entries"]:
         md, jpg = paths(e["id"])
         a = e["asset"]
-        require(a["path"] == "/" + jpg.removeprefix("static/") and not (site / md).is_symlink()
-                and not (site / jpg).is_symlink(), "unsafe generated file")
-        blob = (site / jpg).read_bytes()
+        require(a["path"] == "/" + jpg.removeprefix("static/"), "unsafe generated file")
+        target = site / jpg
+        if allow_missing_jpg and not target.exists():
+            continue
+        blob = target.read_bytes()
         require(digest(blob) == a["sha256"] and len(blob) == a["bytes"], "public derivative mismatch")
+    return stale
+
+
+def archive_resize_cache(site, export):
+    # Zola's source-tree thumbnail cache is not authoritative. Remove only
+    # well-formed cache outputs of reviewed active/tombstoned IDs before build.
+    ids = {e["id"][7:] for e in export["entries"] + export["tombstones"]}
+    files = []
+    for target in site.glob("static/processed_images/archive-*"):
+        match = re.fullmatch(r"archive-([0-9a-f]{64})\.[0-9a-f]+\.(jpg|webp)", target.name)
+        require(match is not None and match[1] in ids, "unowned archive resize cache")
+        safe_target(site, str(target.relative_to(site)))
+        require(target.is_file(), "unsafe archive resize cache")
+        files.append(target)
+    return files
+
+
+def prefetch_approved(checkout, source, raw):
+    # The manifest is already hash-pinned and schema/consent validated here.
+    # Batch only its exact reachable asset blobs, avoiding 45 lazy fetches.
+    validate(raw)
+    cmd = ["git", "-C", str(checkout)]
+    objects = []
+    for entry in raw["entries"]:
+        spec = source["commit"] + ":docs/gallery/" + entry["asset"]["path"]
+        obj = subprocess.check_output(cmd + ["rev-parse", spec], text=True).strip()
+        require(COMMIT.fullmatch(obj), "invalid Git object identity")
+        objects.append(obj)
+    if objects:
+        subprocess.run(cmd + ["fetch", "--no-write-fetch-head", "--filter=blob:none", "origin", *objects], check=True)
+
+
+def write_generated(site, path, body):
+    target = safe_target(site, path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    import tempfile
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as f:
+        f.write(body)
+        temp = Path(f.name)
+    temp.replace(target)
 
 
 def verify_transition(old, current):
@@ -342,10 +397,11 @@ def verify_transition(old, current):
         require(removed.get(t["id"]) == t, "base tombstone missing or changed")
 
 
-def run(site, checkout=None, apply=False, previous=None):
+def run(site, checkout=None, apply=False, previous=None, materialize=False, fetch_assets=False):
     source = lock_at(site)
     old = prior_export(site)
-    ownership_check(site, old)
+    cached_stale = ownership_check(site, old, allow_missing_jpg=apply or materialize,
+                                  allow_tombstoned_jpg=materialize)
     if previous is not None:
         verify_transition(prior_export(previous), old)
     if source is None:
@@ -362,23 +418,34 @@ def run(site, checkout=None, apply=False, previous=None):
     blob = git_blob(checkout, source, MANIFEST)
     require(digest(blob) == source["manifest_sha256"], "manifest digest mismatch")
     raw = decode_json(blob)
+    if fetch_assets:
+        prefetch_approved(checkout, source, raw)
     generated, stale = plan(site, source, raw, lambda p: git_blob(checkout, source, "docs/gallery/" + p))
     if apply:
         # Validate every file first; then write only owned outputs. A failed write
         # is detectable by --check and cannot silently publish a partial import.
+        for path in generated:
+            safe_target(site, path)
         for path, body in generated.items():
-            target = site / path
-            require(not target.is_symlink() and not any(p.is_symlink() for p in target.parents if p != site.parent), "symlink in output")
-        for path, body in generated.items():
-            target = site / path
-            target.parent.mkdir(parents=True, exist_ok=True)
-            import tempfile
-            with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as f:
-                f.write(body)
-                temp = Path(f.name)
-            temp.replace(target)
+            write_generated(site, path, body)
         for path in stale:
-            (site / path).unlink(missing_ok=True)
+            safe_target(site, path).unlink(missing_ok=True)
+    elif materialize:
+        require(not stale, "reviewed ownership differs from locked source")
+        resize_cache = archive_resize_cache(site, old)
+        for path, body in generated.items():
+            target = safe_target(site, path)
+            if not path.endswith(".jpg") or target.exists():
+                require(target.is_file() and target.read_bytes() == body,
+                        "reviewed text or cached JPEG differs from pinned source")
+        # Check every output first; write only absent, owned JPEGs.
+        for path, body in generated.items():
+            if path.endswith(".jpg") and not (site / path).exists():
+                write_generated(site, path, body)
+        for path in cached_stale:
+            safe_target(site, path).unlink()
+        for target in resize_cache:
+            target.unlink()
     else:
         require(not stale and all((site / path).is_file() and (site / path).read_bytes() == body
                                   for path, body in generated.items()), "generated gallery differs from pinned source")
@@ -393,7 +460,10 @@ def main():
     p.add_argument("--source-dir", type=Path)
     p.add_argument("--previous-site", type=Path, help="PR base public export and ownership state")
     p.add_argument("--print-pin", action="store_true", help="Print validated immutable source pin or empty line")
-    p.add_argument("--apply", action="store_true", help="Generate reviewed site inputs; default verifies existing inputs")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--apply", action="store_true", help="Generate reviewed site inputs; default verifies existing inputs")
+    mode.add_argument("--materialize", action="store_true", help="Generate only missing JPEGs after validating reviewed text receipts")
+    p.add_argument("--fetch-assets", action="store_true", help="Batch fetch exact approved asset blobs from the canonical origin")
     args = p.parse_args()
     try:
         if args.print_pin:
@@ -401,7 +471,7 @@ def main():
             print(source["commit"] if source else "")
         else:
             require(not (args.apply and args.previous_site), "--previous-site is a verification-only option")
-            run(args.site_root.resolve(), args.source_dir, args.apply, args.previous_site)
+            run(args.site_root.resolve(), args.source_dir, args.apply, args.previous_site, args.materialize, args.fetch_assets)
     except (ValueError, OSError, subprocess.CalledProcessError, KeyError, TypeError) as exc:
         print(f"Gallery archive validation failed: {exc}", file=sys.stderr)
         return 1

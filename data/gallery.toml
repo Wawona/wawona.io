@@ -8,6 +8,411 @@ local_image = "/images/wawona-screenshots/android-emu-screenshot.jpg"
 alt = "Android"
 permalink = "/gallery/android-emu/"
 
+[entries."archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81"]
+title = "Android historical demo selector"
+description = "The emulator shows a historical list of graphical demos above a software keyboard. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81.jpg"
+alt = "The emulator shows a historical list of graphical demos above a software keyboard."
+permalink = "/gallery/archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81/"
+width = 982
+height = 1960
+
+[entries."archive-0c24e8cf7154bba1904ce5b6723f08f9f436ae607d9118213d86780f8379f7c7"]
+title = "Android machine card and cube"
+description = "A machine card above a colorful cube rendering demo in the Android interface. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-0c24e8cf7154bba1904ce5b6723f08f9f436ae607d9118213d86780f8379f7c7.jpg"
+alt = "A machine card above a colorful cube rendering demo in the Android interface."
+permalink = "/gallery/archive-0c24e8cf7154bba1904ce5b6723f08f9f436ae607d9118213d86780f8379f7c7/"
+width = 1080
+height = 2340
+
+[entries."archive-0fbe31890da702798a307d2b2a08b287ab1bcd2814f71532f2b024944952072d"]
+title = "Historical iOS desktop settings"
+description = "A light-mode desktop settings screen from an earlier iOS prototype. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-0fbe31890da702798a307d2b2a08b287ab1bcd2814f71532f2b024944952072d.jpg"
+alt = "A light-mode desktop settings screen from an earlier iOS prototype."
+permalink = "/gallery/archive-0fbe31890da702798a307d2b2a08b287ab1bcd2814f71532f2b024944952072d/"
+width = 1290
+height = 2796
+
+[entries."archive-23c5f39c3c3ddea8894429606b555823363ac49faa04d18150b93a983558c229"]
+title = "iOS grayscale rendering demo"
+description = "An abstract grayscale graphics pattern on a dark simulator display. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-23c5f39c3c3ddea8894429606b555823363ac49faa04d18150b93a983558c229.jpg"
+alt = "An abstract grayscale graphics pattern on a dark simulator display."
+permalink = "/gallery/archive-23c5f39c3c3ddea8894429606b555823363ac49faa04d18150b93a983558c229/"
+width = 954
+height = 1804
+
+[entries."archive-27abf71900fdc36f26b06fe1322d2c3c7fdacee836f0bd02854e1e49e1fa2445"]
+title = "Android multitask preview"
+description = "A historical Android task-switching preview of machine configuration and terminal. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-27abf71900fdc36f26b06fe1322d2c3c7fdacee836f0bd02854e1e49e1fa2445.jpg"
+alt = "A historical Android task-switching preview of machine configuration and terminal."
+permalink = "/gallery/archive-27abf71900fdc36f26b06fe1322d2c3c7fdacee836f0bd02854e1e49e1fa2445/"
+width = 1080
+height = 2340
+
+[entries."archive-2a473b4aea4cc10b6274752286d75881e09a1732a2ed6fe6d6a05841ef568211"]
+title = "watchOS rendering pattern"
+description = "A watch simulator displays a multicolor pattern and Stop control. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-2a473b4aea4cc10b6274752286d75881e09a1732a2ed6fe6d6a05841ef568211.jpg"
+alt = "A watch simulator displays a multicolor pattern and Stop control."
+permalink = "/gallery/archive-2a473b4aea4cc10b6274752286d75881e09a1732a2ed6fe6d6a05841ef568211/"
+width = 776
+height = 980
+
+[entries."archive-39ed1c093f5340f1b430e3587b0cb581437eeeff7221abd7935d3ba635ad721a"]
+title = "Android flower rendering demo"
+description = "Machine controls and a green flower-shaped graphic in the Android interface. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-39ed1c093f5340f1b430e3587b0cb581437eeeff7221abd7935d3ba635ad721a.jpg"
+alt = "Machine controls and a green flower-shaped graphic in the Android interface."
+permalink = "/gallery/archive-39ed1c093f5340f1b430e3587b0cb581437eeeff7221abd7935d3ba635ad721a/"
+width = 1080
+height = 2340
+
+[entries."archive-4788865f6532c077c00ff0c7860b9c225473ae24238d22632090fcf44738f538"]
+title = "visionOS machine configuration"
+description = "A translucent machine configuration panel in the visionOS simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-4788865f6532c077c00ff0c7860b9c225473ae24238d22632090fcf44738f538.jpg"
+alt = "A translucent machine configuration panel in the visionOS simulator."
+permalink = "/gallery/archive-4788865f6532c077c00ff0c7860b9c225473ae24238d22632090fcf44738f538/"
+width = 3182
+height = 1992
+
+[entries."archive-499c73602441227c6723799692428d417c1d53e70494650252f3479ba41a573a"]
+title = "iOS machine search"
+description = "A dark-mode machine list and search field in an iOS interface. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-499c73602441227c6723799692428d417c1d53e70494650252f3479ba41a573a.jpg"
+alt = "A dark-mode machine list and search field in an iOS interface."
+permalink = "/gallery/archive-499c73602441227c6723799692428d417c1d53e70494650252f3479ba41a573a/"
+width = 1206
+height = 2622
+
+[entries."archive-4bf5a3899e12052c33d4878b18f613b8e68d7556ff2fcd14d6e367f787c110a7"]
+title = "watchOS cube demonstration"
+description = "A colored cube inside a watch simulator client view. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-4bf5a3899e12052c33d4878b18f613b8e68d7556ff2fcd14d6e367f787c110a7.jpg"
+alt = "A colored cube inside a watch simulator client view."
+permalink = "/gallery/archive-4bf5a3899e12052c33d4878b18f613b8e68d7556ff2fcd14d6e367f787c110a7/"
+width = 734
+height = 930
+
+[entries."archive-61c82037562798be85335dc033b9809bd002804b17f04e694a3da8ea08a2f90c"]
+title = "Android multicolor rendering test"
+description = "A multicolor test pattern fills the Android emulator display. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-61c82037562798be85335dc033b9809bd002804b17f04e694a3da8ea08a2f90c.jpg"
+alt = "A multicolor test pattern fills the Android emulator display."
+permalink = "/gallery/archive-61c82037562798be85335dc033b9809bd002804b17f04e694a3da8ea08a2f90c/"
+width = 860
+height = 1686
+
+[entries."archive-6357a3d3f60c4cf8eb3a7194c20659ee92b55eb1083a9e8afc6d59ee0ed5dabc"]
+title = "Compact machine search prototype"
+description = "A compact search interface with a filtered terminal item. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-6357a3d3f60c4cf8eb3a7194c20659ee92b55eb1083a9e8afc6d59ee0ed5dabc.jpg"
+alt = "A compact search interface with a filtered terminal item."
+permalink = "/gallery/archive-6357a3d3f60c4cf8eb3a7194c20659ee92b55eb1083a9e8afc6d59ee0ed5dabc/"
+width = 416
+height = 496
+
+[entries."archive-6a8365021455bc29bd3e4e6b42a64f020b0139c8a0034485431383ae17bdbe74"]
+title = "iOS color terminal information"
+description = "Colorful terminal system information in a desktop-style window; historical capture. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-6a8365021455bc29bd3e4e6b42a64f020b0139c8a0034485431383ae17bdbe74.jpg"
+alt = "Colorful terminal system information in a desktop-style window; historical capture."
+permalink = "/gallery/archive-6a8365021455bc29bd3e4e6b42a64f020b0139c8a0034485431383ae17bdbe74/"
+width = 2736
+height = 1260
+
+[entries."archive-6da3d26cffdaf552cf59d30633894a44a6bc1e09f4c0c00be4efaf329c4ba8e2"]
+title = "iOS graphics settings"
+description = "A dark graphics settings view with driver choices and a toggle. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-6da3d26cffdaf552cf59d30633894a44a6bc1e09f4c0c00be4efaf329c4ba8e2.jpg"
+alt = "A dark graphics settings view with driver choices and a toggle."
+permalink = "/gallery/archive-6da3d26cffdaf552cf59d30633894a44a6bc1e09f4c0c00be4efaf329c4ba8e2/"
+width = 1206
+height = 2622
+
+[entries."archive-6e59b7dcc0f9c9443eee36c2519f0ecc112aa7c3a0a262e1a00bc7231dc7c3f2"]
+title = "iOS color terminal surface"
+description = "A blue terminal surface beneath a sky-blue background in the iOS simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-6e59b7dcc0f9c9443eee36c2519f0ecc112aa7c3a0a262e1a00bc7231dc7c3f2.jpg"
+alt = "A blue terminal surface beneath a sky-blue background in the iOS simulator."
+permalink = "/gallery/archive-6e59b7dcc0f9c9443eee36c2519f0ecc112aa7c3a0a262e1a00bc7231dc7c3f2/"
+width = 954
+height = 1804
+
+[entries."archive-6eda171806553d0e48afdf2f279f24e5ff22afcef6d6bbf69d6680eb6f566dd1"]
+title = "tvOS cube rendering demonstration"
+description = "A colorful cube with a keyboard control in the TV simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-6eda171806553d0e48afdf2f279f24e5ff22afcef6d6bbf69d6680eb6f566dd1.jpg"
+alt = "A colorful cube with a keyboard control in the TV simulator."
+permalink = "/gallery/archive-6eda171806553d0e48afdf2f279f24e5ff22afcef6d6bbf69d6680eb6f566dd1/"
+width = 2944
+height = 1924
+
+[entries."archive-76f4e2eeb2b3fb9058462a77f5e5e3611bfa787c9bc32935c67efee9cbe58a63"]
+title = "iOS rendering in app switcher"
+description = "A multicolor test pattern shown in an iOS simulator app preview. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-76f4e2eeb2b3fb9058462a77f5e5e3611bfa787c9bc32935c67efee9cbe58a63.jpg"
+alt = "A multicolor test pattern shown in an iOS simulator app preview."
+permalink = "/gallery/archive-76f4e2eeb2b3fb9058462a77f5e5e3611bfa787c9bc32935c67efee9cbe58a63/"
+width = 1056
+height = 2000
+
+[entries."archive-7bdd470687d5418f34b95ca90f2b1a9cbe72f5e32ee1bb4182ecaea9a4d92834"]
+title = "iOS text editor with sample text"
+description = "A small text editor window showing sample text in the iOS simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-7bdd470687d5418f34b95ca90f2b1a9cbe72f5e32ee1bb4182ecaea9a4d92834.jpg"
+alt = "A small text editor window showing sample text in the iOS simulator."
+permalink = "/gallery/archive-7bdd470687d5418f34b95ca90f2b1a9cbe72f5e32ee1bb4182ecaea9a4d92834/"
+width = 954
+height = 1804
+
+[entries."archive-7d4af4e80413f42fe1f86a21b065d806304debd3dcffabc12c67025aae6c8488"]
+title = "iOS WASI package prototype"
+description = "A terminal screen showing an early WebAssembly System Interface package experiment. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-7d4af4e80413f42fe1f86a21b065d806304debd3dcffabc12c67025aae6c8488.jpg"
+alt = "A terminal screen showing an early WebAssembly System Interface package experiment."
+permalink = "/gallery/archive-7d4af4e80413f42fe1f86a21b065d806304debd3dcffabc12c67025aae6c8488/"
+width = 964
+height = 1864
+
+[entries."archive-82c00b73385130c92ded11d46e585eafc8d2aeed179bf14e868ab9dd5960a66b"]
+title = "iPadOS cube surface"
+description = "A colored 3D cube in a floating simulator window on an iPad-style desktop. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-82c00b73385130c92ded11d46e585eafc8d2aeed179bf14e868ab9dd5960a66b.jpg"
+alt = "A colored 3D cube in a floating simulator window on an iPad-style desktop."
+permalink = "/gallery/archive-82c00b73385130c92ded11d46e585eafc8d2aeed179bf14e868ab9dd5960a66b/"
+width = 1496
+height = 2104
+
+[entries."archive-839dbcc3d228a423a9b3ff4f24948c8d9cae4fe738fa8aaaedfebec31ff0de0d"]
+title = "Android machine card and triangle"
+description = "A machine card above a multicolor triangle rendering demo. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-839dbcc3d228a423a9b3ff4f24948c8d9cae4fe738fa8aaaedfebec31ff0de0d.jpg"
+alt = "A machine card above a multicolor triangle rendering demo."
+permalink = "/gallery/archive-839dbcc3d228a423a9b3ff4f24948c8d9cae4fe738fa8aaaedfebec31ff0de0d/"
+width = 1080
+height = 2340
+
+[entries."archive-89836e9a4571577c944b3afc79851a7c7dce2a42a439c3c15c0c5249aae39a86"]
+title = "macOS file manager in machine interface"
+description = "A file manager surface displayed alongside the machine interface on macOS. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-89836e9a4571577c944b3afc79851a7c7dce2a42a439c3c15c0c5249aae39a86.jpg"
+alt = "A file manager surface displayed alongside the machine interface on macOS."
+permalink = "/gallery/archive-89836e9a4571577c944b3afc79851a7c7dce2a42a439c3c15c0c5249aae39a86/"
+width = 2680
+height = 2144
+
+[entries."archive-966da2f75f655b65e23f523b530a38124b0796039a1478ae73f1016a0f8edc19"]
+title = "visionOS graphics surface"
+description = "A multicolor pattern displayed in a floating simulator surface. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-966da2f75f655b65e23f523b530a38124b0796039a1478ae73f1016a0f8edc19.jpg"
+alt = "A multicolor pattern displayed in a floating simulator surface."
+permalink = "/gallery/archive-966da2f75f655b65e23f523b530a38124b0796039a1478ae73f1016a0f8edc19/"
+width = 3182
+height = 1992
+
+[entries."archive-9b232b88802cc20c80133cc3ad0097b27e10299df42b3867f81420e8c9dea3d4"]
+title = "Historical nested desktop launcher"
+description = "An early nested desktop experiment with overlapping client windows and a launch panel. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-9b232b88802cc20c80133cc3ad0097b27e10299df42b3867f81420e8c9dea3d4.jpg"
+alt = "An early nested desktop experiment with overlapping client windows and a launch panel."
+permalink = "/gallery/archive-9b232b88802cc20c80133cc3ad0097b27e10299df42b3867f81420e8c9dea3d4/"
+width = 2272
+height = 1824
+
+[entries."archive-a241c9dfbc1cde974d49da2347d609de72383cbc1c4729869f9e4ef6786073dd"]
+title = "Desktop triangle rendering demo"
+description = "A red, green and blue triangle on a gray desktop-style window. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-a241c9dfbc1cde974d49da2347d609de72383cbc1c4729869f9e4ef6786073dd.jpg"
+alt = "A red, green and blue triangle on a gray desktop-style window."
+permalink = "/gallery/archive-a241c9dfbc1cde974d49da2347d609de72383cbc1c4729869f9e4ef6786073dd/"
+width = 1136
+height = 1200
+
+[entries."archive-a26aa10a1c9847b7dfb090e25192a2cf2030d25e6b665d83b80b5176e79a45bb"]
+title = "iOS Hello WASI prototype"
+description = "An early Hello WASI demonstration on a teal simulator surface. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-a26aa10a1c9847b7dfb090e25192a2cf2030d25e6b665d83b80b5176e79a45bb.jpg"
+alt = "An early Hello WASI demonstration on a teal simulator surface."
+permalink = "/gallery/archive-a26aa10a1c9847b7dfb090e25192a2cf2030d25e6b665d83b80b5176e79a45bb/"
+width = 964
+height = 1864
+
+[entries."archive-a3f27b864d7794d0d69af697f86f7c649df3e7c4b170b649bed139cd95fe24bd"]
+title = "tvOS keyboard-shortcut panel"
+description = "A keyboard-shortcut reference panel displayed in the TV simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-a3f27b864d7794d0d69af697f86f7c649df3e7c4b170b649bed139cd95fe24bd.jpg"
+alt = "A keyboard-shortcut reference panel displayed in the TV simulator."
+permalink = "/gallery/archive-a3f27b864d7794d0d69af697f86f7c649df3e7c4b170b649bed139cd95fe24bd/"
+width = 2944
+height = 1924
+
+[entries."archive-a68fcfd22875f5a297f358dbd4f15b2c401f9719c200d13acc1f9bb3c2e2e74c"]
+title = "Android settings prototype"
+description = "Early settings sheet with toggles and configuration options. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-a68fcfd22875f5a297f358dbd4f15b2c401f9719c200d13acc1f9bb3c2e2e74c.jpg"
+alt = "Early settings sheet with toggles and configuration options."
+permalink = "/gallery/archive-a68fcfd22875f5a297f358dbd4f15b2c401f9719c200d13acc1f9bb3c2e2e74c/"
+width = 954
+height = 1720
+
+[entries."archive-ab0faa07dee62aaf2b54be65447f12918db30525512ea259b42cdd348456c06d"]
+title = "iOS terminal keyboard accessory"
+description = "A terminal with a keyboard accessory strip at the bottom of the iOS simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-ab0faa07dee62aaf2b54be65447f12918db30525512ea259b42cdd348456c06d.jpg"
+alt = "A terminal with a keyboard accessory strip at the bottom of the iOS simulator."
+permalink = "/gallery/archive-ab0faa07dee62aaf2b54be65447f12918db30525512ea259b42cdd348456c06d/"
+width = 1104
+height = 2104
+
+[entries."archive-ac3e3e4c2c2a649edd8612c52dff4e80142f6be8d7046bfeff3b6a7b8789ebc1"]
+title = "iOS desktop unlock prototype"
+description = "An early desktop-style scene with a small unlock dialog in the simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-ac3e3e4c2c2a649edd8612c52dff4e80142f6be8d7046bfeff3b6a7b8789ebc1.jpg"
+alt = "An early desktop-style scene with a small unlock dialog in the simulator."
+permalink = "/gallery/archive-ac3e3e4c2c2a649edd8612c52dff4e80142f6be8d7046bfeff3b6a7b8789ebc1/"
+width = 954
+height = 1804
+
+[entries."archive-afb046fa9b27af289860abfcecd81d7edcf105f9279d8aea74a6cbee89a975fc"]
+title = "macOS edit profile and cube"
+description = "An editing form and a colored cube demonstration in separate macOS windows. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-afb046fa9b27af289860abfcecd81d7edcf105f9279d8aea74a6cbee89a975fc.jpg"
+alt = "An editing form and a colored cube demonstration in separate macOS windows."
+permalink = "/gallery/archive-afb046fa9b27af289860abfcecd81d7edcf105f9279d8aea74a6cbee89a975fc/"
+width = 3360
+height = 2100
+
+[entries."archive-c7f1497a74f15ceed1deff4343c805b4d11b2f1e60e52b2f17861c234ef11e5e"]
+title = "iOS full-screen rendering test"
+description = "A multicolor geometric test pattern occupies the simulator display. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-c7f1497a74f15ceed1deff4343c805b4d11b2f1e60e52b2f17861c234ef11e5e.jpg"
+alt = "A multicolor geometric test pattern occupies the simulator display."
+permalink = "/gallery/archive-c7f1497a74f15ceed1deff4343c805b4d11b2f1e60e52b2f17861c234ef11e5e/"
+width = 1056
+height = 2000
+
+[entries."archive-c87696477118316997c8f85ea2daf20169ec974cd0204b6283b03d6d947e74ed"]
+title = "macOS two graphics windows"
+description = "Two overlapping graphics demo windows on a macOS desktop. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-c87696477118316997c8f85ea2daf20169ec974cd0204b6283b03d6d947e74ed.jpg"
+alt = "Two overlapping graphics demo windows on a macOS desktop."
+permalink = "/gallery/archive-c87696477118316997c8f85ea2daf20169ec974cd0204b6283b03d6d947e74ed/"
+width = 3360
+height = 2100
+
+[entries."archive-d7f44c81d799dafb9e61e61c3afc1baed5308ae9260397b4ed411be196bac751"]
+title = "Desktop text-entry demonstration"
+description = "A desktop text editor window with two sample text fields. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-d7f44c81d799dafb9e61e61c3afc1baed5308ae9260397b4ed411be196bac751.jpg"
+alt = "A desktop text editor window with two sample text fields."
+permalink = "/gallery/archive-d7f44c81d799dafb9e61e61c3afc1baed5308ae9260397b4ed411be196bac751/"
+width = 1096
+height = 960
+
+[entries."archive-d897ff05150d3ac00f312717ab12b6491d4640ea57bf1f6a0f19e9959e17e55f"]
+title = "iOS gradient surface prototype"
+description = "A gradient-filled surface visible in the iOS simulator app switcher. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-d897ff05150d3ac00f312717ab12b6491d4640ea57bf1f6a0f19e9959e17e55f.jpg"
+alt = "A gradient-filled surface visible in the iOS simulator app switcher."
+permalink = "/gallery/archive-d897ff05150d3ac00f312717ab12b6491d4640ea57bf1f6a0f19e9959e17e55f/"
+width = 908
+height = 1762
+
+[entries."archive-da4feee6fbb80e7b8be5116b07922ce25e8227cb69e11ff8fa7faef51484fbd6"]
+title = "iOS historical demo chooser"
+description = "An early graphical chooser overlays a desktop-style client surface in the simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-da4feee6fbb80e7b8be5116b07922ce25e8227cb69e11ff8fa7faef51484fbd6.jpg"
+alt = "An early graphical chooser overlays a desktop-style client surface in the simulator."
+permalink = "/gallery/archive-da4feee6fbb80e7b8be5116b07922ce25e8227cb69e11ff8fa7faef51484fbd6/"
+width = 1016
+height = 2016
+
+[entries."archive-e1407c89c99c8cadf9d7caaa847d5d0cfc1317f78636bcca30f9713124b71b74"]
+title = "Android keyboard shortcuts prototype"
+description = "A keyboard-shortcut reference panel in an Android emulator window. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-e1407c89c99c8cadf9d7caaa847d5d0cfc1317f78636bcca30f9713124b71b74.jpg"
+alt = "A keyboard-shortcut reference panel in an Android emulator window."
+permalink = "/gallery/archive-e1407c89c99c8cadf9d7caaa847d5d0cfc1317f78636bcca30f9713124b71b74/"
+width = 938
+height = 1872
+
+[entries."archive-e75c697447b70b2fd3c23b35d9bde6d3f2a953ab6601430932c1fddccae0b41c"]
+title = "Android landscape terminal"
+description = "A landscape emulator terminal displays sample system information and a keyboard strip. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-e75c697447b70b2fd3c23b35d9bde6d3f2a953ab6601430932c1fddccae0b41c.jpg"
+alt = "A landscape emulator terminal displays sample system information and a keyboard strip."
+permalink = "/gallery/archive-e75c697447b70b2fd3c23b35d9bde6d3f2a953ab6601430932c1fddccae0b41c/"
+width = 1912
+height = 1162
+
+[entries."archive-e8404be4342fe3caa6720f0b796a6553d49a6f94386ffc607d79a73d1498fd6c"]
+title = "tvOS machine configuration"
+description = "A historical machine configuration and client selector panel in the TV simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-e8404be4342fe3caa6720f0b796a6553d49a6f94386ffc607d79a73d1498fd6c.jpg"
+alt = "A historical machine configuration and client selector panel in the TV simulator."
+permalink = "/gallery/archive-e8404be4342fe3caa6720f0b796a6553d49a6f94386ffc607d79a73d1498fd6c/"
+width = 3096
+height = 2012
+
+[entries."archive-ed055b68501b782096ae7e303b0c256e1f91a641def357aa80e48a6695e4e685"]
+title = "Android terminal and machine configuration"
+description = "A terminal window appears below machine configuration cards in the Android interface. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-ed055b68501b782096ae7e303b0c256e1f91a641def357aa80e48a6695e4e685.jpg"
+alt = "A terminal window appears below machine configuration cards in the Android interface."
+permalink = "/gallery/archive-ed055b68501b782096ae7e303b0c256e1f91a641def357aa80e48a6695e4e685/"
+width = 1080
+height = 2340
+
+[entries."archive-f0e0f6eaab0f16c7e929e52d10d8cf8417d7489d7e59d15fe316d64c60a8537c"]
+title = "iOS app-switcher and file test"
+description = "Two app previews present a terminal and file interface in the iOS simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-f0e0f6eaab0f16c7e929e52d10d8cf8417d7489d7e59d15fe316d64c60a8537c.jpg"
+alt = "Two app previews present a terminal and file interface in the iOS simulator."
+permalink = "/gallery/archive-f0e0f6eaab0f16c7e929e52d10d8cf8417d7489d7e59d15fe316d64c60a8537c/"
+width = 1104
+height = 2104
+
+[entries."archive-f59d5c02640ea344c429081133a4018f6cbd320834198ed3c150c8a2ca9dc1a2"]
+title = "watchOS triangle demonstration"
+description = "A multicolor triangle inside a watch simulator client view. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-f59d5c02640ea344c429081133a4018f6cbd320834198ed3c150c8a2ca9dc1a2.jpg"
+alt = "A multicolor triangle inside a watch simulator client view."
+permalink = "/gallery/archive-f59d5c02640ea344c429081133a4018f6cbd320834198ed3c150c8a2ca9dc1a2/"
+width = 734
+height = 930
+
+[entries."archive-f67b5074ee13d8c5e4f230886b2cf00dc1e17c5482be2af3e5ef706318707d9b"]
+title = "iOS cube rendering demo"
+description = "A large colored cube visible within the iOS simulator display. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-f67b5074ee13d8c5e4f230886b2cf00dc1e17c5482be2af3e5ef706318707d9b.jpg"
+alt = "A large colored cube visible within the iOS simulator display."
+permalink = "/gallery/archive-f67b5074ee13d8c5e4f230886b2cf00dc1e17c5482be2af3e5ef706318707d9b/"
+width = 954
+height = 1804
+
+[entries."archive-fa7a0b2063c3896332914dc3b0ca4c71fd795227f8d14eeb081d91fcfb73c057"]
+title = "tvOS rendering test pattern"
+description = "A colorful geometric pattern displayed in the TV simulator. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-fa7a0b2063c3896332914dc3b0ca4c71fd795227f8d14eeb081d91fcfb73c057.jpg"
+alt = "A colorful geometric pattern displayed in the TV simulator."
+permalink = "/gallery/archive-fa7a0b2063c3896332914dc3b0ca4c71fd795227f8d14eeb081d91fcfb73c057/"
+width = 3096
+height = 2012
+
+[entries."archive-ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2f4a1876130d0ed"]
+title = "macOS text-editor demonstration"
+description = "A dark editor window with typed sample text. Historical development capture; not a current support or physical-device claim."
+local_image = "/images/wawona-screenshots/archive-ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2f4a1876130d0ed.jpg"
+alt = "A dark editor window with typed sample text."
+permalink = "/gallery/archive-ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2f4a1876130d0ed/"
+width = 2032
+height = 1678
+
 [entries."linux"]
 title = "Linux"
 description = "Wawona running natively on Linux: Machines UI nested inside KDE Plasma."
