@@ -32,3 +32,17 @@
     </picture>
 </div>
 {% endmacro optimized_image %}
+{# Reviewed archive images share exactly the same responsive derivatives on
+   listing and detail routes. No per-card background requests or upscaling. #}
+{% macro reviewed_image(path, alt, width, height, priority=false, sizes="(max-width: 768px) 100vw, 460px") %}
+{% if width <= 400 %}{% set widths = [width] %}
+{% elif width <= 800 %}{% set widths = [400, width] %}
+{% elif width <= 1200 %}{% set widths = [400, 800, width] %}
+{% else %}{% set widths = [400, 800, 1200] %}{% endif %}
+<picture>
+    <source type="image/webp" sizes="{{ sizes }}"
+        srcset="{% for w in widths %}{% set res = resize_image(path=path, width=w, op="fit_width", format="webp", quality=80) %}{{ res.url }} {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}">
+    {% set fallback = resize_image(path=path, width=widths | last, op="fit_width", format="jpeg", quality=80) %}
+    <img src="{{ fallback.url }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}"{% if priority %} loading="eager" fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
+</picture>
+{% endmacro reviewed_image %}

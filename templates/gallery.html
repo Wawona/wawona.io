@@ -3,12 +3,35 @@
 {% import "macros/image.html" as img %}
 
 {% block main_content %}
+{% set archive = load_data(path="static/data/gallery-archive-v1.json") %}
 
 <style>
     /* Intro spacing comes from shared page-lede rules in custom.css. */
     .gallery-intro {
         max-width: 42rem;
     }
+    {% if archive.entries | length > 0 %}
+    .archive-discovery { margin-bottom: 2rem; border: 1px solid var(--border-color); border-radius: 12px; padding: .65rem .85rem; }
+    .archive-discovery summary { cursor:pointer; padding:.4rem 0; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:.75rem; list-style:none; }
+    .archive-discovery summary::-webkit-details-marker { display:none; }
+    .archive-discovery summary::marker { content:""; }
+    .archive-discovery summary::after { content:""; flex:0 0 .48rem; width:.48rem; height:.48rem; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); opacity:.65; }
+    .archive-discovery details[open] > summary::after, .archive-discovery[open] > summary::after { transform:rotate(225deg); }
+    .archive-discovery summary:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; }
+    .archive-discovery details { border-top: 1px solid var(--border-color); }
+    .archive-discovery li { margin: .3rem 0; }
+    .gallery-item.archive-item picture { display:block; width:100%; height:100%; }
+    .gallery-item.archive-item img { display:block; object-fit:contain; }
+    .gallery-item.archive-item:hover img { transform:none; }
+    .lightbox-details-link { display: inline-block; color: white !important; font-size: .85rem; text-decoration: underline; margin-top: .3rem; }
+    .lightbox-details-link[hidden] { display:none; }
+    .gallery-item.archive-item:focus-visible .gallery-overlay,
+    .gallery-item.archive-item:focus-visible .gallery-info,
+    .gallery-item.archive-item:focus-visible .gallery-cta {
+        opacity: 1;
+        transform: none;
+    }
+    {% endif %}
 
     .gallery-grid {
         display: grid;
@@ -254,6 +277,33 @@
         position: relative;
     }
 
+    /* Long archive captions must reduce the actual image fit area rather than
+       shrink only its overflow clip. Keep legacy zoom geometry unchanged. */
+    .lightbox.archive-active .lightbox-content-wrapper {
+        display:grid;
+        grid-template-rows:minmax(0,1fr) auto;
+        justify-items:center;
+        height:76vh;
+        width:min(85vw, 1200px);
+    }
+    .lightbox.archive-active .lightbox-img-container {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        min-height:0;
+        min-width:0;
+        height:100%;
+        max-height:65vh;
+        max-width:100%;
+    }
+    .lightbox.archive-active .lightbox-img-container img {
+        width:auto;
+        height:auto;
+        max-width:100%;
+        max-height:100%;
+        object-fit:contain;
+    }
+
     .lightbox.active .lightbox-content-wrapper {
         transform: scale(1);
     }
@@ -439,12 +489,40 @@
 </div>
 {% endif %}
 
+{% if archive.entries | length > 0 %}
+<details class="archive-discovery">
+    <summary>Reviewed historical archive ({{ archive.entries | length }})</summary>
+    <p>Browse by platform, device or feature. These development screenshots are not proof of current support.</p>
+    {% for facet in archive.facets %}
+    <details>
+        <summary>{{ facet.kind | capitalize }}: {{ facet.label }} ({{ facet.slugs | length }})</summary>
+        <ul>
+            {% for slug in facet.slugs %}
+            {% set entry = archive.entries | filter(attribute="slug", value=slug) | first %}
+            <li><a href="{{ get_url(path='@/gallery/' ~ slug ~ '.md') }}">{{ entry.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </details>
+    {% endfor %}
+    <p><a href="/data/gallery-archive-v1.json">Reviewed archive data (JSON)</a></p>
+</details>
+{% endif %}
+
 <div class="gallery-grid">
     {% for page in section.pages %}
+    {% if page.extra.archive_id %}
+    <a class="gallery-item archive-item" href="{{ page.permalink }}" id="{{ page.slug }}" data-index="{{ loop.index0 }}"
+        data-src="{{ get_url(path=page.extra.local_image) }}" data-title="{{ page.title }}" data-desc="{{ page.description | default(value='') }}">
+    {% else %}
     <div class="gallery-item" data-index="{{ loop.index0 }}" data-src="{{ get_url(path=page.extra.local_image) }}"
         data-title="{{ page.title }}" data-desc="{{ page.description | default(value='') }}">
+    {% endif %}
         {% if page.extra.local_image %}
         {% set gpath = page.extra.local_image | trim_start_matches(pat="/") %}
+        {% if page.extra.archive_id %}
+        {{ img::reviewed_image(path=gpath, alt=page.extra.alt, width=page.extra.width,
+            height=page.extra.height, priority=loop.first) }}
+        {% else %}
         {{ img::optimized_image(
         path=gpath,
         alt=page.title,
@@ -453,6 +531,7 @@
         priority=loop.first,
         aspect_ratio="16/10"
         ) }}
+        {% endif %}
         {% endif %}
         <div class="gallery-overlay">
             <div class="gallery-info">
@@ -463,13 +542,13 @@
             </div>
             <div class="gallery-cta">Click to Zoom +</div>
         </div>
-    </div>
+    {% if page.extra.archive_id %}</a>{% else %}</div>{% endif %}
     {% endfor %}
 </div>
 
 <!-- Lightbox with Navigation -->
-<div id="galleryLightbox" class="lightbox">
-    <span class="lightbox-close" id="lightboxClose">&times;</span>
+<div id="galleryLightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
     <span class="lightbox-counter" id="lightboxCounter"></span>
 
     <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
@@ -485,6 +564,7 @@
         <div class="lightbox-caption" id="lightboxCaption">
             <h3 id="lightboxTitle"></h3>
             <p id="lightboxDesc"></p>
+            {% if archive.entries | length > 0 %}<a id="lightboxDetails" class="lightbox-details-link" hidden>Image details</a>{% endif %}
         </div>
     </div>
 
@@ -514,9 +594,28 @@
         galleryData.push({
             src: item.getAttribute('data-src'),
             title: item.getAttribute('data-title'),
-            desc: item.getAttribute('data-desc')
+            desc: item.getAttribute('data-desc'),
+            alt: item.querySelector('img')?.alt || item.getAttribute('data-title'),
+            detail: item.matches('a.archive-item') ? item.href : ''
         });
-        item.addEventListener('click', () => openLightbox(i));
+        item.setAttribute('aria-haspopup', 'dialog');
+        if (item.matches('a.archive-item')) {
+            // The card's ordinary action is local zoom, not fetching a route.
+            for (const event of ['pointerover', 'focusin', 'pointerdown'])
+                item.addEventListener(event, e => e.stopPropagation());
+        }
+        if (!item.matches('a[href]')) {
+            item.tabIndex = 0;
+            item.setAttribute('role', 'button');
+            item.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); }
+            });
+        }
+        item.addEventListener('click', e => {
+            if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            openLightbox(i);
+        });
     });
 
     const lightbox = document.getElementById('galleryLightbox');
@@ -524,6 +623,8 @@
     const lbImgContainer = document.getElementById('lightboxImgContainer');
     const lbTitle = document.getElementById('lightboxTitle');
     const lbDesc = document.getElementById('lightboxDesc');
+    const lbDetails = document.getElementById('lightboxDetails');
+    let openedFrom;
     const lbCounter = document.getElementById('lightboxCounter');
     const lbCaption = document.getElementById('lightboxCaption');
     const lbClose = document.getElementById('lightboxClose');
@@ -628,6 +729,7 @@
         const item = galleryData[index];
         if (!item) return;
         currentIndex = index;
+        lightbox.classList.toggle("archive-active", Boolean(item.detail));
         const revision = ++imageRevision;
 
         // Reset zoom on image switch
@@ -642,11 +744,16 @@
             if (revision !== imageRevision || !lightbox.isConnected || !lightbox.classList.contains('active')) return;
             if (lbImg) {
                 lbImg.src = item.src;
-                lbImg.alt = item.title;
+                lbImg.alt = item.alt;
                 if (lbImg.complete && lbImg.naturalWidth && lbImg.src === item.src) { imageReady = true; scheduleDetail(); }
             }
             if (lbTitle) lbTitle.textContent = item.title;
             if (lbDesc) lbDesc.textContent = item.desc;
+            if (lbDetails) {
+                lbDetails.hidden = !item.detail;
+                if (item.detail) lbDetails.href = item.detail;
+                else lbDetails.removeAttribute('href');
+            }
             if (lbCounter) lbCounter.textContent = `${index + 1} / ${galleryData.length}`;
         }, 150);
 
@@ -669,7 +776,10 @@
 
     function openLightbox(index) {
         if (!lightbox) return;
+        openedFrom = galleryItems[index];
         lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        lbClose?.focus({preventScroll:true});
         document.body.style.overflow = 'hidden';
         resetZoom();
         showImage(index);
@@ -678,6 +788,8 @@
     function closeLightbox() {
         if (!lightbox) return;
         lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        openedFrom?.focus({preventScroll:true});
         ++imageRevision;
         imageReady = false;
         document.body.style.overflow = '';
@@ -702,9 +814,28 @@
         });
     }
 
+    function archiveDetailNavigation(e) {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        if (lightbox.classList.contains('active')) closeLightbox();
+        // Detail documents own their image SEO metadata and have no live
+        // gallery listeners. Keep this a normal document history boundary.
+        window.location.assign(e.currentTarget.href);
+    }
+    lbDetails?.addEventListener('click', archiveDetailNavigation);
+    document.querySelectorAll('.archive-discovery a[href*="/gallery/archive-"]').forEach(a => {
+        a.addEventListener('click', archiveDetailNavigation);
+    });
+
     // Keyboard
     document.addEventListener('keydown', (e) => {
-        if (!lightbox || !lightbox.classList.contains('active')) return;
+        if (!lightbox?.isConnected || !lightbox.classList.contains('active')) return;
+        if (e.key === 'Tab') {
+            const controls = [...lightbox.querySelectorAll('button, input, a[href]:not([hidden])')];
+            const first = controls[0], last = controls.at(-1);
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
         if (e.key === 'Escape') closeLightbox();
         if (e.target !== zoomSlider && e.key === 'ArrowLeft') prevImage();
         if (e.target !== zoomSlider && e.key === 'ArrowRight') nextImage();

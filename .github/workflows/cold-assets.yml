@@ -35,6 +35,7 @@ jobs:
         run: |
           curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
           python3 scripts/generate-landing-critical-fonts.py --check
+          bash scripts/check-gallery-archive.sh
           ./zola build
           python3 scripts/compact-search-index.py public
           python3 scripts/test_fetch_donation_totals.py
@@ -57,7 +58,7 @@ jobs:
           # policy is mobile-only, so compare actual desktop reflow/CLS.
           GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$RUNNER_TEMP/donation-baseline-source" "$BASE_SHA"
           zola="$PWD/zola"
-          (cd "$RUNNER_TEMP/donation-baseline-source" && "$zola" build --output-dir "$RUNNER_TEMP/donation-baseline")
+          (cd "$RUNNER_TEMP/donation-baseline-source" && { [[ ! -f scripts/check-gallery-archive.sh ]] || bash scripts/check-gallery-archive.sh; } && "$zola" build --output-dir "$RUNNER_TEMP/donation-baseline")
       - name: Install pinned browser
         run: |
           python3 -m venv "$RUNNER_TEMP/cold-venv"

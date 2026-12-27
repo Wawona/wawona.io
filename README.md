@@ -25,12 +25,14 @@ Nix is not required.
 ## Build
 
 ```bash
+bash scripts/check-gallery-archive.sh
 zola build
 ```
 
 ## Serve locally
 
 ```bash
+bash scripts/check-gallery-archive.sh
 zola serve
 ```
 
@@ -39,7 +41,9 @@ Preview defaults to `http://127.0.0.1:1111`.
 ### Flatpak
 
 ```bash
+bash scripts/check-gallery-archive.sh
 flatpak run org.getzola.zola build
+bash scripts/check-gallery-archive.sh
 flatpak run org.getzola.zola serve
 ```
 

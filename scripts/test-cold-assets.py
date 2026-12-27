@@ -79,7 +79,13 @@ with sync_playwright() as p:
                     for picture in pictures.all():
                         source = picture.locator("source").first
                         entries = source.get_attribute("srcset").split(",")
-                        assert len(entries) == 3, entries
+                        archive = picture.locator("xpath=ancestor::a[contains(concat(' ',normalize-space(@class),' '),' archive-item ')]").count()
+                        if archive:
+                            width = int(picture.locator("img").get_attribute("width"))
+                            widths = [int(item.strip().split()[-1].removesuffix("w")) for item in entries]
+                            assert widths == sorted(set(widths)) and 1 <= len(widths) <= 3 and max(widths) <= width, widths
+                        else:
+                            assert len(entries) == 3, entries
                         for entry in entries:
                             local = root / urlparse(entry.strip().split()[0]).path.lstrip("/")
                             assert local.is_file() and local.suffix == ".webp", local

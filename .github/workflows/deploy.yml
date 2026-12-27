@@ -78,6 +78,10 @@ jobs:
         run: |
           python3 scripts/sync-north-star.py --follow-development
           python3 scripts/export-platform-support.py
+      - name: Verify reviewed gallery publication
+        if: steps.branch-plan.outputs.publish == 'true'
+        run: |
+          bash scripts/check-gallery-archive.sh
       - name: Build
         if: steps.branch-plan.outputs.publish == 'true'
         run: |

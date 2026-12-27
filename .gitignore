@@ -24,3 +24,7 @@ engineering/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Verified archive JPEGs are materialized from the immutable source before build.
+static/images/wawona-screenshots/archive-*.jpg
+static/processed_images/archive-*
