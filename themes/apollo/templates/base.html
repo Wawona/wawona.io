@@ -12,16 +12,16 @@
    scripts/fetch_donation_totals.py). Clamp so the bar never passes 100%. #}
 {% set donation_progress = load_data(path="data/donation.json") %}
 {% set_global donation_goal_usd = config.extra.donation_goal_usd | default(value=50000) %}
-{% set_global donation_raised_usd = donation_progress.raised_usd | default(value=0) %}
-{% if donation_raised_usd < 0 %}
-{% set_global donation_raised_usd = 0 %}
-{% endif %}
-{% if donation_goal_usd > 0 and donation_raised_usd > donation_goal_usd %}
-{% set_global donation_raised_usd = donation_goal_usd %}
-{% endif %}
+{% set_global donation_status = donation_progress.refresh_status | default(value="stale") %}
+{% set_global donation_available = donation_status == "fresh" or donation_status == "stale" %}
+{% if donation_available %}
+{% set_global donation_raised_usd = donation_progress.raised_usd %}
+{% set_global donation_date = donation_progress.fetched_at | date(format="%Y-%m-%d") %}
 {% set_global donation_progress_pct = 0 %}
 {% if donation_goal_usd > 0 %}
 {% set_global donation_progress_pct = (donation_raised_usd * 100 / donation_goal_usd) | round(precision=1) %}
+{% if donation_progress_pct > 100 %}{% set_global donation_progress_pct = 100 %}{% endif %}
+{% endif %}
 {% endif %}
 
 {# First-paint route layout before any visible content or JS. #}
@@ -47,18 +47,28 @@
             <div class="donate-banner-copy">
                 <p class="donate-banner-lead">Donate to Alex Spaulding to keep Wawona in development.</p>
                 <p class="donate-banner-goal">
+                    {% if donation_status == "fresh" %}
                     <span class="donate-banner-goal-raised">${{ donation_raised_usd | num_format }} of ${{ donation_goal_usd | num_format }} raised</span>
-                    <span class="donate-banner-goal-left">${{ (donation_goal_usd - donation_raised_usd) | num_format }} to go</span>
+                    <span class="donate-banner-goal-left">${{ [donation_goal_usd - donation_raised_usd, 0] | sort | last | num_format }} to go</span>
+                    {% elif donation_available %}
+                    <span class="donate-banner-goal-raised">${{ donation_raised_usd | num_format }} last known</span>
+                    <span class="donate-banner-goal-left">as of {{ donation_date }}</span>
+                    {% else %}
+                    <span class="donate-banner-goal-raised">Donation total unavailable</span>
+                    <span class="donate-banner-goal-left">Goal ${{ donation_goal_usd | num_format }}</span>
+                    {% endif %}
                 </p>
             </div>
             <div class="donate-banner-actions">
                 <a class="donate-banner-go" href="/donate/">Donate</a>
                 <button type="button" class="donate-banner-dismiss" data-donate-dismiss>Not now</button>
             </div>
-            <div class="donate-banner-progress" role="progressbar" aria-label="Donation goal"
-                aria-valuemin="0" aria-valuemax="{{ donation_goal_usd }}" aria-valuenow="{{ donation_raised_usd }}">
+            {% if donation_available %}
+            <div class="donate-banner-progress" role="progressbar" aria-label="{% if donation_status == "stale" %}Last known donation progress as of {{ donation_date }}{% else %}Donation goal{% endif %}"
+                aria-valuemin="0" aria-valuemax="{{ donation_goal_usd }}" aria-valuenow="{{ [donation_raised_usd, donation_goal_usd] | sort | first }}">
                 <span class="donate-banner-progress-fill" style="width: {{ donation_progress_pct }}%"></span>
             </div>
+            {% endif %}
         </aside>
         {% include "partials/nav.html" %}
     </div>

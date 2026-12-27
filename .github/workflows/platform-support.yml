@@ -9,6 +9,7 @@ on:
       - 'content/gallery/**'
       - 'data/platform-support.json'
       - 'data/north-star.json'
+      - 'data/north-star-stages.json'
       - 'data/branch-observation.json'
       - 'static/data/**'
       - 'static/js/support-agent.js'

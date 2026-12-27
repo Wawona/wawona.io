@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'templates/protocol_matrix.html'
+      - 'templates/support.html'
+      - 'data/north-star-stages.json'
+      - 'scripts/test-stage-atlas.py'
       - 'static/css/custom.css'
       - 'static/js/support-agent.js'
       - 'scripts/*protocol-layout.py'
@@ -48,6 +51,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/protocol-venv/bin/python" scripts/test-protocol-layout.py --before "$RUNNER_TEMP/protocol-base" --after "$RUNNER_TEMP/protocol-after" --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/protocol-shots"
           "$RUNNER_TEMP/protocol-venv/bin/python" scripts/test-support-layout.py --built-dir "$RUNNER_TEMP/protocol-after" --engine "${{ matrix.engine }}"
+          "$RUNNER_TEMP/protocol-venv/bin/python" scripts/test-stage-atlas.py --before "$RUNNER_TEMP/protocol-base" --built-dir "$RUNNER_TEMP/protocol-after" --engine "${{ matrix.engine }}" --screenshots "$RUNNER_TEMP/protocol-shots"
           if [ "${{ matrix.engine }}" = chromium ]; then
             "$RUNNER_TEMP/protocol-venv/bin/python" scripts/test-support-inspector.py --built-dir "$RUNNER_TEMP/protocol-after"
           fi

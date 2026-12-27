@@ -137,6 +137,32 @@ def observe(previous, matrix, north):
     return result
 
 
+
+def signature(value):
+    """Only actual inventory/status transitions count as changed."""
+    return {repo: (row.get("status"), {name: item["head"] for name, item in row.get("branches", {}).items()
+                                      if item["change"] != "removed"})
+            for repo, row in value.get("repositories", {}).items()}
+
+
+def publication_reason(previous, result):
+    """Best-effort publish decision; never mark a failed observation fresh."""
+    if signature(previous) != signature(result):
+        return "changed"
+    if result.get("status") != "current" or any(
+        result.get("repositories", {}).get(repo, {}).get("status") != "current" for repo in REPOS
+    ):
+        return "unchanged"
+    try:
+        old = dt.datetime.fromisoformat(previous["observed_at"].replace("Z", "+00:00"))
+        new = dt.datetime.fromisoformat(result["observed_at"].replace("Z", "+00:00"))
+        age = (new - old).total_seconds()
+    except (KeyError, ValueError, TypeError, AttributeError):
+        # An absent/invalid previously published timestamp needs one real refresh.
+        return "heartbeat"
+    return "heartbeat" if age < 0 or age >= 3600 else "unchanged"
+
+
 def test():
     a, b = "a" * 40, "b" * 40
     result = compare({"development": {"head": a}, "deleted": {"head": a}}, {"development": b, "new": a})
@@ -146,7 +172,55 @@ def test():
     assert pin_status(result, "new", a) == "matches"
     assert pin_status(result, "deleted", a) == "removed"
     assert pin_status(result, "missing", a) == "unobserved"
-    print("Branch fixtures passed: add, delete, change, match, unknown")
+    from copy import deepcopy
+    from unittest.mock import patch
+    before = {"schema": 1, "observed_at": "2026-12-25T01:00:00Z", "status": "current",
+              "repositories": {repo: {"status": "current", "observed_at": "2026-12-25T01:00:00Z",
+                                       "branches": {"development": {"head": a, "change": "unchanged"}}} for repo in REPOS}}
+    recent = deepcopy(before)
+    recent["observed_at"] = "2026-12-25T01:59:59Z"
+    assert publication_reason(before, recent) == "unchanged"
+    recent["observed_at"] = "2026-12-25T02:00:00Z"
+    assert publication_reason(before, recent) == "heartbeat"
+    recent["observed_at"] = "2026-12-25T00:59:59Z"
+    assert publication_reason(before, recent) == "heartbeat"
+    unknown_time = deepcopy(before)
+    unknown_time["observed_at"] = None
+    assert publication_reason(unknown_time, recent) == "heartbeat"
+    changed = deepcopy(before)
+    changed["repositories"][REPOS[0]]["branches"]["development"]["head"] = b
+    assert publication_reason(before, changed) == "changed"
+    removed = deepcopy(before)
+    removed["repositories"][REPOS[0]]["branches"]["development"]["change"] = "removed"
+    assert publication_reason(before, removed) == "changed"
+    added = deepcopy(before)
+    added["repositories"][REPOS[0]]["branches"]["new"] = {"head": b, "change": "new"}
+    assert publication_reason(before, added) == "changed"
+    # Genuine failure of both public methods retains exact last-known heads and
+    # timestamps. A stale transition publishes; repeated stale results do not.
+    matrix = {"sources": {key: {"sha": a} for key in REFS if key != "north-star"}}
+    north = {"commit": a}
+    unchanged_proof = deepcopy((matrix, north))
+    with patch(__name__ + ".fetch_branches", side_effect=OSError("REST unavailable")), \
+         patch(__name__ + ".git_branches", side_effect=OSError("Git unavailable")):
+        failure = observe(before, matrix, north)
+    assert failure["status"] == "stale"
+    for repo in REPOS:
+        assert failure["repositories"][repo]["branches"] == before["repositories"][repo]["branches"]
+        assert failure["repositories"][repo]["observed_at"] == before["repositories"][repo]["observed_at"]
+    assert all(ref["status"] == "stale observation" for ref in failure["evidence_refs"].values())
+    assert publication_reason(before, failure) == "changed"
+    later_failure = deepcopy(failure)
+    later_failure["observed_at"] = "2026-12-26T01:00:00Z"
+    assert publication_reason(failure, later_failure) == "unchanged"
+    assert publication_reason(failure, before) == "changed"  # recovery
+    partial = deepcopy(before)
+    partial["repositories"][REPOS[0]]["status"] = "stale"
+    partial["status"] = "stale"
+    partial["observed_at"] = "2026-12-26T01:00:00Z"
+    assert publication_reason(partial, partial) == "unchanged"
+    assert (matrix, north) == unchanged_proof
+    print("Branch fixtures passed: add/delete/change/match/unknown, recent and 60-minute heartbeat, stale retention, repeat failure, recovery and unchanged proof inputs")
 
 
 def main():
@@ -171,14 +245,13 @@ def main():
         matrix = json.loads((ROOT / "data/platform-support.json").read_text())
         north = json.loads((ROOT / "data/north-star.json").read_text())
         result = observe(previous, matrix, north)
-        def signature(value):
-            return {repo: (row.get("status"), {name: item["head"] for name, item in row["branches"].items()
-                           if item["change"] != "removed"})
-                    for repo, row in value.get("repositories", {}).items()}
-        changed = signature(previous) != signature(result)
+        reason = publication_reason(previous, result)
         if args.github_output:
             with open(os.environ["GITHUB_OUTPUT"], "a") as handle:
-                handle.write(f"changed={str(changed).lower()}\n")
+                handle.write(f"changed={str(reason == 'changed').lower()}\n")
+                handle.write(f"publish={str(reason != 'unchanged').lower()}\n")
+                handle.write(f"reason={reason}\n")
+        print(f"Publication decision: {reason}")
         rendered = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
         OUT.write_text(rendered)
         PUBLIC.parent.mkdir(exist_ok=True, parents=True)

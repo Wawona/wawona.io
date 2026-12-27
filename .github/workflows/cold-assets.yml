@@ -8,6 +8,10 @@ on:
       - 'scripts/test-cold-assets.py'
       - 'scripts/test-landing-first-paint.py'
       - 'scripts/test-banner-first-paint.py'
+      - 'scripts/test-donation-render.py'
+      - 'scripts/test-donation-desktop-baseline.py'
+      - 'scripts/fetch_donation_totals.py'
+      - 'scripts/test_fetch_donation_totals.py'
       - 'data/banner-critical-font.json'
       - 'scripts/generate-landing-critical-fonts.py'
       - 'data/landing-critical-fonts.json'
@@ -23,12 +27,37 @@ jobs:
         engine: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
       - name: Build actual production pages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
           python3 scripts/generate-landing-critical-fonts.py --check
           ./zola build
           python3 scripts/compact-search-index.py public
+          python3 scripts/test_fetch_donation_totals.py
+          # Build two additional offline states, preserving committed input.
+          cp data/donation.json "$RUNNER_TEMP/donation-original.json"
+          trap 'cp "$RUNNER_TEMP/donation-original.json" data/donation.json' EXIT
+          python3 - <<'PYFIXTURE'
+          import json
+          from pathlib import Path
+          p=Path("data/donation.json")
+          record=json.loads(p.read_text())
+          record["refresh_status"]="fresh"
+          p.write_text(json.dumps(record))
+          PYFIXTURE
+          ./zola build --output-dir "$RUNNER_TEMP/donation-fresh"
+          printf '{"refresh_status":"unavailable"}\n' > data/donation.json
+          ./zola build --output-dir "$RUNNER_TEMP/donation-unavailable"
+          python3 scripts/test-donation-render.py "$RUNNER_TEMP/donation-fresh" public "$RUNNER_TEMP/donation-unavailable"
+          # Exact matched pre-change desktop baseline; existing critical font
+          # policy is mobile-only, so compare actual desktop reflow/CLS.
+          GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach "$RUNNER_TEMP/donation-baseline-source" "$BASE_SHA"
+          zola="$PWD/zola"
+          (cd "$RUNNER_TEMP/donation-baseline-source" && "$zola" build --output-dir "$RUNNER_TEMP/donation-baseline")
       - name: Install pinned browser
         run: |
           python3 -m venv "$RUNNER_TEMP/cold-venv"
@@ -36,16 +65,26 @@ jobs:
           "$RUNNER_TEMP/cold-venv/bin/python" -m playwright install --with-deps "${{ matrix.engine }}"
       - name: Verify cold asset and site behavior
         run: |
+          set -o pipefail
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-cold-assets.py --engine "${{ matrix.engine }}"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-site-consistency.py --engine "${{ matrix.engine }}"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --require-font-parity --screenshots "$RUNNER_TEMP/landing-first-paint/normal"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-landing-first-paint.py --engine "${{ matrix.engine }}" --runs 1 --stall-inter --require-font-parity --screenshots "$RUNNER_TEMP/landing-first-paint/stalled"
-          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --runs 2 --strict --oracle --screenshots "$RUNNER_TEMP/landing-first-paint/banner-normal"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --runs 2 --strict --oracle --max-cls 0.1 --screenshots "$RUNNER_TEMP/landing-first-paint/banner-normal"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --stall-inter --strict --oracle --screenshots "$RUNNER_TEMP/landing-first-paint/banner-stalled"
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --all-routes --widths 390 --themes dark --stall-inter --strict --oracle
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --routes /docs/,/docs/user/getting-started/,/faq/,/compatibility/,/download/,/gallery/ --widths 320,430 --themes dark --stall-inter --strict --oracle
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --routes /,/docs/,/donate/ --widths 320,390,430 --themes dark --hidden --strict
           "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --routes / --widths 390 --themes dark --dismiss-click --strict
+          # Desktop uses the existing normal Inter face rather than the mobile-only critical subset.
+          # Measure the same forced-stall fixture on exact base and each state.
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --built-dir "$RUNNER_TEMP/donation-baseline" --engine "${{ matrix.engine }}" --widths 1440 --themes dark --routes / --runs 2 --stall-inter --oracle --max-cls 0.1 --screenshots "$RUNNER_TEMP/landing-first-paint/donation-baseline-desktop" | tee "$RUNNER_TEMP/landing-first-paint/donation-baseline-desktop.jsonl"
+          "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --engine "${{ matrix.engine }}" --widths 1440 --themes dark --routes / --runs 2 --stall-inter --oracle --max-cls 0.1 --screenshots "$RUNNER_TEMP/landing-first-paint/donation-stale-desktop" | tee "$RUNNER_TEMP/landing-first-paint/donation-stale-desktop.jsonl"
+          for state in fresh unavailable; do
+            "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --built-dir "$RUNNER_TEMP/donation-$state" --engine "${{ matrix.engine }}" --widths 320,390 --themes dark --routes / --stall-inter --strict --oracle --max-cls 0.1 --screenshots "$RUNNER_TEMP/landing-first-paint/donation-$state"
+            "$RUNNER_TEMP/cold-venv/bin/python" scripts/test-banner-first-paint.py --built-dir "$RUNNER_TEMP/donation-$state" --engine "${{ matrix.engine }}" --widths 1440 --themes dark --routes / --runs 2 --stall-inter --oracle --max-cls 0.1 --screenshots "$RUNNER_TEMP/landing-first-paint/donation-$state-desktop" | tee "$RUNNER_TEMP/landing-first-paint/donation-$state-desktop.jsonl"
+          done
+          python3 scripts/test-donation-desktop-baseline.py "$RUNNER_TEMP/landing-first-paint"
       - name: Upload first-paint captures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

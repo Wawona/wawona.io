@@ -8,8 +8,8 @@ on:
   # Refresh Ko-fi + GitHub Sponsors totals without a content push.
   schedule:
     - cron: "17 15 * * *"
-    # Branch changes only: skip unchanged snapshots and donation refresh.
-    - cron: "*/30 * * * *"
+    # Off-peak branch checks; a successful old snapshot gets a bounded heartbeat.
+    - cron: "7,37 * * * *"
 
 permissions:
   contents: read
@@ -35,10 +35,10 @@ jobs:
       - name: Decide deployment
         id: branch-plan
         env:
-          CHECK_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule == '*/30 * * * *' }}
-          CHANGED: ${{ steps.branch-observation.outputs.changed }}
+          CHECK_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule == '7,37 * * * *' }}
+          OBSERVATION_PUBLISH: ${{ steps.branch-observation.outputs.publish }}
         run: |
-          if [ "$CHECK_ONLY" = "true" ] && [ "$CHANGED" != "true" ]; then
+          if [ "$CHECK_ONLY" = "true" ] && [ "$OBSERVATION_PUBLISH" != "true" ]; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
@@ -53,12 +53,13 @@ jobs:
 
       - name: Install curl-impersonate
         if: steps.branch-plan.outputs.publish == 'true'
+        continue-on-error: true
         run: |
           # Ko-fi sits behind Cloudflare. Plain curl gets a challenge page.
           ver=2.2.3
           dir="$RUNNER_TEMP/curl-impersonate"
           mkdir -p "$dir"
-          curl -fsSL -o /tmp/curl-impersonate.tar.gz \
+          curl -fsSL --connect-timeout 5 --max-time 30 -o /tmp/curl-impersonate.tar.gz \
             "https://github.com/lexiforest/curl-impersonate/releases/download/v${ver}/curl-impersonate-v${ver}.x86_64-linux-gnu.tar.gz"
           tar -xzf /tmp/curl-impersonate.tar.gz -C "$dir"
           bin="$(find "$dir" -type f -name 'curl_chrome*' | sort | tail -1)"

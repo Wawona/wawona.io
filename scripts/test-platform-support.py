@@ -83,6 +83,19 @@ assert json.loads((build / "data/platform-support-v1.json").read_text())["north_
 assert (build / "data/branches-v1.json").is_file()
 export = json.loads((build / "data/platform-support-v1.json").read_text())
 assert all(path.startswith("/compatibility/") for path in export["anchor_schema"].values())
+stages = export["north_star_stages"]["stages"]
+assert len(stages) == 6 and overview.counts["support-stage"] == 6
+mapped = [g for stage in stages for g in stage["gates"]]
+assert len(mapped) == len(set(mapped)) and set(mapped) == set(north["policy"]["gates"])
+for stage in stages:
+    assert "stage-" + stage["id"] in overview.ids
+    records = [r for claims in north["claims"].values() for gate in stage["gates"] for r in claims.get(gate, [])]
+    assert stage["records"] == len(records)
+    assert stage["verified_records"] == sum(r["status"] == "verified" for r in records)
+    assert stage["unavailable_records"] == sum(r["status"] == "unavailable" for r in records)
+    for gate in stage["gates"]:
+        assert "north-gate-" + gate in overview.ids and "#north-gate-" + gate in overview.links
+
 sitemap = (build / "sitemap.xml").read_text()
 search = (build / "search_index.en.js").read_text()
 for old, new in (("support", "compatibility"), ("support/protocols", "compatibility/protocols")):
