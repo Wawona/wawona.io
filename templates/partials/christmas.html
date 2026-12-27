@@ -1,24 +1,32 @@
 <script>
 (() => {
-    let timer, seasonal, loading;
-    function checkChristmas() {
+    let timer, current, stop;
+    const modules = {}, pending = {};
+    function check() {
         clearTimeout(timer);
-        const now = new Date();
-        const active = now.getMonth() === 11 && now.getDate() === 25;
-        if (active && !seasonal && !loading) {
-            loading = true;
-            import('/js/christmas.js').then(module => {
-                seasonal = module;
-                checkChristmas();
-            }).catch(() => { loading = false; });
+        const now = new Date(), year = now.getFullYear(), month = now.getMonth(), day = now.getDate();
+        const next = /* seasonal-preview */ month === 10 && day === 15 && year >= 2025 ? 'birthday' : month === 11 && day === 25 ? 'christmas' : '';
+        if (next !== current) {
+            stop?.(false, year);
+            stop = null;
+            current = next;
         }
-        seasonal?.syncChristmas(active, now.getFullYear());
-        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-        timer = setTimeout(checkChristmas, Math.max(0, midnight - Date.now() + 25));
+        if (next) {
+            if (modules[next]) {
+                stop = modules[next];
+                stop(true, year);
+            } else if (!pending[next]) {
+                pending[next] = true;
+                (next === 'birthday' ? import('/js/birthday.js') : import('/js/christmas.js'))
+                    .then(m => { modules[next] = m.syncBirthday || m.syncChristmas; check(); })
+                    .catch(() => { pending[next] = false; });
+            }
+        }
+        timer = setTimeout(check, Math.max(0, new Date(year, month, day + 1) - Date.now() + 25));
     }
-    document.addEventListener('visibilitychange', checkChristmas);
-    window.addEventListener('pageshow', checkChristmas);
-    window.addEventListener('focus', checkChristmas);
-    checkChristmas();
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('pageshow', check);
+    window.addEventListener('focus', check);
+    check();
 })();
 </script>
