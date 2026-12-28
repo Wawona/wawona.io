@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block route_head %}
+<meta name="robots" content="noindex, nofollow">
+{% endblock route_head %}
+{% block main_content %}
+{% include "partials/apply_styles.html" %}
+<main class="apply-page" aria-labelledby="apply-title">
+    <header class="apply-heading">
+        <p class="apply-kicker">Wawona · 2027</p>
+        <h1 id="apply-title">Join the core contributor team</h1>
+        <p class="page-lede">Help bring native, rootless Wayland to every platform. Wawona is an independent, unincorporated, noncommercial open-source project. We're planning a team of eight people, including founder Alex Spaulding, to maintain the compositor and the tools that make it possible.</p>
+        <div class="apply-status" role="note"><strong>Draft preview. Applications are not open.</strong><p>Use fictional details to try the form. Nothing entered here is sent, saved by Wawona, or considered an application or signature.</p></div>
+        <p><a href="#application">Try the preview form ↓</a></p>
+        <p>Explore <a href="/compatibility/">the current engineering evidence</a> and <a href="https://github.com/Wawona/Wawona">the source repository</a>.</p>
+    </header>
+    <section aria-labelledby="roles-title" class="apply-section">
+        <h2 id="roles-title">Seven maintainer areas</h2>
+        <p>Each area has a clear technical focus. People can collaborate across areas as needed.</p>
+        <ol class="apply-roles">
+            <li><strong>Rust and Wayland core</strong><span>Smithay protocols, compositor lifecycles and platform capabilities.</span></li>
+            <li><strong>Bridge and security</strong><span>SSH, transport, containers, credentials and safe remote sessions.</span></li>
+            <li><strong>Exact UI and accessibility</strong><span>One shared Contract, reusable native host controls and accessible interactions.</span></li>
+            <li><strong>Apple platforms</strong><span>AppKit, UIKit, Apple wearables, TV and spatial presentation.</span></li>
+            <li><strong>Android and wearables</strong><span>Android, Wear OS, AsteroidOS and device-specific interactions.</span></li>
+            <li><strong>Windows, Linux and Web</strong><span>Native presentation, Wayland ports and the browser host.</span></li>
+            <li><strong>Verification and releases</strong><span>North Star Lab, CI, reproducible evidence, release quality and community documentation.</span></li>
+        </ol>
+    </section>
+    <section aria-labelledby="commitment-title" class="apply-section">
+        <h2 id="commitment-title">How we work</h2>
+        <div class="apply-expectations">
+            <div><strong>Human-led engineering</strong><p>Use AI agents to accelerate work, not replace your judgment. Understand, test and take responsibility for every change you propose.</p></div>
+            <div><strong>Consistent participation</strong><p>Aim for a sustainable contribution each week in 2027, often 5-10 hours if it suits your schedule. No mandatory hours or penalty for stepping back.</p></div>
+            <div><strong>Evidence before release</strong><p>Work from Wawona's North Star, preserve the shared architecture, prove behavior on real or clearly labeled simulated hosts and invite independent review.</p></div>
+            <div><strong>Transparent funding</strong><p>This is not an employment offer or a registered nonprofit program. Participation is voluntary. No compensation, reimbursement or future funding is promised. Any funded work would require a separate agreement and an approved budget.</p></div>
+        </div>
+    </section>
+    <section aria-labelledby="application-title" class="apply-section apply-form-panel" id="application">
+        <h2 id="application-title">Application preview</h2>
+        <p>Try the fields with fictional information only. Required fields are marked with an asterisk.</p>
+        <div class="apply-fields" data-apply-fields>
+            <fieldset>
+                <legend>01 · About you</legend>
+                <div class="apply-field-grid">
+                    <div class="apply-field">
+                        <label for="apply-name">Preferred name *</label>
+                        <input id="apply-name" type="text" maxlength="80" required autocomplete="off" spellcheck="false" placeholder="Example Contributor">
+                    </div>
+                    <div class="apply-field">
+                        <label for="apply-email">Contact email *</label>
+                        <input id="apply-email" type="email" maxlength="254" required autocomplete="off" spellcheck="false" placeholder="example@example.com">
+                    </div>
+                </div>
+                <div class="apply-field">
+                    <label for="apply-public-work">GitHub or public work link</label>
+                    <input id="apply-public-work" type="url" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://github.com/example">
+                    <small>Share work you are allowed to make public. A portfolio or other repository is welcome.</small>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>02 · Your contribution</legend>
+                <div class="apply-field-grid">
+                    <div class="apply-field">
+                        <label for="apply-role">Primary maintainer area *</label>
+                        <select id="apply-role" required autocomplete="off">
+                            <option value="">Choose an area</option>
+                            <option>Rust and Wayland core</option><option>Bridge and security</option><option>Exact UI and accessibility</option><option>Apple platforms</option><option>Android and wearables</option><option>Windows, Linux and Web</option><option>Verification and releases</option>
+                        </select>
+                    </div>
+                    <div class="apply-field">
+                        <label for="apply-availability">Availability (optional)</label>
+                        <select id="apply-availability" autocomplete="off">
+                            <option value="">Prefer not to specify</option><option>Under 5 hours most weeks</option><option>5-10 hours most weeks</option><option>More than 10 hours most weeks</option><option>Varies with commitments</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="apply-field">
+                    <label for="apply-skills">Skills and relevant work *</label>
+                    <textarea id="apply-skills" rows="4" required maxlength="1500" autocomplete="off" placeholder="Describe a relevant project, your contribution, and the outcome."></textarea>
+                </div>
+                <div class="apply-field">
+                    <label for="apply-verification">How you direct agents and verify their work *</label>
+                    <textarea id="apply-verification" rows="4" required maxlength="1500" autocomplete="off" placeholder="Describe your approach to validating AI-generated changes. An example of a defect you caught or a test you built would help."></textarea>
+                    <small>No paid AI account is required. If you haven't used agents yet, describe how you would review proposed changes.</small>
+                </div>
+                <div class="apply-field">
+                    <label for="apply-intent">What would you like to accomplish during 2027? *</label>
+                    <textarea id="apply-intent" rows="3" required maxlength="1500" autocomplete="off" placeholder="A concrete milestone you would like to help achieve."></textarea>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>03 · Participation and privacy</legend>
+                <p>The live process would involve human review and an opportunity to discuss expectations before anyone is asked to sign.</p>
+                <details class="apply-agreement" id="draft-agreement">
+                    <summary>Contributor agreement preview (not for signature)</summary>
+                    <div>
+                        <p>The final wording will be reviewed before applications open. This preview describes the proposed approach only.</p>
+                        <ul>
+                            <li>Contribute voluntarily, choose a sustainable level of participation, and withdraw without penalty.</li>
+                            <li>Follow Wawona's applicable open-source licenses and certify that you have the right to submit your contributions, using a Developer Certificate of Origin where adopted.</li>
+                            <li>Review and test changes produced with AI, disclose material use where required, and keep private data and credentials out of agents and repositories.</li>
+                            <li>Respect code review, security reporting and project conduct standards. Maintainer access is earned through reviewed contributions and can be withdrawn.</li>
+                            <li>No promise of compensation or award of funds. A separate written agreement would govern any later funded work.</li>
+                        </ul>
+                        <p>After an application is accepted, both parties would review and agree to the actual document. No signature is taken here.</p>
+                    </div>
+                </details>
+                <label class="apply-check" for="apply-privacy">
+                    <input id="apply-privacy" type="checkbox" required autocomplete="off">
+                    <span>I understand this is a local preview and I will use fictional information only. *</span>
+                </label>
+            </fieldset>
+            <div class="apply-actions">
+                <button class="apply-primary" type="button" data-apply-preview disabled>Review preview</button>
+                <button class="apply-secondary" type="button" data-apply-reset disabled>Clear fields</button>
+                <p data-apply-feedback role="status" aria-live="polite">No application will be submitted.</p>
+            </div>
+        </div>
+        <noscript><p>JavaScript is disabled. All application information above remains readable; preview controls are unavailable.</p></noscript>
+    </section>
+    <section aria-labelledby="next-title" class="apply-section apply-next">
+        <h2 id="next-title">What happens when applications open?</h2>
+        <ol>
+            <li>Submit a private application for human review.</li>
+            <li>Talk through your area, availability and first bounded contribution.</li>
+            <li>If both sides agree, review and sign the final contributor agreement.</li>
+            <li>Begin with scoped contributions and peer review before receiving additional access.</li>
+        </ol>
+        <p>Applications, contact information and signatures would remain private and would not be published on GitHub. The intake service and privacy notice are not yet configured.</p>
+    </section>
+</main>
+<script>
+(function () {
+    const fields = document.querySelector("[data-apply-fields]");
+    if (!fields || fields.dataset.bound) return;
+    fields.dataset.bound = "true";
+    const controls = Array.from(fields.querySelectorAll("input, select, textarea"));
+    const preview = fields.querySelector("[data-apply-preview]");
+    const reset = fields.querySelector("[data-apply-reset]");
+    const feedback = fields.querySelector("[data-apply-feedback]");
+    const initialMessage = "No application will be submitted.";
+    preview.disabled = false;
+    reset.disabled = false;
+    fields.addEventListener("input", () => { feedback.textContent = initialMessage; });
+    preview.addEventListener("click", () => {
+        const invalid = controls.find(control => !control.checkValidity() || (control.required && control.type !== "checkbox" && !control.value.trim()));
+        if (invalid) {
+            feedback.textContent = "Complete the required fields with fictional details to preview the application.";
+            invalid.focus();
+            invalid.reportValidity();
+            return;
+        }
+        feedback.textContent = "Preview complete. Nothing was sent, saved or signed. Use Clear fields to remove the fictional details.";
+    });
+    reset.addEventListener("click", () => {
+        controls.forEach(control => {
+            if (control.type === "checkbox") control.checked = false;
+            else if (control.tagName === "SELECT") control.selectedIndex = 0;
+            else control.value = "";
+        });
+        feedback.textContent = "All preview fields cleared. No application was submitted.";
+    });
+})();
+</script>
+{% endblock main_content %}

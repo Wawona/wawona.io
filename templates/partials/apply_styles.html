@@ -1,0 +1,55 @@
+<style>
+/* Proposed maintainer application. No collection or submission in this preview. */
+.apply-page { min-width: 0; max-width: 100%; padding: 0 .15rem 2rem; overflow-wrap: anywhere; }
+:root.light .apply-page { --primary-color: #b93835; color-scheme: light; }
+:root.dark .apply-page { color-scheme: dark; }
+.apply-heading { border-bottom: 1px solid var(--border-color); padding-bottom: 1.1rem; }
+.apply-heading h1 { font-size: clamp(2rem, 5.2vw, 3rem); line-height: 1.12; letter-spacing: -.035em; margin: .3rem 0 .75rem; }
+.apply-kicker { color: var(--primary-color); font-size: .8rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; margin: 1rem 0 .3rem; }
+.apply-page p { line-height: 1.55; }
+.apply-status { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--border-color); border-left: 3px solid var(--primary-color); border-radius: 12px; background: var(--bg-1); }
+.apply-status p { margin: .35rem 0 0; color: var(--text-1); }
+.apply-section { margin: 1.8rem 0; min-width: 0; }
+.apply-section h2 { font-size: clamp(1.35rem, 3vw, 1.65rem); letter-spacing: -.02em; margin: 0 .15rem .5rem 0; line-height: 1.3; }
+.apply-section > p { color: var(--text-1); margin: .45rem 0 .9rem; }
+.apply-roles { counter-reset: apply-seat; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; margin: .85rem 0; }
+.apply-roles > li { counter-increment: apply-seat; position: relative; border: 1px solid var(--border-color); border-radius: 12px; padding: .8rem .85rem .8rem 2.65rem; background: var(--bg-1); margin: 0; min-width: 0; }
+.apply-roles > li::before { content: counter(apply-seat, decimal-leading-zero); position: absolute; left: .85rem; top: .8rem; font-size: .76rem; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.apply-roles strong, .apply-roles span { display: block; }
+.apply-roles span { font-size: .9rem; line-height: 1.45; margin-top: .3rem; color: var(--text-1); }
+.apply-expectations { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem 1.4rem; }
+.apply-expectations p { margin: .3rem 0; color: var(--text-1); font-size: .94rem; }
+.apply-form-panel { padding: clamp(.85rem, 3vw, 1.4rem); border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-1); }
+.apply-fields fieldset { display: grid; gap: .9rem; border: 0; border-top: 1px solid var(--border-color); padding: 1rem 0; margin: 1rem 0 0; min-inline-size: 0; }
+.apply-fields legend { font-weight: 650; font-size: .86rem; padding: 0 .55rem 0 0; color: var(--text-0); }
+.apply-fields fieldset > p { margin: 0; color: var(--text-1); }
+.apply-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.apply-field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.apply-field label { font-size: .92rem; font-weight: 600; }
+.apply-field small { font-size: .82rem; line-height: 1.45; color: var(--text-1); }
+.apply-field :is(input, select, textarea) { min-width: 0; width: 100%; min-height: 44px; max-width: 100%; border: 1px solid var(--text-1); border-radius: 10px; padding: .65rem .75rem; background: var(--bg-0); color: var(--text-0); font: inherit; font-size: 1rem; box-sizing: border-box; }
+.apply-field select { color-scheme: inherit; }
+.apply-field textarea { resize: vertical; min-height: 6rem; }
+.apply-field :is(input,textarea)::placeholder { color: var(--text-1); opacity: .85; }
+.apply-page :is(input, select, textarea, button, summary, a):focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
+.apply-agreement { border: 1px solid var(--border-color); border-radius: 12px; padding: .75rem .85rem; background: var(--bg-0); }
+.apply-agreement summary { cursor: pointer; font-weight: 600; min-height: 44px; align-content: center; }
+.apply-agreement p { margin: .65rem 0; }
+.apply-check { display: flex; gap: .65rem; align-items: flex-start; font-size: .95rem; line-height: 1.5; padding-block: .4rem; cursor: pointer; min-height: 44px; }
+.apply-check input { accent-color: var(--primary-color); flex: none; width: 1.25rem; height: 1.25rem; margin: .12em 0 0; }
+.apply-actions { border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.apply-actions button { font: inherit; font-weight: 650; padding: .55rem 1rem; min-height: 44px; border-radius: 10px; border: 1px solid var(--primary-color); cursor: pointer; }
+.apply-primary { background: var(--primary-color); color: #171717; }
+:root.light .apply-primary { color: #fff; background: var(--primary-color); border-color: var(--primary-color); }
+.apply-secondary { color: var(--text-0); border-color: var(--border-color) !important; background: var(--bg-0); }
+.apply-actions button:hover { filter: brightness(.94); }
+.apply-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.apply-actions p { flex-basis: 100%; min-height: 2.8em; font-size: .88rem; color: var(--text-1); margin: .15rem 0 0; }
+.apply-next ol { padding-inline-start: 1.5rem; }
+.apply-next li { margin: .4rem 0; }
+@media (max-width: 640px) {
+    .apply-roles, .apply-expectations, .apply-field-grid { grid-template-columns: minmax(0, 1fr); }
+    .apply-section { margin: 1.4rem 0; }
+    .apply-actions button { flex: 1 1 10rem; }
+}
+</style>
