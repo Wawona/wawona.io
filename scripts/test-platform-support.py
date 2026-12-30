@@ -18,6 +18,7 @@ class Document(HTMLParser):
         self.ids = set()
         self.links = set()
         self.images = []
+        self.completion_sectors = []
         self.matrix_tbody = False
         self.matrix_rows = 0
         self.matrix_cells = 0
@@ -32,6 +33,8 @@ class Document(HTMLParser):
             self.links.add(attrs["href"])
         if tag == "img":
             self.images.append(attrs)
+        if tag == "circle" and "support-completion-sector" in attrs.get("class", "").split():
+            self.completion_sectors.append(attrs)
         if tag == "tbody":
             self.matrix_tbody = True
         elif self.matrix_tbody and tag == "tr":
@@ -48,6 +51,35 @@ overview = Document((build / "compatibility/index.html").read_text())
 protocols = Document((build / "compatibility/protocols/index.html").read_text())
 assert overview.counts["support-tile"] == len(data["targets"])
 north = json.loads((ROOT / "data/north-star.json").read_text())
+stage_data = json.loads((ROOT / "static/data/platform-support-v1.json").read_text())["north_star_stages"]["stages"]
+assert overview.counts["support-completion-ring"] == 2
+assert overview.counts["support-completion-key"] == len(stage_data)
+assert len(overview.completion_sectors) == 2 * len(stage_data)
+for ring in (overview.completion_sectors[:len(stage_data)], overview.completion_sectors[len(stage_data):]):
+    offset = 0
+    total = len(north["policy"]["gates"])
+    for sector, stage in zip(ring, stage_data):
+        count = len(stage["gates"])
+        assert sector["pathlength"] == str(total)
+        assert "stage-" + stage["id"] in sector["class"].split()
+        painted, gap = map(float, sector["stroke-dasharray"].split())
+        assert abs(painted + 0.08 - count) < 1e-6
+        assert abs(painted + gap - total) < 1e-6
+        assert int(sector["stroke-dashoffset"]) == -offset
+        offset += count
+        assert "#stage-" + stage["id"] in overview.links
+    assert offset == total
+html = (build / "compatibility/index.html").read_text()
+assert f"{len(north['release_targets'])} accepted release profiles." in html
+pr_counts = Counter(claim["status"] for claims in data["claims"].values()
+                    for claim in claims.values() if claim.get("source"))
+assert f"{pr_counts['verified']} verified, {pr_counts['partial']} partial, {pr_counts['blocked']} blocked." in html
+assert "Selected recorded check results, not accepted release profiles." in html
+assert f"{len(stage_data)}/{len(stage_data)}</strong>" in html
+if not north["claims"] and not north["release_targets"]:
+    assert f"0/{len(stage_data)}</strong>" in html and "No workstream is formally complete in this ledger." in html
+else:
+    assert "Not measured</span>" in html and "Global completion is not measured" in html
 assert len([i for i in overview.ids if i.startswith(("c-", "n-"))]) == (len(data["gates"]) + len(north["policy"]["gates"])) * len(data["targets"])
 assert overview.matrix_cells == (len(data["gates"]) + len(north["policy"]["gates"])) * len(data["targets"])
 assert protocols.matrix_rows == len(data["protocols"])
