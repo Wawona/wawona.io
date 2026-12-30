@@ -98,6 +98,19 @@ with sync_playwright() as p:
         assert page.locator(".support-stage").count() == 6
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         assert page.locator(".support-stage[open]").count() == 0
+        chart = page.locator(".support-completion")
+        assert chart.locator("circle").count() == 2 * len(stages)
+        assert chart.locator("li").count() == len(stages)
+        assert f"{len(stages)}/{len(stages)}" in chart.inner_text()
+        assert all(chart.locator(f'a[href="#stage-{stage["id"]}"]').count() == 1 for stage in stages)
+        assert chart.evaluate("""el => {
+            const rings = [...el.querySelectorAll('svg')].map(x => x.getBoundingClientRect());
+            return rings.every(r => r.width > 80 && Math.abs(r.width-r.height) <= 1) &&
+                   new Set([...el.querySelectorAll('.is-goal circle')].map(x => getComputedStyle(x).stroke)).size === 6;
+        }""")
+        if args.screenshots and width in (390, 1440):
+            args.screenshots.mkdir(parents=True, exist_ok=True)
+            chart.screenshot(path=args.screenshots / f"completion-{args.engine}-{width}.png")
         if args.screenshots and width in (390, 1440):
             args.screenshots.mkdir(parents=True, exist_ok=True)
             page.locator(".support-stage-section").scroll_into_view_if_needed()
@@ -155,7 +168,30 @@ with sync_playwright() as p:
         assert page.locator("#stage-release-train").inner_text().find("Unified release") >= 0
         assert not errors, errors
         context.close()
-    print(f"{args.engine}: six stages, ledger partition, keyboard, deep links, history, plain/JSON copy fallback and 4 widths pass")
+    for width in (320, 390, 768, 1440):
+        for theme in ("light", "dark"):
+            context = browser.new_context(viewport={"width": width, "height": 900},
+                                          color_scheme=theme, reduced_motion="reduce",
+                                          java_script_enabled=False)
+            page = context.new_page()
+            serve(page, root)
+            page.goto("https://wawona.io/compatibility/", wait_until="domcontentloaded")
+            chart = page.locator(".support-completion")
+            assert chart.is_visible()
+            assert chart.locator("circle").count() == 2 * len(stages)
+            assert chart.locator("li").count() == len(stages)
+            text = chart.inner_text()
+            assert f"{len(stages)}/{len(stages)}" in text
+            assert f"{len(data['north_star']['release_targets'])} accepted release profiles." in text
+            if not data["north_star"]["claims"] and not data["north_star"]["release_targets"]:
+                assert f"0/{len(stages)}" in text
+            else:
+                assert "Not measured" in text
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            if args.screenshots and width in (390, 1440):
+                chart.screenshot(path=args.screenshots / f"completion-{args.engine}-{width}-{theme}-nojs.png")
+            context.close()
+    print(f"{args.engine}: six stages, ledger partition, keyboard, deep links, history, plain/JSON copy fallback, four widths and eight JS-disabled completion states pass")
     if args.before and args.engine == "chromium":
         before = args.before.resolve()
         receipt = {"baseline": measure(browser, before), "candidate": measure(browser, root)}

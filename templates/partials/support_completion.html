@@ -1,0 +1,44 @@
+{# Counts describe verified scope, not implementation effort. The ledger does not
+   enumerate every required device profile or the stages' unmapped metrics. #}
+{% set workstreams = stages.north_star_stages.stages %}
+{% set gate_total = north.policy.gates | length %}
+{% set stage_total = workstreams | length %}
+{% set empty_ledger = north.claims | length == 0 and north.release_targets | length == 0 %}
+<figure class="support-completion" aria-labelledby="support-completion-title" aria-describedby="support-completion-note">
+    <figcaption>
+        <h3 id="support-completion-title">Completion against the North Star</h3>
+        <p id="support-completion-note">{{ gate_total }} mapped gates across {{ stage_total }} workstreams. Sector size represents gate count, not effort or time remaining.</p>
+    </figcaption>
+    <div class="support-completion-rings">
+        {% for variant in ["today", "goal"] %}
+        <div class="support-completion-ring is-{{ variant }}">
+            <svg viewBox="0 0 128 128" aria-hidden="true" focusable="false" width="128" height="128">
+                <g transform="rotate(-90 64 64)">
+                {% set_global offset = 0 %}
+                {% for stage in workstreams %}
+                    {% set count = stage.gates | length %}
+                    <circle class="support-completion-sector stage-{{ stage.id }}" cx="64" cy="64" r="50" pathLength="{{ gate_total }}" fill="none" stroke-width="18" stroke-dasharray="{{ count - 0.08 }} {{ gate_total - count + 0.08 }}" stroke-dashoffset="{{ 0 - offset }}" />
+                    {% set_global offset = offset + count %}
+                {% endfor %}
+                </g>
+            </svg>
+            <div class="support-completion-center">
+                <strong>{% if variant == "goal" %}{{ stage_total }}/{{ stage_total }}{% elif empty_ledger %}0/{{ stage_total }}{% else %}<span>Not measured</span>{% endif %}</strong>
+                <small>{% if variant == "goal" %}target{% elif empty_ledger %}verified complete{% else %}global completion{% endif %}</small>
+            </div>
+            <p class="support-completion-label">{% if variant == "goal" %}Fully complete{% else %}Today: latest ledger{% endif %}</p>
+        </div>
+        {% endfor %}
+    </div>
+    <ul class="support-completion-legend" aria-label="Workstream gate coverage and formal records">
+        {% for stage in workstreams %}
+        <li><span class="support-completion-key stage-{{ stage.id }}" aria-hidden="true"></span><a href="#stage-{{ stage.id }}">0{{ loop.index }} {{ stage.title }}</a><strong>{{ stage.gates | length }}<span class="support-completion-unit"> gate{% if stage.gates | length != 1 %}s{% endif %}</span></strong><small>{% if stage.records == 0 %}No formal records{% else %}{{ stage.records }} scoped records · {{ stage.verified_records }} verified · {{ stage.unavailable_records }} proved unavailable{% endif %}</small></li>
+        {% endfor %}
+    </ul>
+    <p class="support-completion-provenance"><strong>{{ north.release_targets | length }} accepted release profiles.</strong> {% if empty_ledger %}No workstream is formally complete in this ledger. {% else %}Global completion is not measured: the ledger does not enumerate all required device profiles or unmapped metrics. {% endif %}Reviewed PR evidence below is separate. Policy and ledger revision <code>{{ north.commit | truncate(length=12, end="") }}</code>.{% if branches.north_star_follow and branches.north_star_follow.status == "retained" %} Last known validated ledger retained.{% endif %}</p>
+    {% set_global pr_verified = 0 %}{% set_global pr_partial = 0 %}{% set_global pr_blocked = 0 %}
+    {% for target_id, claims in matrix.claims %}{% for gate_id, claim in claims %}{% if claim.source %}
+        {% if claim.status == "verified" %}{% set_global pr_verified = pr_verified + 1 %}{% elif claim.status == "partial" %}{% set_global pr_partial = pr_partial + 1 %}{% elif claim.status == "blocked" %}{% set_global pr_blocked = pr_blocked + 1 %}{% endif %}
+    {% endif %}{% endfor %}{% endfor %}
+    <p class="support-completion-history"><a href="#matrix-title">Reviewed PR checks</a> · <time datetime="{{ matrix.as_of }}">{{ matrix.as_of | date(format="%d %b %Y, %H:%M UTC") }}</time>: {{ pr_verified }} verified, {{ pr_partial }} partial, {{ pr_blocked }} blocked. Selected recorded check results, not accepted release profiles.</p>
+</figure>

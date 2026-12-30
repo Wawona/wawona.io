@@ -1956,6 +1956,36 @@ body > .content:has(#spa-main .support-atlas) #spa-main {
     .support-agent-chips .support-badge { font-size: .7rem; }
 }
 
+/* Static gate-coverage comparison, not an effort estimate. */
+.support-completion { margin: 1rem 0; padding: 1rem; border: 1px solid var(--border-color); border-radius: 20px; background: var(--support-card); min-width: 0; }
+.support-completion figcaption p,.support-completion-provenance,.support-completion-history { color: var(--support-muted); font-size: .86rem; }
+.support-completion-rings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; max-width: 30rem; margin: 1rem auto; }
+.support-completion-ring { position: relative; text-align: center; min-width: 0; }
+.support-completion-ring svg { display: block; width: 100%; height: auto; max-width: 11rem; margin: 0 auto; }
+.support-completion-center { position: absolute; inset: 0 0 auto; aspect-ratio: 1; max-width: 11rem; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: none; }
+.support-completion-center strong { font-size: clamp(1.1rem,3vw,1.75rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.support-completion-center strong span { font-size: .8rem; }
+.support-completion-center small { font-size: .68rem; color: var(--support-muted); max-width: 75%; line-height: 1.15; }
+.support-completion-ring .support-completion-label { font-size: .85rem; font-weight: 650; margin: .4rem 0 0; }
+.support-completion-sector { stroke: var(--stage-ink); }
+.support-completion-ring.is-today .support-completion-sector { stroke: var(--support-gray); opacity: .3; }
+.support-completion .stage-convergence { --stage-ink: var(--primary-color); }
+.support-completion .stage-native-product { --stage-ink: var(--support-blue); }
+.support-completion .stage-real-wayland { --stage-ink: var(--support-green); }
+.support-completion .stage-efficiency { --stage-ink: var(--support-amber); }
+.support-completion .stage-hardening { --stage-ink: var(--support-red); }
+.support-completion .stage-release-train { --stage-ink: var(--support-gray); }
+.support-completion-legend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem 1.3rem; padding: 0; list-style: none; margin: .75rem 0; }
+.support-completion-legend li { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: start; gap: .1rem .45rem; margin: 0; font-size: .85rem; }
+.support-completion-key { display: block; width: .65rem; height: .65rem; border-radius: 50%; background: var(--stage-ink); margin-top: .3rem; }
+.support-completion-legend strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.support-completion-legend small { grid-column: 2 / -1; font-size: .75rem; color: var(--support-muted); }
+.support-completion-unit { font-weight: normal; color: var(--support-muted); }
+.support-completion .support-completion-provenance { margin: .85rem 0 0; padding-top: .75rem; border-top: 1px solid var(--border-color); }
+@media (max-width: 620px) {
+    .support-completion-legend { grid-template-columns: minmax(0,1fr); }
+    .support-completion-rings { gap: .5rem; }
+}
 /* North Star stages: native disclosure, readable without color/JavaScript. */
 .support-stage-grid {
     display: grid;

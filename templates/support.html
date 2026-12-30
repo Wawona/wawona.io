@@ -23,6 +23,7 @@
     <section aria-labelledby="stage-map-title" class="support-stage-section">
         <h2 id="stage-map-title">North Star engineering stages</h2>
         <p>Six workstreams map all {{ north.policy.gates | length }} required gates. Parallel workstreams, not completion percentages; readiness requires scoped verified evidence. Select a stage for the evidence and next task.</p>
+        {% include "partials/support_completion.html" %}
         <div class="support-stage-grid">
         {% for stage in stages.north_star_stages.stages %}
             <details class="support-stage" id="stage-{{ stage.id }}" data-stage="{{ stage.id }}">
