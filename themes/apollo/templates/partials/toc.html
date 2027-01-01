@@ -4,7 +4,7 @@
     </div>
     <ul class="toc-list">
         {% for h1 in page.toc %}
-            <li class="parent">
+            <li>
                 {% set h1_index = loop.index %}
                 <a href="#{{ h1.id }}">{{ h1.title }}</a>
 

@@ -6,16 +6,23 @@
             <article{% if page.relative_path is defined and page.relative_path is starting_with("posts/") %} class="post-reader"{% endif %}>
                 <div class="title">
                     {#<h1 class="title">{{ page.title }}</h1>#}
-                    {{ post_macros::page_header(title=page.title) }}
+                    {% if page.relative_path is defined and page.relative_path is starting_with("posts/") %}
+                        <h1 class="page-header" style="font-weight: inherit; letter-spacing: normal;">{{ page.title }}</h1>
+                    {% else %}
+                        {{ post_macros::page_header(title=page.title) }}
+                    {% endif %}
 
                     <div class="meta">
-                        {% if page.date %}
-                            Posted on <time>{{ page.date | date(format="%Y-%m-%d") }}</time>
-                        {% endif %}
-
-
                         {% if page.updated %}
-                            :: Updated on <time>{{ page.updated | date(format="%Y-%m-%d") }}</time>
+                            Updated on <time datetime="{{ page.updated }}">{{ page.updated | date(format="%Y-%m-%d") }}</time>
+                        {% elif page.date %}
+                            Posted on <time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+                        {% endif %}
+                        {% if page.relative_path is defined and page.relative_path is starting_with("posts/") %}
+                            {% if page.extra.author %}
+                                · {% if page.extra.author_url %}<a href="{{ page.extra.author_url }}">{{ page.extra.author }}</a>{% else %}{{ page.extra.author }}{% endif %}
+                            {% endif %}
+                            · <a href="{{ page.permalink }}index.md" download>Markdown</a>
                         {% endif %}
 
                         {% if page.extra.read_time %}

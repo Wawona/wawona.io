@@ -1,7 +1,7 @@
 {# Images are hosted only as Gallery pages (`content/gallery/<id>.md`).
    Required on that page: title, description, extra.local_image.
    Usage: {{ screenshot(id="nested-plasma") }}
-   Optional: margin_top. Caption and alt come from the gallery entry. #}
+   Optional: margin_top, max_width. Caption and alt come from the gallery entry. #}
 {% if not id %}
 {% set _missing_gallery_id = true %}
 {% endif %}
@@ -16,14 +16,29 @@
 {% set width = entry.width | default(value=0) %}
 {% set height = entry.height | default(value=0) %}
 
-<div class="screenshot-wrapper" style="margin-top: {{ margin_top | default(value='2rem') }};">
+<div class="screenshot-wrapper" style="margin-top: {{ margin_top | default(value='2rem') }};{% if max_width %} max-width: {{ max_width }}; margin-left: auto; margin-right: auto;{% endif %}">
     <figure style="margin: 0; animation: fadeIn 1s ease-out;">
         <div class="screenshot-container" onmouseover="this.style.transform='scale(1.02)'"
             onmouseout="this.style.transform='scale(1)'">
+            {% if page.relative_path is defined and page.relative_path is starting_with("posts/") and width > 0 and height > 0 %}
+            {% set source_path = "static" ~ entry.local_image %}
+            {% if width <= 400 %}{% set widths = [width] %}
+            {% elif width <= 800 %}{% set widths = [400, width] %}
+            {% elif width <= 1200 %}{% set widths = [400, 800, width] %}
+            {% else %}{% set widths = [400, 800, 1200, width] %}{% endif %}
+            <picture>
+                <source type="image/webp"
+                    sizes="(max-width: 879px) calc(100vw - 28px), {{ max_width | default(value='658px') }}"
+                    srcset="{% for w in widths %}{% set res = resize_image(path=source_path, width=w, op='fit_width', format='webp', quality=83) %}{{ res.url }} {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}">
+                <img src="{{ src }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}"
+                    loading="lazy" decoding="async" style="width:100%;height:auto;display:block;object-fit:contain;">
+            </picture>
+            {% else %}
             <img src="{{ src }}" alt="{{ alt }}"
                 {% if width and width != 0 %}width="{{ width }}"{% endif %}
                 {% if height and height != 0 %}height="{{ height }}"{% endif %}
                 style="width: 100%; height: auto; max-height: none; object-fit: contain; display: block;">
+            {% endif %}
         </div>
         <figcaption
             style="margin-top: 1.5rem; text-align: center; color: var(--text-2); font-family: var(--header-font); font-size: 1rem; letter-spacing: 0.02em;">
