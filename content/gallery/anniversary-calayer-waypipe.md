@@ -9,6 +9,6 @@ width = 1800
 height = 1125
 +++
 
-The early Mac compositor displaying a NixOS terminal over Waypipe. Original README image, November 2025.
+The early Mac compositor displaying a NixOS terminal over Waypipe. Original `README` image, November 2025.
 
 {{ screenshot(id="anniversary-calayer-waypipe") }}

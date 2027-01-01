@@ -9,6 +9,6 @@ width = 520
 height = 300
 +++
 
-Stock and Exact UI lab captures at their original 240px resolution. [Source evidence](https://github.com/Wawona/exact/tree/7eb23e9e0249bc85e5ea7997f53cab964e19b301/host/asteroid/qt/pairs/native/evidence).
+Stock and Exact user interface (UI) lab captures at their original 240px resolution. [Source evidence](https://github.com/Wawona/exact/tree/7eb23e9e0249bc85e5ea7997f53cab964e19b301/host/asteroid/qt/pairs/native/evidence).
 
 {{ screenshot(id="wawona-exactui-asteroidos-calculator-qt-comparison") }}

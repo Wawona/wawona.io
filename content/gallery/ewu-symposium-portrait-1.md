@@ -9,6 +9,6 @@ width = 1800
 height = 1350
 +++
 
-My MacBook and phone alongside the printed research poster at the EWU symposium.
+My MacBook and phone alongside the printed research poster at the Eastern Washington University symposium.
 
 {{ screenshot(id="ewu-symposium-portrait-1") }}

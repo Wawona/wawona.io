@@ -9,6 +9,6 @@ width = 1800
 height = 1125
 +++
 
-Nested Weston compositor and terminal inside a native Mac window. Original README image, November 2025.
+Nested Weston compositor and terminal inside a native Mac window. Original `README` image, November 2025.
 
 {{ screenshot(id="anniversary-calayer-weston") }}

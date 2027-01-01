@@ -11,7 +11,7 @@ social_image = "ewu-symposium-portrait-1"
 
 Happy birthday, Wawona Project! 🎉
 
-November 15, 2025. That's the date Wawona's original repository was created, and the first surviving commit was made at 9:50 PM Pacific.
+November 15, 2025. That's the date Wawona's original repository was created, and the first surviving commit was made at 9:50 p.m. Pacific.
 
 It's now New Year's Eve, 2026, rolling into 2027.
 
@@ -21,13 +21,13 @@ I'm Alex Spaulding, the computer science student who started this thing! I've be
 
 ## How it started: CALayerWayland (November 2025)
 
-I was learning about desktop environments, Wayland compositors, and macOS tweaks. I had the simple thought: why isn't there a WSLg for macOS yet? We have containers. We just need the GUI...
+I was learning about desktop environments, Wayland compositors, and macOS tweaks. I had the simple thought: why isn't there a WSLg for macOS yet? We have containers. We just need the graphical user interface (GUI)...
 
 I wanted to see whether I could render Wayland surfaces using Core Animation layers on macOS. The idea was to take surfaces from the Wayland protocol and composite them in the right order, from back to front, inside a native Mac window. That's where CALayerWayland came in.
 
 For context, [Wayland](https://wayland.freedesktop.org/) is a protocol that lets applications communicate with a compositor. A compositor receives the application's buffers, puts them on screen, and routes things like keyboard and mouse input back to the application. I wanted the compositor side of this to work on a Mac.
 
-I dug up the [earliest surviving README and commit](https://github.com/Wawona/Wawona/tree/2329964dc0b8bbee4ffd73ed763ce8ca80fee05d). Check this out!
+I dug up the [earliest surviving `README` and commit](https://github.com/Wawona/Wawona/tree/2329964dc0b8bbee4ffd73ed763ce8ca80fee05d). Check this out!
 
 {{ screenshot(id="anniversary-calayer-weston") }}
 
@@ -53,15 +53,15 @@ I also got DOOM running in a window on macOS, over Waypipe! Here's the screensho
 
 I started exploring how the same compositor could work on iPadOS, Android, Linux, and eventually the rest of the Apple family. There were experiments with nested desktop environments like Weston, KDE Plasma and Xfce, and [nested niri](https://github.com/Wawona/Wawona/commit/49630a34). The [Wawona gallery](https://wawona.io/gallery/) has a bunch of those older screenshots, if you're curious.
 
-A huge part of this was figuring out how to port the software that makes up a Linux desktop in the first place. The work became an ecosystem of smaller projects: a graphics compatibility layer, input libraries, a cross-compilation toolchain, bundled clients, shell experiments, and even [wwn-mcp](https://github.com/Wawona/wwn-mcp), tooling to help agents understand and test the compositor.
+A huge part of this was figuring out how to port the software that makes up a Linux desktop in the first place. I started separate projects for graphics compatibility, input libraries, cross-compilation, bundled clients, and shell experiments. I even made [wwn-mcp](https://github.com/Wawona/wwn-mcp) to help agents understand and test the compositor.
 
 I eventually created [Wawona Ports](https://github.com/Wawona/Ports), which focuses on native Darwin ports of Wayland, X11, graphics libraries and toolkits. I don't want every project to reinvent the exact same patch for every dependency. Fix the lower-level portability issues once, and let other applications and toolkits benefit. That's something I hope we can contribute back to the open-source ecosystem.
 
-## Presenting Wawona at EWU (April 2026)
+## Presenting Wawona at my university (April 2026)
 
-On April 14, I got to present Wawona at my university! I participated in the Eastern Washington University Student Research and Creative Works Symposium, with Karen Thurston as my faculty mentor. My poster was called **Native Wayland Compositing on Apple Ecosystems: Assessing the Feasibility of “Wawona” Compositor**.
+On April 14, I got to present Wawona at my university! I participated in the Eastern Washington University (EWU) Student Research and Creative Works Symposium, with Karen Thurston as my faculty mentor. My poster was called **Native Wayland Compositing on Apple Ecosystems: Assessing the Feasibility of “Wawona” Compositor**.
 
-I brought a demo setup and a printed poster to show what I'd gotten working and what I was still researching, including the Rust core, the native graphics backends, Linux applications on Apple and Android devices, and the Nix build pipeline. The poster features [Weston](https://wayland.pages.freedesktop.org/weston/) and [Sway](https://swaywm.org/) as nested Wayland compositors. It also highlights [Mesa's KosmicKrisp](https://docs.mesa3d.org/drivers/kosmickrisp.html), the Vulkan driver built on top of Apple's Metal API.
+I brought a demo setup and a printed poster to show what I'd gotten working and what I was still researching. I showcased the Rust core, native graphics backends, Linux apps on Apple and Android devices, and the Nix build pipeline. The poster features [Weston](https://wayland.pages.freedesktop.org/weston/) and [Sway](https://swaywm.org/) as nested Wayland compositors. It also highlights [Mesa's KosmicKrisp](https://docs.mesa3d.org/drivers/kosmickrisp.html), the Vulkan driver built on top of Apple's Metal application programming interface (API).
 
 My submitted abstract recorded 68 advertised Wayland protocol globals, with roughly 10 fully functional protocols and 8 partially implemented at the time. This was a snapshot of the research, not a claim that all 68 already worked!
 
@@ -85,17 +85,17 @@ Oh boy. Graphics.
 
 Metal, KosmicKrisp, Adreno, Freedreno, Mesa, Turnip, ANGLE, MoltenVK, Vulkan vs. OpenGL... Wawona has been struggling to find the right way forward here for a long time.
 
-Wayland clients and Linux like to speak different graphics APIs. And, they LOVE talking to the kernel.
+Wayland clients and Linux like to speak different graphics APIs. And, they *love* talking to the kernel.
 
-Wawona is a *rootless* Wayland compositor. We can't just have a Linux application on the other end of a connection talking directly to a macOS GPU, at least not with Linux's DRM and DMA-BUF interfaces. On the modern Apple GPU side, we're dealing with Metal. And, Metal is not Vulkan or OpenGL! So, how the heck do we get the buffers from the Wayland client onto the screen of a device that doesn't even run Linux?
+Wawona is a *rootless* Wayland compositor. We can't just have a Linux application talking directly to a Mac's graphics processing unit (GPU). Linux's Direct Rendering Manager (DRM) and DMA-BUF interfaces aren't native to macOS. On the modern Apple GPU side, we're dealing with Metal. And, Metal is not Vulkan or OpenGL! So, how the heck do we get the buffers from the Wayland client onto the screen of a device that doesn't even run Linux?
 
-That's part of why I've been experimenting with [iLand](https://github.com/Wawona/iLand). I've been trying to provide some of the graphics interfaces that Linux software expects ([EGL](https://www.khronos.org/egl/), GBM, DRM-style operations, etc.), using things that actually exist on Apple devices, like IOSurface and Metal. There's quite a bit to account for when you don't have a Linux kernel on the compositor side.
+That's part of why I've been experimenting with [iLand](https://github.com/Wawona/iLand). I've been trying to provide some of the graphics interfaces that Linux software expects, like [EGL](https://www.khronos.org/egl/) and generic buffer management (GBM). For that, I've been experimenting with IOSurface and Metal on Apple devices. There's quite a bit to account for when you don't have a Linux kernel on the compositor side.
 
-I got to play around with [OpenGL and Vulkan Wayland cube demos](https://github.com/Wawona/Wawona/commit/03b146ee) and [Wayland EGL](https://github.com/Wawona/Wawona/commit/e6454f18). Seeing a spinning cube on your Mac is one thing. Seeing it rendered by a Wayland client, through Wawona, with the buffers and synchronization handled properly... now THAT is pretty cool!
+I got to play around with [OpenGL and Vulkan Wayland cube demos](https://github.com/Wawona/Wawona/commit/03b146ee) and [Wayland EGL](https://github.com/Wawona/Wawona/commit/e6454f18). Seeing a spinning cube on your Mac is one thing. Seeing it rendered by a Wayland client, through Wawona, with the buffers and synchronization handled properly... now *that* is pretty cool!
 
 And, it's not just graphics. Wayland and a lot of Linux libraries make assumptions about the Linux kernel. We need things like epoll-shim for some of these Linux-specific event and timer interfaces, too.
 
-There's still a headache here: software rendering, GPU acceleration, and forwarding GPU buffers between operating systems all have different requirements. I want Wawona to support as much as the hardware and OS allow.
+There's still a headache here: software rendering, GPU acceleration, and forwarding GPU buffers between operating systems all have different requirements. I want Wawona to support as much as the hardware and operating system (OS) allow.
 
 ## The experiments that went way beyond Wayland
 
@@ -103,7 +103,7 @@ I didn't just want to forward applications at the time. For a while, I wanted Wa
 
 In July, I explored [Apple's Virtualization.framework for NixOS guests](https://github.com/Wawona/Wawona/commit/4327fa06), microvm.nix and vfkit. I worked on container image browsing, importing root filesystems and connecting graphical sessions to the host compositor. I even experimented with running Linux guests on iPhones without just-in-time (JIT) compilation.
 
-Then came [Wawona Relay](https://github.com/Wawona/Relay). Relay explored several ways of running software locally: Linux VMs, OCI containers inside VMs, and a WebAssembly runtime. I worked on a WASI package manager, wpm, so a small application could potentially be distributed as a portable WebAssembly module. I tried running things like coreutils, fastfetch, zsh, graphical demos, and nested compositors across the Apple family and Android.
+Then came [Wawona Relay](https://github.com/Wawona/Relay). Relay explored several ways of running software locally: Linux virtual machines (VMs), Open Container Initiative (OCI) containers inside VMs, and a WebAssembly runtime. I worked on a WebAssembly System Interface (WASI) package manager, wpm, so a small application could potentially be distributed as a portable WebAssembly module. I tried running things like coreutils, fastfetch, zsh, graphical demos, and nested compositors across the Apple family and Android.
 
 Here's an actual photo of my Apple Watch running an experimental in-process terminal and fastfetch:
 
@@ -123,21 +123,21 @@ So, I've narrowed down what Wawona itself is going to do: **present application 
 
 Containers and VMs aren't going away from people's workflows. You can have a Linux machine, a VM in UTM, a container through Apple Container or Colima, or a remote machine somewhere else. I want you to be able to connect to it, use its graphical applications and have those windows feel like part of your own operating system.
 
-On iOS, a general-purpose local guest engine has to contend with platform restrictions, including access to JIT and hardware virtualization, as well as [App Store review rules](https://developer.apple.com/app-store/review/guidelines/). CPU interpretation can work for experiments, but it wasn't getting me to the experience I actually wanted to ship. There are exceptions and different distribution routes, but I don't want the ordinary Wawona app to depend on them.
+On iOS, a general-purpose local guest engine has to contend with platform restrictions, including access to JIT and hardware virtualization, as well as [App Store review rules](https://developer.apple.com/app-store/review/guidelines/). Interpreting instructions on the central processing unit (CPU) can work for experiments, but it wasn't getting me to the experience I actually wanted to ship. There are exceptions and different distribution routes, but I don't want the ordinary Wawona app to depend on them.
 
 So, I'm retiring Relay from the product direction. The experiments are still there, and I'm glad I did them. I'm not going to make Wawona itself a VM, container or WASM runtime anymore.
 
-I started with SSH and Waypipe written in C, then experimented with [Waypipe in Rust](https://github.com/Wawona/wwn-waypipe). Now I'm working on Wawona Bridge, a connection and presentation approach for Wawona itself. The goal is to simplify the experience of connecting to a machine without asking users to manually configure a bunch of Linux-specific environment variables, resolve dependency headaches, or incorrectly expose ports. I'd like secure SSH and private-network connections, including services like Tailscale, to feel natural. This is still being developed.
+I started with Secure Shell (SSH) and Waypipe written in C, then experimented with [Waypipe in Rust](https://github.com/Wawona/wwn-waypipe). Now I'm working on Wawona Bridge, a connection and presentation approach for Wawona itself. I want connecting to a machine to be simple. Users shouldn't need to configure Linux-specific environment variables, resolve dependency headaches, or manually expose ports. I'd like secure SSH and private-network connections, including services like Tailscale, to feel natural. This is still being developed.
 
 There's also a separate experiment called [Wawona Swinging Bridge](https://github.com/Wawona/Wawona-Swinging-Bridge), formerly anowaW. The idea is the reverse direction: make a host application's window available as a Wayland surface to a Linux compositor. That's not the same thing as Wawona Bridge, and it isn't ready yet.
 
 ## The GUI: what an absolute headache!
 
-Wawona started with a command-line interface on macOS. It was only natural to expand that into an AppKit interface: a control panel to configure machines and open sessions. I used AI to experiment with an AppKit grid because I wasn't about to learn all of AppKit first, lol.
+Wawona started with a command-line interface on macOS. It was only natural to expand that into an AppKit interface: a control panel to configure machines and open sessions. I used artificial intelligence (AI) to experiment with an AppKit grid because I wasn't about to learn all of AppKit first, lol.
 
 I loved the way the AppKit interface looked. But, after considering iOS support over SSH + Waypipe, I needed both AppKit and UIKit. Then I wanted Android support, too.
 
-Using Rust with FFI (the glue between Rust and other languages) to call platform-native UI frameworks was getting to me. My frontends were fragmented. I tried UniFFI, SwiftUI, Jetpack Compose, and even Skip. I can't tell you how bad the UI regressions got when an agent tried to fix the interface on a different device.
+Using Rust with a foreign function interface (FFI) to call platform-native user interface (UI) frameworks was getting to me. My frontends were fragmented. I tried UniFFI, SwiftUI, Jetpack Compose, and even Skip. I can't tell you how bad the UI regressions got when an agent tried to fix the interface on a different device.
 
 By summer 2026, I had been experimenting with SwiftUI on the Apple side and Compose on Android. Apple's Liquid Glass and Google's Material Design 3 Expressive also made me realize something: I really care about having a premium, platform-native interface. I didn't want to slap a Mac UI on an Android device. I wanted that oh-so-premium Material Design 3 Expressive on Android, and actual AppKit/UIKit on Apple's devices.
 
@@ -149,7 +149,7 @@ What a wild time to be alive!
 
 I started experimenting with Exact 2, and I'm now working with [a Wawona fork of Exact 3.x](https://github.com/Wawona/exact). The aim is to have one shared Wawona interface contract and Rust application logic, with a Rust-driven renderer and native presentation on each target.
 
-AppKit on macOS. UIKit on iPhone and iPad. Native Windows controls on Windows. GTK and libadwaita on Linux. Native HTML and CSS on the web. Material Design on Android. And for devices Exact doesn't cover yet, we're working to fill those gaps rather than giving up on them.
+AppKit on macOS. UIKit on iPhone and iPad. Native Windows controls on Windows. GTK and libadwaita on Linux. HyperText Markup Language (HTML) and Cascading Style Sheets (CSS) on the web. Material Design on Android. And for devices Exact doesn't cover yet, we're working to fill those gaps rather than giving up on them.
 
 For example, I've been working on Exact UI support for [AsteroidOS](https://asteroidos.org/), an open-source Linux-based smartwatch OS. Here's an experimental native Qt lab where I compared the stock Calculator app with the same calculation using our Exact UI fork. Stock is on the left, Exact UI on the right. Both actually arrive at 5 when you enter 2 + 3.
 
@@ -175,7 +175,7 @@ And I'm going to be super picky about the UI. Even the fonts, the icons, the den
 
 Some cool Wayland features I've been working on:
 
-### High DPI (HiDPI)
+### High dots per inch (HiDPI)
 
 When a Mac has a Retina display, its logical coordinate system and the physical pixel grid aren't the same thing. At a typical 2x scale, drawing a 400-point-wide window requires 800 physical pixels horizontally. The compositor and client need to agree about scale, including when the window moves between displays.
 
@@ -197,7 +197,7 @@ Where supported, I want a user to be able to choose the default negotiation beha
 
 ### Input, windows and the little things
 
-Think clipboard, keyboard layouts, mouse and touch, scroll, input methods, popups, drag and drop, opening an application in a tab or a new native window, and resizing the window from any edge or corner.
+Think clipboard, keyboard layouts, mouse and touch, scroll, input methods, popups and drag and drop. I also want to open applications in native tabs or windows, and resize from any edge or corner.
 
 Imagine you're copying text from a Linux application and pasting it into a Mac app, or dragging something between windows. You shouldn't have to think about the fact that one of those apps is a Wayland client. I've been working on these paths, including [drag-and-drop](https://github.com/Wawona/Wawona/commit/e704586e) and [Wayland conformance fixes](https://github.com/Wawona/Wawona/commit/0f797ff6). Some are demonstrated on specific hosts; others still have open tests and platform-specific limitations.
 
@@ -205,15 +205,15 @@ The long-term goal is to support all applicable Wayland protocols, including com
 
 ## Wawona's North Star: 2027 and beyond
 
-Wawona aims to support ALL of these platforms. Even the less popular ones! I want to support old hardware too, including iPhones and iPads that haven't gotten an OS update in years.
+Wawona aims to support *all* of these platforms. Even the less popular ones! I want to support old hardware too, including iPhones and iPads that haven't gotten an OS update in years.
 
 Here are some of the targets I'm aiming for:
 
 - **Apple:** Mac, iPhone, iPad, Apple Watch, Apple TV and Vision Pro. Older OS versions matter too.
-- **Google and Android:** Android phones and tablets, foldables, Wear OS and Android XR.
+- **Google and Android:** Android phones and tablets, foldables, Wear OS and Android XR for extended reality.
 - **Microsoft:** native Windows support.
-- **Web:** a browser-native application, with PWA support where appropriate.
-- **Free and open platforms:** desktop and mobile Linux, AsteroidOS, BSDs and Darwin beyond macOS. Eventually, I'd love to investigate Haiku, the BeOS-inspired operating system.
+- **Web:** a browser-native application, with progressive web app (PWA) support where appropriate.
+- **Free and open platforms:** desktop and mobile Linux, AsteroidOS, Berkeley Software Distribution (BSD) systems and Darwin beyond macOS. Eventually, I'd love to investigate Haiku, the BeOS-inspired operating system.
 
 These are development targets, not a list of completed ports. I'm currently prioritizing getting the native interfaces up to the same quality bar before expanding our Wayland support.
 
@@ -223,12 +223,12 @@ For older Apple devices, the immediate legacy engineering goal is iOS 13 through
 
 I've separated Wawona's intended distribution paths:
 
-- **Mode A:** ordinary, non-privileged apps intended for App Store / Play Store compliance, without relying on jailbreaking, disabling SIP or private privileged access. For iOS, our current development policy targets iOS 17 and newer.
+- **Mode A:** ordinary, non-privileged apps intended for App Store / Play Store compliance, without relying on jailbreaking, disabling System Integrity Protection (SIP) or private privileged access. For iOS, our current development policy targets iOS 17 and newer.
 - **Mode B:** separate experimental or privileged builds for supported sideloading and jailbreak environments, including the planned legacy iOS work and desktop-replacement research. Package distribution is planned through [repo.wawona.io](https://repo.wawona.io/) where appropriate.
 
 Neither label means an app has been approved by a store or that every feature is ready. It's a distinction that lets us set realistic boundaries without sacrificing the broader research goals.
 
-I'm documenting the actual progress instead of trying to guess a completion percentage. Check out the [Wawona compatibility atlas](https://wawona.io/compatibility/) and the [Wayland protocol matrix](https://wawona.io/compatibility/protocols/). The North Star is the list of goals we're working toward: native UI everywhere, as many supported devices as we can responsibly reach, working application presentation, protocol support, and repeatable CI/CD tests to demonstrate that it actually works.
+I'm documenting the actual progress instead of trying to guess a completion percentage. Check out the [Wawona compatibility atlas](https://wawona.io/compatibility/) and the [Wayland protocol matrix](https://wawona.io/compatibility/protocols/). The North Star is my list of goals: native UI everywhere, device coverage, working application presentation and protocol support. We'll use repeatable continuous integration (CI) and continuous delivery (CD) tests to demonstrate what actually works.
 
 ## Build fast, break things... and learn
 
@@ -260,6 +260,6 @@ Thank you to everybody who has followed the project, asked questions, tested som
 
 I started this project because I wanted Wayland apps to feel native on macOS. Now I want them to feel native on just about everything!
 
-Happy belated birthday, Wawona, and **HAPPY NEW YEAR!!!** 🎉
+Happy belated birthday, Wawona, and **Happy New Year!!!** 🎉
 
 Alex
