@@ -3,7 +3,7 @@
 {% macro content(page) %}
     <div class="visible-element-observer-root" data-selector="main article p">
         <main>
-            <article>
+            <article{% if page.relative_path is defined and page.relative_path is starting_with("posts/") %} class="post-reader"{% endif %}>
                 <div class="title">
                     {#<h1 class="title">{{ page.title }}</h1>#}
                     {{ post_macros::page_header(title=page.title) }}
@@ -79,6 +79,11 @@
                     </div>
                 {% endif %}
 
+                {% if page.relative_path is defined and page.relative_path is starting_with("posts/") and config.extra.toc | default(value=false) and page.toc %}
+                    <nav class="post-reader-toc" aria-label="Table of contents">
+                        {% include "partials/toc.html" %}
+                    </nav>
+                {% endif %}
                 <section class="body">
                     {{ page.content | safe }}
                 </section>
@@ -94,7 +99,7 @@
 
 {% block right_content %}
     {# Optional table of contents #}
-    {% if config.extra.toc | default(value=false) and page.toc %}
+    {% if page.relative_path is defined and page.relative_path is not starting_with("posts/") and config.extra.toc | default(value=false) and page.toc %}
         {% include "partials/toc.html" %}
     {% endif %}
 {% endblock right_content %}
