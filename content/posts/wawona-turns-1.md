@@ -2,11 +2,18 @@
 title = "Wawona turns one! Happy New Year!"
 description = "Alex Spaulding reflects on Wawona’s first year: a cross-platform Wayland compositor, EWU research, Rust, native Exact UI, and what’s next in 2027."
 date = 2026-12-31
+authors = ["Alex Spaulding"]
 [extra]
 author = "Alex Spaulding"
 author_url = "https://www.aspauldingcode.com/"
 seo_title = "Wawona turns one: A year of Wayland compositor development"
-social_image = "ewu-symposium-portrait-1"
+cover_image = "images/logo/wawona.png"
+cover_webp = "images/logo/Wawona-light-512.webp"
+cover_alt = "Wawona Compositor app icon depicting a silver suspension bridge over blue water"
+cover_width = 1024
+cover_height = 1024
+cover_mime = "image/png"
+cover_bytes = 613816
 +++
 
 Happy birthday, Wawona Project! 🎉
