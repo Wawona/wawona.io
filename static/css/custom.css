@@ -2040,3 +2040,90 @@ body > .content:has(#spa-main .support-atlas) #spa-main {
     .support-atlas .support-stage > summary { min-height: 0; }
     .support-stage-body { grid-template-columns: minmax(0,1fr); gap: .35rem; }
 }
+
+/* Posts share the same centered measure as site chrome. Keep the contents
+   rail inside that measure instead of consuming a separate body flex slot. */
+body:has(.post-reader) > :is(.left-content, .right-content) {
+    display: none;
+}
+
+.post-reader {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.post-reader > .body {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.content .post-reader > .body {
+    font-size: 1rem;
+}
+
+.post-reader-toc {
+    min-width: 0;
+    margin: 1rem 0 1.25rem;
+    font-size: .875rem;
+}
+
+.post-reader-toc .toc {
+    display: block;
+}
+
+.post-reader-toc .toc :is(li, a) {
+    font-family: inherit;
+    color: var(--text-1);
+}
+
+.post-reader-toc .toc .heading {
+    margin-bottom: .35rem;
+    color: var(--text-0);
+}
+
+.post-reader-toc .toc li {
+    margin-block: .2rem;
+}
+
+.post-reader-toc .toc li.selected > a {
+    color: var(--text-0);
+    font-weight: 600;
+}
+
+@media (min-width: 880px) {
+    .post-reader:has(.post-reader-toc) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(12rem, 26%);
+        gap: 0 1.5rem;
+        align-items: start;
+    }
+
+    .post-reader > :is(.title, .tldr) {
+        grid-column: 1 / -1;
+    }
+
+    .post-reader > .body {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .post-reader:not(:has(.tldr)) > .body {
+        grid-row: 2;
+    }
+
+    .post-reader-toc {
+        grid-column: 2;
+        grid-row: 3;
+        position: sticky;
+        top: var(--site-chrome-offset);
+        max-height: calc(100dvh - var(--site-chrome-offset) - 1rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin: 0;
+        padding: 0 .15rem .5rem;
+    }
+
+    .post-reader:not(:has(.tldr)) > .post-reader-toc {
+        grid-row: 2;
+    }
+}
