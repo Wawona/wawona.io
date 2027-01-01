@@ -280,6 +280,38 @@
       "counts": {},
       "excess": {}
     },
+    "content/gallery/anniversary-calayer-waypipe.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/anniversary-calayer-weston.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/anniversary-exact-ios-landscape.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/anniversary-exact-ios-portrait.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/anniversary-exact-linux.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/anniversary-exact-macos.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/anniversary-macos-doom-waypipe.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/anniversary-watch-terminal.md": {
+      "counts": {},
+      "excess": {}
+    },
     "content/gallery/archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81.md": {
       "counts": {},
       "excess": {}
@@ -460,6 +492,22 @@
       "counts": {},
       "excess": {}
     },
+    "content/gallery/ewu-symposium-discussion-1.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/ewu-symposium-discussion-2.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/ewu-symposium-portrait-1.md": {
+      "counts": {},
+      "excess": {}
+    },
+    "content/gallery/ewu-symposium-poster.md": {
+      "counts": {},
+      "excess": {}
+    },
     "content/gallery/linux.md": {
       "counts": {},
       "excess": {}
@@ -559,6 +607,10 @@
       },
       "excess": {}
     },
+    "content/gallery/wawona-exactui-asteroidos-calculator-qt-comparison.md": {
+      "counts": {},
+      "excess": {}
+    },
     "content/posts/_index.md": {
       "counts": {
         "acronym-first-use|RSS": 1
@@ -573,6 +625,10 @@
         "acronym-first-use|SSH": 1,
         "acronym-first-use|UI": 1
       },
+      "excess": {}
+    },
+    "content/posts/wawona-turns-1.md": {
+      "counts": {},
       "excess": {}
     }
   }

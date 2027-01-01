@@ -15,6 +15,14 @@
     "paragraph": [8, 2]
   },
   "acronyms": {
+    "GUI": ["graphical user interface"],
+    "EWU": ["Eastern Washington University"],
+    "FFI": ["foreign function interface"],
+    "OCI": ["Open Container Initiative"],
+    "CSS": ["Cascading Style Sheets"],
+    "HTML": ["HyperText Markup Language"],
+    "PWA": ["progressive web app"],
+    "BSD": ["Berkeley Software Distribution"],
     "AAB": ["Android App Bundle"],
     "ABI": ["application binary interface"],
     "ACK": ["acknowledgement", "acknowledgment"],
@@ -85,6 +93,10 @@
     "XML": ["extensible markup language"]
   },
   "exceptions": {
+    "DOOM": "Official video game title; not an acronym.",
+    "X11": "X Window System protocol/version identifier.",
+    "XL": "Hardware model suffix in Oppo Watch XL.",
+    "XR": "Android XR platform brand; describe extended reality in context.",
     "ANGLE": "Official graphics project name; introduce its purpose if needed, rather than force an unofficial expansion.",
     "COSMIC": "Desktop environment product name.",
     "KDE": "Current KDE community/project name, not a recommended expanded brand.",

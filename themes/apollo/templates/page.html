@@ -77,6 +77,14 @@
                         {% endif %}
 
                     </div>
+                    {% if page.relative_path is defined and page.relative_path is starting_with("posts/") and page.extra.cover_image %}
+                    <figure class="post-cover" style="display: block; padding: 0; margin: .85rem auto 1.25rem; text-align: center;">
+                        <picture>
+                            {% if page.extra.cover_webp %}<source type="image/webp" srcset="{{ get_url(path=page.extra.cover_webp) }}">{% endif %}
+                            <img src="{{ get_url(path=page.extra.cover_image) }}" alt="{{ page.extra.cover_alt }}" width="{{ page.extra.cover_width }}" height="{{ page.extra.cover_height }}" style="display: block; width: min(48vw, 240px); height: auto; margin: 0 auto; border-radius: 0; box-shadow: none;" fetchpriority="high" decoding="async">
+                        </picture>
+                    </figure>
+                    {% endif %}
                 </div>
 
                 {% if page.extra.tldr %}

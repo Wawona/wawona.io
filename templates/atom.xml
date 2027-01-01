@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ lang }}">
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="{{ lang }}">
     <title>{{ config.title }}
     {%- if term %} - {{ term.name }}
     {%- elif section.title %} - {{ section.title }}
@@ -47,10 +47,19 @@
         {% endfor %}
         <link rel="alternate" type="text/html" href="{{ page.permalink | safe }}"/>
         <id>{{ page.permalink | safe }}</id>
+        {% if page.extra.cover_image %}
+        {% set cover_url = get_url(path=page.extra.cover_image) %}
+        <media:content url="{{ cover_url | escape_xml | safe }}" medium="image" type="{{ page.extra.cover_mime }}" width="{{ page.extra.cover_width }}" height="{{ page.extra.cover_height }}" fileSize="{{ page.extra.cover_bytes }}"/>
+        <media:thumbnail url="{{ cover_url | escape_xml | safe }}" width="{{ page.extra.cover_width }}" height="{{ page.extra.cover_height }}"/>
+        <link rel="enclosure" type="{{ page.extra.cover_mime }}" href="{{ cover_url | escape_xml | safe }}" length="{{ page.extra.cover_bytes }}"/>
+        {% set cover_href_html = cover_url | escape_xml %}
+          {% set cover_alt_html = page.extra.cover_alt | escape_xml %}
+          {% set cover_html = '<p><img src="' ~ cover_href_html ~ '" alt="' ~ cover_alt_html ~ '" width="240" height="240" /></p>' %}
+        {% endif %}
         {% if page.summary %}
-        <summary type="html">{{ page.summary }}</summary>
+        <summary type="html">{% if page.extra.cover_image %}{{ cover_html }}{% endif %}{{ page.summary }}</summary>
         {% else %}
-        <content type="html" xml:base="{{ page.permalink | escape_xml | safe }}">{{ page.content }}</content>
+        <content type="html" xml:base="{{ page.permalink | escape_xml | safe }}">{% if page.extra.cover_image %}{{ cover_html }}{% endif %}{{ page.content }}</content>
         {% endif %}
     </entry>
     {%- endfor %}

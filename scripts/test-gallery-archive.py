@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -192,9 +193,23 @@ def fixture_tree():
     shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns(".git", "public", "__pycache__", ".local-tools"))
     # Remove only generated archive inputs from the temporary fixture, never
     # the production checkout or legacy gallery. The synthetic source starts empty.
+    removed_slugs = set()
     for record in sync.prior_export(site)["entries"]:
+        removed_slugs.add(Path(sync.paths(record["id"])[0]).stem)
         for path in sync.paths(record["id"]):
             (site / path).unlink(missing_ok=path.endswith(".jpg"))
+    # The synthetic archive intentionally contains none of the reviewed originals.
+    # Omit only standalone shortcodes referencing those removed IDs in this temporary
+    # fixture. Actual source references and the production build are verified separately.
+    archive_shortcode = re.compile(r'^\s*\{\{\s*screenshot\(\s*id\s*=\s*"([^"]+)"[^\n]*?\)\s*\}\}\s*$', re.M)
+    for post in (site / "content/posts").rglob("*.md"):
+        original = post.read_text()
+        fixture = archive_shortcode.sub(
+            lambda match: "" if match.group(1) in removed_slugs else match.group(0),
+            original,
+        )
+        if fixture != original:
+            post.write_text(fixture)
     for target in sync.archive_resize_cache(site, sync.prior_export(site)):
         target.unlink()
     lock(site, None)

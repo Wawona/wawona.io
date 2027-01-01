@@ -8,6 +8,78 @@ local_image = "/images/wawona-screenshots/android-emu-screenshot.jpg"
 alt = "Android"
 permalink = "/gallery/android-emu/"
 
+[entries."anniversary-calayer-waypipe"]
+title = "CALayerWayland: NixOS terminal"
+description = "The early Mac compositor displaying a NixOS terminal over Waypipe. Original README image, November 2025."
+local_image = "/images/wawona-screenshots/wawona-calayerwayland-nixos-terminal-waypipe-2025.jpg"
+alt = "NixOS terminal forwarded with Waypipe to the early Wawona CALayerWayland compositor on macOS"
+permalink = "/gallery/anniversary-calayer-waypipe/"
+width = 1800
+height = 1125
+
+[entries."anniversary-calayer-weston"]
+title = "CALayerWayland: Weston inside macOS"
+description = "Nested Weston compositor and terminal inside a native Mac window. Original README image, November 2025."
+local_image = "/images/wawona-screenshots/wawona-calayerwayland-weston-macos-november-2025.jpg"
+alt = "Early CALayerWayland prototype displaying Weston in a native macOS window on November 17, 2025"
+permalink = "/gallery/anniversary-calayer-weston/"
+width = 1800
+height = 1125
+
+[entries."anniversary-exact-ios-landscape"]
+title = "Exact UI 3: iPhone landscape"
+description = "Actual iOS 27 simulator candidate showing the Machines split view, with test profiles, December 31, 2026."
+local_image = "/images/wawona-screenshots/wawona-exactui-3-ios-27-uikit-sidebar-landscape.jpg"
+alt = "Wawona Exact UI 3 native UIKit machine detail and adaptive landscape sidebar on iOS 27"
+permalink = "/gallery/anniversary-exact-ios-landscape/"
+width = 1400
+height = 644
+
+[entries."anniversary-exact-ios-portrait"]
+title = "Exact UI 3: iPhone portrait"
+description = "Actual iOS 27 simulator development candidate with synthetic test-machine profiles. December 31, 2026."
+local_image = "/images/wawona-screenshots/wawona-exactui-3-ios-27-uikit-machines-portrait.jpg"
+alt = "Wawona Exact UI 3 native UIKit Machines interface in portrait on the iOS 27 simulator"
+permalink = "/gallery/anniversary-exact-ios-portrait/"
+width = 644
+height = 1400
+
+[entries."anniversary-exact-linux"]
+title = "Exact UI 3: Linux Machines"
+description = "Actual GTK development candidate with fixture profiles, December 30, 2026. Native split-navigation and visual polish remain in progress."
+local_image = "/images/wawona-screenshots/wawona-exactui-3-linux-gtk-machines-december-2026.jpg"
+alt = "Wawona Exact UI 3 Linux GTK development build displaying the Machines list and details"
+permalink = "/gallery/anniversary-exact-linux/"
+width = 1400
+height = 820
+
+[entries."anniversary-exact-macos"]
+title = "Exact UI 3: macOS Machines"
+description = "Actual December 31 development candidate, native AppKit-backed Machines view, captured with the window inactive."
+local_image = "/images/wawona-screenshots/wawona-exactui-3-macos-appkit-machines-december-2026.jpg"
+alt = "Wawona Exact UI 3 development build showing native AppKit Machines sidebar and machine details on macOS"
+permalink = "/gallery/anniversary-exact-macos/"
+width = 1600
+height = 1181
+
+[entries."anniversary-macos-doom-waypipe"]
+title = "DOOM on Wawona macOS via Waypipe"
+description = "An early 2026 Wawona compositor screenshot showing DOOM on macOS, with Waypipe presentation feedback warnings in the terminal."
+local_image = "/images/wawona-screenshots/wawona-macos-doom-waypipe-2026.jpg"
+alt = "DOOM gameplay in a macOS Wawona compositor window, with Waypipe presentation timing logs behind the game"
+permalink = "/gallery/anniversary-macos-doom-waypipe/"
+width = 1306
+height = 932
+
+[entries."anniversary-watch-terminal"]
+title = "Apple Watch terminal prototype"
+description = "A physical Apple Watch showing an experimental in-process terminal and fastfetch, not the current Wawona product."
+local_image = "/images/wawona-screenshots/wawona-apple-watch-terminal-fastfetch-prototype-2026.jpg"
+alt = "Physical Apple Watch displaying Wawona experimental in-process terminal prototype with fastfetch"
+permalink = "/gallery/anniversary-watch-terminal/"
+width = 1200
+height = 1600
+
 [entries."archive-0a013961b5f0808c403e57cbab097207847e9a7cf6c206ee0fdbbfe004de8c81"]
 title = "Android historical demo selector"
 description = "The emulator shows a historical list of graphical demos above a software keyboard. Historical development capture; not a current support or physical-device claim."
@@ -413,6 +485,42 @@ permalink = "/gallery/archive-ff2f24b2d1c0b06787a28f2d2fcdeb13cf99b30bc610df48e2
 width = 2032
 height = 1678
 
+[entries."ewu-symposium-discussion-1"]
+title = "Discussing Wawona at EWU"
+description = "Talking with a visitor beside my Wawona poster and demo setup, April 14, 2026."
+local_image = "/images/wawona-screenshots/alex-spaulding-wawona-ewu-research-symposium-2026-discussion.jpg"
+alt = "Alex Spaulding discusses Wawona beside the research poster at Eastern Washington University symposium on April 14, 2026"
+permalink = "/gallery/ewu-symposium-discussion-1/"
+width = 1800
+height = 1350
+
+[entries."ewu-symposium-discussion-2"]
+title = "Explaining Wawona at the symposium"
+description = "Another conversation about Wawona during Poster Session 2 at Eastern Washington University."
+local_image = "/images/wawona-screenshots/alex-spaulding-wawona-ewu-2026-wayland-compositor-demonstration.jpg"
+alt = "Alex Spaulding explains the Wawona compositor to a visitor at the EWU student research symposium"
+permalink = "/gallery/ewu-symposium-discussion-2/"
+width = 1800
+height = 1350
+
+[entries."ewu-symposium-portrait-1"]
+title = "Wawona demonstration at EWU"
+description = "My MacBook and phone alongside the printed research poster at the EWU symposium."
+local_image = "/images/wawona-screenshots/alex-spaulding-wawona-ewu-symposium-2026-poster-demo.jpg"
+alt = "Alex Spaulding stands beside the Wawona research poster, MacBook, and phone demo at Eastern Washington University"
+permalink = "/gallery/ewu-symposium-portrait-1/"
+width = 1800
+height = 1350
+
+[entries."ewu-symposium-poster"]
+title = "Native Wayland Compositing on Apple Ecosystems"
+description = "The original April 2026 research poster by Alex Spaulding; historical development results and research claims, not present-day product support."
+local_image = "/images/wawona-screenshots/wawona-native-wayland-compositing-apple-ecosystems-ewu-research-poster-2026.jpg"
+alt = "Alex Spaulding's Eastern Washington University research poster on native Wayland compositing, Rust, Vulkan, Nix, and Wawona on Apple and Android"
+permalink = "/gallery/ewu-symposium-poster/"
+width = 1800
+height = 1350
+
 [entries."linux"]
 title = "Linux"
 description = "Wawona running natively on Linux: Machines UI nested inside KDE Plasma."
@@ -572,3 +680,12 @@ description = "A real Wayland client on Apple Watch: weston-simple-shm on the wr
 local_image = "/images/wawona-screenshots/watchos-screenshot.jpg"
 alt = "watchOS"
 permalink = "/gallery/watch-os/"
+
+[entries."wawona-exactui-asteroidos-calculator-qt-comparison"]
+title = "AsteroidOS stock Calculator vs Exact UI 3 Qt lab"
+description = "Original AsteroidOS Qt/QML Calculator on the left and the Wawona Exact UI 3 native Qt lab on the right, both evaluating 2 + 3 = 5. Desktop watch-resolution prototype, not a physical-watch result."
+local_image = "/images/wawona-screenshots/wawona-exactui-asteroidos-calculator-qt-comparison.jpg"
+alt = "Side-by-side AsteroidOS stock Qt/QML Calculator and Wawona Exact UI 3 native Qt Calculator, both displaying 5"
+permalink = "/gallery/wawona-exactui-asteroidos-calculator-qt-comparison/"
+width = 520
+height = 300
