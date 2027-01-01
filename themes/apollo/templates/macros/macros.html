@@ -2,7 +2,11 @@
 <li class="list-item">
     <section>
         <div class="post-header">
-            <time>{{ page.date | date(format="%Y-%m-%d") }}</time>
+            {% if page.updated %}
+            <time datetime="{{ page.updated }}" title="Updated on {{ page.updated | date(format='%Y-%m-%d') }}">Updated {{ page.updated | date(format="%Y-%m-%d") }}</time>
+            {% elif page.date %}
+            <time datetime="{{ page.date }}" title="Posted on {{ page.date | date(format='%Y-%m-%d') }}">Posted {{ page.date | date(format="%Y-%m-%d") }}</time>
+            {% endif %}
 
             <div>
                 <h1 class="title">

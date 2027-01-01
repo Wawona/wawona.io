@@ -48,6 +48,14 @@
         {% endif %}
     {% endif %}
 
+    {% set is_post = page.relative_path is defined and page.relative_path is starting_with("posts/") %}
+    {% if is_post and page.extra.seo_title %}
+        {% set_global meta_title = page.extra.seo_title ~ " · " ~ site_name %}
+    {% endif %}
+    {% if is_post and page.extra.social_image %}
+        {% set social_catalog = load_data(path="data/gallery.toml") %}
+        {% set social_entry = social_catalog.entries | get(key=page.extra.social_image) %}
+    {% endif %}
     <title>{{ meta_title }}</title>
     {% if not page_has_og_title %}
     <meta property="og:title" content="{{ meta_title }}" />
@@ -55,7 +63,7 @@
     <meta property="og:site_name" content="{{ site_name }}" />
     <meta property="og:type" content="{% if current_path == '/' %}website{% else %}article{% endif %}" />
     <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="{% if social_entry %}summary_large_image{% else %}summary{% endif %}" />
     <meta name="twitter:title" content="{{ meta_title }}" />
 
     {% if not page_has_og_description and meta_description %}
@@ -67,6 +75,38 @@
 
     {% if not page_has_description and meta_description %}
     <meta name="description" content="{{ meta_description }}" />
+    {% endif %}
+
+    {% if is_post %}
+    <link rel="canonical" href="{{ page.permalink }}" />
+    <link rel="alternate" type="text/markdown" href="{{ page.permalink }}index.md" />
+    {% if page.extra.author %}<meta name="author" content="{{ page.extra.author }}" />{% endif %}
+    {% if page.date %}<meta property="article:published_time" content="{{ page.date }}" />{% endif %}
+    {% if page.updated %}<meta property="article:modified_time" content="{{ page.updated }}" />{% endif %}
+    {% if social_entry %}
+    {% set social_url = get_url(path=social_entry.local_image) %}
+    <meta property="og:image" content="{{ social_url }}" />
+    <meta property="og:image:alt" content="{{ social_entry.alt }}" />
+    <meta property="og:image:width" content="{{ social_entry.width }}" />
+    <meta property="og:image:height" content="{{ social_entry.height }}" />
+    <meta name="twitter:image" content="{{ social_url }}" />
+    <meta name="twitter:image:alt" content="{{ social_entry.alt }}" />
+    {% endif %}
+    <script type="application/ld+json">{
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {{ page.permalink | json_encode | safe }},
+        "headline": {{ page.title | json_encode | safe }},
+        "description": {{ meta_description | json_encode | safe }}
+        {% if page.date %}, "datePublished": {{ page.date | json_encode | safe }}{% endif %}
+        {% if page.updated %}, "dateModified": {{ page.updated | json_encode | safe }}{% endif %}
+        {% if page.extra.author %}, "author": {
+            "@type": "{% if page.extra.author_url %}Person{% else %}Organization{% endif %}",
+            "name": {{ page.extra.author | json_encode | safe }}
+            {% if page.extra.author_url %}, "url": {{ page.extra.author_url | json_encode | safe }}{% endif %}
+        }{% endif %}
+        {% if social_entry %}, "image": {{ social_url | json_encode | safe }}{% endif %}
+    }</script>
     {% endif %}
 
     {# Favicon. Query bust forces Safari/Chrome off the old yellow-W tab cache. #}

@@ -87,6 +87,8 @@ jobs:
         run: |
           zola build --output-dir ./public
           python3 scripts/compact-search-index.py ./public
+          python3 scripts/export-post-markdown.py ./public
+          python3 scripts/export-post-markdown.py ./public --check
           python3 scripts/export-doc-routes.py ./public
           python3 scripts/export-doc-routes.py ./public --check
 

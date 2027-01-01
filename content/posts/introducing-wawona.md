@@ -2,6 +2,7 @@
 title = "Introducing Wawona: a nested Wayland compositor for macOS"
 description = "Native Wayland on Mac, iPhone, iPad, and more. Guests stay external; Wawona presents their windows."
 date = 2026-02-22
+updated = 2026-12-16
 [extra]
 author = "The Wawona Team"
 +++
